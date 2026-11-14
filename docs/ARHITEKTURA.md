@@ -70,6 +70,6 @@ samo `arm64-v8a`, R8, shrink resources. Potpuno offline (blokirani INTERNET i os
 
 ## 6. Otvoreno
 
-- Konačno ime aplikacije (prije prvog builda)
+- Konačno ime aplikacije (privremeno „Darajah DE“ u `app.json`; u aplikaciji još piše „Handhold Darajah“)
 - Novi EAS projekat (`eas init`) i build — tek kad korisnik kaže
 - Ime učača „muallim“ snimaka nije navedeno u datasetu — provjeriti prije objave

@@ -3,8 +3,8 @@
 Njemačka verzija aplikacije **Handhold Darajah** — samostalna aplikacija, ista kao engleska
 (`C:\arabic app`): isti izgled, iste funkcije, isti zvuk, ista brzina i sigurnost, ali je
 **sučelje i sav sadržaj na njemačkom**. Android package `app.handholddarajah.de`, pa se obje verzije
-mogu instalirati na isti telefon. Ime je privremeno („Handhold Darajah DE“ na telefonu); konačno ime
-se bira prije prvog builda.
+mogu instalirati na isti telefon. Ime je privremeno („Darajah DE“ na telefonu, `name` u `app/app.json`);
+konačno ime još nije izabrano i mijenjaće se.
 
 **Handhold** je hvat pri penjanju, a svaka naučena riječ je jedan hvat. **Darajah** (دَرَجَة)
 znači stepen: „Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen
