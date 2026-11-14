@@ -9,12 +9,13 @@ import { DAILY_GOALS } from '@/lib/perks';
 import { useProgress } from '@/lib/progress';
 import { C, F, FONT_SCALES } from '@/theme';
 
+// Izvori (već na njemačkom, ne prolaze kroz tr)
 const SOURCES = [
-    'Arabic text: Tanzil Project (tanzil.net), Uthmani script, CC BY-ND 3.0',
-    'Word forms, word order and word-by-word English: Quranic Arabic Corpus by Kais Dukes (corpus.quran.com), GNU GPL',
-    'Word list, meanings and example sentences: QAC Word Forms, English edition (G01–G20)',
-    'Full-verse translation: Saheeh International, via QuranEnc.com (english_saheeh v1.1.2-csv.1)',
-    'All audio (words and verses, one voice): “muallim” teaching recitation, zaibihassan/Quranic-Word-By-Word-Audio-Data on Hugging Face (Apache 2.0)',
+  'Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift, CC BY-ND 3.0',
+  'Wortformen und Wortfolge: Quranic Arabic Corpus von Kais Dukes (corpus.quran.com), GNU GPL',
+  'Wortliste, Bedeutungen und Beispielsätze: QAC-Wortformen, deutsche Ausgabe (G01–G20)',
+  'Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com (german_rwwad v1.0.16-csv.1), unverändert',
+  'Alle Aufnahmen (Wörter und Verse, eine Stimme): „muallim“-Lehrrezitation, zaibihassan/Quranic-Word-By-Word-Audio-Data auf Hugging Face (Apache 2.0)',
 ];
 
 export default function Settings() {

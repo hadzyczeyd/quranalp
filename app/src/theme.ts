@@ -65,10 +65,10 @@ export function zoneOf(n: number): { name: string; icon: 'leaf' | 'triangle' | '
 /** Visina nivoa: vrh zadnjeg nivoa je na 8.848 m. */
 export const altitudeOf = (n: number) => Math.round((8848 * n) / Math.max(1, LEVELS.length) / 10) * 10;
 // Intl formateri se prave jednom (skupo ih je praviti pri svakom iscrtavanju)
-const NUM = new Intl.NumberFormat('en');
+const NUM = new Intl.NumberFormat('de');
 export const fmtNum = (n: number) => NUM.format(n);
 export const altitudeLabel = (n: number) => `${NUM.format(altitudeOf(n))} m`;
-const MONTH_YEAR = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' });
+const MONTH_YEAR = new Intl.DateTimeFormat('de', { month: 'long', year: 'numeric' });
 /** "2026-11-09" -> "November 2026" */
 export const monthYear = (day: string) => { const [y, m] = day.split('-').map(Number); return MONTH_YEAR.format(new Date(y, m - 1, 1)); };
 

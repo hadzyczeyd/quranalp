@@ -28,7 +28,7 @@ export function ProfileForm({ initial, submit, onSubmit }: {
         <Label>{tr('Avatar')}</Label>
         <View style={s.grid}>
           {AVATARS.map((a) => (
-            <Pressable key={a} onPress={() => setAvatar(a)} accessibilityRole="button" accessibilityLabel={`Avatar ${a}`}
+            <Pressable key={a} onPress={() => setAvatar(a)} accessibilityRole="button" accessibilityLabel={tr('Avatar {n}', { n: a })}
               style={[s.pick, avatar === a && { borderColor: color }]}>
               <Avatar icon={a} color={avatar === a ? color : C.lineDark} size={44} />
             </Pressable>
@@ -39,7 +39,7 @@ export function ProfileForm({ initial, submit, onSubmit }: {
         <Label>{tr('Colour')}</Label>
         <View style={s.grid}>
           {AVATAR_COLORS.map((c) => (
-            <Pressable key={c} onPress={() => setColor(c)} accessibilityRole="button" accessibilityLabel={`Colour ${c}`}
+            <Pressable key={c} onPress={() => setColor(c)} accessibilityRole="button" accessibilityLabel={tr('Colour {n}', { n: c })}
               style={[s.swatch, { backgroundColor: c }, color === c && s.swatchOn]} />
           ))}
         </View>
