@@ -61,7 +61,7 @@ export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, 
   }
   const it = items[i];
   return (
-    <Screen header={header}>
+    <Screen header={header} scrollKey={i}>
       <Label>{label} · {i + 1} / {items.length}</Label>
       {it.kind === 'recognize' ? <Body style={{ color: C.inkSoft }}>{tr('A word you know — in another verse.')}</Body> : null}
       <ExerciseView key={i} ex={it.ex} scale={scale} onDone={(r) => {

@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { ScrollView, StyleSheet, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { C } from '@/theme';
@@ -10,17 +10,25 @@ import { MountainFooter } from './Scenery';
 /**
  * Screen frame: safe area, scroll, limited width on large screens, fixed footer.
  * `tint` = level colour: soft sky gradient + quiet mountain silhouette at the bottom.
+ * `scrollKey`: kad se promijeni (sljedeći korak lekcije, sljedeća vježba), sadržaj se vrati na vrh.
  */
-export function Screen({ children, footer, header, tint, mountains }: {
-  children: ReactNode; footer?: ReactNode; header?: ReactNode; tint?: string; mountains?: string;
+export function Screen({ children, footer, header, tint, mountains, scrollKey }: {
+  children: ReactNode; footer?: ReactNode; header?: ReactNode; tint?: string; mountains?: string; scrollKey?: string | number;
 }) {
   const { width } = useWindowDimensions();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const firstKey = useRef(scrollKey);
+  useEffect(() => {
+    if (scrollKey === firstKey.current) return; // pri otvaranju ekrana je ionako na vrhu
+    firstKey.current = undefined;
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [scrollKey]);
   return (
     <SafeAreaView style={s.safe} edges={['top', 'bottom']}>
       {tint ? <LinearGradient colors={[tint, C.bg, '#FFFFFF']} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} /> : null}
       {mountains ? <MountainFooter color={mountains} width={width} /> : null}
       {header && <View style={[s.inner, s.header]}>{header}</View>}
-      <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <View style={[s.inner, { gap: 18 }]}>{children}</View>
       </ScrollView>
       {footer && <View style={[s.inner, s.footer]}>{footer}</View>}
