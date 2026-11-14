@@ -1,6 +1,6 @@
 // Ikonica aplikacije i splash: isti crtež kao app/src/components/Logo.tsx
 // (ledena planina, šareni hvatovi za penjanje vode do zastave na vrhu).
-// Pokretanje (iz "C:\arabic app"):  node content/icon.mjs
+// Pokretanje (iz korijena projekta):  node content/icon.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

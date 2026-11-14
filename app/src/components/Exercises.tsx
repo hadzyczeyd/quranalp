@@ -66,7 +66,7 @@ function SingleQuestion({ q, scale, onDone }: {
     <View style={{ gap: 16 }}>
       <Text style={[s.prompt, { fontSize: 21 * scale }]}>
         {q.kind === 'meaning' && tr('What does the highlighted word mean in this verse?')}
-        {q.kind === 'find' && <>{tr('Tap the word that means')} <Text style={s.em}>“{q.gloss}”</Text></>}
+        {q.kind === 'find' && <>{tr('Tap the word that means')} <Text style={s.em}>„{q.gloss}“</Text></>}
         {q.kind === 'listen' && tr('Listen and tap the word you hear.')}
         {q.kind === 'spot' && tr('Find this word in a new verse:')}
       </Text>
@@ -182,7 +182,7 @@ function Cloze({ q, scale, onDone }: {
       <Text style={[s.prompt, { fontSize: 21 * scale }]}>{tr('Which word is missing?')}</Text>
       <Card style={{ gap: 10 }}>
         <ArabicLine words={fragment.words} scale={scale} blank={q.word.loc} blankFill={pick ? { ar: pick.ar, ok: !!correct } : null} />
-        <Text style={[s.hint, { fontSize: 17 * scale }]}>{tr('Missing word:')} <Text style={s.em}>“{q.word.gloss}”</Text></Text>
+        <Text style={[s.hint, { fontSize: 17 * scale }]}>{tr('Missing word:')} <Text style={s.em}>„{q.word.gloss}“</Text></Text>
         <Translation fragment={fragment} scale={scale * 0.92} />
       </Card>
       <View style={s.clozeRow}>

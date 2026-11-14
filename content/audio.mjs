@@ -18,7 +18,8 @@
 // Ulaz:  app/src/content/lessons.json (pravi ga build.mjs)
 // Izlaz: app/assets/audio/v/<hash>.webm  +  app/src/content/wordAudio.ts
 //
-// Pokretanje (iz "C:\arabic app"):  node content/audio.mjs
+// Njemačka verzija koristi iste primjere kao engleska, pa su fajlovi kopirani iz "C:\arabic app" (ne treba ih praviti ponovo).
+// Pokretanje (iz korijena projekta):  node content/audio.mjs
 
 import { execFile, spawn } from 'node:child_process';
 import crypto from 'node:crypto';

@@ -1,19 +1,19 @@
 {
   "expo": {
-    "name": "Handhold Darajah",
-    "slug": "handhold-darajah",
-    "version": "0.3.0",
+    "name": "Handhold Darajah DE",
+    "slug": "handhold-darajah-de",
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "handhold",
+    "scheme": "handhold-de",
     "userInterfaceStyle": "light",
     "backgroundColor": "#EEF4FA",
     "ios": {
       "icon": "./assets/expo.icon"
     },
     "android": {
-      "package": "app.handholddarajah",
-      "versionCode": 3,
+      "package": "app.handholddarajah.de",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#EEF4FA",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -93,9 +93,6 @@
         "asyncRoutes": {
           "web": true
         }
-      },
-      "eas": {
-        "projectId": "67b5ae05-ff2d-42fa-8509-2d56b4be827e"
       }
     },
     "owner": "h.zejdd"

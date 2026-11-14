@@ -228,7 +228,7 @@ function LessonScreen({ id }: { id: string }) {
               return (
                 <Pressable key={e.ref} onPress={() => sound.word(w.loc, locsOf(e))} style={s.row} accessibilityRole="button" accessibilityLabel={tr('Listen to {w}', { w: w.ar })}>
                   <ArabicText size={28 * scale} center={false}>{w.ar}</ArabicText>
-                  <Text style={[s.rowEn, { fontSize: 17 * scale }]}>“{w.gloss}”</Text>
+                  <Text style={[s.rowEn, { fontSize: 17 * scale }]}>„{w.gloss}“</Text>
                   <Text style={s.rowRef}>{e.ref}</Text>
                 </Pressable>
               );
