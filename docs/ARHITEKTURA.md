@@ -1,55 +1,75 @@
-# Handhold Darajah — arhitektura (v0.3, 2026-11-08)
+# Handhold Darajah (Deutsch) — arhitektura (v0.1, 2026-11-14)
 
-Samostalna mobilna aplikacija (Expo / React Native), na engleskom, u stilu
-Duolinga, za učenje kur'anskih riječi **iz konteksta**.
+Samostalna mobilna aplikacija (Expo / React Native), **na njemačkom**, u stilu Duolinga, za učenje
+kur'anskih riječi **iz konteksta**. Kopija engleske verzije (`C:\arabic app`, v0.3) s njemačkim
+sadržajem i sučeljem; kod, zvuk, brzina i sigurnost su isti.
 
 ## 1. Odluke korisnika
 
 | Tema | Odluka |
 |---|---|
-| Proizvod | Nova mobilna aplikacija, potpuno na engleskom (UI i prijevodi) |
-| Šta se uči | Riječi (leme) redom po QAC listi učestalosti; glagoli se za sada ne uče (kao i u QAC listi lema) |
-| Kontekst | Uz svaku riječ ajeti u kojima se javlja: **El-Fatiha, pa od sure 114 unazad** (potvrđeno) |
+| Proizvod | Posebna aplikacija, potpuno na njemačkom (sučelje, značenja, rečenice, prijevod); package `app.handholddarajah.de` |
+| Šta se uči | Lekcija = jedan **oblik riječi** (QAC-Wortformen), 975 oblika redom po učestalosti (≥ 10 pojava, 63,9 % riječi Kur'ana) |
+| Kontekst | Ajeti u kojima se oblik javlja: **El-Fatiha, pa od sure 114 unazad** (`surahRank = s===1 ? 0 : 115-s`) |
+| Napredovanje | 20 nivoa = grupe G01–G20; dionice od 10 oblika, iza svake **kamp** (98 ukupno) |
 | Ciljna grupa | Mladi (Duolingo stil), ali dovoljno jednostavno i za starije |
-| Napredovanje | Nivoi po 20 riječi, kao uspon na planinu (300 m po nivou) |
-| Streakovi | Zadržani, blagi: samo pohvale, jedan propušten dan se ne broji |
+| Niz dana | Blag: samo pohvale, jedan propušten dan se oprašta, štitovi čuvaju više |
 | Animacija | Bez animacije pri otvaranju lekcije |
+| Tefsir | Ne nudi se; samo originalni tekst, objavljeni prijevod i značenje riječi u ajetu |
 
-## 2. Izvori (vidi README)
+## 2. Sadržaj (`content/build.mjs`)
 
-Tanzil (arapski tekst) · QAC 0.4 (leme) · QAC 2.0 `word-by-word.txt` (engleska
-glosa svake riječi u kontekstu) · Saheeh International preko QuranEnc
-(prijevod ajeta, bez izmjena teksta) · HF muallim (sav zvuk, jedan glas,
-ugrađen; jedan fajl po primjeru, riječ = njen dio fajla, vidi `content/audio.mjs`).
+Ulaz: `data/sources/de/QAC_Formen_G01..G20.json` (ključevi `FORMS`, `EXAMPLES`) + Tanzil i QAC 0.4
+za arapske riječi i njihov redoslijed (`content/quran.mjs`, `ayahWords`). Kad Tanzil i QAC različito
+dijele ajet, uzima se `arabic_text` iz paketa ako se broj riječi slaže.
 
-## 3. Sadržaj (`content/build.mjs`)
+Izlaz:
 
-- Lista riječi: provjerena tabela 1–300 (`data/leme_1_300.tsv`), zatim nastavak
-  direktno iz QAC-a po učestalosti za sve leme s ≥ 10 pojava → **579 riječi, 29 nivoa**.
-- Za svaku riječ 3 ajeta; dugi ajeti se prikazuju kao izvod (≤ 8–10 riječi) oko
-  ciljne riječi, uz napomenu da je prijevod za cijeli ajet.
-- Izgovor: za riječi 1–300 sve riječi prvog ajeta, dalje samo ciljne riječi;
-  ostalo streamingom.
+- `app/src/content/lessons.json`, `levels.json`, `surahs.json` — struktura (identična engleskoj, pa i zvuk odgovara 1:1);
+- `app/src/content/text/de.json`:
+  - `forms[key] = { meaning: meaning_de, short: dio prije „;“, pos: pos_de, grammar: grammar_de }`
+  - `ex[id] = [context_de, target_de, 1 ako je de_basis „nach Rowwad formuliert (Arbeitsübersetzung)“]`
+  - `verses[ref] = ayah_de_rwwad` — tačno kako je u paketu
+  - `levels[i] = { name: LEVEL_NAMES.de[i], subtitle: "Wörter a–b nach Häufigkeit" }`
 
-## 4. Lekcija
+Glose: njemački paket ima značenje samo za ciljnu riječ. Ostale riječi ajeta imaju `gloss: ''` —
+mogu se tapnuti (izgovor), ali se ispod njih ništa ne prikazuje. Posljedica: „spoji parove“ u prvim
+lekcijama nema dovoljno parova (traži ≥ 3 riječi sa značenjem), pa se tamo umjesto njega dodaje
+„Hör zu und tippe“; kad se nauči nekoliko riječi, parovi se slažu od ranije naučenih.
 
-1. **New word** — arapski oblik, izgovor, učestalost, vrsta riječi
-2. **The word in verses** — 2 ajeta; dodir na riječ pokazuje njenu glosu u tom ajetu; prijevod ajeta ispod
-3. **Practice** (do 4) — pronađi riječ u novom, 3. ajetu · značenje u ajetu · dopuni ajet · spoji parove
-4. **Done** — bodovi, 1–3 zvjezdice, značenje riječi u sva 3 ajeta; „Level conquered“ na kraju nivoa
+Provjere u skripti (`STOP:`): 20 grupa, poznat `de_basis`, `target_de` je dio `context_de`,
+isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
 
-## 5. Ponavljanje
+## 3. Sučelje i jezik
 
-Po lemi: razmaci 1 / 3 / 7 / 14 / 30 … dana; prepoznavanje u drugom ajetu
-vrijedi više od izbora među ponuđenim odgovorima; bez kazni.
+- Svi tekstovi sučelja prolaze kroz `tr()` (`app/src/lib/i18n.ts`); ključ je engleski tekst,
+  prijevod je u `i18n.de.ts`. U razvoju se nedostajući ključ javi u konzoli.
+- `app/scripts/check-i18n.mjs` skuplja ključeve iz `tr()`/`tn()` i tabela (značke, rangovi, perkovi,
+  zone, veličine teksta, pohvale, koraci) i staje ako ijedan nema prijevod, ako se `{varijable}` ne
+  slažu ili ako JSX tekst zaobilazi `tr()`.
+- `Intl` formateri su `'de'` (8.848 m, „November 2026“); navodnici „…“.
+- `Fragment.tsx`: „Ganzer Vers · Rowwad“; kad je primjer cijeli ajet samo „Rowwad (QuranEnc.com)“;
+  za Arbeitsübersetzung napomena „Arbeitsübersetzung nach Rowwad“.
 
-## 6. Tehnika
+## 4. Lekcija, kamp, ponavljanje
 
-Expo SDK 58, expo-router, expo-audio, expo-haptics, reanimated; napredak lokalno
-(expo-sqlite kv-store, na webu localStorage). Testiranje: Expo Go (isti Wi-Fi).
+1. **Neues Wort** — arapski oblik, izgovor, „Kommt n-mal im Quran vor“, vrsta riječi
+2. **Das Wort in Versen** — ajeti; tap na označenu riječ otkriva značenje, prijevod sakriva cilj dok se riječ ne tapne; ▶ uči ajet riječ po riječ
+3. **Üben** (do 4) — pronađi u novom ajetu · značenje · dopuni ajet · spoji parove
+4. **Fertig** — XP, Edelsteine, zvjezdice, dnevni cilj, značke, značenje + gramatika, „Nächstes Wort“ / „Weiter zum Lager“
 
-## 7. Otvoreno
+Kamp (`/kamp/[id]`): spoji parove + do 8 pitanja za 10 riječi dionice. Ponavljanje: SRS po obliku
+(1, 3, 7, 14, 30, 60, 120 dana); prepoznavanje u novom ajetu vrijedi više. Napredak se upisuje jednom na kraju.
 
-- Glagoli (QAC verbs) — uključiti u isti put ili kao posebnu stazu
-- Objava u trgovinama (EAS Build), ikona i splash ekran
+## 5. Tehnika, brzina, sigurnost
+
+Expo SDK 58, expo-router, expo-audio (jedan globalni plejer, bez `preload()`, priprema zvuka ~380 ms
+poslije prelaza), reanimated, expo-sqlite (na webu localStorage). Fontovi ugrađeni pri buildu,
+samo `arm64-v8a`, R8, shrink resources. Potpuno offline (blokirani INTERNET i ostale dozvole),
+`allowBackup: false`, `usesCleartextTraffic: false`, `+native-intent.tsx` vodi svaki vanjski link na `/`.
+
+## 6. Otvoreno
+
+- Konačno ime aplikacije (prije prvog builda)
+- Novi EAS projekat (`eas init`) i build — tek kad korisnik kaže
 - Ime učača „muallim“ snimaka nije navedeno u datasetu — provjeriti prije objave

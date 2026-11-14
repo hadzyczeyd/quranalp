@@ -1,28 +1,30 @@
-# Handhold Darajah
+# Handhold Darajah (Deutsch)
 
-Ime je izabrano 2026-11-08 uz naming skill (glacierphonk/naming). **Handhold**
-je hvat pri penjanju, a svaka naučena riječ je jedan hvat. **Darajah** (دَرَجَة)
-znači stepen: „Allah će uzdići za stepene one kojima je dato znanje“ (58:11).
+Njemačka verzija aplikacije **Handhold Darajah** — samostalna aplikacija, ista kao engleska
+(`C:\arabic app`): isti izgled, iste funkcije, isti zvuk, ista brzina i sigurnost, ali je
+**sučelje i sav sadržaj na njemačkom**. Android package `app.handholddarajah.de`, pa se obje verzije
+mogu instalirati na isti telefon. Ime je privremeno („Handhold Darajah DE“ na telefonu); konačno ime
+se bira prije prvog builda.
 
-Mobilna aplikacija (na engleskom) u stilu Duolinga za učenje kur'anskih riječi
-iz konteksta. Uči se **975 oblika riječi** (paket korisnika QAC Forms EN, G01–G20;
-učestalost ≥ 10, pokrivaju 63,9 % riječi Kur'ana), redom po učestalosti (مِن, لَا, …).
-Uz svaki oblik prikazuju se ajeti u kojima se javlja, redom: El-Fatiha, pa od
-sure 114 unazad. Njemačka verzija je posebna aplikacija (vidi `docs/PROMPT_NJEMACKA_APLIKACIJA.md`).
+**Handhold** je hvat pri penjanju, a svaka naučena riječ je jedan hvat. **Darajah** (دَرَجَة)
+znači stepen: „Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen
+gegeben worden ist, um Rangstufen.“ (58:11, Rowwad).
 
-Lekcija: **New word** → **The word in verses** (2–3 ajeta; dodir na riječ
-pokazuje njeno značenje u tom ajetu) → **Practice** (pronađi riječ u novom
-ajetu · značenje · dopuni ajet · spoji parove) → **Done**.
-**20 nivoa** (grupe G01–G20, po 50 oblika); svaki nivo je podijeljen na dionice od 10,
-a iza svake dionice je **kamp** (međukorak: ponavljanje tih 10 riječi) koji otvara sljedeću dionicu.
+Uči se **975 oblika riječi** (paket korisnika **QAC-Wortformen DE, G01–G20**; učestalost ≥ 10,
+pokrivaju 63,9 % riječi Kur'ana), redom po učestalosti (مِن, لَا, …). Uz svaki oblik prikazuju se
+ajeti u kojima se javlja, redom: El-Fatiha, pa od sure 114 unazad.
+
+Lekcija: **Neues Wort** → **Das Wort in Versen** (dodir na označenu riječ pokazuje njeno značenje
+u tom ajetu) → **Üben** (pronađi riječ u novom ajetu · značenje · dopuni ajet · spoji parove) → **Fertig**.
+**20 nivoa** (grupe G01–G20, po 50 oblika); svaki nivo je podijeljen na dionice od 10, a iza svake
+dionice je **kamp** („Lager“: ponavljanje tih 10 riječi) koji otvara sljedeću dionicu (98 kampova).
 Tema je „ledena“, a boja nivoa se mijenja s visinom (šuma → alpe → snijeg → glečer, vrh na 8.848 m).
 
-Arhitektura i odluke: [docs/ARHITEKTURA.md](docs/ARHITEKTURA.md).
+Arhitektura i odluke: [docs/ARHITEKTURA.md](docs/ARHITEKTURA.md). Polazni zadatak: [PROMPT_NJEMACKA_APLIKACIJA.md](PROMPT_NJEMACKA_APLIKACIJA.md).
 
-**Profili i nagrade** (lokalno na telefonu, više profila na istom telefonu):
-XP određuje rang penjača (Trailhead → Guide of the Peaks), dragulji se zarađuju
-učenjem (lekcija, 3 zvjezdice, dnevni cilj, ponavljanje, značke) i troše na perkove
-(štit za niz dana, dvostruki XP). Niz dana je blag: jedan propušten dan se oprašta.
+**Profili i nagrade** (lokalno na telefonu, više profila na istom telefonu): XP određuje rang
+penjača (Am Einstieg → Bergführer), Edelsteine se zarađuju učenjem i troše na perkove
+(Serienschild, Doppelte XP). Niz dana je blag: jedan propušten dan se oprašta.
 Pravila su u `app/src/lib/perks.ts`. Ikonica: `node content/icon.mjs`.
 
 ## Izvori
@@ -30,63 +32,70 @@ Pravila su u `app/src/lib/perks.ts`. Ikonica: `node content/icon.mjs`.
 | Šta | Izvor | Uslovi |
 |---|---|---|
 | Arapski tekst | Tanzil Uthmani (`quran-uthmani.txt`) | CC BY-ND 3.0, navesti izvor |
-| Oblici, značenja, rečenice primjera | paket korisnika QAC Forms EN (`data/sources/en_forms/`) | iz QAC 0.4 i QAC word-by-word |
-| Raspored riječi i glose ostalih riječi | Quranic Arabic Corpus 0.4 + QAC 2.0 `word-by-word.txt` (Kais Dukes) | GNU GPL |
-| Prijevod cijelog ajeta | Saheeh International, QuranEnc.com `english_saheeh` v1.1.2-csv.1 | bez izmjena teksta, navesti izvor i verziju |
+| Oblici, značenja, rečenice primjera | paket korisnika QAC-Wortformen DE (`data/sources/de/`) | iz QAC 0.4 |
+| Raspored riječi | Quranic Arabic Corpus 0.4 (Kais Dukes) | GNU GPL |
+| Prijevod cijelog ajeta | Rowwad Translation Center, QuranEnc.com `german_rwwad` v1.0.16-csv.1 | **bez ikakvih izmjena teksta**, navesti izvor i verziju |
 | **Sav zvuk** (riječi i ajeti, jedan glas) | HF `zaibihassan/Quranic-Word-By-Word-Audio-Data` (muallim) | Apache 2.0, ugrađeno, radi bez interneta |
 
-Zvuk je iz jednog izvora. `content/audio.mjs` spaja snimke riječi svakog primjera
-(ajeta ili dijela ajeta) u jedan fajl i pamti gdje je koja riječ: ajet se pušta
-cijeli, bez pauza, uz isticanje riječi koja se čuje, a riječ kao svoj dio fajla.
-Primjeri istog ajeta koji se preklapaju dijele fajl (Opus/WebM 16 kbps), pa je zvuk ~40 MB
-(Metro ne može spakovati 12.000 zasebnih fajlova).
+- Njemački paket daje značenje samo **ciljnoj riječi** (`target_de`). Ostale riječi ajeta se mogu
+  tapnuti (čuje se izgovor), ali bez glose — engleske glose i Saheeh International se ovdje ne koriste.
+- 36 primjera ima `de_basis` „nach Rowwad formuliert (Arbeitsübersetzung)“: uz njih piše
+  „Arbeitsübersetzung nach Rowwad“, a pravi Rowwad tekst cijelog ajeta je uvijek ispod.
+- Rowwad tekst se prikazuje tačno kako je u paketu (i oznaka fusnote „[1]“ u 50:1).
 
-Izvori se preuzimaju u `data/sources/` (ne idu u git):
-QAC 0.4 (GitHub mirror cltk), QAC 2.0 (`kaisdukes/quranic-corpus-api`,
-`src/main/resources/data/`), Tanzil, QuranEnc CSV.
+Zvuk je kopiran iz engleske verzije (primjeri su identični: 975 oblika, 3008 primjera, isti ajeti
+i pozicije riječi — provjereno, 0 razlika). `content/audio.mjs` ga po potrebi pravi ponovo.
+
+Izvori se drže u `data/sources/` (ne idu u git): `de/` (kopija zip-a `QAC_Formen_DE_G01-G20.zip`),
+QAC 0.4, QAC 2.0 (`qac2-*`), Tanzil.
 
 ## Struktura
 
 | Folder | Šta je unutra |
 |---|---|
 | `app/` | Expo (React Native) aplikacija, ekrani u `app/src/app/` |
-| `content/` | `build.mjs` pravi sadržaj (`app/src/content/*.json`), `audio.mjs` izgovor riječi |
-| `data/` | lista lema (`leme_1_300.tsv`, Excel pregled `QAC_leme_1_300_provjereno.xlsx`) |
-| `tools/` | PowerShell provjera lema prema QAC morfologiji |
+| `app/src/lib/i18n.de.ts` | njemački tekst sučelja (ključ = engleski tekst iz koda) |
+| `app/scripts/check-i18n.mjs` | provjera da nijedan tekst sučelja nema bez njemačkog prijevoda |
+| `content/` | `build.mjs` pravi sadržaj (`app/src/content/*.json`, `text/de.json`), `audio.mjs` zvuk, `icon.mjs` ikonica |
 | `docs/` | arhitektura |
 
-## Pokretanje na telefonu
+## Pokretanje
 
-1. Na telefon instaliraj **Expo Go**, telefon i računar na istom Wi-Fi-ju.
-2. U PowerShellu (`npx.cmd`, jer PowerShell blokira `npx.ps1`):
-
-   ```powershell
-   cd "C:\arabic app\app"
-   npx.cmd expo start
-   ```
-
-3. Skeniraj QR kod. U browseru: `npx.cmd expo start --web`.
-
-### Kad telefon nije na istom Wi-Fi-ju (tunel)
-
-Najlakše: dvoklik na **`Pokreni na telefonu.cmd`** u folderu projekta. Ili u PowerShellu:
+U PowerShellu (`npx.cmd`/`npm.cmd`, jer PowerShell blokira `.ps1`):
 
 ```powershell
-cd "C:\arabic app\app"
-npm.cmd run phone
+cd "C:\Projekti\Arabic App Deutsch\app"
+npx.cmd expo start          # Expo Go, isti Wi-Fi
+npm.cmd run phone           # tunel (radi s bilo koje mreže); ili dvoklik na "Pokreni na telefonu.cmd"
+npx.cmd expo start --web --port 8082
 ```
 
-Server pravi javnu adresu oblika `exp://xxxx-anonymous-8081.exp.direct` (ngrok).
-U Expo Go: skeniraj QR ili „Enter URL manually“. Radi s bilo koje mreže
-(mobilni podaci, druga Wi-Fi mreža), dok god je laptop upaljen i server radi.
+Web server namjerno ne koristi port 8081 (engleska verzija), da se profili u pregledniku ne miješaju.
+Tunel ugasi kad se ne testira.
+
+## Provjere
+
+```powershell
+cd "C:\Projekti\Arabic App Deutsch\app"
+npx.cmd tsc --noEmit
+npx.cmd eslint src
+node scripts/check-i18n.mjs     # STOP ako ijedan tekst nema njemački prijevod
+```
 
 ## Ponovno pravljenje sadržaja
 
-Iz foldera `C:\arabic app`:
+Iz foldera `C:\Projekti\Arabic App Deutsch`:
 
 ```powershell
-node content/build.mjs        # 1–300 iz tabele + nastavak iz QAC-a (≥10 pojava, glagoli umetnuti po učestalosti): 894 riječi, 45 nivoa
-node content/audio.mjs        # izgovor riječi (treba npm install u content/)
+node content/build.mjs        # 975 oblika, 20 nivoa, 98 dionica, 3008 primjera (36 Arbeitsübersetzung)
+node content/audio.mjs        # zvuk (treba npm install u content/; inače se ne mijenja)
 ```
 
-Skripta staje s porukom `STOP:` umjesto da tiho upiše pogrešan podatak.
+Skripta staje s porukom `STOP:` umjesto da tiho upiše pogrešan podatak
+(npr. `target_de` koji nije dio `context_de`, ili dva različita Rowwad teksta za isti ajet).
+
+## Build
+
+APK se pravi tek kad korisnik kaže. Prije prvog builda: konačno ime, pa novi EAS projekat
+(`npx.cmd eas-cli@latest init`, upiše `extra.eas.projectId` u `app.json`), zatim
+`npx.cmd eas-cli@latest build -p android --profile preview`.
