@@ -1,0 +1,81 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { preloadAudio } from '@/lib/audio';
+import { tr } from '@/lib/i18n';
+import { goBack, goReplace } from '@/lib/nav';
+import { useProgress, type Answer, type Reward } from '@/lib/progress';
+import type { ReviewItem } from '@/lib/quiz';
+import { C, F, scaleOf } from '@/theme';
+
+import { Burst, ExerciseView } from './Exercises';
+import { Screen } from './Screen';
+import { Body, Btn, Label, ProgressBar } from './ui';
+
+/**
+ * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
+ * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
+ */
+export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, doneIcon = 'ribbon', empty, extraFooter }: {
+  items: ReviewItem[]; label: string; color: string; tint: string;
+  onFinish: (answers: Answer[], xp: number) => Reward; doneTitle: string; doneIcon?: 'ribbon' | 'bonfire' | 'trophy';
+  empty?: ReactNode; extraFooter?: ReactNode;
+}) {
+  const p = useProgress();
+  const scale = scaleOf(p.settings.fontScale);
+  // snimci se pripreme odmah, da dodir zasvira bez čekanja
+  useEffect(() => {
+    void preloadAudio(
+      items.flatMap((it) => ('fragment' in it.ex ? [it.ex.fragment.words.map((w) => w.loc)] : [])),
+      items.flatMap((it) => (it.ex.kind === 'match' ? it.ex.pairs.map((x) => x.loc) : [])));
+  }, [items]);
+  const [i, setI] = useState(0);
+  const [ok, setOk] = useState(0);
+  const [total, setTotal] = useState(0);
+  const answers = useRef<Answer[]>([]);
+  const [reward, setReward] = useState<Reward | null>(null);
+
+  const header = (
+    <>
+      <Pressable onPress={goBack} accessibilityRole="button" accessibilityLabel={tr('Close')} hitSlop={12} style={s.close}>
+        <Ionicons name="close" size={28} color={C.inkSoft} />
+      </Pressable>
+      {items.length > 0 ? <View style={{ flex: 1 }}><ProgressBar value={i / items.length} color={color} height={16} /></View> : null}
+    </>
+  );
+
+  if (items.length === 0 || i >= items.length) {
+    return (
+      <Screen header={header} tint={tint} mountains={C.pri} footer={<>{extraFooter}<Btn kind={extraFooter ? 'secondary' : 'primary'} title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} /></>}>
+        <View style={{ height: 24 }} />
+        {items.length > 0 ? <Burst icon={doneIcon} color={color} /> : empty}
+        <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
+        <Body style={{ textAlign: 'center' }}>
+          {items.length
+            ? tr('Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.', { ok, total, xp: reward?.xp ?? ok * 5, gems: reward?.gems ?? 0 })
+            : tr('No words to review right now. Come back tomorrow.')}
+        </Body>
+      </Screen>
+    );
+  }
+  const it = items[i];
+  return (
+    <Screen header={header}>
+      <Label>{label} · {i + 1} / {items.length}</Label>
+      {it.kind === 'recognize' ? <Body style={{ color: C.inkSoft }}>{tr('A word you know — in another verse.')}</Body> : null}
+      <ExerciseView key={i} ex={it.ex} scale={scale} onDone={(r) => {
+        for (const x of r) for (const k of x.lemmas) answers.current.push({ lemma: k, kind: it.kind, correct: x.correct });
+        const good = r.filter((x) => x.correct).length;
+        setOk(ok + good); setTotal(total + r.length);
+        if (i + 1 >= items.length) setReward(onFinish(answers.current, 10 + (ok + good) * 5));
+        setI(i + 1);
+      }} />
+    </Screen>
+  );
+}
+
+const s = StyleSheet.create({
+  close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
+});

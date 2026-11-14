@@ -1,0 +1,35 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+
+import { ReviewSession } from '@/components/ReviewSession';
+import { tr } from '@/lib/i18n';
+import { useProgress } from '@/lib/progress';
+import { reviewItems } from '@/lib/quiz';
+import { C } from '@/theme';
+
+/** Ponavljanje riječi koje su na redu (najviše 8). Lista se pravi jednom, na ulazu. */
+export default function Review() {
+  const p = useProgress();
+  const [items] = useState(() => reviewItems(p.dueLemmas, 8));
+  return (
+    <ReviewSession items={items} label={tr('Review')} color={C.gold} tint={C.goldSoft} doneTitle={tr('Review complete!')}
+      onFinish={(answers, xp) => p.finishReview(answers, xp)}
+      empty={(
+        <View style={s.empty}>
+          <Svg width={180} height={110}>
+            <Path d="M6,108 L62,34 L84,60 L120,12 L174,108 Z" fill={C.priHi} />
+            <Path d="M110,26 L120,12 L130,26 L123,23 L120,29 Z" fill="#fff" />
+            <Path d="M54,44 L62,34 L70,44 L64,41 L62,46 Z" fill="#fff" />
+          </Svg>
+          <Ionicons name="checkmark-circle" size={44} color={C.ok} style={s.emptyBadge} />
+        </View>
+      )} />
+  );
+}
+
+const s = StyleSheet.create({
+  empty: { alignSelf: 'center', alignItems: 'center' },
+  emptyBadge: { position: 'absolute', right: -8, bottom: -8, backgroundColor: '#fff', borderRadius: 24 },
+});

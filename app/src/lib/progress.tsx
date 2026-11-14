@@ -1,0 +1,281 @@
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+
+import { LEMMA_CONTEXT, LEVELS, PATH, isCamp } from '@/content';
+import type { FontScaleKey } from '@/theme';
+
+import { BADGES, BOOST_LESSONS, GEMS, shieldsToUse, streakOf, type BadgeStats, type Perk } from './perks';
+import { answer, introduce, today, type AnswerKind, type LemmaState } from './srs';
+import { loadItem, removeItem, saveItem } from './storage';
+
+/**
+ * Napredak se čuva lokalno na telefonu, posebno za svaki PROFIL (više ljudi može učiti na istom telefonu).
+ * Tokom lekcije se ništa ne upisuje (staza ispod se ne iscrtava ponovo) — sve se upiše odjednom na kraju.
+ */
+interface Settings { fontScale: FontScaleKey; showTranslation: boolean; dailyGoal: number }
+interface Saved {
+  version: 1;
+  completed: string[];
+  /** zadnja lekcija na kojoj je učenik stao (za "Nastavi učiti") */
+  current: string | null;
+  lemmas: Record<string, LemmaState>;
+  days: string[];
+  settings: Settings;
+  /** ukupni bodovi iskustva */
+  xp: number;
+  /** najbolji rezultat po lekciji: 1–3 zvjezdice */
+  stars: Record<string, number>;
+  /** verzija redoslijeda lekcija; kad se promijeni, napredak se prevodi preko lema */
+  contentVersion?: number;
+  gems: number;
+  xpByDay: Record<string, number>;
+  shields: number;
+  shieldDays: string[];
+  /** preostale lekcije s dvostrukim XP-om */
+  boost: number;
+  /** značka -> datum */
+  badges: Record<string, string>;
+  reviews: number;
+}
+export interface Profile { id: string; name: string; avatar: string; color: string; createdAt: string }
+
+// 4 = 975 OBLIKA riječi (QAC Forms/Formen), 20 nivoa s kampovima; lekcije po lemama (verzija 3) se ne mogu prevesti
+const CONTENT_VERSION = 4;
+const OLD_KEY = 'razumij-kuran/progress';
+const PROFILES_KEY = 'hd/profiles';
+const ACTIVE_KEY = 'hd/active';
+const progressKey = (id: string) => `hd/progress/${id}`;
+const EMPTY: Saved = {
+  version: 1, completed: [], current: null, lemmas: {}, days: [], settings: { fontScale: 'm', showTranslation: true, dailyGoal: 30 },
+  xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0,
+};
+
+export interface Answer { lemma: string; kind: AnswerKind; correct: boolean }
+export interface Reward {
+  xp: number; gems: number; boosted: boolean; goalReached: boolean; badges: string[];
+}
+
+interface Ctx extends Saved {
+  ready: boolean;
+  profiles: Profile[];
+  profile: Profile | null;
+  nextLesson: string | null;
+  dueLemmas: string[];
+  streak: number;
+  todayXp: number;
+  startLesson: (id: string) => void;
+  finishLesson: (id: string, lemmaKey: string, r: { xp: number; stars: number }, answers: Answer[]) => Reward;
+  finishReview: (answers: Answer[], xp: number) => Reward;
+  /** kamp (međukorak) na kraju dionice: ponavljanje njenih riječi */
+  finishCamp: (id: string, answers: Answer[], xp: number) => Reward;
+  buy: (perk: Perk) => boolean;
+  setSettings: (s: Partial<Settings>) => void;
+  createProfile: (p: Omit<Profile, 'id' | 'createdAt'>) => Promise<void>;
+  updateProfile: (p: Partial<Omit<Profile, 'id' | 'createdAt'>>) => void;
+  switchProfile: (id: string) => Promise<void>;
+  deleteProfile: (id: string) => Promise<void>;
+}
+const ProgressContext = createContext<Ctx | null>(null);
+
+function parse(raw: string | null): Saved {
+  if (!raw) return EMPTY;
+  try {
+    const saved = { ...EMPTY, ...(JSON.parse(raw) as Partial<Saved>) };
+    saved.settings = { ...EMPTY.settings, ...saved.settings };
+    if (saved.contentVersion !== CONTENT_VERSION) {
+      // Sadržaj je prešao s lema na oblike riječi: put kreće ispočetka,
+      // a XP, dragulji, niz dana, štitovi i značke ostaju.
+      saved.completed = [];
+      saved.lemmas = {};
+      saved.stars = {};
+      saved.current = null;
+      saved.contentVersion = CONTENT_VERSION;
+    }
+    return saved;
+  } catch { return EMPTY; }
+}
+
+/** Štitovi za propuštene dane se troše pri otvaranju aplikacije. */
+function withShields(s: Saved): Saved {
+  const use = shieldsToUse(s.days, s.shieldDays, s.shields);
+  return use.length ? { ...s, shields: s.shields - use.length, shieldDays: [...s.shieldDays, ...use] } : s;
+}
+
+function statsOf(s: Saved): BadgeStats {
+  const done = new Set(s.completed);
+  return {
+    words: Object.keys(s.lemmas).filter((k) => LEMMA_CONTEXT[k]).length,
+    completed: s.completed.filter((id) => !isCamp(id)).length,
+    streak: streakOf(s.days, s.shieldDays),
+    perfect: Object.values(s.stars).filter((n) => n >= 3).length,
+    recognized: Object.values(s.lemmas).filter((v) => v.recognize.ok > 0).length,
+    reviews: s.reviews,
+    levelsDone: LEVELS.filter((lv) => lv.lessons.every((id) => done.has(id))).length,
+    camps: s.completed.filter(isCamp).length,
+  };
+}
+
+/** Zajednički kraj lekcije i ponavljanja: XP, dnevni cilj, dragulji, nove značke. */
+function award(s: Saved, xpRaw: number, gemsBase: number): { next: Saved; reward: Reward } {
+  const t = today();
+  const xp = xpRaw;
+  const before = s.xpByDay[t] ?? 0;
+  const goalReached = before < s.settings.dailyGoal && before + xp >= s.settings.dailyGoal;
+  let next: Saved = {
+    ...s,
+    xp: s.xp + xp,
+    xpByDay: { ...s.xpByDay, [t]: before + xp },
+    days: s.days.includes(t) ? s.days : [...s.days, t],
+  };
+  let gems = gemsBase + (goalReached ? GEMS.dailyGoal : 0);
+  const stats = statsOf(next);
+  const fresh = BADGES.filter((b) => !next.badges[b.id] && b.ok(stats));
+  if (fresh.length) {
+    next = { ...next, badges: { ...next.badges, ...Object.fromEntries(fresh.map((b) => [b.id, t])) } };
+    gems += fresh.reduce((n, b) => n + b.gems, 0);
+  }
+  next = { ...next, gems: next.gems + gems };
+  return { next, reward: { xp, gems, boosted: false, goalReached, badges: fresh.map((b) => b.id) } };
+}
+
+export function ProgressProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<Saved>(EMPTY);
+  const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [active, setActive] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const loaded = useRef<string | null>(null); // profil čiji je napredak učitan (tek tad se smije snimati)
+
+  useEffect(() => {
+    void (async () => {
+      // oštećen zapis ne smije srušiti aplikaciju pri pokretanju: tada se kreće od praznog spiska
+      let ps: Profile[] = [];
+      try {
+        const raw = JSON.parse((await loadItem(PROFILES_KEY)) ?? '[]') as unknown;
+        if (Array.isArray(raw)) ps = raw.filter((p): p is Profile => !!p && typeof p.id === 'string' && typeof p.name === 'string');
+      } catch { ps = []; }
+      const id = (await loadItem(ACTIVE_KEY)) ?? ps[0]?.id ?? null;
+      setProfiles(ps);
+      if (id && ps.some((p) => p.id === id)) {
+        setState(withShields(parse(await loadItem(progressKey(id)))));
+        setActive(id);
+        loaded.current = id;
+      }
+      setReady(true);
+    })();
+  }, []);
+  useEffect(() => { if (active && loaded.current === active) void saveItem(progressKey(active), JSON.stringify(state)); }, [state, active]);
+  useEffect(() => { if (ready) void saveItem(PROFILES_KEY, JSON.stringify(profiles)); }, [profiles, ready]);
+
+  const load = async (id: string) => {
+    loaded.current = null;
+    const s = withShields(parse(await loadItem(progressKey(id))));
+    setState(s);
+    setActive(id);
+    loaded.current = id;
+    await saveItem(ACTIVE_KEY, id);
+  };
+
+  // React Compiler sam memoizuje; ručni useMemo/useCallback nisu potrebni.
+  const startLesson = (id: string) => setState((s) => (s.current === id || s.completed.includes(id) ? s : { ...s, current: id }));
+
+  /** Odgovori mijenjaju samo riječi koje su već naučene (ili riječ ove lekcije) — riječ iz vježbe se ne "nauči" usput. */
+  const apply = (s: Saved, answers: Answer[], learning?: string) => {
+    const lemmas = { ...s.lemmas };
+    for (const a of answers) if (lemmas[a.lemma] || a.lemma === learning) lemmas[a.lemma] = answer(lemmas[a.lemma], a.kind, a.correct);
+    return lemmas;
+  };
+
+  const finishLesson: Ctx['finishLesson'] = (id, lemmaKey, r, answers) => {
+    const s = state;
+    const lemmas = apply(s, answers, lemmaKey);
+    lemmas[lemmaKey] = introduce(lemmas[lemmaKey]);
+    const boosted = s.boost > 0;
+    const base: Saved = {
+      ...s, lemmas,
+      completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
+      current: null,
+      stars: { ...s.stars, [id]: Math.max(s.stars[id] ?? 0, r.stars) },
+      boost: Math.max(0, s.boost - 1),
+    };
+    const { next, reward } = award(base, boosted ? r.xp * 2 : r.xp, GEMS.lesson + (r.stars >= 3 ? GEMS.perfect : 0));
+    setState(next);
+    return { ...reward, boosted };
+  };
+
+  const finishReview: Ctx['finishReview'] = (answers, xp) => {
+    const s = state;
+    const base: Saved = { ...s, lemmas: apply(s, answers), reviews: s.reviews + 1 };
+    const { next, reward } = award(base, xp, GEMS.review);
+    setState(next);
+    return { ...reward, boosted: false };
+  };
+
+  const finishCamp: Ctx['finishCamp'] = (id, answers, xp) => {
+    const s = state;
+    const base: Saved = {
+      ...s, lemmas: apply(s, answers),
+      completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
+      current: null,
+    };
+    const { next, reward } = award(base, xp, GEMS.camp);
+    setState(next);
+    return reward;
+  };
+
+  const buy = (perk: Perk) => {
+    const s = state;
+    if (s.gems < perk.cost) return false;
+    if (perk.id === 'shield' && s.shields >= (perk.max ?? 2)) return false;
+    setState({
+      ...s, gems: s.gems - perk.cost,
+      shields: perk.id === 'shield' ? s.shields + 1 : s.shields,
+      boost: perk.id === 'boost' ? s.boost + BOOST_LESSONS : s.boost,
+    });
+    return true;
+  };
+
+  const setSettings = (p: Partial<Settings>) => setState((s) => ({ ...s, settings: { ...s.settings, ...p } }));
+
+  const createProfile: Ctx['createProfile'] = async (p) => {
+    const id = `p${Date.now().toString(36)}`;
+    const profile: Profile = { ...p, id, createdAt: today() };
+    // Prvi profil preuzima napredak iz ranije verzije aplikacije (prije profila).
+    if (!profiles.length) {
+      const old = await loadItem(OLD_KEY);
+      if (old) await saveItem(progressKey(id), JSON.stringify(parse(old)));
+    }
+    const ps = [...profiles, profile];
+    setProfiles(ps);
+    await saveItem(PROFILES_KEY, JSON.stringify(ps));
+    await load(id);
+  };
+  const updateProfile: Ctx['updateProfile'] = (patch) => setProfiles((ps) => ps.map((p) => (p.id === active ? { ...p, ...patch } : p)));
+  const switchProfile = (id: string) => load(id);
+  const deleteProfile = async (id: string) => {
+    const ps = profiles.filter((p) => p.id !== id);
+    setProfiles(ps);
+    await removeItem(progressKey(id));
+    if (id === active) {
+      if (ps[0]) await load(ps[0].id);
+      else { loaded.current = null; setActive(null); setState(EMPTY); await removeItem(ACTIVE_KEY); }
+    }
+  };
+
+  const done = new Set(state.completed);
+  // sljedeći korak na putu: prva nezavršena riječ ili kamp
+  const nextLesson = (state.current && !done.has(state.current) ? state.current : null) ?? PATH.find((id) => !done.has(id)) ?? null;
+  const t = today();
+  const dueLemmas = Object.entries(state.lemmas).filter(([, v]) => v.due <= t).sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([k]) => k);
+  const value: Ctx = {
+    ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
+    nextLesson, dueLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
+    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, createProfile, updateProfile, switchProfile, deleteProfile,
+  };
+
+  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
+}
+
+export function useProgress() {
+  const c = useContext(ProgressContext);
+  if (!c) throw new Error('useProgress mora biti unutar ProgressProvider');
+  return c;
+}

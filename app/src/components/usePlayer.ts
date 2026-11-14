@@ -1,0 +1,108 @@
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioSource, type AudioStatus } from 'expo-audio';
+import { useSyncExternalStore } from 'react';
+
+import { sourceOf, verseClip, wordClip, type Clip } from '@/lib/audio';
+
+/**
+ * JEDAN plejer za cijelu aplikaciju (pravi se jednom, pri pokretanju).
+ * Ranije je svaki ekran i svaka vježba pravila svoj plejer, što je na telefonu kočilo dodire.
+ * - `word(loc, inLocs?)` pušta jednu riječ (njen dio fajla primjera),
+ * - `verse(id, locs)` pušta cijeli primjer bez pauza; `useSound().playing` kaže koja riječ se upravo čuje.
+ * Isti fajl se ne učitava ponovo — samo se premota.
+ */
+let player: AudioPlayer | null = null;
+let loaded: number | null = null;
+let stopAt: number | null = null;
+let seq = 0;
+let verseNow: { id: string; clip: Clip } | null = null;
+let playing: { id: string; loc: string } | null = null;
+const subs = new Set<() => void>();
+
+function emit(p: { id: string; loc: string } | null) {
+  if (p?.id === playing?.id && p?.loc === playing?.loc) return;
+  playing = p;
+  for (const f of subs) f();
+}
+
+function onStatus(st: AudioStatus) {
+  const t = st.currentTime * 1000;
+  // (t daleko iza kraja = zakašnjela vijest od prethodnog zvuka — ne računa se)
+  if (stopAt !== null && ((t >= stopAt && t < stopAt + 1500) || st.didJustFinish)) {
+    stopAt = null;
+    player?.pause();
+    verseNow = null;
+    emit(null);
+    return;
+  }
+  const v = verseNow;
+  if (v?.clip.starts && v.clip.locs && st.playing) {
+    let i = 0;
+    while (i + 1 < v.clip.starts.length && v.clip.starts[i + 1] <= t) i++;
+    emit({ id: v.id, loc: v.clip.locs[i] });
+  }
+}
+
+function get(): AudioPlayer {
+  if (!player) {
+    player = createAudioPlayer(null, { updateInterval: 40 });
+    player.addListener('playbackStatusUpdate', onStatus);
+    void setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
+  }
+  return player;
+}
+
+/** Napravi plejer unaprijed (npr. dok traje ekran za učitavanje) i po želji učitaj prvi zvuk. */
+export function warmUpSound(clip?: Clip | null) {
+  try {
+    const p = get();
+    if (clip && loaded !== clip.file) { p.replace(sourceOf(clip.file) as AudioSource); loaded = clip.file; }
+  } catch { /* zvuk nije presudan */ }
+}
+
+async function start(clip: Clip) {
+  try {
+    const p = get();
+    stopAt = null;
+    p.pause();
+    if (loaded !== clip.file) { p.replace(sourceOf(clip.file) as AudioSource); loaded = clip.file; }
+    const my = ++seq;
+    await p.seekTo(clip.start / 1000);
+    if (my !== seq) return; // u međuvremenu je tapnut drugi zvuk
+    stopAt = clip.end;
+    p.play();
+  } catch { /* zvuk nije presudan — lekcija radi i bez njega */ }
+}
+
+export function stopSound() {
+  stopAt = null;
+  seq++;
+  try { player?.pause(); } catch { /* */ }
+  verseNow = null;
+  emit(null);
+}
+
+export function playWord(loc: string, inLocs?: string[]) {
+  const c = wordClip(loc, inLocs);
+  if (!c) return;
+  verseNow = null;
+  emit(null);
+  void start(c);
+}
+
+export function playVerse(id: string, locs: string[]) {
+  if (verseNow?.id === id) { stopSound(); return; } // drugi dodir zaustavlja
+  const c = verseClip(locs);
+  if (!c) return;
+  verseNow = { id, clip: c };
+  emit({ id, loc: locs[0] });
+  void start(c);
+}
+
+const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+const snapshot = () => playing;
+
+/** Koja riječ se upravo čuje (za isticanje), plus funkcije za puštanje. */
+export function useSound() {
+  const now = useSyncExternalStore(subscribe, snapshot, snapshot);
+  return { word: playWord, verse: playVerse, stop: stopSound, playing: now };
+}

@@ -1,0 +1,307 @@
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useIsFocused } from 'expo-router';
+import { memo, useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Animated, {
+  cancelAnimation, useAnimatedRef, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming, type SharedValue,
+} from 'react-native-reanimated';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
+
+import { ArabicText } from '@/components/ArabicText';
+import { Avatar } from '@/components/Avatar';
+import { GoalRing } from '@/components/GoalRing';
+import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
+import { Btn, Chip, ProgressBar } from '@/components/ui';
+import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
+import { tr } from '@/lib/i18n';
+import { go } from '@/lib/nav';
+import { useProgress } from '@/lib/progress';
+import { C, F, altitudeLabel, levelColor, zoneOf, type LevelColor } from '@/theme';
+
+// Staza: svaki čvor ima red fiksne visine; pomak lijevo-desno daje vijugavu stazu.
+const OFFSETS = [0, 56, 88, 56, 0, -56, -88, -56];
+const ROW = 104;
+const CY = 50; // vertikalni centar čvora u redu
+const PAD = 16; // gornji padding sadržaja skrola
+
+// Visina jednog nivoa u listi je poznata unaprijed (scena + razmak + redovi + razmak do sljedećeg),
+// pa lista može iscrtavati samo nivoe blizu ekrana — telefon tako ne crta svih 20 scena i ~1.070 čvorova odjednom.
+const SCENE = 170;
+const GAP = 44; // razmak da oznaka "START" ne dira scenu
+const SEP = 22;
+/** Čvorovi nivoa redom: riječi dionice, pa kamp (međukorak), pa sljedeća dionica… */
+const ITEMS = LEVELS.map((lv) => lv.sections.flatMap((ls, k) => [...ls, `camp-${lv.n}-${k + 1}`]));
+const levelHeight = (lv: Level) => SCENE + GAP + ITEMS[lv.n - 1].length * ROW + SEP;
+const OFFSETS_Y = LEVELS.reduce<number[]>((acc, lv, i) => [...acc, i === 0 ? 0 : acc[i - 1] + levelHeight(LEVELS[i - 1])], []);
+
+export default function Home() {
+  const p = useProgress();
+  const { width: vw, height: vh } = useWindowDimensions();
+  const streak = p.streak;
+  const list = useAnimatedRef<Animated.FlatList<Level>>();
+  const scrollY = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((e) => { scrollY.set(e.contentOffset.y); });
+  const [headerH, setHeaderH] = useState(0);
+
+  // Lekcija se otvara odmah; "trenutnu lekciju" upisuje sam ekran lekcije (bez osvježavanja staze prije prelaza).
+  const open = (id: string) => go(isCamp(id) ? { pathname: '/kamp/[id]', params: { id } } : { pathname: '/lekcija/[id]', params: { id } });
+  const currentLevel = LEVELS.find((lv) => ITEMS[lv.n - 1].includes(p.nextLesson ?? '')) ?? LEVELS[LEVELS.length - 1];
+  const sky = levelColor(currentLevel.n);
+  const contentW = Math.min(vw, 560) - 32;
+
+  // Automatski skrol do sljedeće lekcije (jednom, kad je poznata visina zaglavlja).
+  const scrolled = useRef(false);
+  useEffect(() => {
+    if (!headerH || scrolled.current || !p.nextLesson) return;
+    const li = LEVELS.findIndex((lv) => ITEMS[lv.n - 1].includes(p.nextLesson!));
+    if (li < 0) return;
+    scrolled.current = true;
+    const y = PAD + headerH + OFFSETS_Y[li] + SCENE + GAP + ITEMS[li].indexOf(p.nextLesson) * ROW + CY;
+    setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(0, y - vh * 0.42), animated: true }), 300);
+  }, [headerH, p.nextLesson, vh, list]);
+
+  return (
+    <SafeAreaView style={s.safe} edges={['top']}>
+      <LinearGradient colors={[sky.sky, C.bg, '#FFFFFF']} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} />
+      <HomeBackdrop scrollY={scrollY} color={sky} width={vw} height={vh} />
+
+      {/* Gornja traka: profil, niz dana, dragulji, dnevni cilj */}
+      <View style={s.topBar}>
+        <Pressable onPress={() => go('/profil')} accessibilityRole="button" accessibilityLabel={tr('Open profile')} hitSlop={6}
+          style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.94 : 1 }] })}>
+          {p.profile && <Avatar icon={p.profile.avatar} color={p.profile.color} size={42} ring="#fff" />}
+        </Pressable>
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text style={s.brand} accessibilityRole="header" numberOfLines={1}>Handhold <Text style={s.brandSub}>Darajah</Text></Text>
+          <View style={s.chips}>
+            <Chip icon="flame" text={streak} color={streak ? '#D9631E' : C.inkSoft} bg={streak ? '#FBE6D6' : C.locked} label={tr('{n} day streak', { n: streak })} />
+            <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" accessibilityLabel={tr('{n} gems, open shop', { n: p.gems })}>
+              <Chip icon="diamond" text={p.gems} color="#7B4FC9" bg="#EEE6FA" />
+            </Pressable>
+            {p.shields > 0 && <Chip icon="shield-checkmark" text={p.shields} color={C.ok} bg={C.okSoft} label={tr('{n} streak shields', { n: p.shields })} />}
+          </View>
+        </View>
+        <Pressable onPress={() => go('/profil')} accessibilityRole="button" accessibilityLabel={tr('Today {a} of {b} XP', { a: p.todayXp, b: p.settings.dailyGoal })}>
+          <GoalRing value={p.todayXp} goal={p.settings.dailyGoal} />
+        </Pressable>
+      </View>
+
+      <Animated.FlatList
+        ref={list}
+        data={LEVELS}
+        keyExtractor={(lv) => String(lv.n)}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={s.scroll}
+        initialNumToRender={2}
+        maxToRenderPerBatch={2}
+        windowSize={5}
+        removeClippedSubviews
+        getItemLayout={(_, i) => ({ length: levelHeight(LEVELS[i]), offset: headerH + OFFSETS_Y[i], index: i })}
+        ListHeaderComponent={
+          <View style={[s.inner, { paddingBottom: SEP }]} onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}>
+            <CurrentLevelCard level={currentLevel} />
+            {p.dueLemmas.length > 0 && (
+              <Btn kind="secondary" icon="refresh" title={tr('Review words ({n})', { n: p.dueLemmas.length })} onPress={() => go('/ponavljanje')} />
+            )}
+          </View>
+        }
+        renderItem={({ item: lv, index }) => (
+          <View style={[s.inner, { height: levelHeight(lv), paddingBottom: SEP }]}>
+            <LevelSection level={lv} width={contentW} vh={vh} scrollY={scrollY} baseY={PAD + headerH + OFFSETS_Y[index]}
+              completed={p.completed} next={p.nextLesson} stars={p.stars} onOpen={open} />
+          </View>
+        )}
+        ListFooterComponent={
+        <View style={s.inner}>
+          <View style={s.summit}>
+            <Svg width={120} height={70}>
+              <Path d="M10,68 L50,14 L62,30 L74,8 L110,68 Z" fill={C.priHi} />
+              <Path d="M66,20 L74,8 L82,22 L76,19 L72,24 Z" fill="#fff" />
+            </Svg>
+            <Ionicons name="flag" size={30} color={C.gold} style={{ marginTop: -78, marginLeft: 26 }} />
+            <Text style={s.summitText}>{tr('Summit')} · {altitudeLabel(LEVELS.length)}</Text>
+            <Text style={s.summitSub}>{tr('The {n} most frequent words of the Qur’an', { n: LESSONS.length })}</Text>
+          </View>
+
+          <View style={s.links}>
+            <Btn kind="secondary" icon="person-circle" title={tr('Profile')} onPress={() => go('/profil')} style={{ flex: 1 }} />
+            <Btn kind="secondary" icon="settings" title={tr('Settings')} onPress={() => go('/postavke')} style={{ flex: 1 }} />
+          </View>
+        </View>
+        }
+      />
+    </SafeAreaView>
+  );
+}
+
+/** Kartica "gdje sam sada": nivo, napredak u nivou i veliko dugme. */
+function CurrentLevelCard({ level }: { level: Level }) {
+  const p = useProgress();
+  const color = levelColor(level.n);
+  const lemmas = levelLemmas(level);
+  const learned = lemmas.filter((k) => p.lemmas[k]).length;
+  const next = p.nextLesson;
+  const started = p.completed.length > 0 || !!p.current;
+  return (
+    <View style={s.levelCard}>
+      <LinearGradient colors={[color.main, color.dark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <Svg width="100%" height={90} style={s.cardMountains} pointerEvents="none">
+        <Path d="M0,90 L60,40 L95,62 L150,18 L205,58 L250,34 L320,80 L360,52 L420,90 Z" fill="rgba(255,255,255,0.10)" />
+        <Path d="M140,30 L150,18 L160,30 L153,27 L150,32 Z" fill="rgba(255,255,255,0.45)" />
+      </Svg>
+      <View style={s.levelCardHead}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.levelKicker}>{tr('YOU ARE HERE · LEVEL {n}', { n: level.n })}</Text>
+          <Text style={s.levelTitle}>{level.name}</Text>
+        </View>
+        <View style={s.altitude}>
+          <Ionicons name={zoneOf(level.n).icon} size={14} color="#fff" />
+          <Text style={s.altitudeText}>{altitudeLabel(level.n)}</Text>
+        </View>
+      </View>
+      <ProgressBar value={lemmas.length ? learned / lemmas.length : 0} color="#fff" track="rgba(255,255,255,0.28)" />
+      <Text style={s.levelMeta}>{tr('{a} of {b} words in this level', { a: learned, b: lemmas.length })}</Text>
+      {next && (
+        <Btn big title={isCamp(next) ? tr('On to the camp') : started ? tr('Continue learning') : tr('Start learning')} icon={isCamp(next) ? 'bonfire' : 'play'}
+          color={{ main: '#FFFFFF', dark: 'rgba(255,255,255,0.35)', fg: color.dark }} style={{ marginTop: 4 }}
+          onPress={() => go(isCamp(next) ? { pathname: '/kamp/[id]', params: { id: next } } : { pathname: '/lekcija/[id]', params: { id: next } })} />
+      )}
+    </View>
+  );
+}
+
+/** Jedan nivo: ilustrovana scena (parallax) + vijugava staza s čvorovima. */
+const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, baseY: baseYProp, completed, next, stars, onOpen }: {
+  level: Level; width: number; vh: number; scrollY: SharedValue<number>; baseY: number;
+  completed: string[]; next: string | null; stars: Record<string, number>;
+  onOpen: (id: string) => void;
+}) {
+  const color = levelColor(level.n);
+  const items = ITEMS[level.n - 1];
+  const unlocked = items.some((id) => completed.includes(id) || id === next);
+  const baseY = useSharedValue(baseYProp);
+  useEffect(() => { baseY.set(baseYProp); }, [baseYProp, baseY]);
+  const currentIdx = items.indexOf(next ?? '');
+  const lastDone = items.reduce((acc, id, i) => (completed.includes(id) ? i : acc), -1);
+  const xs = items.map((_, i) => width / 2 + OFFSETS[i % OFFSETS.length]);
+  return (
+    <View style={{ gap: GAP }}>
+      <LevelScene n={level.n} name={level.name} subtitle={`${tr(zoneOf(level.n).name)} · ${level.subtitle}`} color={color}
+        unlocked={unlocked} scrollY={scrollY} baseY={baseY} vh={vh} width={width} />
+      <View style={{ height: items.length * ROW }}>
+        <Trail xs={xs} row={ROW} cy={CY} width={width} doneUpTo={Math.max(lastDone + 1, currentIdx)} color={color}
+          zone={zoneOf(level.n).icon} unlocked={unlocked} />
+        {items.map((id, i) => {
+          const camp = campById(id);
+          return (
+            <View key={id} style={[s.nodeSlot, { top: i * ROW, left: xs[i] - 50 }]}>
+              <PathNode title={camp ? tr('Camp {n}', { n: `${camp.level}.${camp.k}` }) : lessonById(id)?.title ?? ''} camp={!!camp}
+                color={color} done={completed.includes(id)} current={id === next}
+                last={i === items.length - 1} stars={stars[id] ?? 0} tagLeft={OFFSETS[i % OFFSETS.length] > 0}
+                onPress={() => onOpen(id)} />
+            </View>
+          );
+        })}
+      </View>
+    </View>
+  );
+});
+
+/** "START" iznad trenutne lekcije: lagano poskakuje, ali samo dok je staza na ekranu. */
+function StartTooltip({ color, top }: { color: string; top: number }) {
+  const focused = useIsFocused();
+  const bob = useSharedValue(0);
+  useEffect(() => {
+    if (focused) bob.set(withRepeat(withSequence(withTiming(-6, { duration: 600 }), withTiming(0, { duration: 600 })), -1));
+    else { cancelAnimation(bob); bob.set(0); }
+  }, [focused, bob]);
+  const bobStyle = useAnimatedStyle(() => ({ transform: [{ translateY: bob.get() }] }));
+  return (
+    <Animated.View style={[s.tooltip, { borderColor: color, top }, bobStyle]}>
+      <Text style={[s.tooltipText, { color }]}>{tr('START')}</Text>
+    </Animated.View>
+  );
+}
+
+/** Čvor puta: riječ (zvijezda) ili kamp (vatra, međukorak na kraju dionice). */
+function PathNode({ title, camp, color, done, current, last, stars, tagLeft, onPress }: {
+  title: string; camp: boolean; color: LevelColor; done: boolean; current: boolean; last: boolean; stars: number; tagLeft: boolean; onPress: () => void;
+}) {
+  const reachable = done || current;
+  const icon = last && camp ? 'trophy' : camp ? 'bonfire' : done ? 'checkmark' : 'star';
+  const size = current ? 82 : camp ? 76 : 70;
+  const top = CY - size / 2;
+  return (
+    <>
+      {current ? <StartTooltip color={color.main} top={top - 36} /> : null}
+      <Pressable disabled={!reachable} onPress={onPress} accessibilityRole="button" style={{ position: 'absolute', top, left: 50 - size / 2 }}
+        accessibilityLabel={`${title}, ${done ? tr('completed') : current ? tr('next') : tr('locked')}`}>
+        {({ pressed }) => (
+          <View style={{ width: size, height: size + 6, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.goldDark : color.dark) : C.lockedDark, paddingBottom: pressed ? 2 : 6 }}>
+            <View style={[s.node, { width: size, height: size, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.gold : color.main) : C.locked, marginTop: pressed ? 4 : 0 },
+              current && { borderWidth: 4, borderColor: '#fff' }]}>
+              {done && <View style={[s.shine, { width: size * 0.5, borderRadius: size }]} />}
+              <Ionicons name={icon} size={current ? 36 : 30} color={reachable ? '#fff' : C.lockedDark} />
+            </View>
+          </View>
+        )}
+      </Pressable>
+      {done && !camp && (
+        <View style={[s.stars, { top: CY + size / 2 + 6 }]}>
+          {[1, 2, 3].map((i) => <Ionicons key={i} name="star" size={13} color={i <= stars ? C.gold : C.lockedDark} />)}
+        </View>
+      )}
+      {reachable && !camp && (
+        <View style={[s.wordTag, { borderColor: color.soft, top: CY - 22 }, tagLeft ? { right: 50 + size / 2 + 8 } : { left: 50 + size / 2 + 8 }]}>
+          <ArabicText size={18} style={{ color: done ? color.dark : C.ink, marginVertical: -8 }}>{title}</ArabicText>
+        </View>
+      )}
+      {camp && (
+        <View style={[s.campTag, { top: CY - 14 }, tagLeft ? { right: 50 + size / 2 + 8 } : { left: 50 + size / 2 + 8 }, !reachable && { opacity: 0.6 }]}>
+          <Text style={s.campTagText} numberOfLines={1}>{title}</Text>
+        </View>
+      )}
+    </>
+  );
+}
+
+const s = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: C.bg },
+  topBar: {
+    paddingHorizontal: 16, paddingTop: 6, paddingBottom: 10, gap: 12, flexDirection: 'row', alignItems: 'center',
+    borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.9)', backgroundColor: 'rgba(255,255,255,0.6)',
+  },
+  brand: { fontFamily: F.bold, fontSize: 18, color: C.pri },
+  brandSub: { fontFamily: F.medium, color: C.inkSoft },
+  chips: { flexDirection: 'row', gap: 6, alignItems: 'center' },
+  scroll: { paddingTop: PAD, paddingBottom: 40 },
+  inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16, gap: 22 },
+  // bez tamne donje ivice: meka sjenka u boji nivoa
+  levelCard: {
+    borderRadius: 24, padding: 18, gap: 10, overflow: 'hidden', marginBottom: 4,
+    boxShadow: '0 6px 18px rgba(15, 34, 54, 0.22)', borderCurve: 'continuous',
+  },
+  cardMountains: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  levelCardHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  levelKicker: { fontFamily: F.bold, fontSize: 12, color: 'rgba(255,255,255,0.85)', letterSpacing: 1.2 },
+  levelTitle: { fontFamily: F.bold, fontSize: 26, color: '#fff', marginTop: 2 },
+  levelMeta: { fontFamily: F.medium, fontSize: 14, color: 'rgba(255,255,255,0.92)' },
+  altitude: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0,0,0,0.18)', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5 },
+  altitudeText: { fontFamily: F.bold, color: '#fff', fontSize: 13 },
+  nodeSlot: { position: 'absolute', width: 100, height: ROW },
+  node: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  shine: { position: 'absolute', top: 6, left: '14%', height: 8, backgroundColor: 'rgba(255,255,255,0.3)' },
+  tooltip: { position: 'absolute', alignSelf: 'center', backgroundColor: '#fff', borderWidth: 2, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
+  tooltipText: { fontFamily: F.bold, fontSize: 13, letterSpacing: 1 },
+  stars: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', gap: 2 },
+  wordTag: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.95)', borderWidth: 2, borderRadius: 14, paddingHorizontal: 10, minWidth: 54, alignItems: 'center' },
+  campTag: { position: 'absolute', minWidth: 84, alignItems: 'center', backgroundColor: C.goldSoft, borderWidth: 2, borderColor: C.gold, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 3 },
+  campTagText: { fontFamily: F.bold, fontSize: 13, color: C.goldDark },
+  summit: { alignItems: 'center', gap: 4, paddingTop: 10 },
+  summitText: { fontFamily: F.bold, fontSize: 17, color: C.ink, marginTop: 50 },
+  summitSub: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center' },
+  links: { flexDirection: 'row', gap: 10 },
+});

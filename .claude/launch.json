@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "razumij-kuran-web",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["--prefix", "app", "run", "web", "--", "--port", "8081"],
+      "env": { "NODE_OPTIONS": "--max-old-space-size=8192" },
+      "port": 8081
+    },
+    {
+      "name": "razumij-kuran-web-clear",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["--prefix", "app", "run", "web", "--", "--port", "8083", "--clear"],
+      "env": { "NODE_OPTIONS": "--max-old-space-size=8192" },
+      "port": 8083
+    }
+  ]
+}

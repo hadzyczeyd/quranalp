@@ -1,0 +1,74 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { ArabicText } from '@/components/ArabicText';
+import { Screen } from '@/components/Screen';
+import { Body, Btn, Card, Label } from '@/components/ui';
+import { tr } from '@/lib/i18n';
+import { goBack } from '@/lib/nav';
+import { DAILY_GOALS } from '@/lib/perks';
+import { useProgress } from '@/lib/progress';
+import { C, F, FONT_SCALES } from '@/theme';
+
+const SOURCES = [
+    'Arabic text: Tanzil Project (tanzil.net), Uthmani script, CC BY-ND 3.0',
+    'Word forms, word order and word-by-word English: Quranic Arabic Corpus by Kais Dukes (corpus.quran.com), GNU GPL',
+    'Word list, meanings and example sentences: QAC Word Forms, English edition (G01–G20)',
+    'Full-verse translation: Saheeh International, via QuranEnc.com (english_saheeh v1.1.2-csv.1)',
+    'All audio (words and verses, one voice): “muallim” teaching recitation, zaibihassan/Quranic-Word-By-Word-Audio-Data on Hugging Face (Apache 2.0)',
+];
+
+export default function Settings() {
+  const p = useProgress();
+  return (
+    <Screen footer={<Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
+      <Text style={s.h1}>{tr('Settings')}</Text>
+      <Card style={{ gap: 12 }}>
+        <Label>{tr('Text size')}</Label>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {FONT_SCALES.map((f) => {
+            const on = p.settings.fontScale === f.key;
+            return (
+              <Pressable key={f.key} onPress={() => p.setSettings({ fontScale: f.key })} accessibilityRole="button" accessibilityState={{ selected: on }}
+                accessibilityLabel={tr('Text size {s}', { s: tr(f.label) })} style={[s.choice, on && s.choiceOn]}>
+                <ArabicText size={22 * f.scale} style={[{ marginTop: -10 * f.scale, marginBottom: -2 }, on && { color: '#fff' }]}>كَلِمَة</ArabicText>
+                <Text style={[s.choiceText, on && { color: '#fff' }]}>{tr(f.label)}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </Card>
+      <Card style={{ gap: 12 }}>
+        <Label>{tr('Daily goal')}</Label>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {DAILY_GOALS.map((g) => {
+            const on = p.settings.dailyGoal === g;
+            return (
+              <Pressable key={g} onPress={() => p.setSettings({ dailyGoal: g })} accessibilityRole="button" accessibilityState={{ selected: on }}
+                accessibilityLabel={tr('Daily goal {n} XP', { n: g })} style={[s.choice, { minHeight: 64 }, on && s.choiceOn]}>
+                <Text style={[s.goalN, on && { color: '#fff' }]}>{g}</Text>
+                <Text style={[s.choiceText, on && { color: '#fff' }]}>{tr('XP / day')}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={s.src}>{tr('About {n} lessons a day. No penalty if you miss it.', { n: Math.max(1, Math.ceil(p.settings.dailyGoal / 25)) })}</Text>
+      </Card>
+      <Card style={{ gap: 8 }}>
+        <Label>{tr('Sources')}</Label>
+        {SOURCES.map((t) => <Text key={t} style={s.src}>• {t}</Text>)}
+        <Body style={{ fontSize: 15, color: C.inkSoft, lineHeight: 22 }}>
+          {tr('This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.')}
+        </Body>
+      </Card>
+    </Screen>
+  );
+}
+
+const s = StyleSheet.create({
+  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
+  choice: { flex: 1, minHeight: 104, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, overflow: 'hidden' },
+  choiceOn: { backgroundColor: C.pri, borderColor: C.pri },
+  choiceText: { fontFamily: F.medium, color: C.inkSoft, fontSize: 13 },
+  goalN: { fontFamily: F.bold, fontSize: 20, color: C.ink },
+  src: { fontFamily: F.text, fontSize: 15, color: C.inkSoft, lineHeight: 22 },
+});
