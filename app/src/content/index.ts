@@ -5,18 +5,19 @@
  * 20 nivoa (grupe G01–G20), svaki podijeljen na dionice od 10 oblika s kampom (međukorakom) iza svake.
  * Uz oblik idu ajeti u kojima se javlja: El-Fatiha, zatim od sure 114 unazad.
  *
- * Tekstovi (značenja, rečenice primjera, prijevod cijelog ajeta, nazivi nivoa) su u text/en.json;
- * `setLanguage('en')` ih upiše u objekte lekcija pri pokretanju. (Njemačka verzija je posebna aplikacija.)
+ * Tekstovi (značenja, rečenice primjera, prijevod cijelog ajeta, nazivi nivoa) su u text/de.json;
+ * `setLanguage('de')` ih upiše u objekte lekcija pri pokretanju.
  *
- * Izvori: Tanzil (arapski), Quranic Arabic Corpus (oblici, raspored riječi, engleske glose),
- * paket korisnika QAC_Forms_EN (značenja i rečenice),
- * Saheeh International (cijeli ajet, QuranEnc.com, bez izmjena teksta).
+ * Izvori: Tanzil (arapski), Quranic Arabic Corpus (oblici, raspored riječi),
+ * paket korisnika QAC-Wortformen DE (značenja i rečenice),
+ * Rowwad Translation Center (cijeli ajet, QuranEnc.com german_rwwad, bez izmjena teksta).
+ * Njemački paket daje značenje samo ciljnoj riječi; ostale riječi ajeta nemaju glosu.
  */
 import lessonsJson from './lessons.json';
 import levelsJson from './levels.json';
 import surahsJson from './surahs.json';
 
-export type Lang = 'en';
+export type Lang = 'de';
 
 export interface Word {
   /** "surah:verse:word" (QAC numeracija) */
@@ -24,10 +25,8 @@ export interface Word {
   ar: string;
   /** ključ oblika za ciljnu riječ primjera (npr. "F0001"); ostale riječi [] */
   lemmas: string[];
-  /** značenje riječi u ovom ajetu (ciljna riječ: iz paketa; ostale: QAC glosa) */
+  /** značenje riječi u ovom ajetu (samo ciljna riječ, iz paketa; ostale riječi: '') */
   gloss: string;
-  /** engleska QAC glosa (izvor) */
-  glossEn?: string;
 }
 export interface Fragment {
   ref: string;
@@ -36,11 +35,13 @@ export interface Fragment {
   /** prikazan je samo dio ajeta */
   partial: boolean;
   words: Word[];
-  /** prijevod cijelog ajeta (Saheeh International) */
-  en: string;
-  /** rečenica primjera (radni prijevod iz QAC glosa) i značenje ciljne riječi u njoj */
+  /** prijevod cijelog ajeta (Rowwad, tačno kako je objavljen) */
+  verse: string;
+  /** rečenica primjera i značenje ciljne riječi u njoj (`target` je uvijek tačan dio `ctx`) */
   ctx?: string;
   target?: string;
+  /** rečenica primjera je radni prijevod "nach Rowwad formuliert", nije doslovni Rowwad tekst */
+  arbeits?: boolean;
 }
 /** Primjer za oblik; `focus` je mjesto ciljne riječi. */
 export interface Example extends Fragment { id: string; focus: string }
@@ -61,18 +62,19 @@ export interface Level { n: number; group: string; name: string; subtitle: strin
 interface Text {
   levels: { name: string; subtitle: string }[];
   forms: Record<string, { meaning: string; short: string; pos: string; grammar: string }>;
-  ex: Record<string, [string, string]>;
+  /** [rečenica primjera, značenje ciljne riječi, 1 = Arbeitsübersetzung] */
+  ex: Record<string, [string, string, 0 | 1]>;
   verses: Record<string, string>;
 }
 
 type RawLesson = Omit<Lesson, 'lemma'> & { key: string };
 export const LESSONS: Lesson[] = (lessonsJson as RawLesson[]).map((l) => ({
   id: l.id, level: l.level, rank: l.rank, title: l.title, lemma: l.key, freq: l.freq,
-  examples: l.examples.map((e) => ({ ...e, en: '', words: e.words.map((w) => ({ ...w, glossEn: w.gloss })) })),
+  examples: l.examples.map((e) => ({ ...e, verse: '', words: e.words.map((w) => ({ ...w, gloss: '' })) })),
 }));
 export const LEVELS: Level[] = (levelsJson as Omit<Level, 'name' | 'subtitle'>[]).map((lv) => ({ ...lv, name: '', subtitle: '' }));
 export const LEMMAS: Record<string, LemmaInfo> = {};
-export const SURAHS = surahsJson as Record<string, { name: string; en?: string }>;
+export const SURAHS = surahsJson as Record<string, { name: string }>;
 
 const BY_ID = new Map(LESSONS.map((l) => [l.id, l]));
 const LEVEL_BY_LESSON = new Map(LEVELS.flatMap((lv) => lv.lessons.map((id) => [id, lv] as const)));
@@ -100,30 +102,32 @@ export const LEMMA_CONTEXT: Record<string, LemmaContext> = Object.fromEntries(LE
 
 // ---------- Jezik ----------
 let lang: Lang | null = null;
-export const currentLang = (): Lang => lang ?? 'en';
+export const currentLang = (): Lang => lang ?? 'de';
 
 /** Postavi jezik tekstova (značenja, prijevodi, nazivi nivoa). Poziva se prije iscrtavanja aplikacije. */
 export function setLanguage(next: Lang) {
   if (lang === next) return;
   lang = next;
   // tekst se učita tek kad zatreba (Metro modul se izvršava pri prvom require)
-  const T: Text = require('./text/en.json');
+  const T: Text = require('./text/de.json');
   for (const l of LESSONS) {
     for (const e of l.examples) {
-      const [ctx, target] = T.ex[e.id] ?? ['', ''];
-      e.en = T.verses[e.ref] ?? '';
+      const [ctx, target, arbeits] = T.ex[e.id] ?? ['', '', 0];
+      e.verse = T.verses[e.ref] ?? '';
       e.ctx = ctx;
       e.target = target;
-      for (const w of e.words) w.gloss = w.loc === e.focus ? target : (w.glossEn ?? '');
+      e.arbeits = arbeits === 1;
+      // samo ciljna riječ ima značenje (njemački paket nema glose ostalih riječi)
+      for (const w of e.words) w.gloss = w.loc === e.focus ? target : '';
     }
     const f = T.forms[l.lemma];
     LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', example: l.examples[0].focus };
   }
-  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Level ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; });
+  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Stufe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; });
   for (const fn of listeners) fn();
 }
 const listeners = new Set<() => void>();
 export const onLanguageChange = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
-setLanguage('en');
+setLanguage('de');
 
-export const refLabel = (f: Fragment) => `${SURAHS[String(f.surah)]?.name ?? `Surah ${f.surah}`} ${f.surah}:${f.ayah}`;
+export const refLabel = (f: Fragment) => `${SURAHS[String(f.surah)]?.name ?? `Sure ${f.surah}`} ${f.surah}:${f.ayah}`;
