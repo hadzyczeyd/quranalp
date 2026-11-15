@@ -123,7 +123,7 @@ function LessonScreen({ id }: { id: string }) {
       <View style={{ gap: 18 }}>
         <View style={[s.kicker, { backgroundColor: color.soft }]}>
           <Ionicons name="sparkles" size={16} color={color.dark} />
-          <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · {tr('#{n} by frequency', { n: lesson.rank })}</Text>
+          <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{lesson.rank}</Text>
         </View>
         <View style={[s.wordCard, { borderColor: color.main, borderBottomColor: color.dark }]}>
           <ArabicText size={64 * scale}>{info?.ar ?? lesson.title}</ArabicText>

@@ -5,7 +5,7 @@
 export const DE: Record<string, string> = {
   // lekcija
   'New word': 'Neues Wort', 'The word in verses': 'Das Wort in Versen', 'Practice': 'Üben', 'Done': 'Fertig',
-  '#{n} by frequency': '#{n} nach Häufigkeit', 'Appears {n} times in the Qur’an': 'Kommt {n}-mal im Quran vor',
+  'Appears {n} times in the Qur’an': 'Kommt {n}-mal im Quran vor',
   'Look at this word in a verse and discover its meaning from the context.': 'Sieh dir dieses Wort in einem Vers an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'Look at this word in {n} verses and discover its meaning from the context.': 'Sieh dir dieses Wort in {n} Versen an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'See it in verses': 'In Versen ansehen', 'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
