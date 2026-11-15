@@ -42,24 +42,61 @@ function hsl(h: number, s: number, l: number) {
   return `#${f(0)}${f(8)}${f(4)}`;
 }
 
+/** Predio etape — određuje pejzaž scene i ukrase uz stazu. */
+export type Land = 'tal' | 'wiese' | 'wald' | 'lichtung' | 'alm' | 'hang' | 'fels' | 'hoch' | 'gipfel';
+export type EtappeSymbol = 'pin' | 'grass' | 'trees2' | 'trees3' | 'hut' | 'sun' | 'flower' | 'slope' | 'binoculars' | 'rocks' | 'peaks' | 'path' | 'hiker' | 'flag';
+export type RestKind = keyof typeof REST;
+
+/** Odmorišta (međukoraci za ponavljanje) prema listi „Pausen – Wiederholungen“. */
+export const REST = {
+  rast: { label: 'Rest stop', icon: 'cafe' },
+  waldhuette: { label: 'Forest hut', icon: 'home' },
+  lichtung: { label: 'Forest clearing', icon: 'sunny' },
+  almhuette: { label: 'Alpine hut', icon: 'home' },
+  aussicht: { label: 'Lookout', icon: 'binoculars' },
+  berghuette: { label: 'Mountain hut', icon: 'home' },
+  ziel: { label: 'Goal reached', icon: 'flag' },
+} as const;
+
 /**
- * Boja nivoa se mijenja kako se penješ: tirkizne šume u podnožju → plavi alpski pojas →
- * ledeno plavi snijeg → indigo/ljubičasti glečer pod vrhom (nijansa 168° → 268°).
+ * 20 etapa „Quran-Wortwanderung“ (lista NAZIVI): predio, simbol, odmorište i boja.
+ * Boja prati pejzaž: zelena dolina i livade → tamna šuma → žućkasta alm → zeleni obronak →
+ * sivo-plavo stijenje → ledeno plavi vrh.
  */
+const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s: number }[] = [
+  { land: 'tal', symbol: 'pin', rest: 'rast', h: 125, s: 0.42 },
+  { land: 'wiese', symbol: 'grass', rest: 'rast', h: 100, s: 0.48 },
+  { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 138, s: 0.42 },
+  { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 150, s: 0.44 },
+  { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 142, s: 0.38 },
+  { land: 'lichtung', symbol: 'sun', rest: 'lichtung', h: 82, s: 0.52 },
+  { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 152, s: 0.44 },
+  { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 144, s: 0.38 },
+  { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 90, s: 0.48 },
+  { land: 'hang', symbol: 'slope', rest: 'aussicht', h: 160, s: 0.4 },
+  { land: 'hang', symbol: 'binoculars', rest: 'aussicht', h: 172, s: 0.42 },
+  { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 92, s: 0.48 },
+  { land: 'hang', symbol: 'slope', rest: 'aussicht', h: 165, s: 0.4 },
+  { land: 'fels', symbol: 'rocks', rest: 'berghuette', h: 195, s: 0.22 },
+  { land: 'hoch', symbol: 'hut', rest: 'berghuette', h: 200, s: 0.28 },
+  { land: 'hoch', symbol: 'peaks', rest: 'berghuette', h: 208, s: 0.36 },
+  { land: 'hoch', symbol: 'hut', rest: 'berghuette', h: 204, s: 0.3 },
+  { land: 'gipfel', symbol: 'path', rest: 'berghuette', h: 212, s: 0.4 },
+  { land: 'gipfel', symbol: 'hiker', rest: 'berghuette', h: 220, s: 0.42 },
+  { land: 'gipfel', symbol: 'flag', rest: 'berghuette', h: 228, s: 0.45 },
+];
+
+export const etappeOf = (n: number) => ETAPPEN[Math.min(ETAPPEN.length, Math.max(1, n)) - 1];
+
+/** Boja nivoa (etape) iz tabele iznad. */
 export function levelColor(n: number): LevelColor {
-  const total = Math.max(1, LEVELS.length);
-  const t = total === 1 ? 0 : (n - 1) / (total - 1);
-  const h = 168 + t * 100;
-  return { main: hsl(h, 0.62, 0.4), dark: hsl(h, 0.66, 0.28), soft: hsl(h, 0.6, 0.93), sky: hsl(h, 0.7, 0.86) };
+  const { h, s } = etappeOf(n);
+  return { main: hsl(h, s, 0.36), dark: hsl(h, s + 0.04, 0.25), soft: hsl(h, s, 0.93), sky: hsl(h, s + 0.1, 0.86) };
 }
 
-/** Pojas planine za nivo — ikona i naziv zone. */
-export function zoneOf(n: number): { name: string; icon: 'leaf' | 'triangle' | 'snow' | 'diamond' } {
-  const t = (n - 1) / Math.max(1, LEVELS.length - 1);
-  if (t < 0.22) return { name: 'Forest', icon: 'leaf' };
-  if (t < 0.45) return { name: 'Alpine', icon: 'triangle' };
-  if (t < 0.72) return { name: 'Snow', icon: 'snow' };
-  return { name: 'Glacier', icon: 'diamond' };
+/** Odmorište `k`. međukoraka etape `n`; zadnje na zadnjoj etapi je cilj. */
+export function restOf(n: number, last = false) {
+  return REST[last && n >= LEVELS.length ? 'ziel' : etappeOf(n).rest];
 }
 
 /** Visina nivoa: vrh zadnjeg nivoa je na 8.848 m. */

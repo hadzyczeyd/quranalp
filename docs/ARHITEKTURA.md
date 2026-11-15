@@ -48,8 +48,22 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   zone, veličine teksta, pohvale, koraci) i staje ako ijedan nema prijevod, ako se `{varijable}` ne
   slažu ili ako JSX tekst zaobilazi `tr()`.
 - `Intl` formateri su `'de'` (8.848 m, „November 2026“); navodnici „…“.
-- `Fragment.tsx`: „Ganzer Vers · Rowwad“; kad je primjer cijeli ajet samo „Rowwad (QuranEnc.com)“;
-  za Arbeitsübersetzung napomena „Arbeitsübersetzung nach Rowwad“.
+- `Fragment.tsx`: arapski ajet 30 pt (× veličina teksta); iznad prijevoda ajeta samo „Ganzer Vers“.
+  Izvor (Rowwad, QuranEnc.com) se navodi jednom, u Quellen (postavke), ne kod svakog ajeta;
+  za Arbeitsübersetzung ostaje napomena „Arbeitsübersetzung nach Rowwad“.
+
+## 3a. Etape (lista „20 Etappen – Quran-Wortwanderung“)
+
+- Imena nivoa = imena etapa (Tal, Wiese, Waldanfang … Gipfel) u `content/quran.mjs`; u sučelju „Etappe n“.
+- `theme.ts` → tabela `ETAPPEN`: predio (`tal`, `wiese`, `wald`, `lichtung`, `alm`, `hang`, `fels`, `hoch`, `gipfel`),
+  simbol, odmorište i boja. Boja prati pejzaž: zelena dolina → tamna šuma → žućkasta alm → obronak →
+  sivo-plavo stijenje → ledeno plavi vrh.
+- `EtappeIcon.tsx`: simboli iz priloženih ikona (tamnozeleni krug, bijeli znak), nacrtani kao vektor.
+  Priloženi PNG-ovi su bili loše izrezani (odsječeni krugovi, ostaci pozadine), pa se ne koriste direktno.
+  Ikona stoji na kartici „Du bist hier“, u zaglavlju scene svake etape i u „Meine Wörter“.
+- `Scenery.tsx`: scena i ukrasi uz stazu po predjelu (borovi, cvijeće, kamenje, snježni vrhovi).
+- Međukoraci (kampovi) nose ime odmorišta iz liste: Rastplatz, Waldhütte, Waldlichtung, Almhütte,
+  Aussichtspunkt, Berghütte; zadnji na Gipfel „Ziel erreicht“. Struktura učenja je ista (kamp iza svakih 10 riječi).
 
 ## 4. Lekcija, kamp, ponavljanje
 

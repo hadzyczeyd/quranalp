@@ -123,7 +123,7 @@ export function setLanguage(next: Lang) {
     const f = T.forms[l.lemma];
     LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', example: l.examples[0].focus };
   }
-  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Stufe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; });
+  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Etappe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; });
   for (const fn of listeners) fn();
 }
 const listeners = new Set<() => void>();

@@ -2,7 +2,8 @@
  * Planinski pejzaž (SVG) s parallax efektom:
  * - HomeBackdrop: fiksna pozadina početnog ekrana (sunce, oblaci, daleki vrhovi) koja se pri skrolu sporo pomjera
  * - LevelScene: ilustrovana "razglednica" svakog nivoa (3 sloja planina u boji zone), slojevi se pomjeraju različitom brzinom
- * - Trail: vijugava isprekidana staza između čvorova + ukrasi zone (borovi, stijene, snijeg, kristali)
+ * - Trail: vijugava isprekidana staza između čvorova + ukrasi predjela (borovi, cvijeće, kamenje, snježni vrhovi)
+ * Predio, simbol i boja svake etape su u theme.ts (lista „20 Etappen – Quran-Wortwanderung“).
  */
 import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
@@ -11,7 +12,9 @@ import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { tr } from '@/lib/i18n';
-import { C, F, altitudeLabel, zoneOf, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, etappeOf, type Land, type LevelColor } from '@/theme';
+
+import { EtappeIcon } from './EtappeIcon';
 
 /** Deterministički "slučajni" brojevi da isti nivo uvijek ima iste vrhove. */
 function rng(seed: number) {
@@ -59,24 +62,44 @@ function pine(x: number, y: number, s: number) {
   return `M${x},${y - 30 * s} L${x + 9 * s},${y - 14 * s} L${x + 5 * s},${y - 14 * s} L${x + 12 * s},${y} L${x - 12 * s},${y} L${x - 5 * s},${y - 14 * s} L${x - 9 * s},${y - 14 * s} Z`;
 }
 
-type ZoneIcon = ReturnType<typeof zoneOf>['icon'];
+/** Izgled scene po predjelu etape (lista „20 Etappen“). */
+const LAND: Record<Land, { farSnow: boolean; midSnow: boolean; midTrees: boolean; nearTrees: boolean; flowers: boolean; rocks: boolean; mid: [number, number]; near: [number, number] }> = {
+  tal: { farSnow: true, midSnow: false, midTrees: false, nearTrees: true, flowers: false, rocks: false, mid: [60, 95], near: [30, 50] },
+  wiese: { farSnow: true, midSnow: false, midTrees: false, nearTrees: false, flowers: true, rocks: false, mid: [60, 95], near: [30, 48] },
+  wald: { farSnow: true, midSnow: false, midTrees: true, nearTrees: true, flowers: false, rocks: false, mid: [70, 105], near: [44, 66] },
+  lichtung: { farSnow: true, midSnow: false, midTrees: true, nearTrees: false, flowers: true, rocks: false, mid: [70, 105], near: [30, 48] },
+  alm: { farSnow: true, midSnow: false, midTrees: false, nearTrees: false, flowers: true, rocks: false, mid: [80, 120], near: [36, 56] },
+  hang: { farSnow: true, midSnow: false, midTrees: false, nearTrees: true, flowers: false, rocks: false, mid: [85, 125], near: [50, 76] },
+  fels: { farSnow: true, midSnow: true, midTrees: false, nearTrees: false, flowers: false, rocks: true, mid: [85, 125], near: [44, 70] },
+  hoch: { farSnow: true, midSnow: true, midTrees: false, nearTrees: false, flowers: false, rocks: true, mid: [90, 130], near: [50, 76] },
+  gipfel: { farSnow: true, midSnow: true, midTrees: false, nearTrees: false, flowers: false, rocks: false, mid: [95, 135], near: [55, 82] },
+};
 
-/** Tri sloja planina; `snow` dodaje snježne kape, `trees` borove u prvom planu. */
-function MountainLayer({ seed, width, height, fill, count, minH, maxH, snow, trees, treeFill }: {
+/** Sloj planina; `snow` dodaje snježne kape, `trees` borove, `flowers` cvijeće, `rocks` kamenje u prvom planu. */
+function MountainLayer({ seed, width, height, fill, count, minH, maxH, snow, trees, treeFill, flowers, rocks }: {
   seed: number; width: number; height: number; fill: string; count: number; minH: number; maxH: number;
-  snow?: boolean; trees?: boolean; treeFill?: string;
+  snow?: boolean; trees?: boolean; treeFill?: string; flowers?: boolean; rocks?: boolean;
 }) {
   const ps = useMemo(() => peaks(seed, width, height, count, minH, maxH), [seed, width, height, count, minH, maxH]);
-  // položaji drveća se računaju jednom (ranije su se mijenjali pri svakom iscrtavanju, pa je drveće "skakalo")
-  const pines = useMemo(() => {
+  // položaji drveća/cvijeća/kamenja se računaju jednom (ranije su se mijenjali pri svakom iscrtavanju, pa je drveće "skakalo")
+  const deco = useMemo(() => {
     const r = rng(seed + 7);
-    return Array.from({ length: 9 }, (_, i) => pine((width / 9) * i + r() * 20, height + 2, 0.9 + r() * 0.6));
+    return {
+      pines: Array.from({ length: 9 }, (_, i) => pine((width / 9) * i + r() * 20, height + 2, 0.9 + r() * 0.6)),
+      flowers: Array.from({ length: 16 }, (_, i) => ({ x: (width / 16) * i + r() * 14, y: height - 5 - r() * 16, c: i % 3 === 0 ? '#F4D06F' : '#FFFFFF' })),
+      rocks: Array.from({ length: 6 }, (_, i) => {
+        const x = (width / 6) * i + r() * 30; const w = 14 + r() * 16; const h = 8 + r() * 12;
+        return `M${x - w},${height + 1} L${x - w * 0.6},${height - h * 0.7} L${x - w * 0.1},${height - h} L${x + w * 0.5},${height - h * 0.6} L${x + w},${height + 1} Z`;
+      }),
+    };
   }, [seed, width, height]);
   return (
     <Svg width={width} height={height}>
       <Path d={ridgePath(ps, width, height)} fill={fill} />
       {snow && ps.map((p, i) => <Path key={i} d={capPath(p, height)} fill="#FFFFFF" opacity={0.92} />)}
-      {trees && pines.map((d, i) => <Path key={i} d={d} fill={treeFill ?? fill} />)}
+      {trees && deco.pines.map((d, i) => <Path key={i} d={d} fill={treeFill ?? fill} />)}
+      {rocks && deco.rocks.map((d, i) => <Path key={i} d={d} fill={treeFill ?? fill} opacity={0.8} />)}
+      {flowers && deco.flowers.map((f, i) => <Circle key={i} cx={f.x} cy={f.y} r={2.2} fill={f.c} opacity={0.9} />)}
     </Svg>
   );
 }
@@ -94,9 +117,9 @@ export function LevelScene({ n, name, subtitle, color, unlocked, scrollY, baseY,
   scrollY: SharedValue<number>; baseY: SharedValue<number>; vh: number; width: number;
 }) {
   const H = 170;
-  const zone = zoneOf(n);
+  const land = etappeOf(n).land;
+  const look = LAND[land];
   const pal = scenePalette(color, unlocked);
-  const snowy = zone.icon === 'snow' || zone.icon === 'diamond' || zone.icon === 'triangle';
   const layer = (factor: number) => () => {
     'worklet';
     const rel = baseY.get() - scrollY.get() - vh * 0.45;
@@ -115,25 +138,27 @@ export function LevelScene({ n, name, subtitle, color, unlocked, scrollY, baseY,
           </LinearGradient>
         </Defs>
         <Rect width={w} height={H} fill={`url(#sky${n})`} />
-        {zone.icon === 'diamond' && unlocked
+        {land === 'gipfel' && unlocked
           ? <G>{[18, 64, 120, 190, 250, 300].map((x, i) => <Circle key={i} cx={(x / 320) * w} cy={14 + ((i * 37) % 50)} r={1.6} fill="#FFFFFF" opacity={0.9} />)}</G>
           : null}
-        <Circle cx={w * 0.8} cy={34} r={16} fill={zone.icon === 'diamond' ? '#FFFFFF' : '#FFF6D8'} opacity={unlocked ? 0.9 : 0.5} />
+        <Circle cx={w * 0.8} cy={34} r={land === 'lichtung' ? 20 : 16} fill={land === 'gipfel' ? '#FFFFFF' : land === 'lichtung' ? '#FFE9A8' : '#FFF6D8'} opacity={unlocked ? 0.9 : 0.5} />
       </Svg>
       <Animated.View style={[s.layer, far]}>
-        <MountainLayer seed={n * 3 + 1} width={w} height={H} fill={pal.far} count={6} minH={110} maxH={150} snow={snowy} />
+        <MountainLayer seed={n * 3 + 1} width={w} height={H} fill={pal.far} count={6} minH={110} maxH={150} snow={look.farSnow} />
       </Animated.View>
       <Animated.View style={[s.layer, mid]}>
-        <MountainLayer seed={n * 5 + 2} width={w} height={H} fill={pal.mid} count={5} minH={80} maxH={125} snow={snowy} />
+        <MountainLayer seed={n * 5 + 2} width={w} height={H} fill={pal.mid} count={5} minH={look.mid[0]} maxH={look.mid[1]} snow={look.midSnow}
+          trees={look.midTrees} treeFill={pal.mid} />
       </Animated.View>
-      {/* prednji plan (brdo s drvećem) miruje — pomjeraju se samo daleke planine */}
+      {/* prednji plan (brdo s drvećem/cvijećem/kamenjem) miruje — pomjeraju se samo daleke planine */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <MountainLayer seed={n * 7 + 3} width={w} height={H} fill={pal.near} count={4} minH={44} maxH={70}
-          trees={zone.icon === 'leaf' || zone.icon === 'triangle'} treeFill={pal.tree} />
+        <MountainLayer seed={n * 7 + 3} width={w} height={H} fill={pal.near} count={4} minH={look.near[0]} maxH={look.near[1]}
+          trees={look.nearTrees} flowers={look.flowers && unlocked} rocks={look.rocks} treeFill={pal.tree} />
       </View>
       <View style={s.sceneLabel}>
-        <View style={[s.sceneIcon, { backgroundColor: unlocked ? color.main : C.lockedDark }]}>
-          <Ionicons name={unlocked ? (zone.icon as ZoneIcon) : 'lock-closed'} size={16} color="#fff" />
+        <View>
+          <EtappeIcon n={n} size={36} locked={!unlocked} />
+          {unlocked ? null : <View style={s.lock}><Ionicons name="lock-closed" size={10} color="#fff" /></View>}
         </View>
         <View style={{ flex: 1 }}>
           <Text style={s.sceneTitle}>{tr('Level {n}', { n })} · {name}</Text>
@@ -188,8 +213,8 @@ export function HomeBackdrop({ scrollY, color, width, height }: { scrollY: Share
 }
 
 /** Vijugava staza kroz čvorove (završeni dio u boji nivoa) + ukrasi zone sa strane. */
-export function Trail({ xs, row, cy, width, doneUpTo, color, zone, unlocked }: {
-  xs: number[]; row: number; cy: number; width: number; doneUpTo: number; color: LevelColor; zone: ZoneIcon; unlocked: boolean;
+export function Trail({ xs, row, cy, width, doneUpTo, color, land, unlocked }: {
+  xs: number[]; row: number; cy: number; width: number; doneUpTo: number; color: LevelColor; land: Land; unlocked: boolean;
 }) {
   const pts = xs.map((x, i) => [x, i * row + cy] as const);
   const seg = (from: number, to: number) => {
@@ -212,15 +237,25 @@ export function Trail({ xs, row, cy, width, doneUpTo, color, zone, unlocked }: {
         if (i % 4 !== 2) return null; // ukras na suprotnoj strani od krajnjeg pomaka čvora
         const side = x > width / 2 ? -1 : 1;
         const dx = width / 2 + side * Math.min(140, width * 0.38);
-        if (zone === 'leaf') return <Path key={i} d={pine(dx, y + 18, 1)} fill={deco} opacity={0.35} />;
-        if (zone === 'triangle') return <Path key={i} d={`M${dx - 18},${y + 16} L${dx - 4},${y - 10} L${dx + 6},${y + 2} L${dx + 18},${y + 16} Z`} fill={deco} opacity={0.3} />;
-        if (zone === 'snow') return (
+        // ukras prema predjelu: bor (dolina, šuma, obronak), cvijet (livada, alm, proplanak), kamen, snježni vrh
+        if (land === 'tal' || land === 'wald' || land === 'hang') return <Path key={i} d={pine(dx, y + 18, 1)} fill={deco} opacity={0.35} />;
+        if (land === 'wiese' || land === 'alm' || land === 'lichtung') return (
           <G key={i} opacity={0.45}>
-            <Path d={pine(dx, y + 18, 1)} fill={deco} />
-            <Path d={`M${dx},${y - 12} L${dx + 5},${y - 4} L${dx - 5},${y - 4} Z`} fill="#FFFFFF" />
+            <Path d={`M${dx},${y + 16} L${dx},${y - 2}`} stroke={deco} strokeWidth={2.5} strokeLinecap="round" />
+            {[0, 72, 144, 216, 288].map((a) => {
+              const r = ((a - 90) * Math.PI) / 180;
+              return <Circle key={a} cx={dx + Math.cos(r) * 5} cy={y - 6 + Math.sin(r) * 5} r={4} fill={deco} />;
+            })}
+            <Circle cx={dx} cy={y - 6} r={2.6} fill={unlocked ? '#F4D06F' : '#FFFFFF'} />
           </G>
         );
-        return <Path key={i} d={`M${dx},${y - 16} L${dx + 9},${y} L${dx},${y + 16} L${dx - 9},${y} Z`} fill={deco} opacity={0.35} />;
+        if (land === 'fels') return <Path key={i} d={`M${dx - 18},${y + 16} L${dx - 10},${y} L${dx},${y - 6} L${dx + 12},${y + 2} L${dx + 18},${y + 16} Z`} fill={deco} opacity={0.3} />;
+        return (
+          <G key={i} opacity={0.4}>
+            <Path d={`M${dx - 18},${y + 16} L${dx},${y - 12} L${dx + 18},${y + 16} Z`} fill={deco} />
+            <Path d={`M${dx - 6},${y - 3} L${dx},${y - 12} L${dx + 6},${y - 3} L${dx + 2},${y - 5} L${dx},${y - 1} L${dx - 2},${y - 5} Z`} fill="#FFFFFF" />
+          </G>
+        );
       })}
     </Svg>
   );
@@ -233,7 +268,7 @@ const s = StyleSheet.create({
     position: 'absolute', left: 10, right: 10, top: 10, flexDirection: 'row', alignItems: 'center', gap: 10,
     backgroundColor: 'rgba(255,255,255,0.86)', borderRadius: 16, paddingVertical: 7, paddingHorizontal: 10,
   },
-  sceneIcon: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  lock: { position: 'absolute', right: -3, bottom: -3, width: 18, height: 18, borderRadius: 9, backgroundColor: C.inkSoft, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
   sceneTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink },
   sceneSub: { fontFamily: F.text, fontSize: 12, color: C.inkSoft },
   alt: { backgroundColor: C.ink, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },

@@ -12,13 +12,14 @@ import Svg, { Path } from 'react-native-svg';
 import { ArabicText } from '@/components/ArabicText';
 import { Avatar } from '@/components/Avatar';
 import { GoalRing } from '@/components/GoalRing';
+import { EtappeIcon } from '@/components/EtappeIcon';
 import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
-import { Btn, Chip, ProgressBar } from '@/components/ui';
+import { Btn, Chip, ProgressBar, type IconName } from '@/components/ui';
 import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
-import { C, F, altitudeLabel, levelColor, zoneOf, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, etappeOf, levelColor, restOf, type LevelColor } from '@/theme';
 
 // Staza: svaki čvor ima red fiksne visine; pomak lijevo-desno daje vijugavu stazu.
 const OFFSETS = [0, 56, 88, 56, 0, -56, -88, -56];
@@ -153,12 +154,13 @@ function CurrentLevelCard({ level }: { level: Level }) {
         <Path d="M140,30 L150,18 L160,30 L153,27 L150,32 Z" fill="rgba(255,255,255,0.45)" />
       </Svg>
       <View style={s.levelCardHead}>
+        <EtappeIcon n={level.n} size={54} ring />
         <View style={{ flex: 1 }}>
           <Text style={s.levelKicker}>{tr('YOU ARE HERE · LEVEL {n}', { n: level.n })}</Text>
           <Text style={s.levelTitle}>{level.name}</Text>
         </View>
         <View style={s.altitude}>
-          <Ionicons name={zoneOf(level.n).icon} size={14} color="#fff" />
+          <Ionicons name="trending-up" size={14} color="#fff" />
           <Text style={s.altitudeText}>{altitudeLabel(level.n)}</Text>
         </View>
       </View>
@@ -189,18 +191,20 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
   const xs = items.map((_, i) => width / 2 + OFFSETS[i % OFFSETS.length]);
   return (
     <View style={{ gap: GAP }}>
-      <LevelScene n={level.n} name={level.name} subtitle={`${tr(zoneOf(level.n).name)} · ${level.subtitle}`} color={color}
+      <LevelScene n={level.n} name={level.name} subtitle={level.subtitle} color={color}
         unlocked={unlocked} scrollY={scrollY} baseY={baseY} vh={vh} width={width} />
       <View style={{ height: items.length * ROW }}>
         <Trail xs={xs} row={ROW} cy={CY} width={width} doneUpTo={Math.max(lastDone + 1, currentIdx)} color={color}
-          zone={zoneOf(level.n).icon} unlocked={unlocked} />
+          land={etappeOf(level.n).land} unlocked={unlocked} />
         {items.map((id, i) => {
           const camp = campById(id);
+          const rest = camp ? restOf(level.n, i === items.length - 1) : null;
           return (
             <View key={id} style={[s.nodeSlot, { top: i * ROW, left: xs[i] - 50 }]}>
-              <PathNode title={camp ? tr('Camp {n}', { n: `${camp.level}.${camp.k}` }) : lessonById(id)?.title ?? ''} camp={!!camp}
+              <PathNode title={rest ? tr(rest.label) : lessonById(id)?.title ?? ''} restIcon={rest?.icon}
+                a11y={camp ? `${tr(rest!.label)} ${camp.level}.${camp.k}` : undefined} camp={!!camp}
                 color={color} done={completed.includes(id)} current={id === next}
-                last={i === items.length - 1} stars={stars[id] ?? 0} tagLeft={OFFSETS[i % OFFSETS.length] > 0}
+                stars={stars[id] ?? 0} tagLeft={OFFSETS[i % OFFSETS.length] > 0}
                 onPress={() => onOpen(id)} />
             </View>
           );
@@ -227,18 +231,18 @@ function StartTooltip({ color, top }: { color: string; top: number }) {
 }
 
 /** Čvor puta: riječ (zvijezda) ili kamp (vatra, međukorak na kraju dionice). */
-function PathNode({ title, camp, color, done, current, last, stars, tagLeft, onPress }: {
-  title: string; camp: boolean; color: LevelColor; done: boolean; current: boolean; last: boolean; stars: number; tagLeft: boolean; onPress: () => void;
+function PathNode({ title, a11y, restIcon, camp, color, done, current, stars, tagLeft, onPress }: {
+  title: string; a11y?: string; restIcon?: IconName; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean; onPress: () => void;
 }) {
   const reachable = done || current;
-  const icon = last && camp ? 'trophy' : camp ? 'bonfire' : done ? 'checkmark' : 'star';
+  const icon = camp ? restIcon ?? 'bonfire' : done ? 'checkmark' : 'star';
   const size = current ? 82 : camp ? 76 : 70;
   const top = CY - size / 2;
   return (
     <>
       {current ? <StartTooltip color={color.main} top={top - 36} /> : null}
       <Pressable disabled={!reachable} onPress={onPress} accessibilityRole="button" style={{ position: 'absolute', top, left: 50 - size / 2 }}
-        accessibilityLabel={`${title}, ${done ? tr('completed') : current ? tr('next') : tr('locked')}`}>
+        accessibilityLabel={`${a11y ?? title}, ${done ? tr('completed') : current ? tr('next') : tr('locked')}`}>
         {({ pressed }) => (
           <View style={{ width: size, height: size + 6, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.goldDark : color.dark) : C.lockedDark, paddingBottom: pressed ? 2 : 6 }}>
             <View style={[s.node, { width: size, height: size, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.gold : color.main) : C.locked, marginTop: pressed ? 4 : 0 },
@@ -261,7 +265,7 @@ function PathNode({ title, camp, color, done, current, last, stars, tagLeft, onP
       )}
       {camp && (
         <View style={[s.campTag, { top: CY - 14 }, tagLeft ? { right: 50 + size / 2 + 8 } : { left: 50 + size / 2 + 8 }, !reachable && { opacity: 0.6 }]}>
-          <Text style={s.campTagText} numberOfLines={1}>{title}</Text>
+          <Text style={s.campTagText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{title}</Text>
         </View>
       )}
     </>
@@ -285,7 +289,7 @@ const s = StyleSheet.create({
     boxShadow: '0 6px 18px rgba(15, 34, 54, 0.22)', borderCurve: 'continuous',
   },
   cardMountains: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-  levelCardHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  levelCardHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   levelKicker: { fontFamily: F.bold, fontSize: 12, color: 'rgba(255,255,255,0.85)', letterSpacing: 1.2 },
   levelTitle: { fontFamily: F.bold, fontSize: 26, color: '#fff', marginTop: 2 },
   levelMeta: { fontFamily: F.medium, fontSize: 14, color: 'rgba(255,255,255,0.92)' },
@@ -298,7 +302,7 @@ const s = StyleSheet.create({
   tooltipText: { fontFamily: F.bold, fontSize: 13, letterSpacing: 1 },
   stars: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', gap: 2 },
   wordTag: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.95)', borderWidth: 2, borderRadius: 14, paddingHorizontal: 10, minWidth: 54, alignItems: 'center' },
-  campTag: { position: 'absolute', minWidth: 84, alignItems: 'center', backgroundColor: C.goldSoft, borderWidth: 2, borderColor: C.gold, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 3 },
+  campTag: { position: 'absolute', minWidth: 84, maxWidth: 136, alignItems: 'center', backgroundColor: C.goldSoft, borderWidth: 2, borderColor: C.gold, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 3 },
   campTagText: { fontFamily: F.bold, fontSize: 13, color: C.goldDark },
   summit: { alignItems: 'center', gap: 4, paddingTop: 10 },
   summitText: { fontFamily: F.bold, fontSize: 17, color: C.ink, marginTop: 50 },

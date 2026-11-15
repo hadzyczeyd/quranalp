@@ -17,7 +17,7 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
   words: Word[]; marks?: Record<string, WordMark | undefined>; onPress?: (w: Word) => void; scale?: number;
   blank?: string; blankFill?: { ar: string; ok: boolean } | null; glosses?: Set<string>;
 }) {
-  const size = 36 * scale;
+  const size = 30 * scale;
   return (
     <View style={s.arRow}>
       {words.map((w) => {
@@ -66,7 +66,8 @@ function Context({ ctx, target, size, hideTarget }: { ctx: string; target?: stri
 }
 
 /**
- * Prijevod primjera: rečenica primjera (cilj podebljan), ispod cijeli ajet (Rowwad, QuranEnc.com, bez izmjena teksta).
+ * Prijevod primjera: rečenica primjera (cilj podebljan), ispod cijeli ajet (Rowwad, bez izmjena teksta).
+ * Izvor (Rowwad, QuranEnc.com) se navodi jednom, u Quellen (postavke), a ne kod svakog ajeta.
  * Za 36 primjera rečenica je radni prijevod „nach Rowwad formuliert“ — to se napiše, a pravi Rowwad tekst je uvijek ispod.
  */
 export function Translation({ fragment, scale = 1, hideTarget }: { fragment: Fragment; scale?: number; hideTarget?: boolean }) {
@@ -77,11 +78,10 @@ export function Translation({ fragment, scale = 1, hideTarget }: { fragment: Fra
       {fragment.arbeits ? <Text style={s.note}>{tr('Working translation based on Rowwad')}</Text> : null}
       {!sameAsVerse && fragment.verse ? (
         <View style={s.verseBox}>
-          <Text style={s.verseLabel}>{tr('Full verse · Rowwad')}</Text>
+          <Text style={s.verseLabel}>{tr('Full verse')}</Text>
           <Text style={[s.verse, { fontSize: 15 * scale, lineHeight: 22 * scale }]}>{fragment.verse}</Text>
         </View>
       ) : null}
-      {sameAsVerse ? <Text style={s.note}>Rowwad (QuranEnc.com)</Text> : null}
     </View>
   );
 }

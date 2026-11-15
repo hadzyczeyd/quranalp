@@ -69,7 +69,7 @@ for (const f of files) {
   if (f.endsWith('.tsx')) {
     for (const m of src.matchAll(/>([^<>{}\n]*[A-Za-z]{2,}[^<>{}\n]*)<\//g)) {
       const t = m[1].trim();
-      if (!t || /^(Handhold|Darajah|Rowwad \(QuranEnc\.com\))$/.test(t) || /=>|&&|\|\||\(\)/.test(t)) continue;
+      if (!t || /^(Handhold|Darajah)$/.test(t) || /=>|&&|\|\||\(\)/.test(t)) continue;
       jsxWarnings.push(`${rel}:${lineOf(m.index)} "${t}"`);
     }
   }

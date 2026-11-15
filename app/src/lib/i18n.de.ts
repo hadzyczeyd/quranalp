@@ -14,14 +14,14 @@ export const DE: Record<string, string> = {
   'Tap the word in each verse': 'Tippe das Wort in jedem Vers an', 'Here: “{g}”': 'Hier: „{g}“',
   'part of the verse': 'Teil des Verses', 'Listen word by word': 'Wort für Wort anhören', 'Stop': 'Stopp',
   'Close lesson': 'Lektion schließen', 'Close': 'Schließen', 'Lesson not found.': 'Lektion nicht gefunden.',
-  'Level {n} conquered!': 'Stufe {n} bezwungen!', 'New word learned!': 'Neues Wort gelernt!',
-  'You climbed to “{name}” — {alt}. The next stage awaits!': 'Du bist bis „{name}“ geklettert – {alt}. Die nächste Etappe wartet!',
+  'Level {n} conquered!': 'Etappe {n} geschafft!', 'New word learned!': 'Neues Wort gelernt!',
+  'You climbed to “{name}” — {alt}. The next stage awaits!': 'Du bist bis „{name}“ gewandert – {alt}. Die nächste Etappe wartet!',
   'GEMS': 'EDELSTEINE', 'STARS': 'STERNE', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
   'New badge: {name}': 'Neues Abzeichen: {name}', '+{n} gems': '+{n} Edelsteine', 'Meaning in these verses': 'Bedeutung in diesen Versen',
   'This word comes back tomorrow in review, then less and less often as you get to know it.': 'Dieses Wort kommt morgen in der Wiederholung zurück, dann immer seltener, je besser du es kennst.',
-  'Next word': 'Nächstes Wort', 'On to the camp': 'Weiter zum Lager', 'Back to the path': 'Zurück zum Pfad',
-  // prijevod ajeta
-  'Full verse · Rowwad': 'Ganzer Vers · Rowwad', 'Working translation based on Rowwad': 'Arbeitsübersetzung nach Rowwad',
+  'Next word': 'Nächstes Wort', 'On to the camp': 'Weiter zur Rast', 'Back to the path': 'Zurück zum Pfad',
+  // prijevod ajeta (izvor Rowwad stoji u Quellen)
+  'Full verse': 'Ganzer Vers', 'Working translation based on Rowwad': 'Arbeitsübersetzung nach Rowwad',
   // vježbe
   'Correct!': 'Richtig!', 'Excellent!': 'Ausgezeichnet!', 'Well done!': 'Gut gemacht!', 'Great job!': 'Super!', 'Nice!': 'Schön!', 'Brilliant!': 'Großartig!',
   'Not quite — no worries.': 'Nicht ganz – kein Problem.', 'Continue': 'Weiter',
@@ -37,15 +37,17 @@ export const DE: Record<string, string> = {
   'Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.': 'Richtig: {ok} von {total}. Du hast +{xp} XP und +{gems} Edelsteine verdient.',
   'No words to review right now. Come back tomorrow.': 'Gerade gibt es nichts zu wiederholen. Komm morgen wieder.',
   'A word you know — in another verse.': 'Ein Wort, das du kennst – in einem anderen Vers.',
-  'Camp {n}': 'Lager {n}', 'Camp reached!': 'Lager erreicht!',
+  'Camp reached!': 'Rast geschafft!',
+  // odmorišta (lista „Pausen – Wiederholungen“)
+  'Rest stop': 'Rastplatz', 'Forest hut': 'Waldhütte', 'Forest clearing': 'Waldlichtung', 'Alpine hut': 'Almhütte',
+  'Lookout': 'Aussichtspunkt', 'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
   // početna
   'Open profile': 'Profil öffnen', '{n} day streak': '{n} Tage in Folge', '{n} gems, open shop': '{n} Edelsteine, Laden öffnen',
   '{n} streak shields': '{n} Serienschilde', 'Today {a} of {b} XP': 'Heute {a} von {b} XP', 'Review words ({n})': 'Wörter wiederholen ({n})',
-  'YOU ARE HERE · LEVEL {n}': 'DU BIST HIER · STUFE {n}', '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Stufe',
+  'YOU ARE HERE · LEVEL {n}': 'DU BIST HIER · ETAPPE {n}', '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
   'Continue learning': 'Weiterlernen', 'Start learning': 'Lernen beginnen', 'START': 'START', 'Summit': 'Gipfel',
-  'The {n} most frequent words of the Qur’an': 'Die {n} häufigsten Wörter des Quran', 'Level {n}': 'Stufe {n}',
+  'The {n} most frequent words of the Qur’an': 'Die {n} häufigsten Wörter des Quran', 'Level {n}': 'Etappe {n}',
   'completed': 'abgeschlossen', 'next': 'als Nächstes', 'locked': 'gesperrt',
-  'Forest': 'Wald', 'Alpine': 'Alpin', 'Snow': 'Schnee', 'Glacier': 'Gletscher',
   // profil
   'Profile': 'Profil', 'Climbing since {d}': 'Am Aufstieg seit {d}', 'Rank {n}': 'Rang {n}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
   '{n} XP to {r}': 'noch {n} XP bis {r}', 'Highest rank reached — masha’Allah!': 'Höchster Rang erreicht – mā schā’ Allāh!',
@@ -66,9 +68,9 @@ export const DE: Record<string, string> = {
   'Sharp eye': 'Scharfes Auge', '3 stars in 10 lessons': '3 Sterne in 10 Lektionen',
   'Context reader': 'Kontextleser', 'Recognize 25 words in a new verse': 'Erkenne 25 Wörter in einem neuen Vers',
   'Steady climber': 'Beständiger Kletterer', 'Finish 10 reviews': 'Schließe 10 Wiederholungen ab',
-  'First camp': 'Erstes Lager', 'Complete level 1': 'Schließe Stufe 1 ab', 'Base camp': 'Basislager', 'Complete 5 levels': 'Schließe 5 Stufen ab',
-  'High camp': 'Hochlager', 'Complete 10 levels': 'Schließe 10 Stufen ab', 'Camp fire': 'Lagerfeuer', 'Finish 10 camps': 'Schließe 10 Lager ab',
-  'Complete all {n} levels': 'Schließe alle {n} Stufen ab', // ('Summit' je već gore)
+  'First camp': 'Erstes Lager', 'Complete level 1': 'Schließe Etappe 1 ab', 'Base camp': 'Basislager', 'Complete 5 levels': 'Schließe 5 Etappen ab',
+  'High camp': 'Hochlager', 'Complete 10 levels': 'Schließe 10 Etappen ab', 'Camp fire': 'Lagerfeuer', 'Finish 10 camps': 'Schließe 10 Rasten ab',
+  'Complete all {n} levels': 'Schließe alle {n} Etappen ab', // ('Summit' je već gore)
   // prodavnica
   'Gems are earned by learning — never bought. Spend them on perks that help you keep climbing.': 'Edelsteine verdienst du durch Lernen – sie werden nie gekauft. Setze sie für Vorteile ein, die dir beim Weiterklettern helfen.',
   'Streak shield': 'Serienschild', 'Keeps your streak safe on days you can’t study. Used automatically. You can hold 2.': 'Schützt deine Serie an Tagen, an denen du nicht lernen kannst. Wird automatisch eingesetzt. Du kannst 2 besitzen.',
@@ -76,7 +78,7 @@ export const DE: Record<string, string> = {
   'You have {a} / {b}': 'Du hast {a} / {b}', '{n} boosted lesson left': 'noch {n} verstärkte Lektion', '{n} boosted lessons left': 'noch {n} verstärkte Lektionen',
   'Not active': 'Nicht aktiv', 'Full': 'Voll', '{p} added!': '{p} hinzugefügt!', 'Not enough gems yet.': 'Noch nicht genug Edelsteine.',
   'How to earn gems': 'So verdienst du Edelsteine', 'Finish a lesson': 'Lektion abschließen', '3 stars in a lesson': '3 Sterne in einer Lektion',
-  'Finish a camp': 'Lager abschließen', 'Reach your daily goal': 'Tagesziel erreichen', 'Finish a review': 'Wiederholung abschließen', 'Earn a badge': 'Abzeichen erhalten',
+  'Finish a camp': 'Rast abschließen', 'Reach your daily goal': 'Tagesziel erreichen', 'Finish a review': 'Wiederholung abschließen', 'Earn a badge': 'Abzeichen erhalten',
   // profili, dobrodošlica, postavke
   'Profiles': 'Profile', 'Profiles are saved on this phone. Everyone in the family can climb with their own.': 'Profile werden auf diesem Telefon gespeichert. Jeder in der Familie kann mit seinem eigenen klettern.',
   'On this phone': 'Auf diesem Telefon', '{name}, current profile': '{name}, aktuelles Profil', 'Switch to {name}': 'Zu {name} wechseln', 'You': 'Du',
@@ -93,7 +95,7 @@ export const DE: Record<string, string> = {
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',
   'Learn the most frequent words of the Qur’an, one word per lesson.': 'Lerne die häufigsten Wörter des Quran – ein Wort pro Lektion.',
   'See each word in real verses and discover its meaning from context.': 'Sieh jedes Wort in echten Versen und entdecke seine Bedeutung aus dem Zusammenhang.',
-  'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Erklimm den Berg: 20 Stufen mit Lagern unterwegs, bis zum Gipfel.',
+  'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 20 Etappen mit Rastplätzen und Hütten unterwegs.',
   'Create your climber': 'Erstelle deinen Kletterer', 'Start climbing': 'Aufstieg beginnen',
   'Your profile and progress are saved on this phone. Several people can each have their own profile.': 'Dein Profil und dein Fortschritt werden auf diesem Telefon gespeichert. Mehrere Personen können jeweils ein eigenes Profil haben.',
   'Understand the words of the Qur’an, one step at a time': 'Die Wörter des Quran verstehen – Schritt für Schritt',
@@ -103,7 +105,7 @@ export const DE: Record<string, string> = {
   'Sources': 'Quellen',
   'This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.': 'Diese App bietet keine Auslegung (Tafsir). Sie zeigt den Originaltext, eine veröffentlichte Übersetzung der Bedeutungen und die Bedeutung jedes Wortes in seinem Vers.',
   // „Meine Wörter“
-  'recognized in a new verse': 'in neuem Vers erkannt', 'words': 'Wörter', 'Levels': 'Stufen',
+  'recognized in a new verse': 'in neuem Vers erkannt', 'words': 'Wörter', 'Levels': 'Etappen',
   'Finish your first lesson and your words will appear here.': 'Schließe deine erste Lektion ab, dann erscheinen hier deine Wörter.',
   'Needs review': 'Wiederholen', 'Still learning': 'Noch am Lernen', 'Know well': 'Gut bekannt',
 };

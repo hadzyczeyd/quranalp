@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { ArabicText } from '@/components/ArabicText';
+import { EtappeIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar, type IconName } from '@/components/ui';
 import { LEMMAS, LEMMA_CONTEXT, LESSONS, LEVELS, isCamp, levelLemmas } from '@/content';
@@ -39,9 +40,12 @@ export default function Progress() {
           {started.map((lv) => {
             const ls = levelLemmas(lv); const got = ls.filter((k) => p.lemmas[k]).length;
             return (
-              <View key={lv.n} style={{ gap: 6 }}>
-                <Text style={s.lvName}>{tr('Level {n}', { n: lv.n })} · {lv.name} <Text style={s.lvCount}>{got}/{ls.length}</Text></Text>
-                <ProgressBar value={ls.length ? got / ls.length : 0} color={levelColor(lv.n).main} height={12} />
+              <View key={lv.n} style={s.lvRow}>
+                <EtappeIcon n={lv.n} size={36} />
+                <View style={{ flex: 1, gap: 6 }}>
+                  <Text style={s.lvName}>{tr('Level {n}', { n: lv.n })} · {lv.name} <Text style={s.lvCount}>{got}/{ls.length}</Text></Text>
+                  <ProgressBar value={ls.length ? got / ls.length : 0} color={levelColor(lv.n).main} height={12} />
+                </View>
               </View>
             );
           })}
@@ -84,6 +88,7 @@ const s = StyleSheet.create({
   statN: { fontFamily: F.bold, fontSize: 26 },
   statOf: { fontFamily: F.medium, fontSize: 16, color: C.inkSoft },
   statL: { fontFamily: F.text, fontSize: 14, color: C.inkSoft },
+  lvRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   lvName: { fontFamily: F.bold, fontSize: 15, color: C.ink },
   lvCount: { fontFamily: F.medium, color: C.inkSoft },
   row: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: 1, borderBottomColor: C.line },
