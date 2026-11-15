@@ -23,7 +23,7 @@ Tema je „ledena“, a boja nivoa se mijenja s visinom (šuma → alpe → snij
 Arhitektura i odluke: [docs/ARHITEKTURA.md](docs/ARHITEKTURA.md). Polazni zadatak: [PROMPT_NJEMACKA_APLIKACIJA.md](PROMPT_NJEMACKA_APLIKACIJA.md).
 
 **Profili i nagrade** (lokalno na telefonu, više profila na istom telefonu): XP određuje rang
-penjača (Am Einstieg → Bergführer), Edelsteine se zarađuju učenjem i troše na perkove
+penjača (Am Einstieg → Bergführer), Juwelen se zarađuju učenjem i troše na perkove
 (Serienschild, Doppelte XP). Niz dana je blag: jedan propušten dan se oprašta.
 Pravila su u `app/src/lib/perks.ts`. Ikonica: `node content/icon.mjs`.
 

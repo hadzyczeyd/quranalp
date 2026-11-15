@@ -48,14 +48,13 @@ export type EtappeSymbol = 'pin' | 'grass' | 'trees2' | 'trees3' | 'hut' | 'sun'
 export type RestKind = keyof typeof REST;
 
 /**
- * Odmorišta (međukoraci za ponavljanje) prema listi „Pausen – Wiederholungen“.
- * `symbol` je znak etape iz liste na kojoj odmorište stoji (Wiese → Rastplatz, Lichtung → Waldlichtung …),
+ * Odmorišta (međukoraci za ponavljanje) prema pejzažu u pozadini: dolina, livada i šuma → Waldhütte,
+ * Alm → Almhütte, od Berghang dalje → Berghütte; zadnje na Gipfel → Ziel erreicht.
+ * `symbol` je znak iz liste ikona (kuća; za Alm cvijet),
  * `next` tekst dugmeta koje vodi do njega, `done` naslov kad je završeno.
  */
-export const REST: Record<'rast' | 'waldhuette' | 'lichtung' | 'almhuette' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
-  rast: { label: 'Rest stop', symbol: 'grass', next: 'On to the rest stop', done: 'Rest stop reached!' },
+export const REST: Record<'waldhuette' | 'almhuette' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
   waldhuette: { label: 'Forest hut', symbol: 'hut', next: 'On to the forest hut', done: 'Forest hut reached!' },
-  lichtung: { label: 'Forest clearing', symbol: 'sun', next: 'On to the forest clearing', done: 'Forest clearing reached!' },
   almhuette: { label: 'Alpine hut', symbol: 'flower', next: 'On to the alpine hut', done: 'Alpine hut reached!' },
   berghuette: { label: 'Mountain hut', symbol: 'hut', next: 'On to the mountain hut', done: 'Mountain hut reached!' },
   ziel: { label: 'Goal reached', symbol: 'flag', next: 'On to the goal', done: 'Goal reached!' },
@@ -67,12 +66,12 @@ export const REST: Record<'rast' | 'waldhuette' | 'lichtung' | 'almhuette' | 'be
  * sivo-plavo stijenje → ledeno plavi vrh.
  */
 const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s: number }[] = [
-  { land: 'tal', symbol: 'pin', rest: 'rast', h: 125, s: 0.42 },
-  { land: 'wiese', symbol: 'grass', rest: 'rast', h: 100, s: 0.48 },
+  { land: 'tal', symbol: 'pin', rest: 'waldhuette', h: 125, s: 0.42 },
+  { land: 'wiese', symbol: 'grass', rest: 'waldhuette', h: 100, s: 0.48 },
   { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 138, s: 0.42 },
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 150, s: 0.44 },
   { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 142, s: 0.38 },
-  { land: 'lichtung', symbol: 'sun', rest: 'lichtung', h: 82, s: 0.52 },
+  { land: 'lichtung', symbol: 'sun', rest: 'waldhuette', h: 82, s: 0.52 },
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 152, s: 0.44 },
   { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 144, s: 0.38 },
   { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 90, s: 0.48 },

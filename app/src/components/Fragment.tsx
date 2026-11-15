@@ -66,20 +66,19 @@ function Context({ ctx, target, size, hideTarget }: { ctx: string; target?: stri
 }
 
 /**
- * Prijevod primjera: rečenica primjera (cilj podebljan), ispod cijeli ajet (Rowwad, bez izmjena teksta).
- * Izvor (Rowwad, QuranEnc.com) se navodi jednom, u Quellen (postavke), a ne kod svakog ajeta.
- * Za 36 primjera rečenica je radni prijevod „nach Rowwad formuliert“ — to se napiše, a pravi Rowwad tekst je uvijek ispod.
+ * Prijevod primjera: rečenica primjera (cilj podebljan), ispod cijeli ajet (Rowwad, bez izmjena teksta), sitnije.
+ * Izvor (Rowwad, QuranEnc.com, i napomena o radnim prijevodima) se navodi samo jednom, u Quellen (postavke),
+ * nikad kod ajeta.
  */
 export function Translation({ fragment, scale = 1, hideTarget }: { fragment: Fragment; scale?: number; hideTarget?: boolean }) {
   const sameAsVerse = !!fragment.ctx && fragment.ctx.trim() === fragment.verse.trim();
   return (
     <View style={{ gap: 6 }}>
-      {fragment.ctx ? <Context ctx={fragment.ctx} target={fragment.target} size={18 * scale} hideTarget={hideTarget} /> : null}
-      {fragment.arbeits ? <Text style={s.note}>{tr('Working translation based on Rowwad')}</Text> : null}
+      {fragment.ctx ? <Context ctx={fragment.ctx} target={fragment.target} size={16 * scale} hideTarget={hideTarget} /> : null}
       {!sameAsVerse && fragment.verse ? (
         <View style={s.verseBox}>
           <Text style={s.verseLabel}>{tr('Full verse')}</Text>
-          <Text style={[s.verse, { fontSize: 15 * scale, lineHeight: 22 * scale }]}>{fragment.verse}</Text>
+          <Text style={[s.verse, { fontSize: 13 * scale, lineHeight: 19 * scale }]}>{fragment.verse}</Text>
         </View>
       ) : null}
     </View>
@@ -101,7 +100,6 @@ const s = StyleSheet.create({
   en: { fontFamily: F.text, color: C.ink, textAlign: 'center' },
   target: { fontFamily: F.bold, color: C.pri },
   hidden: { fontFamily: F.bold, color: C.lineDark, letterSpacing: 1 },
-  note: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center', fontStyle: 'italic' },
   verseBox: { backgroundColor: C.bg, borderRadius: 12, padding: 10, gap: 4 },
   verseLabel: { fontFamily: F.bold, fontSize: 11, letterSpacing: 0.6, color: C.inkSoft, textTransform: 'uppercase' },
   verse: { fontFamily: F.text, color: C.inkSoft },

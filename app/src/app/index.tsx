@@ -129,9 +129,8 @@ export default function Home() {
           <LinearGradient colors={[groundOf(LEVELS.length), `${groundOf(LEVELS.length)}00`]} style={s.band} pointerEvents="none" />
           {/* Ziel-Tafel: kraj puta na vrhu */}
           <View style={s.summit}>
-            <EtappeSign n={LEVELS.length} kicker={`${tr('Summit')} · ${altitudeLabel(LEVELS.length)}`}
-              text={tr('The {n} most frequent words of the Qur’an', { n: LESSONS.length })}
-              ribbon={p.nextLesson ? tr('GOAL') : tr('GOAL REACHED')} />
+            <EtappeSign n={LEVELS.length} title={tr('Summit')} ribbon={p.nextLesson ? tr('GOAL') : tr('GOAL REACHED')}
+              a11y={`${tr('Summit')} · ${altitudeLabel(LEVELS.length)}. ${tr('The {n} most frequent words of the Qur’an', { n: LESSONS.length })}`} />
           </View>
 
           <View style={s.links}>
@@ -205,8 +204,8 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
       <LevelScene n={level.n} name={level.name} subtitle={level.subtitle}
         unlocked={unlocked} scrollY={scrollY} baseY={baseY} vh={vh} width={width} />
       <View style={{ marginTop: SIGN_GAP }}>
-        <EtappeSign n={level.n} text={level.sign} ribbon={ribbon} locked={!unlocked}
-          a11y={`${tr('Level {n}', { n: level.n })} · ${level.name}. ${ribbon ? `${ribbon}. ` : ''}${level.sign}`} />
+        <EtappeSign n={level.n} title={tr('Level {n}', { n: level.n })} ribbon={ribbon} locked={!unlocked}
+          a11y={`${tr('Level {n}', { n: level.n })} · ${level.name}${ribbon ? `. ${ribbon}` : ''}`} />
       </View>
       <View style={{ height: items.length * ROW, marginTop: GAP }}>
         <Trail xs={xs} row={ROW} cy={CY} width={width} doneUpTo={Math.max(lastDone + 1, currentIdx)} color={color}

@@ -13,7 +13,7 @@ import { levelColor, restOfCamp } from '@/theme';
 
 /**
  * Kamp = međukorak na kraju dionice (10 riječi): kratko ponavljanje upravo naučenih riječi.
- * Nosi ime i znak odmorišta iz liste etapa (Rastplatz, Waldhütte … Ziel erreicht).
+ * Nosi ime i znak odmorišta prema pejzažu etape (Waldhütte, Almhütte, Berghütte, na kraju Ziel erreicht).
  * Tek poslije kampa se otvara sljedeća dionica puta.
  */
 export default function CampRoute() {

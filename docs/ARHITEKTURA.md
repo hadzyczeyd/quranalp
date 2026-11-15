@@ -48,9 +48,9 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   zone, veličine teksta, pohvale, koraci) i staje ako ijedan nema prijevod, ako se `{varijable}` ne
   slažu ili ako JSX tekst zaobilazi `tr()`.
 - `Intl` formateri su `'de'` (8.848 m, „November 2026“); navodnici „…“.
-- `Fragment.tsx`: arapski ajet 30 pt (× veličina teksta); iznad prijevoda ajeta samo „Ganzer Vers“.
-  Izvor (Rowwad, QuranEnc.com) se navodi jednom, u Quellen (postavke), ne kod svakog ajeta;
-  za Arbeitsübersetzung ostaje napomena „Arbeitsübersetzung nach Rowwad“.
+- `Fragment.tsx`: arapski ajet 30 pt (× veličina teksta); rečenica primjera 16, „Ganzer Vers“ 13 (sitnije).
+  Izvor (Rowwad, QuranEnc.com, i da su neke rečenice Arbeitsübersetzung nach Rowwad) se navodi samo jednom,
+  u Quellen (postavke) — nikad kod ajeta.
 
 ## 3a. Etape (lista „20 Etappen – Quran-Wortwanderung“)
 
@@ -65,16 +65,17 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Waldanfang s putokazom, Tiefer Wald, Waldhütte, Lichtung, Alm, Berghang, Aussichtspunkt s klupom, Felsweg,
   Gebirgshütte, Hochgebirge, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka). Stil: minimalistički, jednostavni
   oblici, nježne boje, jasne staze; bez državnih zastava. Tri sloja (daleko/srednje/naprijed) za parallax.
-- `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape, sa simbolom i tekstom iz liste
-  (`LEVEL_SIGNS` u `content/quran.mjs` → `de.json` → `Level.sign`). Traka „START“ na Tal, „50 % ERREICHT“ na
-  Aussichtspunkt; na kraju puta tabla „ZIEL“ / „ZIEL ERREICHT“.
+- `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape — samo simbol pejzaža i „Etappe n“.
+  Opisi iz liste služe samo kao predložak za crteže, ne prikazuju se. Traka „START“ na Tal, „50 % ERREICHT“ na
+  Aussichtspunkt; na kraju puta tabla „Gipfel“ s trakom „ZIEL“ / „ZIEL ERREICHT“.
 - Pozadina staze: boja tla etape (`groundOf`) prelazi u boju sljedeće, od starta do cilja; staza je traka pijeska
   (u snijegu svijetla), uz svaki čvor ukras predjela (`Scenery.tsx` → `Deco`).
-- Međukoraci (kampovi) nose ime i znak odmorišta prema izgledu etape (`REST` u `theme.ts`, `restOfCamp`):
-  Tal/Wiese → Rastplatz (trava), Wald → Waldhütte (kuća), Lichtung → Waldlichtung (sunce), Alm → Almhütte (cvijet),
-  od Berghang dalje → Berghütte (kuća); zadnji na Gipfel „Ziel erreicht“ (zastava). Znak (`SymbolIcon`) stoji na čvoru staze, na dugmetu „Weiter zum
+- Međukoraci (kampovi) nose ime i znak odmorišta prema pejzažu u pozadini (`REST` u `theme.ts`, `restOfCamp`):
+  Tal/Wiese/Wald/Lichtung → Waldhütte (kuća), Alm → Almhütte (cvijet), od Berghang dalje → Berghütte (kuća);
+  zadnji na Gipfel „Ziel erreicht“ (zastava). Kraj odmorišta: „Waldhütte erreicht!“ itd. sa simbolom. Znak (`SymbolIcon`) stoji na čvoru staze, na dugmetu „Weiter zum
   Rastplatz / zur Waldhütte …“ i na ekranu „… erreicht!“. Riječ „Lager“ i ikona logorske vatre se više ne koriste.
-  Značke etapa: Erster Rastplatz, Waldhütte, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.
+  Značke etapa: Erste Etappe, Waldhütte, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.
+  Valuta se zove „Juwelen“.
   Mijenja se samo izgled; struktura (975 riječi, odmorište iza svakih 10) ostaje ista.
   Struktura učenja je ista (kamp iza svakih 10 riječi).
 
@@ -83,7 +84,7 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
 1. **Neues Wort** — arapski oblik, izgovor, „Kommt n-mal im Quran vor“, vrsta riječi
 2. **Das Wort in Versen** — ajeti; tap na označenu riječ otkriva značenje, prijevod sakriva cilj dok se riječ ne tapne; ▶ uči ajet riječ po riječ
 3. **Üben** (do 4) — pronađi u novom ajetu · značenje · dopuni ajet · spoji parove
-4. **Fertig** — XP, Edelsteine, zvjezdice, dnevni cilj, značke, značenje + gramatika, „Nächstes Wort“ / „Weiter zum Rastplatz“ (ime odmorišta)
+4. **Fertig** — XP, Juwelen, zvjezdice, dnevni cilj, značke, značenje + gramatika, „Nächstes Wort“ / „Weiter zum Rastplatz“ (ime odmorišta)
 
 Kamp (`/kamp/[id]`): spoji parove + do 8 pitanja za 10 riječi dionice. Ponavljanje: SRS po obliku
 (1, 3, 7, 14, 30, 60, 120 dana); prepoznavanje u novom ajetu vrijedi više. Napredak se upisuje jednom na kraju.

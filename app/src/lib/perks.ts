@@ -59,8 +59,8 @@ export const BADGES: Badge[] = [
   { id: 'p10', icon: 'star', title: 'Sharp eye', desc: '3 stars in 10 lessons', gems: 10, ok: (s) => s.perfect >= 10 },
   { id: 'r25', icon: 'eye', title: 'Context reader', desc: 'Recognize 25 words in a new verse', gems: 15, ok: (s) => s.recognized >= 25 },
   { id: 'rev10', icon: 'refresh', title: 'Steady climber', desc: 'Finish 10 reviews', gems: 10, ok: (s) => s.reviews >= 10 },
-  // etape i odmorišta iz liste „20 Etappen“: poslije Etappe 1 Rastplatz, poslije 5 Waldhütte, poslije 10 Aussichtspunkt
-  { id: 'l1', icon: 'flag', symbol: 'grass', title: 'First rest stop', desc: 'Complete level 1', gems: 10, ok: (s) => s.levelsDone >= 1 },
+  // etape iz liste „20 Etappen“: Tal (prva), poslije 5 Waldhütte, poslije 10 Aussichtspunkt
+  { id: 'l1', icon: 'flag', symbol: 'pin', title: 'First stage', desc: 'Complete level 1', gems: 10, ok: (s) => s.levelsDone >= 1 },
   { id: 'l5', icon: 'flag', symbol: 'hut', title: 'Forest hut', desc: 'Complete 5 levels', gems: 20, ok: (s) => s.levelsDone >= 5 },
   { id: 'l10', icon: 'triangle', symbol: 'binoculars', title: 'Lookout', desc: 'Complete 10 levels', gems: 40, ok: (s) => s.levelsDone >= 10 },
   { id: 'camp10', icon: 'walk', symbol: 'hiker', title: 'Seasoned hiker', desc: 'Finish 10 camps', gems: 15, ok: (s) => s.camps >= 10 },

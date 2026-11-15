@@ -16,12 +16,12 @@ export const DE: Record<string, string> = {
   'Close lesson': 'Lektion schließen', 'Close': 'Schließen', 'Lesson not found.': 'Lektion nicht gefunden.',
   'Level {n} conquered!': 'Etappe {n} geschafft!', 'New word learned!': 'Neues Wort gelernt!',
   'You climbed to “{name}” — {alt}. The next stage awaits!': 'Du bist bis „{name}“ gewandert – {alt}. Die nächste Etappe wartet!',
-  'GEMS': 'EDELSTEINE', 'STARS': 'STERNE', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
-  'New badge: {name}': 'Neues Abzeichen: {name}', '+{n} gems': '+{n} Edelsteine', 'Meaning in these verses': 'Bedeutung in diesen Versen',
+  'GEMS': 'JUWELEN', 'STARS': 'STERNE', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
+  'New badge: {name}': 'Neues Abzeichen: {name}', '+{n} gems': '+{n} Juwelen', 'Meaning in these verses': 'Bedeutung in diesen Versen',
   'This word comes back tomorrow in review, then less and less often as you get to know it.': 'Dieses Wort kommt morgen in der Wiederholung zurück, dann immer seltener, je besser du es kennst.',
   'Next word': 'Nächstes Wort', 'Back to the path': 'Zurück zum Pfad',
-  // prijevod ajeta (izvor Rowwad stoji u Quellen)
-  'Full verse': 'Ganzer Vers', 'Working translation based on Rowwad': 'Arbeitsübersetzung nach Rowwad',
+  // prijevod ajeta (izvor Rowwad stoji samo u Quellen)
+  'Full verse': 'Ganzer Vers',
   // vježbe
   'Correct!': 'Richtig!', 'Excellent!': 'Ausgezeichnet!', 'Well done!': 'Gut gemacht!', 'Great job!': 'Super!', 'Nice!': 'Schön!', 'Brilliant!': 'Großartig!',
   'Not quite — no worries.': 'Nicht ganz – kein Problem.', 'Continue': 'Weiter',
@@ -34,20 +34,20 @@ export const DE: Record<string, string> = {
   'Which word is missing?': 'Welches Wort fehlt?', 'Missing word:': 'Fehlendes Wort:', 'The correct word is {w}.': 'Das richtige Wort ist {w}.',
   // ponavljanje i kamp
   'Review': 'Wiederholung', 'Review complete!': 'Wiederholung geschafft!', 'All caught up': 'Alles erledigt',
-  'Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.': 'Richtig: {ok} von {total}. Du hast +{xp} XP und +{gems} Edelsteine verdient.',
+  'Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.': 'Richtig: {ok} von {total}. Du hast +{xp} XP und +{gems} Juwelen verdient.',
   'No words to review right now. Come back tomorrow.': 'Gerade gibt es nichts zu wiederholen. Komm morgen wieder.',
   'A word you know — in another verse.': 'Ein Wort, das du kennst – in einem anderen Vers.',
-  // odmorišta (lista „Pausen – Wiederholungen“): ime, dugme do njega, naslov kad je završeno
-  'Rest stop': 'Rastplatz', 'Forest hut': 'Waldhütte', 'Forest clearing': 'Waldlichtung', 'Alpine hut': 'Almhütte',
+  // odmorišta prema pejzažu (Wald → Waldhütte, Alm → Almhütte, od Berghang → Berghütte): ime, dugme, naslov kad je završeno
+  'Forest hut': 'Waldhütte', 'Alpine hut': 'Almhütte',
   'Lookout': 'Aussichtspunkt', 'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
-  'On to the rest stop': 'Weiter zum Rastplatz', 'On to the forest hut': 'Weiter zur Waldhütte', 'On to the forest clearing': 'Weiter zur Waldlichtung',
+  'On to the forest hut': 'Weiter zur Waldhütte',
   'On to the alpine hut': 'Weiter zur Almhütte', 'On to the mountain hut': 'Weiter zur Berghütte',
   'On to the goal': 'Weiter zum Ziel',
-  'Rest stop reached!': 'Rastplatz erreicht!', 'Forest hut reached!': 'Waldhütte erreicht!', 'Forest clearing reached!': 'Waldlichtung erreicht!',
+  'Forest hut reached!': 'Waldhütte erreicht!',
   'Alpine hut reached!': 'Almhütte erreicht!', 'Mountain hut reached!': 'Berghütte erreicht!',
   'Goal reached!': 'Ziel erreicht!',
   // početna
-  'Open profile': 'Profil öffnen', '{n} day streak': '{n} Tage in Folge', '{n} gems, open shop': '{n} Edelsteine, Laden öffnen',
+  'Open profile': 'Profil öffnen', '{n} day streak': '{n} Tage in Folge', '{n} gems, open shop': '{n} Juwelen, Laden öffnen',
   '{n} streak shields': '{n} Serienschilde', 'Today {a} of {b} XP': 'Heute {a} von {b} XP', 'Review words ({n})': 'Wörter wiederholen ({n})',
   'YOU ARE HERE · LEVEL {n}': 'DU BIST HIER · ETAPPE {n}', '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
   'Continue learning': 'Weiterlernen', 'Start learning': 'Lernen beginnen', 'START': 'START', 'Summit': 'Gipfel',
@@ -57,7 +57,7 @@ export const DE: Record<string, string> = {
   // profil
   'Profile': 'Profil', 'Climbing since {d}': 'Am Aufstieg seit {d}', 'Rank {n}': 'Rang {n}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
   '{n} XP to {r}': 'noch {n} XP bis {r}', 'Highest rank reached — masha’Allah!': 'Höchster Rang erreicht – mā schā’ Allāh!',
-  'words learned': 'gelernte Wörter', 'lessons': 'Lektionen', 'day streak': 'Tage in Folge', 'total XP': 'XP gesamt', 'gems': 'Edelsteine', 'stars': 'Sterne',
+  'words learned': 'gelernte Wörter', 'lessons': 'Lektionen', 'day streak': 'Tage in Folge', 'total XP': 'XP gesamt', 'gems': 'Juwelen', 'stars': 'Sterne',
   'This week': 'Diese Woche', '{n} XP · goal {g}/day': '{n} XP · Ziel {g}/Tag', 'S M T W T F S': 'S M D M D F S', 'M T W T F S S': 'M D M D F S S',
   'Streak calendar': 'Serienkalender', '{n} shield ready': '{n} Schild bereit', '{n} shields ready': '{n} Schilde bereit', 'No shields': 'Keine Schilde',
   'One missed day never breaks your streak. Shields protect more.': 'Ein verpasster Tag unterbricht deine Serie nie. Schilde schützen noch mehr.',
@@ -74,16 +74,16 @@ export const DE: Record<string, string> = {
   'Sharp eye': 'Scharfes Auge', '3 stars in 10 lessons': '3 Sterne in 10 Lektionen',
   'Context reader': 'Kontextleser', 'Recognize 25 words in a new verse': 'Erkenne 25 Wörter in einem neuen Vers',
   'Steady climber': 'Beständiger Kletterer', 'Finish 10 reviews': 'Schließe 10 Wiederholungen ab',
-  'First rest stop': 'Erster Rastplatz', 'Complete level 1': 'Schließe Etappe 1 ab', 'Complete 5 levels': 'Schließe 5 Etappen ab',
+  'First stage': 'Erste Etappe', 'Complete level 1': 'Schließe Etappe 1 ab', 'Complete 5 levels': 'Schließe 5 Etappen ab',
   'Complete 10 levels': 'Schließe 10 Etappen ab', 'Seasoned hiker': 'Wanderprofi', 'Finish 10 camps': 'Erreiche 10 Rastplätze und Hütten',
   'Complete all {n} levels': 'Schließe alle {n} Etappen ab', // ('Summit', 'Forest hut', 'Lookout' su već gore)
   // prodavnica
-  'Gems are earned by learning — never bought. Spend them on perks that help you keep climbing.': 'Edelsteine verdienst du durch Lernen – sie werden nie gekauft. Setze sie für Vorteile ein, die dir beim Weiterklettern helfen.',
+  'Gems are earned by learning — never bought. Spend them on perks that help you keep climbing.': 'Juwelen verdienst du durch Lernen – sie werden nie gekauft. Setze sie für Vorteile ein, die dir beim Weiterklettern helfen.',
   'Streak shield': 'Serienschild', 'Keeps your streak safe on days you can’t study. Used automatically. You can hold 2.': 'Schützt deine Serie an Tagen, an denen du nicht lernen kannst. Wird automatisch eingesetzt. Du kannst 2 besitzen.',
   'Double XP': 'Doppelte XP', 'Your next 3 lessons give double XP.': 'Deine nächsten 3 Lektionen bringen doppelte XP.',
   'You have {a} / {b}': 'Du hast {a} / {b}', '{n} boosted lesson left': 'noch {n} verstärkte Lektion', '{n} boosted lessons left': 'noch {n} verstärkte Lektionen',
-  'Not active': 'Nicht aktiv', 'Full': 'Voll', '{p} added!': '{p} hinzugefügt!', 'Not enough gems yet.': 'Noch nicht genug Edelsteine.',
-  'How to earn gems': 'So verdienst du Edelsteine', 'Finish a lesson': 'Lektion abschließen', '3 stars in a lesson': '3 Sterne in einer Lektion',
+  'Not active': 'Nicht aktiv', 'Full': 'Voll', '{p} added!': '{p} hinzugefügt!', 'Not enough gems yet.': 'Noch nicht genug Juwelen.',
+  'How to earn gems': 'So verdienst du Juwelen', 'Finish a lesson': 'Lektion abschließen', '3 stars in a lesson': '3 Sterne in einer Lektion',
   'Finish a camp': 'Rast abschließen', 'Reach your daily goal': 'Tagesziel erreichen', 'Finish a review': 'Wiederholung abschließen', 'Earn a badge': 'Abzeichen erhalten',
   // profili, dobrodošlica, postavke
   'Profiles': 'Profile', 'Profiles are saved on this phone. Everyone in the family can climb with their own.': 'Profile werden auf diesem Telefon gespeichert. Jeder in der Familie kann mit seinem eigenen klettern.',

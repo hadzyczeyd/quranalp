@@ -77,29 +77,3 @@ export const LEVEL_NAMES = {
     'Alm', 'Berghang', 'Aussichtspunkt', 'Alm', 'Berghang', 'Felsweg', 'Gebirgshütte', 'Hochgebirge',
     'Gebirgshütte', 'Gipfelpfad', 'Letzter Aufstieg', 'Gipfel'],
 };
-
-/** Text der Hinweistafel am Beginn jeder Etappe (Spalte „Bedeutung / Landschaft“ der Liste NAZIVI, unverändert). */
-export const LEVEL_SIGNS = {
-  de: [
-    'Start im weiten Tal zwischen den Bergen. Die Wanderung beginnt mit den häufigsten Quran-Wörtern.',
-    'Offene grüne Landschaft mit Blumen; ein leichter, übersichtlicher Weg.',
-    'Übergang von der Wiese zum Wald; ein neuer Abschnitt beginnt.',
-    'Dichter Wald mit hohen Bäumen und schmalem Pfad; die Aufgaben werden anspruchsvoller.',
-    'Erste Schutzhütte: ankommen, ausruhen, Wissen sichern.',
-    'Sonniger freier Platz im Wald; Orientierung und neuer Schwung.',
-    'Zweiter Waldabschnitt mit dichterem Baumbestand und neuen Abzweigungen.',
-    'Zweite Hütte mitten im Wald; fester Rast- und Lernpunkt.',
-    'Hoch gelegene Bergwiese: der Wald öffnet sich, die Bergwelt beginnt.',
-    'Der Pfad steigt am grünen Hang an und verlangt mehr Ausdauer.',
-    'Erhöhter Platz mit Blick auf den bereits zurückgelegten Weg.',
-    'Zweite Alm als ruhige Zwischenstation vor den steileren Wegen.',
-    'Der zweite, steilere Berghang führt weiter in die Höhe.',
-    'Schmaler steiniger Gebirgsweg; besonders konzentriertes Lernen.',
-    'Erste Hütte im felsigen Gebirge als geschützter Rastplatz.',
-    'Hohe Berge, karge Felsen und schneebedeckte Gipfel erscheinen.',
-    'Letzte Berghütte zur Vorbereitung auf den Gipfelbereich.',
-    'Der schmale letzte Pfad führt sichtbar Richtung Gipfel.',
-    'Die letzte steile Strecke mit kleinerem Lernpaket vor dem Ziel.',
-    'Höchster Punkt der Reise; der abschließende Lernabschnitt ist geschafft.',
-  ],
-};
