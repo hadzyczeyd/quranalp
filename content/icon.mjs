@@ -43,8 +43,16 @@ const centered = (body, k) => {
   return `<g transform="translate(${512 - 500 * s} ${512 - 330 * s}) scale(${s})">${body}</g>`;
 };
 
+// puni logo (znak + „Quran“ zeleno, „ALP“ zlatno) u kvadratu 1024 — slika pri učitavanju (Expo Go, splash)
+const FONT = path.join(ROOT, 'app', 'node_modules', '@expo-google-fonts', 'montserrat', '700Bold', 'Montserrat_700Bold.ttf');
+const fullLogo = () => {
+  const w = 760; const s = w / 1000;
+  return `<g transform="translate(${512 - w / 2} 150) scale(${s})">${mark()}</g>
+  <text x="512" y="850" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="150" fill="${GREEN}">Quran<tspan fill="${GOLD}">ALP</tspan></text>`;
+};
+
 function png(svgText, size, file, dir = OUT) {
-  const r = new Resvg(svgText, { fitTo: { mode: 'width', value: size } });
+  const r = new Resvg(svgText, { fitTo: { mode: 'width', value: size }, font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'Montserrat' } });
   fs.writeFileSync(path.join(dir, file), r.render().asPng());
   console.log(`  ${file} ${size}px`);
 }
@@ -52,6 +60,7 @@ function png(svgText, size, file, dir = OUT) {
 if (PREVIEW) {
   png(svg(`<rect width="1000" height="660" fill="${BG}"/>${mark()}`, 1000, 660), 600, 'logo-preview.png', PREVIEW);
   png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${centered(mark(), 0.8)}`), 256, 'icon-preview.png', PREVIEW);
+  png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${fullLogo()}`), 512, 'full-preview.png', PREVIEW);
 } else {
   // iOS/web ikonica: puni kvadrat (sistem sam zaobli uglove)
   png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${centered(mark(), 0.8)}`), 1024, 'icon.png');
@@ -59,7 +68,8 @@ if (PREVIEW) {
   png(svg(`<rect width="1024" height="1024" fill="${BG}"/>`), 512, 'android-icon-background.png');
   png(svg(centered(mark(), 0.58)), 512, 'android-icon-foreground.png');
   png(svg(centered(mark(true), 0.58)), 432, 'android-icon-monochrome.png');
-  // splash: znak na bijeloj pozadini
-  png(svg(centered(mark(), 0.92)), 512, 'splash-icon.png');
+  // slika pri učitavanju (Expo Go) i splash: puni logo s imenom na bijeloj pozadini
+  png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${fullLogo()}`), 1024, 'logo-full.png');
+  png(svg(fullLogo()), 1024, 'splash-icon.png');
   png(svg(`<rect width="1024" height="1024" rx="200" fill="${BG}"/>${centered(mark(), 0.9)}`), 48, 'favicon.png');
 }
