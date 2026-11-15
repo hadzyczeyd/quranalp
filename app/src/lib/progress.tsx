@@ -90,6 +90,12 @@ function parse(raw: string | null): Saved {
       saved.current = null;
       saved.contentVersion = CONTENT_VERSION;
     }
+    // lekcije koje više ne postoje (npr. izostavljeni oblici riječi Allah) se ne broje
+    const known = new Set(PATH);
+    saved.completed = saved.completed.filter((id) => known.has(id));
+    saved.lemmas = Object.fromEntries(Object.entries(saved.lemmas).filter(([k]) => LEMMA_CONTEXT[k]));
+    saved.stars = Object.fromEntries(Object.entries(saved.stars).filter(([id]) => known.has(id)));
+    if (saved.current && !known.has(saved.current)) saved.current = null;
     return saved;
   } catch { return EMPTY; }
 }

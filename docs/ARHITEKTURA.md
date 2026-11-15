@@ -13,7 +13,7 @@ sadržajem i sučeljem; kod, zvuk, brzina i sigurnost su isti.
 | Tema | Odluka |
 |---|---|
 | Proizvod | Posebna aplikacija, potpuno na njemačkom (sučelje, značenja, rečenice, prijevod); package `app.handholddarajah.de` |
-| Šta se uči | Lekcija = jedan **oblik riječi** (QAC-Wortformen), 975 oblika redom po učestalosti (≥ 10 pojava, 63,9 % riječi Kur'ana) |
+| Šta se uči | Lekcija = jedan **oblik riječi** (QAC-Wortformen), 970 oblika redom po učestalosti (≥ 10 pojava); riječ „Allah“ (5 oblika) se ne uči posebno — to svi znaju |
 | Kontekst | Ajeti u kojima se oblik javlja: **El-Fatiha, pa od sure 114 unazad** (`surahRank = s===1 ? 0 : 115-s`) |
 | Napredovanje | 20 nivoa = grupe G01–G20; dionice od 10 oblika, iza svake **kamp** (98 ukupno) |
 | Ciljna grupa | Mladi (Duolingo stil), ali dovoljno jednostavno i za starije |
@@ -83,7 +83,7 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Rastplatz / zur Waldhütte …“ i na ekranu „… erreicht!“. Riječ „Lager“ i ikona logorske vatre se više ne koriste.
   Značke etapa: Erste Etappe, Waldhütte, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.
   Valuta se zove „Juwelen“.
-  Mijenja se samo izgled; struktura (975 riječi, odmorište iza svakih 10) ostaje ista.
+  Mijenja se samo izgled; struktura (970 riječi, odmorište iza svakih 10) ostaje ista.
   Struktura učenja je ista (kamp iza svakih 10 riječi).
 
 ## 4. Lekcija, kamp, ponavljanje
@@ -106,6 +106,6 @@ samo `arm64-v8a`, R8, shrink resources. Potpuno offline (blokirani INTERNET i os
 ## 6. Otvoreno
 
 - Ime je QuranALP (`app.json`); package id je još `app.handholddarajah.de`, iOS ikonica `assets/expo.icon` je još stara
-- Podnaslov kaže 950 riječi (prema listi), a aplikacija ima 975 oblika
+- Podnaslov kaže 950 riječi (prema listi), a aplikacija ima 970 oblika
 - Novi EAS projekat (`eas init`) i build — tek kad korisnik kaže
 - Ime učača „muallim“ snimaka nije navedeno u datasetu — provjeriti prije objave

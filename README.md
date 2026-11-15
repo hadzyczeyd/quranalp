@@ -10,8 +10,8 @@ konačno ime još nije izabrano i mijenjaće se.
 znači stepen: „Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen
 gegeben worden ist, um Rangstufen.“ (58:11, Rowwad).
 
-Uči se **975 oblika riječi** (paket korisnika **QAC-Wortformen DE, G01–G20**; učestalost ≥ 10,
-pokrivaju 63,9 % riječi Kur'ana), redom po učestalosti (مِن, لَا, …). Uz svaki oblik prikazuju se
+Uči se **970 oblika riječi** (paket korisnika **QAC-Wortformen DE, G01–G20**; učestalost ≥ 10;
+riječ „Allah“ se ne uči posebno), redom po učestalosti (مِن, لَا, …). Uz svaki oblik prikazuju se
 ajeti u kojima se javlja, redom: El-Fatiha, pa od sure 114 unazad.
 
 Lekcija: **Neues Wort** → **Das Wort in Versen** (dodir na označenu riječ pokazuje njeno značenje
@@ -87,7 +87,7 @@ node scripts/check-i18n.mjs     # STOP ako ijedan tekst nema njemački prijevod
 Iz foldera `C:\Projekti\Arabic App Deutsch`:
 
 ```powershell
-node content/build.mjs        # 975 oblika, 20 nivoa, 98 dionica, 3008 primjera (36 Arbeitsübersetzung)
+node content/build.mjs        # 970 oblika (bez 5 oblika riječi Allah), 20 nivoa, 98 dionica, 2988 primjera (36 Arbeitsübersetzung)
 node content/audio.mjs        # zvuk (treba npm install u content/; inače se ne mijenja)
 ```
 
