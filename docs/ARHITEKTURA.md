@@ -1,4 +1,8 @@
-# Handhold Darajah (Deutsch) — arhitektura (v0.1, 2026-11-14)
+# QuranALP (Deutsch) — arhitektura (v0.1, 2026-11-15)
+
+Ime i znak: **QuranALP** (planine sa stazom iznad otvorene knjige; „Quran“ tamnozeleno, „ALP“ zlatno),
+podnaslov „950 der häufigsten Quran-Wörter im Ayat-Kontext entdecken“. Znak je vektor u `Logo.tsx`,
+ikonice se prave iz istog crteža (`node content/icon.mjs`).
 
 Samostalna mobilna aplikacija (Expo / React Native), **na njemačkom**, u stilu Duolinga, za učenje
 kur'anskih riječi **iz konteksta**. Kopija engleske verzije (`C:\arabic app`, v0.3) s njemačkim
@@ -65,6 +69,7 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Waldanfang s putokazom, Tiefer Wald, Waldhütte, Lichtung, Alm, Berghang, Aussichtspunkt s klupom, Felsweg,
   Gebirgshütte, Hochgebirge, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka). Stil: minimalistički, jednostavni
   oblici, nježne boje, jasne staze; bez državnih zastava. Tri sloja (daleko/srednje/naprijed) za parallax.
+- Čvorovi riječi na stazi: planinarska cipela (`BootIcon`), blijeda dok čvor nije dostignut, punih boja kad jeste.
 - `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape — samo simbol pejzaža i „Etappe n“.
   Opisi iz liste služe samo kao predložak za crteže, ne prikazuju se. Traka „START“ na Tal, „50 % ERREICHT“ na
   Aussichtspunkt; na kraju puta tabla „Gipfel“ s trakom „ZIEL“ / „ZIEL ERREICHT“.
@@ -100,6 +105,7 @@ samo `arm64-v8a`, R8, shrink resources. Potpuno offline (blokirani INTERNET i os
 
 ## 6. Otvoreno
 
-- Konačno ime aplikacije (privremeno „Darajah DE“ u `app.json`; u aplikaciji još piše „Handhold Darajah“)
+- Ime je QuranALP (`app.json`); package id je još `app.handholddarajah.de`, iOS ikonica `assets/expo.icon` je još stara
+- Podnaslov kaže 950 riječi (prema listi), a aplikacija ima 975 oblika
 - Novi EAS projekat (`eas init`) i build — tek kad korisnik kaže
 - Ime učača „muallim“ snimaka nije navedeno u datasetu — provjeriti prije objave

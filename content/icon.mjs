@@ -1,6 +1,6 @@
-// Ikonica aplikacije i splash: isti crtež kao app/src/components/Logo.tsx
-// (ledena planina, šareni hvatovi za penjanje vode do zastave na vrhu).
-// Pokretanje (iz korijena projekta):  node content/icon.mjs
+// Ikonica aplikacije i splash: znak QuranALP (isti crtež kao app/src/components/Logo.tsx):
+// planine sa snijegom, staza od otvorene knjige do vrha.
+// Pokretanje (iz korijena projekta):  node content/icon.mjs [folder za pregled]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,46 +9,57 @@ import { Resvg } from '@resvg/resvg-js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'app', 'assets', 'images');
+const PREVIEW = process.argv[2];
 
-const holds = [
-  [300, 772, 38, '#F2B53A'], [404, 676, 34, '#F07A5A'], [346, 584, 31, '#2BB3A3'], [446, 500, 29, '#F2B53A'], [410, 416, 26, '#F07A5A'],
-];
-const defs = `<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BB8EE"/><stop offset="0.6" stop-color="#2470BC"/><stop offset="1" stop-color="#163F7A"/></linearGradient>
-  <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F2FC"/><stop offset="1" stop-color="#B4D7F1"/></linearGradient>
-</defs>`;
-const stars = `<g opacity="0.55" fill="#fff"><circle cx="190" cy="230" r="7"/><circle cx="820" cy="300" r="6"/><circle cx="760" cy="170" r="4"/><circle cx="260" cy="420" r="4"/></g>`;
-const mark = (mono = false) => mono
-  ? `<path d="M120,860 L512,190 L904,860 Z" fill="#fff"/>
-     ${holds.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#000"/>`).join('')}
-     <line x1="514" y1="196" x2="514" y2="96" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M518,104 L602,130 L518,156 Z" fill="#fff"/>`
-  : `<path d="M600,860 L782,500 L974,860 Z" fill="#3E86C9"/>
-     <path d="M782,500 L830,592 L800,582 L780,612 L758,584 L736,592 Z" fill="#DCEEFB"/>
-     <path d="M120,860 L512,190 L904,860 Z" fill="url(#ice)"/>
-     <path d="M512,190 L904,860 L650,860 L566,520 Z" fill="#8FC0E6"/>
-     <path d="M512,190 L606,351 L566,334 L528,378 L486,334 L418,351 Z" fill="#FFFFFF"/>
-     ${holds.map(([x, y, r, c]) => `<circle cx="${x}" cy="${y + 6}" r="${r}" fill="rgba(15,34,54,0.18)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.28}" fill="rgba(255,255,255,0.55)"/>`).join('')}
-     <line x1="514" y1="196" x2="514" y2="96" stroke="#0F2236" stroke-width="12" stroke-linecap="round"/>
-     <path d="M518,104 L602,130 L518,156 Z" fill="#F2B53A"/>
-     <path d="M70,860 Q512,812 954,860 Q512,900 70,860 Z" fill="#FFFFFF" opacity="0.9"/>`;
+// ---- znak (viewBox 0 0 1000 660) — iste vrijednosti kao MARK u Logo.tsx ----
+const GREEN = '#0F4A24';
+const GOLD = '#B98A26';
+const TEAL = '#5E8C86';
+const PATH = '#F3D99B';
+const BG = '#FFFFFF';
+const mark = (mono = false) => {
+  const g = mono ? '#fff' : GREEN; const t = mono ? '#fff' : TEAL; const au = mono ? '#fff' : GOLD; const snow = mono ? '#000' : '#FFFFFF';
+  return `
+  <defs><clipPath id="above"><path d="M0,0 H1000 V468 Q690,436 500,548 Q310,436 0,468 Z"/></clipPath></defs>
+  <g clip-path="url(#above)">
+    <path d="M150,520 L340,270 L520,520 Z" fill="${t}"/>
+    <path d="M283,345 L340,270 L394,345 L366,330 L346,352 L322,328 Z" fill="${snow}"/>
+    <path d="M520,520 L700,290 L880,520 Z" fill="${t}"/>
+    <path d="M646,359 L700,290 L754,359 L728,344 L706,366 L684,342 Z" fill="${snow}"/>
+    <path d="M150,520 L340,270 L520,520 M520,520 L700,290 L880,520" stroke="${t}" stroke-width="18" stroke-linejoin="miter" fill="none"/>
+    <path d="M250,560 L520,130 L790,560 Z" fill="${g}"/>
+    <path d="M447,246 L520,130 L593,246 L560,228 L536,262 L512,232 L482,252 Z" fill="${snow}"/>
+    <path d="M250,560 L520,130 L790,560" stroke="${g}" stroke-width="22" stroke-linejoin="miter" fill="none"/>
+    ${mono ? '' : `<path d="M425,566 C495,500 615,474 638,428 C650,400 630,382 600,376 L606,354 C654,358 684,392 668,436 C646,494 572,526 572,566 Z" fill="${PATH}"/>`}
+  </g>
+  <path d="M110,505 Q330,470 500,585 M890,505 Q670,470 500,585" stroke="${au}" stroke-width="30" stroke-linecap="round" fill="none"/>
+  <path d="M70,565 Q310,530 500,640 M930,565 Q690,530 500,640" stroke="${g}" stroke-width="30" stroke-linecap="round" fill="none"/>`;
+};
 
-const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${defs}${body}</svg>`;
-// adaptivna ikonica: znak mora stati u sigurnu zonu (~66% sredine), pa se umanjuje oko centra
-const centered = (body, k) => `<g transform="translate(512 512) scale(${k}) translate(-512 -478)">${body}</g>`;
+const svg = (body, w = 1024, h = 1024) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+// znak (1000×660) centriran u kvadratu 1024, širine k·1024
+const centered = (body, k) => {
+  const s = (1024 * k) / 1000;
+  return `<g transform="translate(${512 - 500 * s} ${512 - 330 * s}) scale(${s})">${body}</g>`;
+};
 
-function png(svgText, size, file) {
+function png(svgText, size, file, dir = OUT) {
   const r = new Resvg(svgText, { fitTo: { mode: 'width', value: size } });
-  fs.writeFileSync(path.join(OUT, file), r.render().asPng());
+  fs.writeFileSync(path.join(dir, file), r.render().asPng());
   console.log(`  ${file} ${size}px`);
 }
 
-// iOS/web ikonica: puni kvadrat (sistem sam zaobli uglove)
-png(svg(`<rect width="1024" height="1024" fill="url(#bg)"/>${stars}${centered(mark(), 0.92)}`), 1024, 'icon.png');
-// Android adaptivna: pozadina + znak + monohromatska
-png(svg(`<rect width="1024" height="1024" fill="url(#bg)"/>${stars}`), 512, 'android-icon-background.png');
-png(svg(centered(mark(), 0.6)), 512, 'android-icon-foreground.png');
-png(svg(centered(mark(true), 0.6)), 432, 'android-icon-monochrome.png');
-// splash: zaobljena ikonica na svijetloj pozadini
-png(svg(`<rect width="1024" height="1024" rx="230" fill="url(#bg)"/>${stars}${centered(mark(), 0.92)}`), 512, 'splash-icon.png');
-png(svg(`<rect width="1024" height="1024" rx="200" fill="url(#bg)"/>${centered(mark(), 0.95)}`), 48, 'favicon.png');
-png(svg(`<rect width="1024" height="1024" rx="230" fill="url(#bg)"/>${stars}${centered(mark(), 0.92)}`), 512, 'logo-preview.png');
+if (PREVIEW) {
+  png(svg(`<rect width="1000" height="660" fill="${BG}"/>${mark()}`, 1000, 660), 600, 'logo-preview.png', PREVIEW);
+  png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${centered(mark(), 0.8)}`), 256, 'icon-preview.png', PREVIEW);
+} else {
+  // iOS/web ikonica: puni kvadrat (sistem sam zaobli uglove)
+  png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${centered(mark(), 0.8)}`), 1024, 'icon.png');
+  // Android adaptivna: bijela pozadina + znak u sigurnoj zoni (~66 % sredine) + monohromatska
+  png(svg(`<rect width="1024" height="1024" fill="${BG}"/>`), 512, 'android-icon-background.png');
+  png(svg(centered(mark(), 0.58)), 512, 'android-icon-foreground.png');
+  png(svg(centered(mark(true), 0.58)), 432, 'android-icon-monochrome.png');
+  // splash: znak na bijeloj pozadini
+  png(svg(centered(mark(), 0.92)), 512, 'splash-icon.png');
+  png(svg(`<rect width="1024" height="1024" rx="200" fill="${BG}"/>${centered(mark(), 0.9)}`), 48, 'favicon.png');
+}

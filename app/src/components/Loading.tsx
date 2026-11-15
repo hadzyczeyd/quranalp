@@ -3,10 +3,9 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
 import { tr } from '@/lib/i18n';
-import { C, F } from '@/theme';
+import { F } from '@/theme';
 
-import { ArabicText } from './ArabicText';
-import { Logo } from './Logo';
+import { BRAND, BrandLockup } from './Logo';
 
 /**
  * Ekran za učitavanje (poslije sistemskog splash ekrana): znak se podigne, ispod tri tačke „penju“.
@@ -25,14 +24,12 @@ export function Loading({ hide, onDone }: { hide: boolean; onDone: () => void })
   }, [hide, fade, onDone]);
   return (
     <Animated.View style={[StyleSheet.absoluteFill, s.wrap, { opacity: fade }]} pointerEvents={hide ? 'none' : 'auto'}>
-      <LinearGradient colors={['#DCEFFC', C.bg, '#FFFFFF']} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#FFFFFF', '#F6F8F1', '#FFFFFF']} style={StyleSheet.absoluteFill} />
       <Animated.View style={{ opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }] }}>
-        <Logo size={150} />
+        <BrandLockup size={220} />
       </Animated.View>
-      <Text style={s.brand}>Handhold <Text style={s.sub}>Darajah</Text></Text>
-      <ArabicText size={26} style={{ color: C.pri, marginTop: -12 }}>دَرَجَة</ArabicText>
+      <Text style={s.tag}>{tr('Discover the most frequent words of the Qur’an in the context of the verses')}</Text>
       <View style={s.dots}>{[0, 1, 2].map((i) => <Dot key={i} i={i} />)}</View>
-      <Text style={s.tag}>{tr('Understand the words of the Qur’an, one step at a time')}</Text>
     </Animated.View>
   );
 }
@@ -58,10 +55,8 @@ function Dot({ i }: { i: number }) {
 }
 
 const s = StyleSheet.create({
-  wrap: { alignItems: 'center', justifyContent: 'center', gap: 14, zIndex: 100, backgroundColor: C.bg },
-  brand: { fontFamily: F.bold, fontSize: 30, color: C.pri, marginTop: 8 },
-  sub: { fontFamily: F.medium, color: C.inkSoft },
+  wrap: { alignItems: 'center', justifyContent: 'center', gap: 18, zIndex: 100, backgroundColor: '#FFFFFF' },
   dots: { flexDirection: 'row', gap: 8, height: 24, alignItems: 'flex-end' },
-  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: C.pri },
-  tag: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center', paddingHorizontal: 40, position: 'absolute', bottom: 60 },
+  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: BRAND.green },
+  tag: { fontFamily: F.medium, fontSize: 16, lineHeight: 23, color: BRAND.green, textAlign: 'center', paddingHorizontal: 32 },
 });

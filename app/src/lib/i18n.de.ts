@@ -95,16 +95,17 @@ export const DE: Record<string, string> = {
   'Create profile': 'Profil erstellen', 'Your name': 'Dein Name', 'e.g. Amina': 'z. B. Amina', 'Avatar': 'Avatar', 'Colour': 'Farbe',
   'Avatar {n}': 'Avatar {n}', 'Colour {n}': 'Farbe {n}',
   'Type a name to continue.': 'Gib einen Namen ein, um fortzufahren.',
-  'Welcome to Handhold Darajah': 'Willkommen bei Handhold Darajah',
+  'Welcome!': 'Willkommen!',
+  // Untertitel der App (QuranALP), zweizeilig wie vorgegeben
+  'Discover the most frequent words of the Qur’an in the context of the verses': '950 der häufigsten Quran-Wörter\nim Ayat-Kontext entdecken',
   // doslovni izvod iz Rowwada za 58:11 (ne prepričavati)
   '“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)':
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',
   'Learn the most frequent words of the Qur’an, one word per lesson.': 'Lerne die häufigsten Wörter des Quran – ein Wort pro Lektion.',
   'See each word in real verses and discover its meaning from context.': 'Sieh jedes Wort in echten Versen und entdecke seine Bedeutung aus dem Zusammenhang.',
-  'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 20 Etappen mit Rastplätzen und Hütten unterwegs.',
+  'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 20 Etappen mit Hütten unterwegs.',
   'Create your climber': 'Erstelle deinen Kletterer', 'Start climbing': 'Aufstieg beginnen',
   'Your profile and progress are saved on this phone. Several people can each have their own profile.': 'Dein Profil und dein Fortschritt werden auf diesem Telefon gespeichert. Mehrere Personen können jeweils ein eigenes Profil haben.',
-  'Understand the words of the Qur’an, one step at a time': 'Die Wörter des Quran verstehen – Schritt für Schritt',
   'Text size': 'Textgröße', 'Text size {s}': 'Textgröße {s}', 'Medium': 'Mittel', 'Large': 'Groß', 'Largest': 'Am größten',
   'Daily goal': 'Tagesziel', 'Daily goal {n} XP': 'Tagesziel {n} XP', 'XP / day': 'XP / Tag',
   'About {n} lessons a day. No penalty if you miss it.': 'Etwa {n} Lektionen am Tag. Keine Strafe, wenn du es nicht schaffst.',

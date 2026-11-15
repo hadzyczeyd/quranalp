@@ -12,8 +12,9 @@ import Svg, { Path } from 'react-native-svg';
 import { ArabicText } from '@/components/ArabicText';
 import { Avatar } from '@/components/Avatar';
 import { GoalRing } from '@/components/GoalRing';
-import { EtappeIcon, SymbolIcon } from '@/components/EtappeIcon';
+import { BootIcon, EtappeIcon, SymbolIcon } from '@/components/EtappeIcon';
 import { EtappeSign, SIGN_H } from '@/components/EtappeSign';
+import { BrandName, Logo } from '@/components/Logo';
 import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
 import { Btn, Chip, ProgressBar, type IconName } from '@/components/ui';
 import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
@@ -81,7 +82,10 @@ export default function Home() {
           {p.profile && <Avatar icon={p.profile.avatar} color={p.profile.color} size={42} ring="#fff" />}
         </Pressable>
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={s.brand} accessibilityRole="header" numberOfLines={1}>Handhold <Text style={s.brandSub}>Darajah</Text></Text>
+          <View style={s.brandRow}>
+            <Logo size={42} />
+            <BrandName size={20} />
+          </View>
           <View style={s.chips}>
             <Chip icon="flame" text={streak} color={streak ? '#D9631E' : C.inkSoft} bg={streak ? '#FBE6D6' : C.locked} label={tr('{n} day streak', { n: streak })} />
             <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" accessibilityLabel={tr('{n} gems, open shop', { n: p.gems })}>
@@ -245,14 +249,13 @@ function StartTooltip({ color, top }: { color: string; top: number }) {
   );
 }
 
-/** Čvor puta: riječ (zvijezda) ili odmorište (znak iz liste etapa, međukorak na kraju dionice). */
+/** Čvor puta: riječ (planinarska cipela — blijeda dok nije dostignuta) ili odmorište (znak iz liste etapa, međukorak na kraju dionice). */
 function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, tagLeft, startTip, onPress }: {
   title: string; a11y?: string; restSymbol?: EtappeSymbol; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean;
   /** oznaka „START“ iznad trenutnog čvora (ne na prvom čvoru — tamo je već Start-Tafel) */
   startTip: boolean; onPress: () => void;
 }) {
   const reachable = done || current;
-  const icon = done ? 'checkmark' : 'star';
   const size = current ? 82 : camp ? 76 : 70;
   const top = CY - size / 2;
   return (
@@ -264,10 +267,9 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
           <View style={{ width: size, height: size + 6, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.goldDark : color.dark) : C.lockedDark, paddingBottom: pressed ? 2 : 6 }}>
             <View style={[s.node, { width: size, height: size, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.gold : color.main) : C.locked, marginTop: pressed ? 4 : 0 },
               current && { borderWidth: 4, borderColor: '#fff' }]}>
-              {done && <View style={[s.shine, { width: size * 0.5, borderRadius: size }]} />}
               {camp && restSymbol
                 ? <SymbolIcon symbol={restSymbol} size={current ? 46 : 42} color={reachable ? '#fff' : C.lockedDark} bg={reachable ? C.gold : C.locked} />
-                : <Ionicons name={icon} size={current ? 36 : 30} color={reachable ? '#fff' : C.lockedDark} />}
+                : <BootIcon size={current ? 54 : 46} pale={!reachable} />}
             </View>
           </View>
         )}
@@ -297,8 +299,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 16, paddingTop: 6, paddingBottom: 10, gap: 12, flexDirection: 'row', alignItems: 'center',
     borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.9)', backgroundColor: 'rgba(255,255,255,0.6)',
   },
-  brand: { fontFamily: F.bold, fontSize: 18, color: C.pri },
-  brandSub: { fontFamily: F.medium, color: C.inkSoft },
+  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   chips: { flexDirection: 'row', gap: 6, alignItems: 'center' },
   scroll: { paddingTop: PAD, paddingBottom: 40 },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16, gap: 22 },
@@ -317,7 +318,6 @@ const s = StyleSheet.create({
   nodeSlot: { position: 'absolute', width: 100, height: ROW },
   band: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 },
   node: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  shine: { position: 'absolute', top: 6, left: '14%', height: 8, backgroundColor: 'rgba(255,255,255,0.3)' },
   tooltip: { position: 'absolute', alignSelf: 'center', backgroundColor: '#fff', borderWidth: 2, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
   tooltipText: { fontFamily: F.bold, fontSize: 13, letterSpacing: 1 },
   stars: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', gap: 2 },

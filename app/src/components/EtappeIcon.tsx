@@ -142,6 +142,37 @@ export const EtappeIcon = memo(function EtappeIcon({ n, size = 40, locked, ring 
   );
 });
 
+/**
+ * Planinarska cipela za čvorove riječi na stazi (po predlošku: smeđa koža, žute pertle, tamni đon).
+ * `pale`: blijeda, dok čvor nije dostignut; inače pune, tople boje.
+ */
+const BOOT = {
+  strong: { upper: '#C98745', upperDark: '#A8692F', collar: '#5C4A3C', toe: '#5C4A3C', mid: '#F1E2BE', sole: '#474C4A', lace: '#F2C14E', eye: '#D5D9DC', stitch: '#F3D3A2' },
+  pale: { upper: '#E2D2C1', upperDark: '#D4C1AD', collar: '#C3B8AD', toe: '#C3B8AD', mid: '#F3EEE4', sole: '#B5BEC6', lace: '#ECE2C0', eye: '#E3E7EA', stitch: '#EFE4D6' },
+};
+export const BootIcon = memo(function BootIcon({ size = 40, pale }: { size?: number; pale?: boolean }) {
+  const c = pale ? BOOT.pale : BOOT.strong;
+  return (
+    <Svg width={size} height={size} viewBox="6 8 88 88">
+      {/* đon s rebrima */}
+      <Path d="M12,78 L89,78 L89,84 L84,84 L82,90 L75,90 L73,84 L65,84 L63,90 L56,90 L54,84 L46,84 L44,90 L37,90 L35,84 L27,84 L25,90 L18,90 L16,84 L12,84 Z" fill={c.sole} />
+      {/* svijetli srednji đon */}
+      <Path d="M12,70 Q50,75 89,68 L89,78 L12,78 Z" fill={c.mid} />
+      {/* koža */}
+      <Path d="M15,72 L18,38 Q19,25 30,22 L46,20 Q53,21 53,30 L55,44 Q67,51 80,55 Q90,59 89,69 Q55,75 15,72 Z" fill={c.upper} />
+      <Path d="M15,72 L17,50 Q24,54 26,72 Z" fill={c.upperDark} />
+      {/* kapica prstiju i ovratnik */}
+      <Path d="M73,57 Q88,59 89,69 L72,71 Q69,63 73,57 Z" fill={c.toe} />
+      <Path d="M21,31 Q23,18 34,17 L47,16 Q55,17 54,26 L53,30 Q40,26 21,31 Z" fill={c.collar} />
+      {/* šav */}
+      <Path d="M19,66 Q50,69 84,64" stroke={c.stitch} strokeWidth={1.6} strokeDasharray="3 3" fill="none" />
+      {/* pertle i ušice */}
+      <Path d="M49,31 L58,37 M53,39 L62,44 M57,46 L66,50 M62,52 L71,55" stroke={c.lace} strokeWidth={3} strokeLinecap="round" />
+      {[[50, 32], [54, 40], [58, 47], [63, 53]].map(([x, y], i) => <Circle key={i} cx={x} cy={y} r={2.3} fill={c.eye} />)}
+    </Svg>
+  );
+});
+
 /** Samo znak, bez kruga: `color` boja znaka, `bg` boja na kojoj stoji. */
 export const SymbolIcon = memo(function SymbolIcon({ symbol, size = 30, color = '#fff', bg }: { symbol: EtappeSymbol; size?: number; color?: string; bg: string }) {
   return (

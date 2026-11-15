@@ -7,7 +7,7 @@ import { tr } from '@/lib/i18n';
 import { useProgress } from '@/lib/progress';
 import { C, F } from '@/theme';
 
-import { Logo } from './Logo';
+import { BRAND, BrandLockup } from './Logo';
 import { ProfileForm } from './ProfileForm';
 import { Card, type IconName } from './ui';
 
@@ -26,8 +26,9 @@ export function Welcome() {
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <View style={s.inner}>
           <View style={{ alignItems: 'center', gap: 6 }}>
-            <Logo size={110} />
-            <Text style={s.h1}>{tr('Welcome to Handhold Darajah')}</Text>
+            <BrandLockup size={170} />
+            <Text style={s.tagline}>{tr('Discover the most frequent words of the Qur’an in the context of the verses')}</Text>
+            <Text style={s.h1}>{tr('Welcome!')}</Text>
             <Text style={s.sub}>{tr('“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)')}</Text>
           </View>
           <Card style={{ gap: 12 }}>
@@ -51,7 +52,8 @@ const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.bg },
   scroll: { paddingVertical: 24 },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 20, gap: 20 },
-  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink, textAlign: 'center' },
+  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink, textAlign: 'center', marginTop: 8 },
+  tagline: { fontFamily: F.medium, fontSize: 16, lineHeight: 23, color: BRAND.green, textAlign: 'center' },
   h2: { fontFamily: F.bold, fontSize: 21, color: C.ink },
   sub: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center', fontStyle: 'italic', lineHeight: 20 },
   step: { flexDirection: 'row', alignItems: 'center', gap: 12 },
