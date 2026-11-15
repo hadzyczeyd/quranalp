@@ -39,6 +39,8 @@ const SEP = 22;
 const HEAD = SCENE + SIGN_GAP + SIGN_H + GAP;
 /** Aussichtspunkt: pola puta („50 % erreicht“). */
 const HALFWAY = 11;
+/** kremasta pozadina čvora riječi (iza cipele) */
+const BOOT_BG = '#FBF6EA';
 /** Čvorovi nivoa redom: riječi dionice, pa kamp (međukorak), pa sljedeća dionica… */
 const ITEMS = LEVELS.map((lv) => lv.sections.flatMap((ls, k) => [...ls, `camp-${lv.n}-${k + 1}`]));
 const levelHeight = (lv: Level) => HEAD + ITEMS[lv.n - 1].length * ROW + SEP;
@@ -265,11 +267,13 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
         accessibilityLabel={`${a11y ?? title}, ${done ? tr('completed') : current ? tr('next') : tr('locked')}`}>
         {({ pressed }) => (
           <View style={{ width: size, height: size + 6, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.goldDark : color.dark) : C.lockedDark, paddingBottom: pressed ? 2 : 6 }}>
-            <View style={[s.node, { width: size, height: size, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.gold : color.main) : C.locked, marginTop: pressed ? 4 : 0 },
-              current && { borderWidth: 4, borderColor: '#fff' }]}>
+            <View style={[s.node, { width: size, height: size, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.gold : BOOT_BG) : C.locked, marginTop: pressed ? 4 : 0 },
+              // riječ: kremasti krug sa zelenim rubom etape (po predlošku cipele); blijed dok nije dostignut
+              !camp && { borderWidth: current ? 5 : 3.5, borderColor: reachable ? color.main : C.lockedDark },
+              camp && current && { borderWidth: 4, borderColor: '#fff' }]}>
               {camp && restSymbol
                 ? <SymbolIcon symbol={restSymbol} size={current ? 46 : 42} color={reachable ? '#fff' : C.lockedDark} bg={reachable ? C.gold : C.locked} />
-                : <BootIcon size={current ? 54 : 46} pale={!reachable} />}
+                : <BootIcon size={current ? 60 : 50} pale={!reachable} />}
             </View>
           </View>
         )}

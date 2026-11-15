@@ -143,32 +143,30 @@ export const EtappeIcon = memo(function EtappeIcon({ n, size = 40, locked, ring 
 });
 
 /**
- * Planinarska cipela za čvorove riječi na stazi (po predlošku: smeđa koža, žute pertle, tamni đon).
+ * Planinarska cipela za čvorove riječi na stazi, po predlošku korisnika: narandžasta cipela s debelom
+ * tamnosmeđom konturom, tamnija peta, smeđi đon s rebrima, petlje pertli.
  * `pale`: blijeda, dok čvor nije dostignut; inače pune, tople boje.
  */
 const BOOT = {
-  strong: { upper: '#C98745', upperDark: '#A8692F', collar: '#5C4A3C', toe: '#5C4A3C', mid: '#F1E2BE', sole: '#474C4A', lace: '#F2C14E', eye: '#D5D9DC', stitch: '#F3D3A2' },
-  pale: { upper: '#E2D2C1', upperDark: '#D4C1AD', collar: '#C3B8AD', toe: '#C3B8AD', mid: '#F3EEE4', sole: '#B5BEC6', lace: '#ECE2C0', eye: '#E3E7EA', stitch: '#EFE4D6' },
+  strong: { upper: '#F7A21B', shade: '#F59A1A', heel: '#F37E1F', sole: '#A64B22', line: '#4A2A22' },
+  pale: { upper: '#EFDCC2', shade: '#EBD5B8', heel: '#E8CBAE', sole: '#D3BBA8', line: '#B7A493' },
 };
 export const BootIcon = memo(function BootIcon({ size = 40, pale }: { size?: number; pale?: boolean }) {
   const c = pale ? BOOT.pale : BOOT.strong;
+  const line = { stroke: c.line, strokeWidth: 3.6, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
   return (
-    <Svg width={size} height={size} viewBox="6 8 88 88">
+    <Svg width={size} height={size} viewBox="14 0 92 92">
       {/* đon s rebrima */}
-      <Path d="M12,78 L89,78 L89,84 L84,84 L82,90 L75,90 L73,84 L65,84 L63,90 L56,90 L54,84 L46,84 L44,90 L37,90 L35,84 L27,84 L25,90 L18,90 L16,84 L12,84 Z" fill={c.sole} />
-      {/* svijetli srednji đon */}
-      <Path d="M12,70 Q50,75 89,68 L89,78 L12,78 Z" fill={c.mid} />
+      <Path d="M26,64 Q60,71 96,60 Q101,62 100,69 Q98,76 91,77 Q88,82 84,78 Q81,82 77,78 Q74,82 70,78 Q66,73 61,74 L52,74 Q48,74 46,79 Q43,83 39,79 Q36,83 32,79 Q29,83 26,79 Q21,78 21,72 L21,68 Q21,64 26,64 Z" fill={c.sole} {...line} />
       {/* koža */}
-      <Path d="M15,72 L18,38 Q19,25 30,22 L46,20 Q53,21 53,30 L55,44 Q67,51 80,55 Q90,59 89,69 Q55,75 15,72 Z" fill={c.upper} />
-      <Path d="M15,72 L17,50 Q24,54 26,72 Z" fill={c.upperDark} />
-      {/* kapica prstiju i ovratnik */}
-      <Path d="M73,57 Q88,59 89,69 L72,71 Q69,63 73,57 Z" fill={c.toe} />
-      <Path d="M21,31 Q23,18 34,17 L47,16 Q55,17 54,26 L53,30 Q40,26 21,31 Z" fill={c.collar} />
-      {/* šav */}
-      <Path d="M19,66 Q50,69 84,64" stroke={c.stitch} strokeWidth={1.6} strokeDasharray="3 3" fill="none" />
-      {/* pertle i ušice */}
-      <Path d="M49,31 L58,37 M53,39 L62,44 M57,46 L66,50 M62,52 L71,55" stroke={c.lace} strokeWidth={3} strokeLinecap="round" />
-      {[[50, 32], [54, 40], [58, 47], [63, 53]].map(([x, y], i) => <Circle key={i} cx={x} cy={y} r={2.3} fill={c.eye} />)}
+      <Path d="M25,66 Q23,52 30,40 L32,35 L32,14 Q32,8 38,8 L63,8 Q69,8 69,14 L69,22 Q71,37 81,43 Q85,45 88,46 Q96,47 97,57 L97,61 Q70,69 25,66 Z" fill={c.upper} {...line} />
+      {/* blaga sjenka po dijagonali */}
+      <Path d="M34,14 Q50,40 94,60 L97,61 Q70,69 52,67 L52,48 Q49,38 34,36 Z" fill={c.shade} opacity={0.5} />
+      {/* peta */}
+      <Path d="M25,66 Q23,52 30,40 L32,36 Q45,36 48,46 Q50,52 50,66 Z" fill={c.heel} {...line} />
+      {/* petlje pertli */}
+      <Path d="M68,18 Q58,17 58,24 Q58,30 66,28 M70,28 Q62,29 63,35 Q64,40 72,37 M75,37 Q68,40 70,45 Q73,49 79,44" fill="none" {...line} strokeWidth={3} />
+      <Path d="M69,16 L73,16 M72,30 L75,28 M78,40 L81,37" fill="none" {...line} strokeWidth={3} />
     </Svg>
   );
 });
