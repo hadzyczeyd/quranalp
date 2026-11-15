@@ -1,8 +1,9 @@
 # QuranALP (Deutsch) — arhitektura (v0.1, 2026-11-15)
 
 Ime i znak: **QuranALP** (planine sa stazom iznad otvorene knjige; „Quran“ tamnozeleno, „ALP“ zlatno),
-podnaslov „950 der häufigsten Quran-Wörter im Ayat-Kontext entdecken“. Znak je vektor u `Logo.tsx`,
-ikonice se prave iz istog crteža (`node content/icon.mjs`).
+podnaslov „950 der häufigsten Quran-Wörter im Ayat-Kontext entdecken“. Koristi se ORIGINALNA slika loga
+(`app/assets/images/logo-original.png`, bez izmjena); `node content/icon.mjs` iz nje izreže znak, cijeli logo,
+ikonice i splash.
 
 Samostalna mobilna aplikacija (Expo / React Native), **na njemačkom**, u stilu Duolinga, za učenje
 kur'anskih riječi **iz konteksta**. Kopija engleske verzije (`C:\arabic app`, v0.3) s njemačkim

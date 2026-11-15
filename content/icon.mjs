@@ -51,6 +51,13 @@ const fullLogo = () => {
   <text x="512" y="850" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="150" fill="${GREEN}">Quran<tspan fill="${GOLD}">ALP</tspan></text>`;
 };
 
+// ORIGINALNI logo korisnika (app/assets/images/logo-original.png, 1254×1254) — koristi se bez izmjena, samo izrezan:
+//   cijeli logo (znak + natpis): sadržaj 99..1155 × 288..1014;  samo znak: 99..1155 × 288..805
+const ORIG = `data:image/png;base64,${fs.readFileSync(path.join(OUT, 'logo-original.png')).toString('base64')}`;
+const crop = (x, y, w, h, outW, outH) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${outW}" height="${outH}" viewBox="${x} ${y} ${w} ${h}">` +
+  `<rect x="0" y="0" width="1254" height="1254" fill="#FFFFFF"/><image x="0" y="0" width="1254" height="1254" xlink:href="${ORIG}"/></svg>`;
+
 function png(svgText, size, file, dir = OUT) {
   const r = new Resvg(svgText, { fitTo: { mode: 'width', value: size }, font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'Montserrat' } });
   fs.writeFileSync(path.join(dir, file), r.render().asPng());
@@ -62,14 +69,18 @@ if (PREVIEW) {
   png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${centered(mark(), 0.8)}`), 256, 'icon-preview.png', PREVIEW);
   png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${fullLogo()}`), 512, 'full-preview.png', PREVIEW);
 } else {
-  // iOS/web ikonica: puni kvadrat (sistem sam zaobli uglove)
-  png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${centered(mark(), 0.8)}`), 1024, 'icon.png');
-  // Android adaptivna: bijela pozadina + znak u sigurnoj zoni (~66 % sredine) + monohromatska
+  // sve iz ORIGINALNOG logoa:
+  // cijeli logo u kvadratu (slika pri učitavanju u Expo Go, splash, ikonica)
+  const full = crop(47, 71, 1160, 1160, 1024, 1024);
+  png(full, 1024, 'logo-full.png');
+  png(full, 1024, 'splash-icon.png');
+  png(full, 1024, 'icon.png');
+  // samo znak (početna traka u aplikaciji) i Android adaptivna ikonica (znak u sigurnoj zoni ~66 %)
+  png(crop(99, 288, 1056, 500, 1056, 500), 528, 'logo-mark.png');
+  // cijeli logo, tijesno izrezan (učitavanje i dobrodošlica u aplikaciji)
+  png(crop(99, 288, 1056, 726, 1056, 726), 704, 'logo-lockup.png');
   png(svg(`<rect width="1024" height="1024" fill="${BG}"/>`), 512, 'android-icon-background.png');
-  png(svg(centered(mark(), 0.58)), 512, 'android-icon-foreground.png');
+  png(crop(-253, -334, 1760, 1760, 512, 512), 512, 'android-icon-foreground.png'); // bijela pozadina loga = bijela pozadina ikonice
   png(svg(centered(mark(true), 0.58)), 432, 'android-icon-monochrome.png');
-  // slika pri učitavanju (Expo Go) i splash: puni logo s imenom na bijeloj pozadini
-  png(svg(`<rect width="1024" height="1024" fill="${BG}"/>${fullLogo()}`), 1024, 'logo-full.png');
-  png(svg(fullLogo()), 1024, 'splash-icon.png');
-  png(svg(`<rect width="1024" height="1024" rx="200" fill="${BG}"/>${centered(mark(), 0.9)}`), 48, 'favicon.png');
+  png(crop(99, 18, 1056, 1056, 48, 48), 48, 'favicon.png');
 }

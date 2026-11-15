@@ -24,7 +24,8 @@ export function Loading({ hide, onDone }: { hide: boolean; onDone: () => void })
   }, [hide, fade, onDone]);
   return (
     <Animated.View style={[StyleSheet.absoluteFill, s.wrap, { opacity: fade }]} pointerEvents={hide ? 'none' : 'auto'}>
-      <LinearGradient colors={['#FFFFFF', '#F6F8F1', '#FFFFFF']} style={StyleSheet.absoluteFill} />
+      {/* čisto bijelo, kao pozadina originalnog logoa */}
+      <LinearGradient colors={['#FFFFFF', '#FFFFFF']} style={StyleSheet.absoluteFill} />
       <Animated.View style={{ opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }] }}>
         <BrandLockup size={220} />
       </Animated.View>

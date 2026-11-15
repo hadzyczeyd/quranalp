@@ -85,7 +85,7 @@ export default function Home() {
         </Pressable>
         <View style={{ flex: 1, gap: 4 }}>
           <View style={s.brandRow}>
-            <Logo size={42} />
+            <View style={s.logoBadge}><Logo size={44} /></View>
             <BrandName size={20} />
           </View>
           <View style={s.chips}>
@@ -304,6 +304,8 @@ const s = StyleSheet.create({
     borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.9)', backgroundColor: 'rgba(255,255,255,0.6)',
   },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  // originalni logo ima bijelu pozadinu: mala bijela pločica, da se ne vidi ivica slike
+  logoBadge: { backgroundColor: '#fff', borderRadius: 8, paddingHorizontal: 3, paddingVertical: 2 },
   chips: { flexDirection: 'row', gap: 6, alignItems: 'center' },
   scroll: { paddingTop: PAD, paddingBottom: 40 },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16, gap: 22 },

@@ -22,7 +22,8 @@ export function Welcome() {
   const p = useProgress();
   return (
     <SafeAreaView style={s.safe} edges={['top', 'bottom']}>
-      <LinearGradient colors={['#DCEFFC', C.bg, '#FFFFFF']} style={StyleSheet.absoluteFill} />
+      {/* gore bijelo, kao pozadina originalnog logoa */}
+      <LinearGradient colors={['#FFFFFF', '#FFFFFF', C.bg]} locations={[0, 0.35, 1]} style={StyleSheet.absoluteFill} />
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <View style={s.inner}>
           <View style={{ alignItems: 'center', gap: 6 }}>
