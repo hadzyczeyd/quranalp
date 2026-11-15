@@ -26,10 +26,11 @@ export function Loading({ hide, onDone }: { hide: boolean; onDone: () => void })
     <Animated.View style={[StyleSheet.absoluteFill, s.wrap, { opacity: fade }]} pointerEvents={hide ? 'none' : 'auto'}>
       {/* čisto bijelo, kao pozadina originalnog logoa */}
       <LinearGradient colors={['#FFFFFF', '#FFFFFF']} style={StyleSheet.absoluteFill} />
-      <Animated.View style={{ opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }] }}>
-        <BrandLockup size={220} />
+      <Animated.View style={{ alignItems: 'center', opacity: rise, transform: [{ translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }] }}>
+        <BrandLockup size={240} />
+        {/* odmah ispod loga, podebljano, u dva reda */}
+        <Text style={s.tag}>{tr('Discover the most frequent words of the Qur’an in the context of the verses')}</Text>
       </Animated.View>
-      <Text style={s.tag}>{tr('Discover the most frequent words of the Qur’an in the context of the verses')}</Text>
       <View style={s.dots}>{[0, 1, 2].map((i) => <Dot key={i} i={i} />)}</View>
     </Animated.View>
   );
@@ -59,5 +60,5 @@ const s = StyleSheet.create({
   wrap: { alignItems: 'center', justifyContent: 'center', gap: 18, zIndex: 100, backgroundColor: '#FFFFFF' },
   dots: { flexDirection: 'row', gap: 8, height: 24, alignItems: 'flex-end' },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: BRAND.green },
-  tag: { fontFamily: F.medium, fontSize: 16, lineHeight: 23, color: BRAND.green, textAlign: 'center', paddingHorizontal: 32 },
+  tag: { fontFamily: F.bold, fontSize: 17, lineHeight: 24, color: BRAND.green, textAlign: 'center', marginTop: 6 },
 });

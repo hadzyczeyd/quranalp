@@ -54,7 +54,7 @@ const s = StyleSheet.create({
   scroll: { paddingVertical: 24 },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 20, gap: 20 },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink, textAlign: 'center', marginTop: 8 },
-  tagline: { fontFamily: F.medium, fontSize: 16, lineHeight: 23, color: BRAND.green, textAlign: 'center' },
+  tagline: { fontFamily: F.bold, fontSize: 17, lineHeight: 24, color: BRAND.green, textAlign: 'center', marginTop: -2 },
   h2: { fontFamily: F.bold, fontSize: 21, color: C.ink },
   sub: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center', fontStyle: 'italic', lineHeight: 20 },
   step: { flexDirection: 'row', alignItems: 'center', gap: 12 },
