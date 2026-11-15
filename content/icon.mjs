@@ -79,7 +79,7 @@ if (PREVIEW) {
     <text x="512" y="770" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="50" fill="${GREEN}">950 der häufigsten Quran-Wörter</text>
     <text x="512" y="846" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="50" fill="${GREEN}">im Ayat-Kontext entdecken</text>
   </svg>`;
-  png(withTag, 1024, 'logo-start.png'); // novo ime fajla: Expo Go ne pamti staru sliku
+  png(full, 1024, 'logo-go.png'); // prva slika u Expo Go: samo logo, bez podnaslova (novo ime fajla, da Expo Go ne pamti staru)
   png(withTag, 1024, 'splash-icon.png');
   png(full, 1024, 'icon.png');
   // samo znak (početna traka u aplikaciji) i Android adaptivna ikonica (znak u sigurnoj zoni ~66 %)
