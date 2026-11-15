@@ -47,16 +47,20 @@ export type Land = 'tal' | 'wiese' | 'wald' | 'lichtung' | 'alm' | 'hang' | 'fel
 export type EtappeSymbol = 'pin' | 'grass' | 'trees2' | 'trees3' | 'hut' | 'sun' | 'flower' | 'slope' | 'binoculars' | 'rocks' | 'peaks' | 'path' | 'hiker' | 'flag';
 export type RestKind = keyof typeof REST;
 
-/** Odmorišta (međukoraci za ponavljanje) prema listi „Pausen – Wiederholungen“. */
-export const REST = {
-  rast: { label: 'Rest stop', icon: 'cafe' },
-  waldhuette: { label: 'Forest hut', icon: 'home' },
-  lichtung: { label: 'Forest clearing', icon: 'sunny' },
-  almhuette: { label: 'Alpine hut', icon: 'home' },
-  aussicht: { label: 'Lookout', icon: 'binoculars' },
-  berghuette: { label: 'Mountain hut', icon: 'home' },
-  ziel: { label: 'Goal reached', icon: 'flag' },
-} as const;
+/**
+ * Odmorišta (međukoraci za ponavljanje) prema listi „Pausen – Wiederholungen“.
+ * `symbol` je znak etape iz liste na kojoj odmorište stoji (Wiese → Rastplatz, Lichtung → Waldlichtung …),
+ * `next` tekst dugmeta koje vodi do njega, `done` naslov kad je završeno.
+ */
+export const REST: Record<'rast' | 'waldhuette' | 'lichtung' | 'almhuette' | 'aussicht' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
+  rast: { label: 'Rest stop', symbol: 'grass', next: 'On to the rest stop', done: 'Rest stop reached!' },
+  waldhuette: { label: 'Forest hut', symbol: 'hut', next: 'On to the forest hut', done: 'Forest hut reached!' },
+  lichtung: { label: 'Forest clearing', symbol: 'sun', next: 'On to the forest clearing', done: 'Forest clearing reached!' },
+  almhuette: { label: 'Alpine hut', symbol: 'flower', next: 'On to the alpine hut', done: 'Alpine hut reached!' },
+  aussicht: { label: 'Lookout', symbol: 'binoculars', next: 'On to the lookout', done: 'Lookout reached!' },
+  berghuette: { label: 'Mountain hut', symbol: 'hut', next: 'On to the mountain hut', done: 'Mountain hut reached!' },
+  ziel: { label: 'Goal reached', symbol: 'flag', next: 'On to the goal', done: 'Goal reached!' },
+};
 
 /**
  * 20 etapa „Quran-Wortwanderung“ (lista NAZIVI): predio, simbol, odmorište i boja.
@@ -98,6 +102,8 @@ export function levelColor(n: number): LevelColor {
 export function restOf(n: number, last = false) {
   return REST[last && n >= LEVELS.length ? 'ziel' : etappeOf(n).rest];
 }
+/** Odmorište kampa (međukoraka) `c`. */
+export const restOfCamp = (c: { level: number; k: number }) => restOf(c.level, c.k === LEVELS[c.level - 1]?.sections.length);
 
 /** Visina nivoa: vrh zadnjeg nivoa je na 8.848 m. */
 export const altitudeOf = (n: number) => Math.round((8848 * n) / Math.max(1, LEVELS.length) / 10) * 10;

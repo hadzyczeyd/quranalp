@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Avatar } from '@/components/Avatar';
+import { SymbolIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Btn, Card, Label, ProgressBar, type IconName } from '@/components/ui';
 import { LEMMA_CONTEXT, LESSONS, isCamp } from '@/content';
@@ -125,9 +126,10 @@ export default function ProfileScreen() {
             return (
               <View key={b.id} style={s.badge} accessibilityLabel={`${tr(b.title)}: ${tr(b.desc, b.vars)}, ${got ? tr('earned') : tr('not yet')}`}>
                 <View style={[s.badgeIcon, { backgroundColor: got ? C.gold : C.locked, borderColor: got ? C.goldDark : C.lockedDark }]}>
-                  <Ionicons name={got ? b.icon : 'lock-closed'} size={22} color={got ? '#fff' : C.lockedDark} />
+                  {got && b.symbol ? <SymbolIcon symbol={b.symbol} size={28} bg={C.gold} />
+                    : <Ionicons name={got ? b.icon : 'lock-closed'} size={22} color={got ? '#fff' : C.lockedDark} />}
                 </View>
-                <Text style={[s.badgeTitle, !got && { color: C.inkSoft }]} numberOfLines={1}>{tr(b.title)}</Text>
+                <Text style={[s.badgeTitle, !got && { color: C.inkSoft }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{tr(b.title)}</Text>
                 <Text style={s.badgeDesc} numberOfLines={2}>{tr(b.desc, b.vars)}</Text>
               </View>
             );

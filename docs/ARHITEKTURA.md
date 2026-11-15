@@ -62,15 +62,19 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Priloženi PNG-ovi su bili loše izrezani (odsječeni krugovi, ostaci pozadine), pa se ne koriste direktno.
   Ikona stoji na kartici „Du bist hier“, u zaglavlju scene svake etape i u „Meine Wörter“.
 - `Scenery.tsx`: scena i ukrasi uz stazu po predjelu (borovi, cvijeće, kamenje, snježni vrhovi).
-- Međukoraci (kampovi) nose ime odmorišta iz liste: Rastplatz, Waldhütte, Waldlichtung, Almhütte,
-  Aussichtspunkt, Berghütte; zadnji na Gipfel „Ziel erreicht“. Struktura učenja je ista (kamp iza svakih 10 riječi).
+- Međukoraci (kampovi) nose ime i znak odmorišta iz liste (`REST` u `theme.ts`, `restOfCamp`): Rastplatz (trava),
+  Waldhütte (kuća), Waldlichtung (sunce), Almhütte (cvijet), Aussichtspunkt (dvogled), Berghütte (kuća);
+  zadnji na Gipfel „Ziel erreicht“ (zastava). Znak (`SymbolIcon`) stoji na čvoru staze, na dugmetu „Weiter zum
+  Rastplatz / zur Waldhütte …“ i na ekranu „… erreicht!“. Riječ „Lager“ i ikona logorske vatre se više ne koriste.
+  Značke etapa: Erster Rastplatz, Waldhütte, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.
+  Struktura učenja je ista (kamp iza svakih 10 riječi).
 
 ## 4. Lekcija, kamp, ponavljanje
 
 1. **Neues Wort** — arapski oblik, izgovor, „Kommt n-mal im Quran vor“, vrsta riječi
 2. **Das Wort in Versen** — ajeti; tap na označenu riječ otkriva značenje, prijevod sakriva cilj dok se riječ ne tapne; ▶ uči ajet riječ po riječ
 3. **Üben** (do 4) — pronađi u novom ajetu · značenje · dopuni ajet · spoji parove
-4. **Fertig** — XP, Edelsteine, zvjezdice, dnevni cilj, značke, značenje + gramatika, „Nächstes Wort“ / „Weiter zum Lager“
+4. **Fertig** — XP, Edelsteine, zvjezdice, dnevni cilj, značke, značenje + gramatika, „Nächstes Wort“ / „Weiter zum Rastplatz“ (ime odmorišta)
 
 Kamp (`/kamp/[id]`): spoji parove + do 8 pitanja za 10 riječi dionice. Ponavljanje: SRS po obliku
 (1, 3, 7, 14, 30, 60, 120 dana); prepoznavanje u novom ajetu vrijedi više. Napredak se upisuje jednom na kraju.

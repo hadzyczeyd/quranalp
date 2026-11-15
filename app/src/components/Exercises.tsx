@@ -7,9 +7,10 @@ import type { Word } from '@/content';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
 import { isFindCorrect, isSpotCorrect, shuffle, type Exercise, type Pair } from '@/lib/quiz';
-import { C, F } from '@/theme';
+import { C, F, type EtappeSymbol } from '@/theme';
 
 import { ArabicText } from './ArabicText';
+import { SymbolIcon } from './EtappeIcon';
 import { ArabicLine, Translation, type WordMark } from './Fragment';
 import { Btn, Card } from './ui';
 import { useSound } from './usePlayer';
@@ -212,11 +213,11 @@ export function ExerciseView({ ex, scale, onDone }: { ex: Exercise; scale: numbe
   );
 }
 
-/** Big star/trophy for celebrations. */
-export function Burst({ icon = 'star', color = C.gold }: { icon?: 'star' | 'trophy' | 'ribbon' | 'bonfire'; color?: string }) {
+/** Big star/trophy for celebrations; `symbol` = znak odmorišta umjesto ikone. */
+export function Burst({ icon = 'star', symbol, color = C.gold }: { icon?: 'star' | 'trophy' | 'ribbon'; symbol?: EtappeSymbol; color?: string }) {
   return (
     <Animated.View entering={ZoomIn.springify().damping(9)} style={[s.burst, { backgroundColor: color }]}>
-      <Ionicons name={icon} size={64} color="#fff" />
+      {symbol ? <SymbolIcon symbol={symbol} size={74} bg={color} /> : <Ionicons name={icon} size={64} color="#fff" />}
     </Animated.View>
   );
 }

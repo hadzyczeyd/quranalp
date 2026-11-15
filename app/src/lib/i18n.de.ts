@@ -19,7 +19,7 @@ export const DE: Record<string, string> = {
   'GEMS': 'EDELSTEINE', 'STARS': 'STERNE', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
   'New badge: {name}': 'Neues Abzeichen: {name}', '+{n} gems': '+{n} Edelsteine', 'Meaning in these verses': 'Bedeutung in diesen Versen',
   'This word comes back tomorrow in review, then less and less often as you get to know it.': 'Dieses Wort kommt morgen in der Wiederholung zurück, dann immer seltener, je besser du es kennst.',
-  'Next word': 'Nächstes Wort', 'On to the camp': 'Weiter zur Rast', 'Back to the path': 'Zurück zum Pfad',
+  'Next word': 'Nächstes Wort', 'Back to the path': 'Zurück zum Pfad',
   // prijevod ajeta (izvor Rowwad stoji u Quellen)
   'Full verse': 'Ganzer Vers', 'Working translation based on Rowwad': 'Arbeitsübersetzung nach Rowwad',
   // vježbe
@@ -37,10 +37,15 @@ export const DE: Record<string, string> = {
   'Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.': 'Richtig: {ok} von {total}. Du hast +{xp} XP und +{gems} Edelsteine verdient.',
   'No words to review right now. Come back tomorrow.': 'Gerade gibt es nichts zu wiederholen. Komm morgen wieder.',
   'A word you know — in another verse.': 'Ein Wort, das du kennst – in einem anderen Vers.',
-  'Camp reached!': 'Rast geschafft!',
-  // odmorišta (lista „Pausen – Wiederholungen“)
+  // odmorišta (lista „Pausen – Wiederholungen“): ime, dugme do njega, naslov kad je završeno
   'Rest stop': 'Rastplatz', 'Forest hut': 'Waldhütte', 'Forest clearing': 'Waldlichtung', 'Alpine hut': 'Almhütte',
   'Lookout': 'Aussichtspunkt', 'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
+  'On to the rest stop': 'Weiter zum Rastplatz', 'On to the forest hut': 'Weiter zur Waldhütte', 'On to the forest clearing': 'Weiter zur Waldlichtung',
+  'On to the alpine hut': 'Weiter zur Almhütte', 'On to the lookout': 'Weiter zum Aussichtspunkt', 'On to the mountain hut': 'Weiter zur Berghütte',
+  'On to the goal': 'Weiter zum Ziel',
+  'Rest stop reached!': 'Rastplatz erreicht!', 'Forest hut reached!': 'Waldhütte erreicht!', 'Forest clearing reached!': 'Waldlichtung erreicht!',
+  'Alpine hut reached!': 'Almhütte erreicht!', 'Lookout reached!': 'Aussichtspunkt erreicht!', 'Mountain hut reached!': 'Berghütte erreicht!',
+  'Goal reached!': 'Ziel erreicht!',
   // početna
   'Open profile': 'Profil öffnen', '{n} day streak': '{n} Tage in Folge', '{n} gems, open shop': '{n} Edelsteine, Laden öffnen',
   '{n} streak shields': '{n} Serienschilde', 'Today {a} of {b} XP': 'Heute {a} von {b} XP', 'Review words ({n})': 'Wörter wiederholen ({n})',
@@ -68,9 +73,9 @@ export const DE: Record<string, string> = {
   'Sharp eye': 'Scharfes Auge', '3 stars in 10 lessons': '3 Sterne in 10 Lektionen',
   'Context reader': 'Kontextleser', 'Recognize 25 words in a new verse': 'Erkenne 25 Wörter in einem neuen Vers',
   'Steady climber': 'Beständiger Kletterer', 'Finish 10 reviews': 'Schließe 10 Wiederholungen ab',
-  'First camp': 'Erstes Lager', 'Complete level 1': 'Schließe Etappe 1 ab', 'Base camp': 'Basislager', 'Complete 5 levels': 'Schließe 5 Etappen ab',
-  'High camp': 'Hochlager', 'Complete 10 levels': 'Schließe 10 Etappen ab', 'Camp fire': 'Lagerfeuer', 'Finish 10 camps': 'Schließe 10 Rasten ab',
-  'Complete all {n} levels': 'Schließe alle {n} Etappen ab', // ('Summit' je već gore)
+  'First rest stop': 'Erster Rastplatz', 'Complete level 1': 'Schließe Etappe 1 ab', 'Complete 5 levels': 'Schließe 5 Etappen ab',
+  'Complete 10 levels': 'Schließe 10 Etappen ab', 'Seasoned hiker': 'Wanderprofi', 'Finish 10 camps': 'Erreiche 10 Rastplätze und Hütten',
+  'Complete all {n} levels': 'Schließe alle {n} Etappen ab', // ('Summit', 'Forest hut', 'Lookout' su već gore)
   // prodavnica
   'Gems are earned by learning — never bought. Spend them on perks that help you keep climbing.': 'Edelsteine verdienst du durch Lernen – sie werden nie gekauft. Setze sie für Vorteile ein, die dir beim Weiterklettern helfen.',
   'Streak shield': 'Serienschild', 'Keeps your streak safe on days you can’t study. Used automatically. You can hold 2.': 'Schützt deine Serie an Tagen, an denen du nicht lernen kannst. Wird automatisch eingesetzt. Du kannst 2 besitzen.',

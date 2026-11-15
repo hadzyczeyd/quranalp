@@ -7,7 +7,7 @@ import { tr } from '@/lib/i18n';
 import { goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import type { ReviewItem } from '@/lib/quiz';
-import { C, F, scaleOf } from '@/theme';
+import { C, F, scaleOf, type EtappeSymbol } from '@/theme';
 
 import { Burst, ExerciseView } from './Exercises';
 import { Screen } from './Screen';
@@ -17,9 +17,9 @@ import { Body, Btn, Label, ProgressBar } from './ui';
  * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
  * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
  */
-export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, doneIcon = 'ribbon', empty, extraFooter }: {
+export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
   items: ReviewItem[]; label: string; color: string; tint: string;
-  onFinish: (answers: Answer[], xp: number) => Reward; doneTitle: string; doneIcon?: 'ribbon' | 'bonfire' | 'trophy';
+  onFinish: (answers: Answer[], xp: number) => Reward; doneTitle: string; doneIcon?: 'ribbon' | 'trophy'; doneSymbol?: EtappeSymbol;
   empty?: ReactNode; extraFooter?: ReactNode;
 }) {
   const p = useProgress();
@@ -49,7 +49,7 @@ export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, 
     return (
       <Screen header={header} tint={tint} mountains={C.pri} footer={<>{extraFooter}<Btn kind={extraFooter ? 'secondary' : 'primary'} title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} /></>}>
         <View style={{ height: 24 }} />
-        {items.length > 0 ? <Burst icon={doneIcon} color={color} /> : empty}
+        {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} /> : empty}
         <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
         <Body style={{ textAlign: 'center' }}>
           {items.length

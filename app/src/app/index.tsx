@@ -12,14 +12,14 @@ import Svg, { Path } from 'react-native-svg';
 import { ArabicText } from '@/components/ArabicText';
 import { Avatar } from '@/components/Avatar';
 import { GoalRing } from '@/components/GoalRing';
-import { EtappeIcon } from '@/components/EtappeIcon';
+import { EtappeIcon, SymbolIcon } from '@/components/EtappeIcon';
 import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
 import { Btn, Chip, ProgressBar, type IconName } from '@/components/ui';
 import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
-import { C, F, altitudeLabel, etappeOf, levelColor, restOf, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, etappeOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
 
 // Staza: svaki čvor ima red fiksne visine; pomak lijevo-desno daje vijugavu stazu.
 const OFFSETS = [0, 56, 88, 56, 0, -56, -88, -56];
@@ -146,6 +146,8 @@ function CurrentLevelCard({ level }: { level: Level }) {
   const learned = lemmas.filter((k) => p.lemmas[k]).length;
   const next = p.nextLesson;
   const started = p.completed.length > 0 || !!p.current;
+  const nextCamp = next ? campById(next) : undefined;
+  const nextRest = nextCamp ? restOfCamp(nextCamp) : undefined;
   return (
     <View style={s.levelCard}>
       <LinearGradient colors={[color.main, color.dark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
@@ -167,7 +169,7 @@ function CurrentLevelCard({ level }: { level: Level }) {
       <ProgressBar value={lemmas.length ? learned / lemmas.length : 0} color="#fff" track="rgba(255,255,255,0.28)" />
       <Text style={s.levelMeta}>{tr('{a} of {b} words in this level', { a: learned, b: lemmas.length })}</Text>
       {next && (
-        <Btn big title={isCamp(next) ? tr('On to the camp') : started ? tr('Continue learning') : tr('Start learning')} icon={isCamp(next) ? 'bonfire' : 'play'}
+        <Btn big title={nextRest ? tr(nextRest.next) : started ? tr('Continue learning') : tr('Start learning')} icon="play" symbol={nextRest?.symbol}
           color={{ main: '#FFFFFF', dark: 'rgba(255,255,255,0.35)', fg: color.dark }} style={{ marginTop: 4 }}
           onPress={() => go(isCamp(next) ? { pathname: '/kamp/[id]', params: { id: next } } : { pathname: '/lekcija/[id]', params: { id: next } })} />
       )}
@@ -201,7 +203,7 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
           const rest = camp ? restOf(level.n, i === items.length - 1) : null;
           return (
             <View key={id} style={[s.nodeSlot, { top: i * ROW, left: xs[i] - 50 }]}>
-              <PathNode title={rest ? tr(rest.label) : lessonById(id)?.title ?? ''} restIcon={rest?.icon}
+              <PathNode title={rest ? tr(rest.label) : lessonById(id)?.title ?? ''} restSymbol={rest?.symbol}
                 a11y={camp ? `${tr(rest!.label)} ${camp.level}.${camp.k}` : undefined} camp={!!camp}
                 color={color} done={completed.includes(id)} current={id === next}
                 stars={stars[id] ?? 0} tagLeft={OFFSETS[i % OFFSETS.length] > 0}
@@ -230,12 +232,12 @@ function StartTooltip({ color, top }: { color: string; top: number }) {
   );
 }
 
-/** Čvor puta: riječ (zvijezda) ili kamp (vatra, međukorak na kraju dionice). */
-function PathNode({ title, a11y, restIcon, camp, color, done, current, stars, tagLeft, onPress }: {
-  title: string; a11y?: string; restIcon?: IconName; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean; onPress: () => void;
+/** Čvor puta: riječ (zvijezda) ili odmorište (znak iz liste etapa, međukorak na kraju dionice). */
+function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, tagLeft, onPress }: {
+  title: string; a11y?: string; restSymbol?: EtappeSymbol; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean; onPress: () => void;
 }) {
   const reachable = done || current;
-  const icon = camp ? restIcon ?? 'bonfire' : done ? 'checkmark' : 'star';
+  const icon = done ? 'checkmark' : 'star';
   const size = current ? 82 : camp ? 76 : 70;
   const top = CY - size / 2;
   return (
@@ -248,7 +250,9 @@ function PathNode({ title, a11y, restIcon, camp, color, done, current, stars, ta
             <View style={[s.node, { width: size, height: size, borderRadius: size / 2, backgroundColor: reachable ? (camp ? C.gold : color.main) : C.locked, marginTop: pressed ? 4 : 0 },
               current && { borderWidth: 4, borderColor: '#fff' }]}>
               {done && <View style={[s.shine, { width: size * 0.5, borderRadius: size }]} />}
-              <Ionicons name={icon} size={current ? 36 : 30} color={reachable ? '#fff' : C.lockedDark} />
+              {camp && restSymbol
+                ? <SymbolIcon symbol={restSymbol} size={current ? 46 : 42} color={reachable ? '#fff' : C.lockedDark} bg={reachable ? C.gold : C.locked} />
+                : <Ionicons name={icon} size={current ? 36 : 30} color={reachable ? '#fff' : C.lockedDark} />}
             </View>
           </View>
         )}

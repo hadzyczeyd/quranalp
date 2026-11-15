@@ -53,7 +53,7 @@ for (const f of files) {
 
   // posredni tekstovi
   if (/\btr\(\s*[A-Za-z_]/.test(src) || /perks\.ts$|srs\.ts$|theme\.ts$/.test(f)) {
-    for (const m of src.matchAll(new RegExp(String.raw`\b(?:title|desc|name|label|text|repeat|learning|known):\s*(?:${STR})`, 'g'))) {
+    for (const m of src.matchAll(new RegExp(String.raw`\b(?:title|desc|name|label|text|repeat|learning|known|next|done):\s*(?:${STR})`, 'g'))) {
       const k = lit(m, 1);
       if (/[A-Za-z]/.test(k) && !k.includes('_')) add(k, `${rel}:${lineOf(m.index)}`); // imena fontova i sl. nisu tekst
     }

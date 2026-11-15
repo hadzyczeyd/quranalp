@@ -4,15 +4,16 @@ import { useState } from 'react';
 import { ReviewSession } from '@/components/ReviewSession';
 import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
-import { LEVELS, PATH, campById, isCamp, lessonById } from '@/content';
+import { PATH, campById, isCamp, lessonById } from '@/content';
 import { tr } from '@/lib/i18n';
 import { goReplace } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { reviewItems, shuffle } from '@/lib/quiz';
-import { REST, levelColor, restOf } from '@/theme';
+import { levelColor, restOfCamp } from '@/theme';
 
 /**
  * Kamp = međukorak na kraju dionice (10 riječi): kratko ponavljanje upravo naučenih riječi.
+ * Nosi ime i znak odmorišta iz liste etapa (Rastplatz, Waldhütte … Ziel erreicht).
  * Tek poslije kampa se otvara sljedeća dionica puta.
  */
 export default function CampRoute() {
@@ -32,10 +33,10 @@ function CampScreen({ id }: { id: string }) {
   const color = levelColor(camp.level);
   const next = PATH[PATH.indexOf(camp.id) + 1];
   const nextLesson = next && !isCamp(next) ? lessonById(next) : undefined;
-  const rest = restOf(camp.level, camp.k === LEVELS[camp.level - 1]?.sections.length);
+  const rest = restOfCamp(camp);
   return (
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft}
-      doneTitle={tr('Camp reached!')} doneIcon={rest === REST.ziel ? 'trophy' : 'bonfire'}
+      doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
       onFinish={(answers, xp) => p.finishCamp(camp.id, answers, xp)}
       extraFooter={nextLesson ? (
         <Btn title={tr('Next word')} icon="arrow-forward" color={levelColor(nextLesson.level)}

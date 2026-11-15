@@ -5,12 +5,13 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { ArabicText } from '@/components/ArabicText';
+import { SymbolIcon } from '@/components/EtappeIcon';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
 import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar } from '@/components/ui';
 import { stopSound, useSound, warmUpSound } from '@/components/usePlayer';
-import { LEMMAS, PATH, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, refLabel, type Example, type Word } from '@/content';
+import { LEMMAS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, refLabel, type Example, type Word } from '@/content';
 import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
@@ -18,7 +19,7 @@ import { goBack, goReplace } from '@/lib/nav';
 import { badgeById } from '@/lib/perks';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import { lessonExercises } from '@/lib/quiz';
-import { C, F, altitudeLabel, levelColor, scaleOf, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
 
 /**
  * Lesson = one word form in QAC frequency order:
@@ -99,6 +100,8 @@ function LessonScreen({ id }: { id: string }) {
   };
   // sljedeći korak na putu: sljedeća riječ ili kamp (međukorak) na kraju dionice
   const nextItem = PATH[PATH.indexOf(lesson.id) + 1];
+  const nextCamp = nextItem ? campById(nextItem) : undefined;
+  const nextRest = nextCamp ? restOfCamp(nextCamp) : undefined;
   const progress = step >= 3 ? 1 : (step + (step === 2 && exercises.length ? exIdx / exercises.length : 0)) / 3;
   const allOpened = contextExamples.every((e) => opened.has(e.ref));
 
@@ -209,7 +212,9 @@ function LessonScreen({ id }: { id: string }) {
           const badge = badgeById(b);
           return badge && (
             <Animated.View key={b} entering={FadeInDown.delay(480 + i * 80)} style={[s.note, { backgroundColor: C.goldSoft }]}>
-              <View style={s.badgeIcon}><Ionicons name={badge.icon} size={20} color="#fff" /></View>
+              <View style={s.badgeIcon}>
+                {badge.symbol ? <SymbolIcon symbol={badge.symbol} size={24} bg={C.gold} /> : <Ionicons name={badge.icon} size={20} color="#fff" />}
+              </View>
               <View style={{ flex: 1 }}>
                 <Text style={[s.noteText, { color: C.goldDark }]}>{tr('New badge: {name}', { name: tr(badge.title) })}</Text>
                 <Text style={s.noteSub}>{tr(badge.desc, badge.vars)} · {tr('+{n} gems', { n: badge.gems })}</Text>
@@ -241,7 +246,7 @@ function LessonScreen({ id }: { id: string }) {
     footer = (
       <>
         {nextItem ? (
-          <Btn title={isCamp(nextItem) ? tr('On to the camp') : tr('Next word')} icon={isCamp(nextItem) ? 'bonfire' : 'arrow-forward'}
+          <Btn title={nextRest ? tr(nextRest.next) : tr('Next word')} icon="arrow-forward" symbol={nextRest?.symbol}
             color={levelColor(levelOfItem(nextItem)?.n ?? lesson.level)}
             onPress={() => goReplace(isCamp(nextItem) ? { pathname: '/kamp/[id]', params: { id: nextItem } } : { pathname: '/lekcija/[id]', params: { id: nextItem } })} />
         ) : null}

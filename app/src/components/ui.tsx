@@ -3,7 +3,9 @@ import { useEffect, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { C, F } from '@/theme';
+import { C, F, type EtappeSymbol } from '@/theme';
+
+import { SymbolIcon } from './EtappeIcon';
 
 type Kind = 'primary' | 'secondary' | 'quiet' | 'gold' | 'danger';
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -17,8 +19,10 @@ const KIND: Record<Kind, { bg: string; edge: string; fg: string; border?: string
 };
 
 /** "3D" dugme u stilu igre: donja ivica tamnija, pri pritisku se spusti. */
-export function Btn({ title, onPress, kind = 'primary', disabled, style, big, icon, color }: {
+export function Btn({ title, onPress, kind = 'primary', disabled, style, big, icon, symbol, color }: {
   title: string; onPress: () => void; kind?: Kind; disabled?: boolean; style?: StyleProp<ViewStyle>; big?: boolean; icon?: IconName;
+  /** znak etape/odmorišta umjesto Ionicons ikone */
+  symbol?: EtappeSymbol;
   color?: { main: string; dark: string; fg?: string };
 }) {
   const k = { ...KIND[kind], ...(color?.fg ? { fg: color.fg } : null) };
@@ -31,7 +35,8 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style, big, ic
         <View style={[s.btnEdge, raised && { backgroundColor: edge, paddingBottom: pressed ? 1 : 4 }, big && { borderRadius: 20 }]}>
           <View style={[s.btn, { backgroundColor: bg, marginTop: raised && pressed ? 3 : 0 }, k.border && { borderWidth: 2, borderColor: k.border },
             big && { minHeight: 66, borderRadius: 20 }]}>
-            {icon && <Ionicons name={icon} size={big ? 24 : 20} color={k.fg} />}
+            {symbol ? <SymbolIcon symbol={symbol} size={big ? 28 : 24} color={k.fg} bg={bg} />
+              : icon && <Ionicons name={icon} size={big ? 24 : 20} color={k.fg} />}
             <Text style={[s.btnText, { color: k.fg }, big && { fontSize: 21 }]}>{title}</Text>
           </View>
         </View>
