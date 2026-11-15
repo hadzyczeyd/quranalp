@@ -17,8 +17,10 @@ import { Body, Btn, Label, ProgressBar } from './ui';
  * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
  * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
  */
-export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
+export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
   items: ReviewItem[]; label: string; color: string; tint: string;
+  /** etapa čiji se pejzaž blijedo vidi u pozadini */
+  etappe?: number;
   onFinish: (answers: Answer[], xp: number) => Reward; doneTitle: string; doneIcon?: 'ribbon' | 'trophy'; doneSymbol?: EtappeSymbol;
   empty?: ReactNode; extraFooter?: ReactNode;
 }) {
@@ -47,7 +49,7 @@ export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, 
 
   if (items.length === 0 || i >= items.length) {
     return (
-      <Screen header={header} tint={tint} mountains={C.pri} footer={<>{extraFooter}<Btn kind={extraFooter ? 'secondary' : 'primary'} title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} /></>}>
+      <Screen header={header} tint={tint} etappe={etappe} footer={<>{extraFooter}<Btn kind={extraFooter ? 'secondary' : 'primary'} title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} /></>}>
         <View style={{ height: 24 }} />
         {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} /> : empty}
         <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
@@ -61,7 +63,7 @@ export function ReviewSession({ items, label, color, tint, onFinish, doneTitle, 
   }
   const it = items[i];
   return (
-    <Screen header={header} scrollKey={i}>
+    <Screen header={header} tint={tint} etappe={etappe} scrollKey={i}>
       <Label>{label} · {i + 1} / {items.length}</Label>
       {it.kind === 'recognize' ? <Body style={{ color: C.inkSoft }}>{tr('A word you know — in another verse.')}</Body> : null}
       <ExerciseView key={i} ex={it.ex} scale={scale} onDone={(r) => {

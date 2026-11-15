@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { ReviewSession } from '@/components/ReviewSession';
+import { LEVELS, levelOfItem } from '@/content';
 import { tr } from '@/lib/i18n';
 import { useProgress } from '@/lib/progress';
 import { reviewItems } from '@/lib/quiz';
@@ -13,8 +14,10 @@ import { C } from '@/theme';
 export default function Review() {
   const p = useProgress();
   const [items] = useState(() => reviewItems(p.dueLemmas, 8));
+  // pozadina: pejzaž etape u kojoj je učenik sada (kao na stazi)
+  const etappe = (p.nextLesson ? levelOfItem(p.nextLesson)?.n : undefined) ?? LEVELS.length;
   return (
-    <ReviewSession items={items} label={tr('Review')} color={C.gold} tint={C.goldSoft} doneTitle={tr('Review complete!')}
+    <ReviewSession items={items} label={tr('Review')} color={C.gold} tint={C.goldSoft} etappe={etappe} doneTitle={tr('Review complete!')}
       onFinish={(answers, xp) => p.finishReview(answers, xp)}
       empty={(
         <View style={s.empty}>

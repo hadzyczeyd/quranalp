@@ -35,7 +35,7 @@ function CampScreen({ id }: { id: string }) {
   const nextLesson = next && !isCamp(next) ? lessonById(next) : undefined;
   const rest = restOfCamp(camp);
   return (
-    <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft}
+    <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
       onFinish={(answers, xp) => p.finishCamp(camp.id, answers, xp)}
       extraFooter={nextLesson ? (

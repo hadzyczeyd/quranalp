@@ -256,7 +256,7 @@ function LessonScreen({ id }: { id: string }) {
   }
 
   // svaki novi korak i svaka nova vježba počinje od vrha ekrana
-  return <Screen header={header} footer={footer} tint={color.soft} mountains={color.main} scrollKey={`${step}-${exIdx}`}>{body}</Screen>;
+  return <Screen header={header} footer={footer} tint={color.soft} etappe={lesson.level} scrollKey={`${step}-${exIdx}`}>{body}</Screen>;
 }
 
 function RewardBox({ label, icon, color, value }: { label: string; icon: 'flash' | 'diamond'; color: string; value: string }) {

@@ -135,14 +135,19 @@ export function LevelScene({ n, name, subtitle, unlocked, scrollY, baseY, vh, wi
   );
 }
 
-/** Tiha silueta planina u dnu ekrana (lekcija, ponavljanje). */
-export function MountainFooter({ color, width, height = 160 }: { color: string; width: number; height?: number }) {
+/**
+ * Nježna verzija pejzaža etape `n` u dnu ekrana (lekcija, odmorište, ponavljanje):
+ * isti crtež kao na stazi (šuma, Alm, stijene …), bez neba i prozirniji, da tekst ostane čitljiv.
+ */
+export function EtappeBackdrop({ n, width, height = 220, opacity = 0.38 }: { n: number; width: number; height?: number; opacity?: number }) {
+  const art = useMemo(() => artOf(n), [n]);
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }}>
-      <MountainLayer seed={5} width={width} height={height} fill={`${color}18`} count={6} minH={height * 0.45} maxH={height * 0.9} snow />
-      <View style={StyleSheet.absoluteFill}>
-        <MountainLayer seed={9} width={width} height={height} fill={`${color}22`} count={5} minH={height * 0.15} maxH={height * 0.45} />
-      </View>
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height, opacity }}>
+      <Svg width={Math.max(1, width)} height={height} viewBox={`0 0 ${ART_W} ${ART_H}`} preserveAspectRatio="xMidYMax slice">
+        {art.far}
+        {art.mid}
+        {art.front}
+      </Svg>
     </View>
   );
 }

@@ -5,15 +5,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { C } from '@/theme';
 
-import { MountainFooter } from './Scenery';
+import { EtappeBackdrop } from './Scenery';
 
 /**
  * Screen frame: safe area, scroll, limited width on large screens, fixed footer.
- * `tint` = level colour: soft sky gradient + quiet mountain silhouette at the bottom.
+ * `tint` = boja etape: nježan gradijent neba. `etappe` = broj etape: njen pejzaž, blijedo, u dnu ekrana.
  * `scrollKey`: kad se promijeni (sljedeći korak lekcije, sljedeća vježba), sadržaj se vrati na vrh.
  */
-export function Screen({ children, footer, header, tint, mountains, scrollKey }: {
-  children: ReactNode; footer?: ReactNode; header?: ReactNode; tint?: string; mountains?: string; scrollKey?: string | number;
+export function Screen({ children, footer, header, tint, etappe, scrollKey }: {
+  children: ReactNode; footer?: ReactNode; header?: ReactNode; tint?: string; etappe?: number; scrollKey?: string | number;
 }) {
   const { width } = useWindowDimensions();
   const scroll = useRef<ScrollViewInstance>(null);
@@ -26,7 +26,7 @@ export function Screen({ children, footer, header, tint, mountains, scrollKey }:
   return (
     <SafeAreaView style={s.safe} edges={['top', 'bottom']}>
       {tint ? <LinearGradient colors={[tint, C.bg, '#FFFFFF']} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} /> : null}
-      {mountains ? <MountainFooter color={mountains} width={width} /> : null}
+      {etappe ? <EtappeBackdrop n={etappe} width={width} /> : null}
       {header && <View style={[s.inner, s.header]}>{header}</View>}
       <ScrollView ref={scroll} contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <View style={[s.inner, { gap: 18 }]}>{children}</View>

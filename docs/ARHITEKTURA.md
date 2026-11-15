@@ -68,6 +68,8 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
 - `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape — samo simbol pejzaža i „Etappe n“.
   Opisi iz liste služe samo kao predložak za crteže, ne prikazuju se. Traka „START“ na Tal, „50 % ERREICHT“ na
   Aussichtspunkt; na kraju puta tabla „Gipfel“ s trakom „ZIEL“ / „ZIEL ERREICHT“.
+- Lekcija, odmorište i ponavljanje: u dnu ekrana blijeda verzija pejzaža trenutne etape (`EtappeBackdrop`,
+  `Screen etappe={n}`), da izgled prati etapu i van staze.
 - Pozadina staze: boja tla etape (`groundOf`) prelazi u boju sljedeće, od starta do cilja; staza je traka pijeska
   (u snijegu svijetla), uz svaki čvor ukras predjela (`Scenery.tsx` → `Deco`).
 - Međukoraci (kampovi) nose ime i znak odmorišta prema pejzažu u pozadini (`REST` u `theme.ts`, `restOfCamp`):
