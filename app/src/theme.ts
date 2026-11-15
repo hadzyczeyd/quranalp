@@ -52,12 +52,11 @@ export type RestKind = keyof typeof REST;
  * `symbol` je znak etape iz liste na kojoj odmorište stoji (Wiese → Rastplatz, Lichtung → Waldlichtung …),
  * `next` tekst dugmeta koje vodi do njega, `done` naslov kad je završeno.
  */
-export const REST: Record<'rast' | 'waldhuette' | 'lichtung' | 'almhuette' | 'aussicht' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
+export const REST: Record<'rast' | 'waldhuette' | 'lichtung' | 'almhuette' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
   rast: { label: 'Rest stop', symbol: 'grass', next: 'On to the rest stop', done: 'Rest stop reached!' },
   waldhuette: { label: 'Forest hut', symbol: 'hut', next: 'On to the forest hut', done: 'Forest hut reached!' },
   lichtung: { label: 'Forest clearing', symbol: 'sun', next: 'On to the forest clearing', done: 'Forest clearing reached!' },
   almhuette: { label: 'Alpine hut', symbol: 'flower', next: 'On to the alpine hut', done: 'Alpine hut reached!' },
-  aussicht: { label: 'Lookout', symbol: 'binoculars', next: 'On to the lookout', done: 'Lookout reached!' },
   berghuette: { label: 'Mountain hut', symbol: 'hut', next: 'On to the mountain hut', done: 'Mountain hut reached!' },
   ziel: { label: 'Goal reached', symbol: 'flag', next: 'On to the goal', done: 'Goal reached!' },
 };
@@ -77,10 +76,11 @@ const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s:
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 152, s: 0.44 },
   { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 144, s: 0.38 },
   { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 90, s: 0.48 },
-  { land: 'hang', symbol: 'slope', rest: 'aussicht', h: 160, s: 0.4 },
-  { land: 'hang', symbol: 'binoculars', rest: 'aussicht', h: 172, s: 0.42 },
+  // od Berghang dalje: Berghütte (osim na drugoj Alm)
+  { land: 'hang', symbol: 'slope', rest: 'berghuette', h: 160, s: 0.4 },
+  { land: 'hang', symbol: 'binoculars', rest: 'berghuette', h: 172, s: 0.42 },
   { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 92, s: 0.48 },
-  { land: 'hang', symbol: 'slope', rest: 'aussicht', h: 165, s: 0.4 },
+  { land: 'hang', symbol: 'slope', rest: 'berghuette', h: 165, s: 0.4 },
   { land: 'fels', symbol: 'rocks', rest: 'berghuette', h: 195, s: 0.22 },
   { land: 'hoch', symbol: 'hut', rest: 'berghuette', h: 200, s: 0.28 },
   { land: 'hoch', symbol: 'peaks', rest: 'berghuette', h: 208, s: 0.36 },
@@ -97,6 +97,13 @@ export function levelColor(n: number): LevelColor {
   const { h, s } = etappeOf(n);
   return { main: hsl(h, s, 0.36), dark: hsl(h, s + 0.04, 0.25), soft: hsl(h, s, 0.93), sky: hsl(h, s + 0.1, 0.86) };
 }
+
+/** Boja tla uz stazu po predjelu (nježni tonovi): dolina i livada zelenkasto, šuma tamnije, stijene sivo, vrh ledeno. */
+const GROUND: Record<Land, string> = {
+  tal: '#E6F2D9', wiese: '#EDF5D5', wald: '#DCEDDB', lichtung: '#F0F5D6', alm: '#EBF4D3',
+  hang: '#E1EEDC', fels: '#E8ECEE', hoch: '#ECF2F7', gipfel: '#F1F5FA',
+};
+export const groundOf = (n: number) => GROUND[etappeOf(n).land];
 
 /** Odmorište `k`. međukoraka etape `n`; zadnje na zadnjoj etapi je cilj. */
 export function restOf(n: number, last = false) {

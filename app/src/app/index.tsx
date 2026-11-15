@@ -13,13 +13,14 @@ import { ArabicText } from '@/components/ArabicText';
 import { Avatar } from '@/components/Avatar';
 import { GoalRing } from '@/components/GoalRing';
 import { EtappeIcon, SymbolIcon } from '@/components/EtappeIcon';
+import { EtappeSign, SIGN_H } from '@/components/EtappeSign';
 import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
 import { Btn, Chip, ProgressBar, type IconName } from '@/components/ui';
 import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
-import { C, F, altitudeLabel, etappeOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, etappeOf, groundOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
 
 // Staza: svaki čvor ima red fiksne visine; pomak lijevo-desno daje vijugavu stazu.
 const OFFSETS = [0, 56, 88, 56, 0, -56, -88, -56];
@@ -30,11 +31,16 @@ const PAD = 16; // gornji padding sadržaja skrola
 // Visina jednog nivoa u listi je poznata unaprijed (scena + razmak + redovi + razmak do sljedećeg),
 // pa lista može iscrtavati samo nivoe blizu ekrana — telefon tako ne crta svih 20 scena i ~1.070 čvorova odjednom.
 const SCENE = 170;
-const GAP = 44; // razmak da oznaka "START" ne dira scenu
+const SIGN_GAP = 10; // scena → Hinweistafel
+const GAP = 44; // razmak da oznaka "START" ne dira tablu
 const SEP = 22;
+/** Visina od vrha etape do prvog reda staze: scena, tabla, razmak. */
+const HEAD = SCENE + SIGN_GAP + SIGN_H + GAP;
+/** Aussichtspunkt: pola puta („50 % erreicht“). */
+const HALFWAY = 11;
 /** Čvorovi nivoa redom: riječi dionice, pa kamp (međukorak), pa sljedeća dionica… */
 const ITEMS = LEVELS.map((lv) => lv.sections.flatMap((ls, k) => [...ls, `camp-${lv.n}-${k + 1}`]));
-const levelHeight = (lv: Level) => SCENE + GAP + ITEMS[lv.n - 1].length * ROW + SEP;
+const levelHeight = (lv: Level) => HEAD + ITEMS[lv.n - 1].length * ROW + SEP;
 const OFFSETS_Y = LEVELS.reduce<number[]>((acc, lv, i) => [...acc, i === 0 ? 0 : acc[i - 1] + levelHeight(LEVELS[i - 1])], []);
 
 export default function Home() {
@@ -59,7 +65,7 @@ export default function Home() {
     const li = LEVELS.findIndex((lv) => ITEMS[lv.n - 1].includes(p.nextLesson!));
     if (li < 0) return;
     scrolled.current = true;
-    const y = PAD + headerH + OFFSETS_Y[li] + SCENE + GAP + ITEMS[li].indexOf(p.nextLesson) * ROW + CY;
+    const y = PAD + headerH + OFFSETS_Y[li] + HEAD + ITEMS[li].indexOf(p.nextLesson) * ROW + CY;
     setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(0, y - vh * 0.42), animated: true }), 300);
   }, [headerH, p.nextLesson, vh, list]);
 
@@ -111,20 +117,21 @@ export default function Home() {
         }
         renderItem={({ item: lv, index }) => (
           <View style={[s.inner, { height: levelHeight(lv), paddingBottom: SEP }]}>
+            {/* pozadina staze prati predio: boja tla ove etape prelazi u boju sljedeće, od starta do cilja */}
+            <LinearGradient colors={lv.n === 1 ? [`${groundOf(1)}00`, groundOf(1), groundOf(2)] : [groundOf(lv.n), groundOf(lv.n + 1)]}
+              locations={lv.n === 1 ? [0, 60 / levelHeight(lv), 1] : undefined} style={s.band} pointerEvents="none" />
             <LevelSection level={lv} width={contentW} vh={vh} scrollY={scrollY} baseY={PAD + headerH + OFFSETS_Y[index]}
               completed={p.completed} next={p.nextLesson} stars={p.stars} onOpen={open} />
           </View>
         )}
         ListFooterComponent={
         <View style={s.inner}>
+          <LinearGradient colors={[groundOf(LEVELS.length), `${groundOf(LEVELS.length)}00`]} style={s.band} pointerEvents="none" />
+          {/* Ziel-Tafel: kraj puta na vrhu */}
           <View style={s.summit}>
-            <Svg width={120} height={70}>
-              <Path d="M10,68 L50,14 L62,30 L74,8 L110,68 Z" fill={C.priHi} />
-              <Path d="M66,20 L74,8 L82,22 L76,19 L72,24 Z" fill="#fff" />
-            </Svg>
-            <Ionicons name="flag" size={30} color={C.gold} style={{ marginTop: -78, marginLeft: 26 }} />
-            <Text style={s.summitText}>{tr('Summit')} · {altitudeLabel(LEVELS.length)}</Text>
-            <Text style={s.summitSub}>{tr('The {n} most frequent words of the Qur’an', { n: LESSONS.length })}</Text>
+            <EtappeSign n={LEVELS.length} kicker={`${tr('Summit')} · ${altitudeLabel(LEVELS.length)}`}
+              text={tr('The {n} most frequent words of the Qur’an', { n: LESSONS.length })}
+              ribbon={p.nextLesson ? tr('GOAL') : tr('GOAL REACHED')} />
           </View>
 
           <View style={s.links}>
@@ -191,11 +198,17 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
   const currentIdx = items.indexOf(next ?? '');
   const lastDone = items.reduce((acc, id, i) => (completed.includes(id) ? i : acc), -1);
   const xs = items.map((_, i) => width / 2 + OFFSETS[i % OFFSETS.length]);
+  // traka na tabli: početak puta i pola puta (lista „20 Etappen“)
+  const ribbon = level.n === 1 ? tr('START') : level.n === HALFWAY ? tr('50 % REACHED') : undefined;
   return (
-    <View style={{ gap: GAP }}>
-      <LevelScene n={level.n} name={level.name} subtitle={level.subtitle} color={color}
+    <View>
+      <LevelScene n={level.n} name={level.name} subtitle={level.subtitle}
         unlocked={unlocked} scrollY={scrollY} baseY={baseY} vh={vh} width={width} />
-      <View style={{ height: items.length * ROW }}>
+      <View style={{ marginTop: SIGN_GAP }}>
+        <EtappeSign n={level.n} text={level.sign} ribbon={ribbon} locked={!unlocked}
+          a11y={`${tr('Level {n}', { n: level.n })} · ${level.name}. ${ribbon ? `${ribbon}. ` : ''}${level.sign}`} />
+      </View>
+      <View style={{ height: items.length * ROW, marginTop: GAP }}>
         <Trail xs={xs} row={ROW} cy={CY} width={width} doneUpTo={Math.max(lastDone + 1, currentIdx)} color={color}
           land={etappeOf(level.n).land} unlocked={unlocked} />
         {items.map((id, i) => {
@@ -207,6 +220,7 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
                 a11y={camp ? `${tr(rest!.label)} ${camp.level}.${camp.k}` : undefined} camp={!!camp}
                 color={color} done={completed.includes(id)} current={id === next}
                 stars={stars[id] ?? 0} tagLeft={OFFSETS[i % OFFSETS.length] > 0}
+                startTip={!(level.n === 1 && i === 0)}
                 onPress={() => onOpen(id)} />
             </View>
           );
@@ -233,8 +247,10 @@ function StartTooltip({ color, top }: { color: string; top: number }) {
 }
 
 /** Čvor puta: riječ (zvijezda) ili odmorište (znak iz liste etapa, međukorak na kraju dionice). */
-function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, tagLeft, onPress }: {
-  title: string; a11y?: string; restSymbol?: EtappeSymbol; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean; onPress: () => void;
+function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, tagLeft, startTip, onPress }: {
+  title: string; a11y?: string; restSymbol?: EtappeSymbol; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean;
+  /** oznaka „START“ iznad trenutnog čvora (ne na prvom čvoru — tamo je već Start-Tafel) */
+  startTip: boolean; onPress: () => void;
 }) {
   const reachable = done || current;
   const icon = done ? 'checkmark' : 'star';
@@ -242,7 +258,7 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
   const top = CY - size / 2;
   return (
     <>
-      {current ? <StartTooltip color={color.main} top={top - 36} /> : null}
+      {current && startTip ? <StartTooltip color={color.main} top={top - 36} /> : null}
       <Pressable disabled={!reachable} onPress={onPress} accessibilityRole="button" style={{ position: 'absolute', top, left: 50 - size / 2 }}
         accessibilityLabel={`${a11y ?? title}, ${done ? tr('completed') : current ? tr('next') : tr('locked')}`}>
         {({ pressed }) => (
@@ -300,6 +316,7 @@ const s = StyleSheet.create({
   altitude: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0,0,0,0.18)', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5 },
   altitudeText: { fontFamily: F.bold, color: '#fff', fontSize: 13 },
   nodeSlot: { position: 'absolute', width: 100, height: ROW },
+  band: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 },
   node: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   shine: { position: 'absolute', top: 6, left: '14%', height: 8, backgroundColor: 'rgba(255,255,255,0.3)' },
   tooltip: { position: 'absolute', alignSelf: 'center', backgroundColor: '#fff', borderWidth: 2, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
@@ -308,8 +325,6 @@ const s = StyleSheet.create({
   wordTag: { position: 'absolute', backgroundColor: 'rgba(255,255,255,0.95)', borderWidth: 2, borderRadius: 14, paddingHorizontal: 10, minWidth: 54, alignItems: 'center' },
   campTag: { position: 'absolute', minWidth: 84, maxWidth: 136, alignItems: 'center', backgroundColor: C.goldSoft, borderWidth: 2, borderColor: C.gold, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 3 },
   campTagText: { fontFamily: F.bold, fontSize: 13, color: C.goldDark },
-  summit: { alignItems: 'center', gap: 4, paddingTop: 10 },
-  summitText: { fontFamily: F.bold, fontSize: 17, color: C.ink, marginTop: 50 },
-  summitSub: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center' },
+  summit: { paddingTop: 6, paddingBottom: 18 },
   links: { flexDirection: 'row', gap: 10 },
 });

@@ -58,9 +58,10 @@ export interface Lesson {
   examples: Example[];
 }
 export interface LemmaInfo { ar: string; rank: number; freq: number; pos: string; meaning: string; short: string; grammar: string; example: string }
-export interface Level { n: number; group: string; name: string; subtitle: string; lessons: string[]; sections: string[][] }
+/** `sign`: tekst Hinweistafel na početku etape (lista „20 Etappen“) */
+export interface Level { n: number; group: string; name: string; subtitle: string; sign: string; lessons: string[]; sections: string[][] }
 interface Text {
-  levels: { name: string; subtitle: string }[];
+  levels: { name: string; subtitle: string; sign?: string }[];
   forms: Record<string, { meaning: string; short: string; pos: string; grammar: string }>;
   /** [rečenica primjera, značenje ciljne riječi, 1 = Arbeitsübersetzung] */
   ex: Record<string, [string, string, 0 | 1]>;
@@ -72,7 +73,7 @@ export const LESSONS: Lesson[] = (lessonsJson as RawLesson[]).map((l) => ({
   id: l.id, level: l.level, rank: l.rank, title: l.title, lemma: l.key, freq: l.freq,
   examples: l.examples.map((e) => ({ ...e, verse: '', words: e.words.map((w) => ({ ...w, gloss: '' })) })),
 }));
-export const LEVELS: Level[] = (levelsJson as Omit<Level, 'name' | 'subtitle'>[]).map((lv) => ({ ...lv, name: '', subtitle: '' }));
+export const LEVELS: Level[] = (levelsJson as Omit<Level, 'name' | 'subtitle' | 'sign'>[]).map((lv) => ({ ...lv, name: '', subtitle: '', sign: '' }));
 export const LEMMAS: Record<string, LemmaInfo> = {};
 export const SURAHS = surahsJson as Record<string, { name: string }>;
 
@@ -123,7 +124,7 @@ export function setLanguage(next: Lang) {
     const f = T.forms[l.lemma];
     LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', example: l.examples[0].focus };
   }
-  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Etappe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; });
+  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Etappe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; lv.sign = T.levels[i]?.sign ?? ''; });
   for (const fn of listeners) fn();
 }
 const listeners = new Set<() => void>();

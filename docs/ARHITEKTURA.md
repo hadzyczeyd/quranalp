@@ -61,12 +61,21 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
 - `EtappeIcon.tsx`: simboli iz priloženih ikona (tamnozeleni krug, bijeli znak), nacrtani kao vektor.
   Priloženi PNG-ovi su bili loše izrezani (odsječeni krugovi, ostaci pozadine), pa se ne koriste direktno.
   Ikona stoji na kartici „Du bist hier“, u zaglavlju scene svake etape i u „Meine Wörter“.
-- `Scenery.tsx`: scena i ukrasi uz stazu po predjelu (borovi, cvijeće, kamenje, snježni vrhovi).
-- Međukoraci (kampovi) nose ime i znak odmorišta iz liste (`REST` u `theme.ts`, `restOfCamp`): Rastplatz (trava),
-  Waldhütte (kuća), Waldlichtung (sunce), Almhütte (cvijet), Aussichtspunkt (dvogled), Berghütte (kuća);
-  zadnji na Gipfel „Ziel erreicht“ (zastava). Znak (`SymbolIcon`) stoji na čvoru staze, na dugmetu „Weiter zum
+- `EtappeArt.tsx`: ilustracija svake od 20 etapa prema opisu iz liste (Tal s rijekom i selom, Wiese s cvijećem,
+  Waldanfang s putokazom, Tiefer Wald, Waldhütte, Lichtung, Alm, Berghang, Aussichtspunkt s klupom, Felsweg,
+  Gebirgshütte, Hochgebirge, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka). Stil: minimalistički, jednostavni
+  oblici, nježne boje, jasne staze; bez državnih zastava. Tri sloja (daleko/srednje/naprijed) za parallax.
+- `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape, sa simbolom i tekstom iz liste
+  (`LEVEL_SIGNS` u `content/quran.mjs` → `de.json` → `Level.sign`). Traka „START“ na Tal, „50 % ERREICHT“ na
+  Aussichtspunkt; na kraju puta tabla „ZIEL“ / „ZIEL ERREICHT“.
+- Pozadina staze: boja tla etape (`groundOf`) prelazi u boju sljedeće, od starta do cilja; staza je traka pijeska
+  (u snijegu svijetla), uz svaki čvor ukras predjela (`Scenery.tsx` → `Deco`).
+- Međukoraci (kampovi) nose ime i znak odmorišta prema izgledu etape (`REST` u `theme.ts`, `restOfCamp`):
+  Tal/Wiese → Rastplatz (trava), Wald → Waldhütte (kuća), Lichtung → Waldlichtung (sunce), Alm → Almhütte (cvijet),
+  od Berghang dalje → Berghütte (kuća); zadnji na Gipfel „Ziel erreicht“ (zastava). Znak (`SymbolIcon`) stoji na čvoru staze, na dugmetu „Weiter zum
   Rastplatz / zur Waldhütte …“ i na ekranu „… erreicht!“. Riječ „Lager“ i ikona logorske vatre se više ne koriste.
   Značke etapa: Erster Rastplatz, Waldhütte, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.
+  Mijenja se samo izgled; struktura (975 riječi, odmorište iza svakih 10) ostaje ista.
   Struktura učenja je ista (kamp iza svakih 10 riječi).
 
 ## 4. Lekcija, kamp, ponavljanje
