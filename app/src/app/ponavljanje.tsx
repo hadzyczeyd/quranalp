@@ -13,11 +13,13 @@ import { C } from '@/theme';
 /** Ponavljanje riječi koje su na redu (najviše 8). Lista se pravi jednom, na ulazu. */
 export default function Review() {
   const p = useProgress();
-  const [items] = useState(() => reviewItems(p.dueLemmas, 8));
+  // na redu su riječi za ponavljanje; ako ih nema, vježbaju se slabe riječi (Anki)
+  const [weakMode] = useState(() => p.dueLemmas.length === 0 && p.weakLemmas.length > 0);
+  const [items] = useState(() => reviewItems(weakMode ? p.weakLemmas : p.dueLemmas, 8));
   // pozadina: pejzaž etape u kojoj je učenik sada (kao na stazi)
   const etappe = (p.nextLesson ? levelOfItem(p.nextLesson)?.n : undefined) ?? LEVELS.length;
   return (
-    <ReviewSession items={items} label={tr('Review')} color={C.gold} tint={C.goldSoft} etappe={etappe} doneTitle={tr('Review complete!')}
+    <ReviewSession items={items} label={weakMode ? tr('Weak words') : tr('Review')} color={C.gold} tint={C.goldSoft} etappe={etappe} doneTitle={tr('Review complete!')}
       onFinish={(answers, xp) => p.finishReview(answers, xp)}
       empty={(
         <View style={s.empty}>

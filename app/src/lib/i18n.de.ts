@@ -9,7 +9,12 @@ export const DE: Record<string, string> = {
   'Look at this word in a verse and discover its meaning from the context.': 'Sieh dir dieses Wort in einem Vers an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'Look at this word in {n} verses and discover its meaning from the context.': 'Sieh dir dieses Wort in {n} Versen an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'See it in verses': 'In Versen ansehen', 'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
-  'Tap the marked word in each verse to see what it means there. You can tap the other words too.': 'Tippe in jedem Vers auf das markierte Wort, um zu sehen, was es dort bedeutet. Du kannst auch die anderen Wörter antippen.',
+  'Tap the marked word in each verse to see what it means there. You can tap the other words too.': 'Tippe in jedem Vers auf das markierte Wort, um zu sehen, was es dort bedeutet. Andere Wörter zeigen beim Antippen Bedeutung, Wurzel und weitere Beispiele.',
+  // kartica riječi (LingQ)
+  'Root': 'Wurzel', 'none': 'keine', 'Word type': 'Wortart', 'Frequency': 'Häufigkeit', '{n}× in the Qur’an': '{n}× im Quran',
+  'Already learned': 'Schon gelernt', 'Comes in stage {n}': 'Kommt in Etappe {n}', 'More examples': 'Weitere Beispiele',
+  // slabe riječi (Anki)
+  'Practise weak words ({n})': 'Schwache Wörter üben ({n})', 'Weak words': 'Schwache Wörter',
   'Tap the marked word in the verse to see what it means there. You can tap the other words too.': 'Tippe im Vers auf das markierte Wort, um zu sehen, was es dort bedeutet. Du kannst auch die anderen Wörter antippen.',
   'Tap the word in each verse': 'Tippe das Wort in jedem Vers an', 'Here: “{g}”': 'Hier: „{g}“',
   'part of the verse': 'Teil des Verses', 'Listen word by word': 'Wort für Wort anhören', 'Stop': 'Stopp',

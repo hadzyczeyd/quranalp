@@ -59,7 +59,10 @@ interface Ctx extends Saved {
   profiles: Profile[];
   profile: Profile | null;
   nextLesson: string | null;
+  /** riječi na redu za ponavljanje: najranije prve, a među njima slabije prve */
   dueLemmas: string[];
+  /** slabe riječi (nisu na redu, ali su često pogrešne ili tek pogrešno odgovorene) — najslabije prve */
+  weakLemmas: string[];
   streak: number;
   todayXp: number;
   startLesson: (id: string) => void;
@@ -270,10 +273,19 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // sljedeći korak na putu: prva nezavršena riječ ili kamp
   const nextLesson = (state.current && !done.has(state.current) ? state.current : null) ?? PATH.find((id) => !done.has(id)) ?? null;
   const t = today();
-  const dueLemmas = Object.entries(state.lemmas).filter(([, v]) => v.due <= t).sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([k]) => k);
+  // Anki: slabije riječi idu naprijed (tačnost svih odgovora; riječ bez odgovora se računa kao srednja)
+  const acc = (v: LemmaState) => {
+    const ok = v.choice.ok + v.recognize.ok; const total = v.choice.total + v.recognize.total;
+    return total ? ok / total : 0.75;
+  };
+  const dueLemmas = Object.entries(state.lemmas).filter(([, v]) => v.due <= t)
+    .sort((a, b) => a[1].due.localeCompare(b[1].due) || acc(a[1]) - acc(b[1])).map(([k]) => k);
+  const weakLemmas = Object.entries(state.lemmas)
+    .filter(([k, v]) => v.due > t && LEMMA_CONTEXT[k] && (v.choice.total + v.recognize.total) > 0 && (acc(v) < 0.75 || v.interval === 1))
+    .sort((a, b) => acc(a[1]) - acc(b[1])).map(([k]) => k);
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
-    nextLesson, dueLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
+    nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
     startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, createProfile, updateProfile, switchProfile, deleteProfile,
   };
 

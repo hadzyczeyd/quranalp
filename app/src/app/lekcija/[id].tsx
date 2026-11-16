@@ -6,6 +6,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { ArabicText } from '@/components/ArabicText';
 import { SymbolIcon } from '@/components/EtappeIcon';
+import { WordSheet } from '@/components/WordSheet';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
 import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
 import { Screen } from '@/components/Screen';
@@ -275,15 +276,19 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
   onOpen: () => void; play: (loc: string) => void; playingLoc: string | null; onVerse: () => void;
 }) {
   const [shown, setShown] = useState<Set<string>>(new Set());
+  // kartica riječi (LingQ): tap na drugu riječ ajeta s liste pokaže značenje, korijen i druge primjere
+  const [sheet, setSheet] = useState<Word | null>(null);
   const target = focusWord(example);
   const marks: Record<string, WordMark> = {};
-  for (const w of example.words) if (w.loc !== target.loc && w.lemmas.some((k) => known.has(k) && k !== lemma)) marks[w.loc] = 'known';
+  // već naučene riječi u ajetu su označene zlatno
+  for (const w of example.words) if (w.loc !== target.loc && w.form && w.form !== lemma && known.has(w.form)) marks[w.loc] = 'known';
   marks[target.loc] = shown.has(target.loc) ? 'active' : 'focus';
   if (playingLoc) marks[playingLoc] = 'playing';
   const tap = (w: Word) => {
     buzz.tap(); play(w.loc);
     setShown((x) => new Set(x).add(w.loc));
     if (w.loc === target.loc) onOpen();
+    else if (w.form) setSheet(w);
   };
   return (
     <Card style={{ gap: 10 }}>
@@ -300,6 +305,8 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
       )}
       {/* značenje ciljne riječi u prijevodu se otkriva tek kad se riječ tapne */}
       <Translation fragment={example} scale={scale * 0.95} hideTarget={!shown.has(target.loc)} />
+      <WordSheet form={sheet?.form ?? null} ar={sheet?.ar} currentRef={example.ref} color={color.dark}
+        onPlay={sheet ? () => play(sheet.loc) : undefined} onClose={() => setSheet(null)} />
     </Card>
   );
 }

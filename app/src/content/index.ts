@@ -27,6 +27,8 @@ export interface Word {
   lemmas: string[];
   /** značenje riječi u ovom ajetu (samo ciljna riječ, iz paketa; ostale riječi: '') */
   gloss: string;
+  /** oblik s liste kojem riječ pripada (za karticu riječi pri tapu, kao LingQ); nema ga za rijetke riječi */
+  form?: string;
 }
 export interface Fragment {
   ref: string;
@@ -57,11 +59,11 @@ export interface Lesson {
   freq: number;
   examples: Example[];
 }
-export interface LemmaInfo { ar: string; rank: number; freq: number; pos: string; meaning: string; short: string; grammar: string; example: string }
+export interface LemmaInfo { ar: string; rank: number; freq: number; pos: string; meaning: string; short: string; grammar: string; root: string; example: string }
 export interface Level { n: number; group: string; name: string; subtitle: string; lessons: string[]; sections: string[][] }
 interface Text {
   levels: { name: string; subtitle: string }[];
-  forms: Record<string, { meaning: string; short: string; pos: string; grammar: string }>;
+  forms: Record<string, { meaning: string; short: string; pos: string; grammar: string; root?: string }>;
   /** [rečenica primjera, značenje ciljne riječi, 1 = Arbeitsübersetzung] */
   ex: Record<string, [string, string, 0 | 1]>;
   verses: Record<string, string>;
@@ -121,7 +123,7 @@ export function setLanguage(next: Lang) {
       for (const w of e.words) w.gloss = w.loc === e.focus ? target : '';
     }
     const f = T.forms[l.lemma];
-    LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', example: l.examples[0].focus };
+    LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', root: f?.root ?? '', example: l.examples[0].focus };
   }
   LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Etappe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; });
   for (const fn of listeners) fn();

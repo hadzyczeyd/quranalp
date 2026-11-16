@@ -94,6 +94,13 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
 3. **Üben** (do 4) — pronađi u novom ajetu · značenje · dopuni ajet · spoji parove
 4. **Fertig** — XP, Juwelen, zvjezdice, dnevni cilj, značke, značenje + gramatika, „Nächstes Wort“ / „Weiter zum Rastplatz“ (ime odmorišta)
 
+Kartica riječi (kao LingQ, `WordSheet.tsx`): u koraku „Das Wort in Versen“ tap na drugu riječ ajeta koja je na listi
+(veza `Word.form`, iz `spelling_variants`, ~70 % riječi u primjerima) pokaže značenje, korijen, vrstu riječi, učestalost,
+da li je već naučena / u kojoj etapi dolazi i do 3 druga ajeta. Već naučene riječi u ajetu su označene zlatno.
+
+Slabe riječi (kao Anki): pri ponavljanju idu prvo najranije, a među njima slabije (tačnost odgovora).
+Kad ništa nije na redu, a ima riječi s tačnošću < 75 % ili tek pogrešnih, na početnoj je „Schwache Wörter üben (n)“.
+
 Kamp (`/kamp/[id]`): spoji parove + do 8 pitanja za 10 riječi dionice. Ponavljanje: SRS po obliku
 (1, 3, 7, 14, 30, 60, 120 dana); prepoznavanje u novom ajetu vrijedi više. Napredak se upisuje jednom na kraju.
 

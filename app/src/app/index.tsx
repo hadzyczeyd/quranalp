@@ -116,9 +116,12 @@ export default function Home() {
         ListHeaderComponent={
           <View style={[s.inner, { paddingBottom: SEP }]} onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}>
             <CurrentLevelCard level={currentLevel} />
-            {p.dueLemmas.length > 0 && (
+            {p.dueLemmas.length > 0 ? (
               <Btn kind="secondary" icon="refresh" title={tr('Review words ({n})', { n: p.dueLemmas.length })} onPress={() => go('/ponavljanje')} />
-            )}
+            ) : p.weakLemmas.length > 0 ? (
+              // Anki: nema ničeg na redu, ali ima riječi koje su često pogrešne
+              <Btn kind="secondary" icon="barbell" title={tr('Practise weak words ({n})', { n: p.weakLemmas.length })} onPress={() => go('/ponavljanje')} />
+            ) : null}
           </View>
         }
         renderItem={({ item: lv, index }) => (

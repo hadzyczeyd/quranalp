@@ -44,6 +44,17 @@ const skel = (s) => s.replace(/[ً-ٰۖ-ۭ࣓-ࣿـ]/g, '').replace(/[ٱأإآ]/
 const short = (m) => m.split(';')[0].trim(); // kratko značenje (za "spoji parove" i "Meine Wörter")
 const noGloss = () => '';
 
+// LingQ: svaka riječ u ajetima se poveže s oblikom iz liste (preko svih zapisa oblika, `spelling_variants`),
+// da se pri tapu odmah vidi značenje, korijen i drugi primjeri. Prefiks wa-/fa- se skida ako puni zapis nije na listi.
+const FORM_OF = new Map();
+for (const g of DE) for (const f of g.forms) {
+  if (f.lemma_bw === '{ll~ah') continue; // riječ Allah se ne uči posebno (vidi dolje)
+  const key = f.form_id.replace('QAC-', '');
+  for (const v of [f.form_ar, ...(f.spelling_variants || '').split('|')].map((x) => x.trim()).filter(Boolean)) if (!FORM_OF.has(v)) FORM_OF.set(v, key);
+}
+const formOf = (ar) => FORM_OF.get(ar) ?? (/^[وف]َ/.test(ar) ? FORM_OF.get(ar.slice(2)) : undefined);
+let linked = 0, wordsTotal = 0;
+
 const lessons = [];
 const levels = [];
 const text = { levels: [], forms: {}, ex: {}, verses: {} };
@@ -72,7 +83,11 @@ DE.forEach((g, gi) => {
         aw = { words: ws.map((ar, i) => ({ loc: `${ref}:${e.start_word + i}`, ar, lemmas: [], gloss: '' })), total: e.end_word };
       }
       const focus = `${ref}:${e.target_word_position}`;
-      const words = aw.words.map((w) => ({ loc: w.loc, ar: w.ar, lemmas: w.loc === focus ? [key] : [], gloss: '' }));
+      const words = aw.words.map((w) => {
+        const form = w.loc === focus ? key : formOf(w.ar);
+        wordsTotal++; if (form) linked++;
+        return { loc: w.loc, ar: w.ar, lemmas: w.loc === focus ? [key] : [], gloss: '', ...(form ? { form } : {}) };
+      });
       const tw = words.find((w) => w.loc === focus);
       if (!tw) fail(`${e.example_id}: ciljna riječ nije u izvodu`);
       if (skel(tw.ar) !== skel(e.target_word_ar)) targetMismatch++;
@@ -86,7 +101,7 @@ DE.forEach((g, gi) => {
     if (!examples.length) fail(`${f.form_id} nema nijedan primjer`);
     const id = `f-${f.rank}`;
     lessons.push({ id, level: n, rank: f.rank, title: f.form_ar, key, freq: f.frequency, examples });
-    text.forms[key] = { meaning: f.meaning_de, short: short(f.meaning_de), pos: f.pos_de || f.category, grammar: f.grammar_de };
+    text.forms[key] = { meaning: f.meaning_de, short: short(f.meaning_de), pos: f.pos_de || f.category, grammar: f.grammar_de, root: f.root_ar || '' };
     ids.push(id);
   }
   const first = g.forms[0].rank, last = g.forms[g.forms.length - 1].rank;
@@ -103,5 +118,6 @@ fs.writeFileSync(path.join(OUT, 'surahs.json'), JSON.stringify(surahs));
 fs.writeFileSync(path.join(OUT, 'text', 'de.json'), JSON.stringify(text));
 for (const old of ['lemmas.json', 'text/en.json']) fs.rmSync(path.join(OUT, old), { force: true });
 const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);
+console.log(`LingQ: ${linked} od ${wordsTotal} riječi u primjerima povezano s listom oblika`);
 if (skippedForms !== 5) fail(`očekivano 5 oblika riječi Allah, izostavljeno ${skippedForms}`);
 console.log(`Oblika: ${lessons.length} (bez ${skippedForms} oblika riječi Allah); nivoa: ${levels.length}; dionica: ${levels.reduce((s, l) => s + l.sections.length, 0)}; primjera: ${exCount}; Arbeitsübersetzung: ${arbeits}; preskočeno: ${skipped}; ciljna riječ drugačije napisana: ${targetMismatch}`);
