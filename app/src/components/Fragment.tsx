@@ -13,9 +13,11 @@ export type WordMark = 'active' | 'focus' | 'correct' | 'wrong' | 'known' | 'pla
  * Right-to-left: row-reverse + wrap. `glosses` shows the German meaning under those words (only the target word has one);
  * `blank` hides one word (fill-in-the-blank exercise).
  */
-export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blankFill, glosses }: {
+export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blankFill, glosses, glossOf = (w) => w.gloss }: {
   words: Word[]; marks?: Record<string, WordMark | undefined>; onPress?: (w: Word) => void; scale?: number;
   blank?: string; blankFill?: { ar: string; ok: boolean } | null; glosses?: Set<string>;
+  /** značenje ispod riječi (zadano: značenje u ovom ajetu; lekcija dodaje i već naučene riječi) */
+  glossOf?: (w: Word) => string;
 }) {
   const size = 30 * scale;
   return (
@@ -41,8 +43,8 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
             style={({ pressed }) => [s.word, m && s[m], pressed && { opacity: 0.7, transform: [{ scale: 0.97 }] }]}>
             <ArabicText size={size} tight>{w.ar}</ArabicText>
             {/* njemački paket ima značenje samo za ciljnu riječ; ostale riječi se samo čuju */}
-            {glosses?.has(w.loc) && w.gloss ? (
-              <Text style={[s.gloss, { fontSize: 13 * scale, maxWidth: Math.max(90, size * 3.2) }]}>{w.gloss}</Text>
+            {glosses?.has(w.loc) && glossOf(w) ? (
+              <Text style={[s.gloss, { fontSize: 13 * scale, maxWidth: Math.max(90, size * 3.2) }]}>{glossOf(w)}</Text>
             ) : null}
           </Pressable>
         );
@@ -70,12 +72,16 @@ function Context({ ctx, target, size, hideTarget }: { ctx: string; target?: stri
  * Izvor (Rowwad, QuranEnc.com, i napomena o radnim prijevodima) se navodi samo jednom, u Quellen (postavke),
  * nikad kod ajeta.
  */
-export function Translation({ fragment, scale = 1, hideTarget }: { fragment: Fragment; scale?: number; hideTarget?: boolean }) {
+export function Translation({ fragment, scale = 1, hideTarget, fullVerse = true }: {
+  fragment: Fragment; scale?: number; hideTarget?: boolean;
+  /** false: bez prijevoda cijelog ajeta (u koraku „Das Wort in Versen“ dovoljan je dio u kontekstu i izvor) */
+  fullVerse?: boolean;
+}) {
   const sameAsVerse = !!fragment.ctx && fragment.ctx.trim() === fragment.verse.trim();
   return (
     <View style={{ gap: 6 }}>
       {fragment.ctx ? <Context ctx={fragment.ctx} target={fragment.target} size={16 * scale} hideTarget={hideTarget} /> : null}
-      {!sameAsVerse && fragment.verse ? (
+      {fullVerse && !sameAsVerse && fragment.verse ? (
         <View style={s.verseBox}>
           <Text style={s.verseLabel}>{tr('Full verse')}</Text>
           <Text style={[s.verse, { fontSize: 13 * scale, lineHeight: 16.5 * scale }]}>{fragment.verse}</Text>

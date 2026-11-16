@@ -29,8 +29,8 @@ export default function Progress() {
         <Stat icon="checkmark-done" color={C.pri} n={p.completed.filter((id) => !isCamp(id)).length} of={LESSONS.length} label={tr('lessons')} />
         <Stat icon="book" color={C.pri} n={entries.length} label={tr('words')} />
         <Stat icon="eye" color={C.gold} n={recognized} label={tr('recognized in a new verse')} />
-        <Stat icon="flame" color="#D9631E" n={p.streak} label={tr('day streak')} />
-        <Stat icon="diamond" color="#2D64A8" n={p.xp} label={tr('total XP')} />
+        <Stat icon="footsteps" color="#D9631E" n={p.streak} label={tr('day streak')} />
+        <Stat icon="trending-up" color="#2D64A8" n={p.xp} label={tr('total XP')} />
         <Stat icon="star" color={C.gold} n={Object.values(p.stars).reduce((a, b) => a + b, 0)} label={tr('stars')} />
       </View>
 

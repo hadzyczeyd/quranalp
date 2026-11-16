@@ -89,11 +89,11 @@ export default function Home() {
             <BrandName size={20} />
           </View>
           <View style={s.chips}>
-            <Chip icon="flame" text={streak} color={streak ? '#D9631E' : C.inkSoft} bg={streak ? '#FBE6D6' : C.locked} label={tr('{n} day streak', { n: streak })} />
+            <Chip icon="footsteps" text={streak} color={streak ? '#D9631E' : C.inkSoft} bg={streak ? '#FBE6D6' : C.locked} label={tr('{n} day streak', { n: streak })} />
             <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" accessibilityLabel={tr('{n} gems, open shop', { n: p.gems })}>
               <Chip icon="diamond" text={p.gems} color="#7B4FC9" bg="#EEE6FA" />
             </Pressable>
-            {p.shields > 0 && <Chip icon="shield-checkmark" text={p.shields} color={C.ok} bg={C.okSoft} label={tr('{n} streak shields', { n: p.shields })} />}
+            {p.shields > 0 && <Chip icon="umbrella" text={p.shields} color={C.ok} bg={C.okSoft} label={tr('{n} streak shields', { n: p.shields })} />}
           </View>
         </View>
         <Pressable onPress={() => go('/profil')} accessibilityRole="button" accessibilityLabel={tr('Today {a} of {b} XP', { a: p.todayXp, b: p.settings.dailyGoal })}>

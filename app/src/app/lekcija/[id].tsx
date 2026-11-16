@@ -194,7 +194,7 @@ function LessonScreen({ id }: { id: string }) {
           </Animated.Text>
         )}
         <Animated.View entering={FadeInDown.delay(350)} style={s.rewardRow}>
-          <RewardBox label={reward?.boosted ? 'XP · ×2' : 'XP'} icon="flash" color="#2D64A8" value={`+${reward?.xp ?? 0}`} />
+          <RewardBox label={reward?.boosted ? tr('ALTITUDE ×2') : tr('ALTITUDE')} icon="trending-up" color="#2D64A8" value={`+${reward?.xp ?? 0}`} />
           <RewardBox label={tr('GEMS')} icon="diamond" color="#7B4FC9" value={`+${reward?.gems ?? 0}`} />
           <View style={[s.rewardBox, { borderColor: C.gold }]}>
             <Text style={s.rewardLabel}>{tr('STARS')}</Text>
@@ -260,10 +260,10 @@ function LessonScreen({ id }: { id: string }) {
   return <Screen header={header} footer={footer} tint={color.soft} etappe={lesson.level} scrollKey={`${step}-${exIdx}`}>{body}</Screen>;
 }
 
-function RewardBox({ label, icon, color, value }: { label: string; icon: 'flash' | 'diamond'; color: string; value: string }) {
+function RewardBox({ label, icon, color, value }: { label: string; icon: 'trending-up' | 'diamond'; color: string; value: string }) {
   return (
     <View style={[s.rewardBox, { borderColor: color }]}>
-      <Text style={s.rewardLabel}>{label}</Text>
+      <Text style={s.rewardLabel} numberOfLines={2}>{label}</Text>
       <View style={s.rewardVal}><Ionicons name={icon} size={20} color={color} /><Text style={[s.rewardNum, { color }]}>{value}</Text></View>
     </View>
   );
@@ -275,12 +275,17 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
   onOpen: () => void; play: (loc: string) => void; playingLoc: string | null; onVerse: () => void;
 }) {
   const [shown, setShown] = useState<Set<string>>(new Set());
+  const p = useProgress();
+  const isSaved = p.saved.includes(example.id);
   const target = focusWord(example);
   const marks: Record<string, WordMark> = {};
   // već naučene riječi u ajetu su označene zlatno
   for (const w of example.words) if (w.loc !== target.loc && w.form && w.form !== lemma && known.has(w.form)) marks[w.loc] = 'known';
+  // druge tapnute riječi: označene, a ako su već naučene, ispod stoji kratko značenje
+  for (const loc of shown) if (loc !== target.loc) marks[loc] = 'active';
   marks[target.loc] = shown.has(target.loc) ? 'active' : 'focus';
   if (playingLoc) marks[playingLoc] = 'playing';
+  const glossOf = (w: Word) => w.gloss || (w.form && w.form !== lemma && known.has(w.form) ? LEMMAS[w.form]?.short ?? '' : '');
   const tap = (w: Word) => {
     buzz.tap(); play(w.loc);
     setShown((x) => new Set(x).add(w.loc));
@@ -295,12 +300,17 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
           <Ionicons name={playingLoc ? 'stop-circle' : 'play-circle'} size={34} color={color.main} />
         </Pressable>
       </View>
-      <ArabicLine words={example.words} marks={marks} scale={scale} onPress={tap} glosses={shown} />
+      <ArabicLine words={example.words} marks={marks} scale={scale} onPress={tap} glosses={shown} glossOf={glossOf} />
       {shown.has(target.loc) && (
         <Text style={[s.meaning, { fontSize: 21 * scale, color: color.dark }]}>{tr('Here: “{g}”', { g: target.gloss })}</Text>
       )}
       {/* značenje ciljne riječi u prijevodu se otkriva tek kad se riječ tapne */}
-      <Translation fragment={example} scale={scale * 0.95} hideTarget={!shown.has(target.loc)} />
+      <Translation fragment={example} scale={scale * 0.95} hideTarget={!shown.has(target.loc)} fullVerse={false} />
+      {/* 📌 dio ajeta za učenje napamet (lista „Gespeicherte Verse“, PDF) */}
+      <Pressable onPress={() => { buzz.tap(); p.toggleSaved(example.id); }} accessibilityRole="button" hitSlop={6}
+        style={[s.pin, isSaved && { backgroundColor: color.soft, borderColor: color.main }]}>
+        <Text style={[s.pinText, isSaved && { color: color.dark }]}>📌 {isSaved ? tr('Saved') : tr('Save')}</Text>
+      </Pressable>
     </Card>
   );
 }
@@ -322,6 +332,8 @@ const s = StyleSheet.create({
   wordCard: { backgroundColor: C.card, borderRadius: 28, borderWidth: 3, borderBottomWidth: 7, paddingVertical: 18, alignItems: 'center', gap: 6 },
   speaker: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
   factRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
+  pin: { alignSelf: 'flex-end', borderWidth: 1.5, borderColor: C.line, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: C.card },
+  pinText: { fontFamily: F.bold, fontSize: 13, color: C.inkSoft },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7 },
   factText: { fontFamily: F.bold, fontSize: 14 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -338,7 +350,8 @@ const s = StyleSheet.create({
   rewardRow: { flexDirection: 'row', gap: 10 },
   rewardBox: { flex: 1, borderWidth: 2, borderBottomWidth: 5, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'space-between', gap: 6, backgroundColor: C.card },
   // „BERG / KRISTALLE“ ide u dva reda; ostale oznake ostaju u jednom
-  rewardLabel: { fontFamily: F.bold, fontSize: 11, lineHeight: 14, letterSpacing: 1, color: C.inkSoft, textAlign: 'center' },
+  // manji font: „KRISTALLE“ i „METER“ staju u jedan red
+  rewardLabel: { fontFamily: F.bold, fontSize: 9.5, lineHeight: 12, letterSpacing: 0.3, color: C.inkSoft, textAlign: 'center' },
   rewardVal: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   rewardNum: { fontFamily: F.bold, fontSize: 22 },
   note: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12 },

@@ -64,8 +64,8 @@ export default function ProfileScreen() {
       <View style={s.stats}>
         <Stat icon="book" color={C.pri} n={words} label={tr('words learned')} />
         <Stat icon="checkmark-done" color={C.ok} n={p.completed.filter((id) => !isCamp(id)).length} of={LESSONS.length} label={tr('lessons')} />
-        <Stat icon="flame" color="#D9631E" n={p.streak} label={tr('day streak')} />
-        <Stat icon="flash" color="#2D64A8" n={p.xp} label={tr('total XP')} />
+        <Stat icon="footsteps" color="#D9631E" n={p.streak} label={tr('day streak')} />
+        <Stat icon="trending-up" color="#2D64A8" n={p.xp} label={tr('total XP')} />
         <Stat icon="diamond" color="#7B4FC9" n={p.gems} label={tr('gems')} onPress={() => go('/trgovina')} />
         <Stat icon="star" color={C.gold} n={starsTotal} label={tr('stars')} />
       </View>
@@ -106,7 +106,7 @@ export default function ProfileScreen() {
             const sh = shielded.has(d);
             return (
               <View key={d} style={[s.calCell, on && s.calOn, sh && s.calShield, future && { opacity: 0.35 }, d === t && s.calToday]}>
-                {on ? <Ionicons name="flame" size={14} color="#fff" /> : sh ? <Ionicons name="shield-checkmark" size={13} color="#fff" /> : <Text style={s.calNum}>{Number(d.slice(8))}</Text>}
+                {on ? <Ionicons name="footsteps" size={13} color="#fff" /> : sh ? <Ionicons name="umbrella" size={13} color="#fff" /> : <Text style={s.calNum}>{Number(d.slice(8))}</Text>}
               </View>
             );
           })}
@@ -139,8 +139,9 @@ export default function ProfileScreen() {
 
       <View style={s.links}>
         <Btn kind="secondary" icon="list" title={tr('My words')} onPress={() => go('/napredak')} style={{ flex: 1 }} />
-        <Btn kind="secondary" icon="storefront" title={tr('Shop')} onPress={() => go('/trgovina')} style={{ flex: 1 }} />
+        <Btn kind="secondary" icon="bag-handle" title={tr('Shop')} onPress={() => go('/trgovina')} style={{ flex: 1 }} />
       </View>
+      <Btn kind="secondary" icon="bookmark" title={`📌 ${tr('Saved verses')} (${p.saved.length})`} onPress={() => go('/gespeichert')} />
       <Btn kind="quiet" icon="settings" title={tr('Settings')} onPress={() => go('/postavke')} />
     </Screen>
   );

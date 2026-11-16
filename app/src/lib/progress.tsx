@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-import { LEMMA_CONTEXT, LEVELS, PATH, isCamp } from '@/content';
+import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, isCamp } from '@/content';
 import type { FontScaleKey } from '@/theme';
 
 import { BADGES, BOOST_LESSONS, GEMS, shieldsToUse, streakOf, type BadgeStats, type Perk } from './perks';
@@ -35,6 +35,8 @@ interface Saved {
   /** značka -> datum */
   badges: Record<string, string>;
   reviews: number;
+  /** 📌 gespeicherte Versteile (ID-jevi primjera), najnoviji prvi — za učenje napamet i PDF */
+  saved: string[];
 }
 export interface Profile { id: string; name: string; avatar: string; color: string; createdAt: string }
 
@@ -46,7 +48,7 @@ const ACTIVE_KEY = 'hd/active';
 const progressKey = (id: string) => `hd/progress/${id}`;
 const EMPTY: Saved = {
   version: 1, completed: [], current: null, lemmas: {}, days: [], settings: { fontScale: 'm', showTranslation: true, dailyGoal: 30 },
-  xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0,
+  xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0, saved: [],
 };
 
 export interface Answer { lemma: string; kind: AnswerKind; correct: boolean }
@@ -72,6 +74,8 @@ interface Ctx extends Saved {
   finishCamp: (id: string, answers: Answer[], xp: number) => Reward;
   buy: (perk: Perk) => boolean;
   setSettings: (s: Partial<Settings>) => void;
+  /** 📌 spremi / ukloni dio ajeta (ID primjera) */
+  toggleSaved: (exampleId: string) => void;
   createProfile: (p: Omit<Profile, 'id' | 'createdAt'>) => Promise<void>;
   updateProfile: (p: Partial<Omit<Profile, 'id' | 'createdAt'>>) => void;
   switchProfile: (id: string) => Promise<void>;
@@ -98,6 +102,8 @@ function parse(raw: string | null): Saved {
     saved.completed = saved.completed.filter((id) => known.has(id));
     saved.lemmas = Object.fromEntries(Object.entries(saved.lemmas).filter(([k]) => LEMMA_CONTEXT[k]));
     saved.stars = Object.fromEntries(Object.entries(saved.stars).filter(([id]) => known.has(id)));
+    // 📌 samo postojeći primjeri (oštećeni ili stari podaci ne smiju srušiti aplikaciju)
+    saved.saved = Array.isArray(saved.saved) ? saved.saved.filter((id): id is string => typeof id === 'string' && EXAMPLE_BY_ID.has(id)) : [];
     if (saved.current && !known.has(saved.current)) saved.current = null;
     return saved;
   } catch { return EMPTY; }
@@ -243,6 +249,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   };
 
   const setSettings = (p: Partial<Settings>) => setState((s) => ({ ...s, settings: { ...s.settings, ...p } }));
+  const toggleSaved = (id: string) => setState((s) => ({
+    ...s, saved: s.saved.includes(id) ? s.saved.filter((x) => x !== id) : [id, ...s.saved],
+  }));
 
   const createProfile: Ctx['createProfile'] = async (p) => {
     const id = `p${Date.now().toString(36)}`;
@@ -286,7 +295,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
     nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
-    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, createProfile, updateProfile, switchProfile, deleteProfile,
+    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, createProfile, updateProfile, switchProfile, deleteProfile,
   };
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

@@ -20,7 +20,7 @@ export function GoalRing({ value, goal, size = 46 }: { value: number; goal: numb
             strokeDasharray={`${len * t} ${len}`} strokeLinecap="round" />
         )}
       </Svg>
-      <Ionicons name={done ? 'checkmark' : 'flash'} size={size * 0.42} color={done ? C.ok : '#2D64A8'} />
+      <Ionicons name={done ? 'checkmark' : 'trending-up'} size={size * 0.42} color={done ? C.ok : '#2D64A8'} />
     </View>
   );
 }
