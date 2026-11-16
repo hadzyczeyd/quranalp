@@ -44,20 +44,21 @@ function hsl(h: number, s: number, l: number) {
 
 /** Predio etape — određuje pejzaž scene i ukrase uz stazu. */
 export type Land = 'tal' | 'wiese' | 'wald' | 'lichtung' | 'alm' | 'hang' | 'fels' | 'hoch' | 'gipfel';
-export type EtappeSymbol = 'pin' | 'grass' | 'trees2' | 'trees3' | 'hut' | 'sun' | 'flower' | 'slope' | 'binoculars' | 'rocks' | 'peaks' | 'path' | 'hiker' | 'flag';
+export type EtappeSymbol = 'pin' | 'grass' | 'trees2' | 'trees3' | 'hut' | 'sun' | 'flower' | 'slope' | 'binoculars' | 'rocks' | 'peaks' | 'path' | 'hiker' | 'flag' | 'bench' | 'edelweiss';
 export type RestKind = keyof typeof REST;
 
 /**
- * Odmorišta (međukoraci za ponavljanje) prema pejzažu u pozadini: dolina, livada i šuma → Waldhütte,
- * Alm → Almhütte, od Berghang dalje → Berghütte; zadnje na Gipfel → Ziel erreicht.
- * `symbol` je znak iz liste ikona (kuća; za Alm cvijet),
- * `next` tekst dugmeta koje vodi do njega, `done` naslov kad je završeno.
+ * Odmorišta (međukoraci za ponavljanje) prema pejzažu u pozadini: Wiese → Rastplatz (klupa),
+ * dolina i šuma → Waldhütte, Alm → Almhütte, od Berghang dalje → Berghütte; zadnje na Gipfel → Ziel erreicht.
+ * `symbol` je znak odmorišta, `next` tekst dugmeta koje vodi do njega („Wanderung fortsetzen“),
+ * `done` naslov kad je završeno („Waldhütte erreicht!“ …).
  */
-export const REST: Record<'waldhuette' | 'almhuette' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
-  waldhuette: { label: 'Forest hut', symbol: 'hut', next: 'On to the forest hut', done: 'Forest hut reached!' },
-  almhuette: { label: 'Alpine hut', symbol: 'flower', next: 'On to the alpine hut', done: 'Alpine hut reached!' },
-  berghuette: { label: 'Mountain hut', symbol: 'hut', next: 'On to the mountain hut', done: 'Mountain hut reached!' },
-  ziel: { label: 'Goal reached', symbol: 'flag', next: 'On to the goal', done: 'Goal reached!' },
+export const REST: Record<'rastplatz' | 'waldhuette' | 'almhuette' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
+  rastplatz: { label: 'Rest stop', symbol: 'bench', next: 'Continue the hike', done: 'Rest stop reached!' },
+  waldhuette: { label: 'Forest hut', symbol: 'hut', next: 'Continue the hike', done: 'Forest hut reached!' },
+  almhuette: { label: 'Alpine hut', symbol: 'flower', next: 'Continue the hike', done: 'Alpine hut reached!' },
+  berghuette: { label: 'Mountain hut', symbol: 'hut', next: 'Continue the hike', done: 'Mountain hut reached!' },
+  ziel: { label: 'Goal reached', symbol: 'flag', next: 'Continue the hike', done: 'Goal reached!' },
 };
 
 /**
@@ -67,7 +68,7 @@ export const REST: Record<'waldhuette' | 'almhuette' | 'berghuette' | 'ziel', { 
  */
 const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s: number }[] = [
   { land: 'tal', symbol: 'pin', rest: 'waldhuette', h: 125, s: 0.42 },
-  { land: 'wiese', symbol: 'grass', rest: 'waldhuette', h: 100, s: 0.48 },
+  { land: 'wiese', symbol: 'grass', rest: 'rastplatz', h: 100, s: 0.48 },
   { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 138, s: 0.42 },
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 150, s: 0.44 },
   { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 142, s: 0.38 },

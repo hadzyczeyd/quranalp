@@ -120,6 +120,31 @@ function Glyph({ symbol, fg, bg }: { symbol: EtappeSymbol; fg: string; bg: strin
           <Path d="M62,44 L66,79" {...line} strokeWidth={3} />
         </G>
       );
+    case 'bench': // Rastplatz: sitzbank
+      return (
+        <G fill={fg}>
+          <Rect x={20} y={36} width={60} height={8} rx={3} />
+          <Rect x={20} y={48} width={60} height={8} rx={3} />
+          <Rect x={18} y={60} width={64} height={8} rx={3} />
+          <Rect x={26} y={44} width={6} height={36} rx={2} />
+          <Rect x={68} y={44} width={6} height={36} rx={2} />
+          <Path d="M24,80 L34,80 M66,80 L76,80" {...line} strokeWidth={4} />
+        </G>
+      );
+    case 'edelweiss': // naučena riječ: runolist
+      return (
+        <G>
+          <Path d="M50,62 L50,86" {...line} strokeWidth={4} />
+          <Path d="M50,76 Q40,72 36,64 Q46,66 50,74 M50,80 Q60,76 64,68 Q54,70 50,78" fill={fg} />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+            <Path key={a} d="M50,44 Q57,31 50,16 Q43,31 50,44 Z" fill={fg} transform={`rotate(${a + 22} 50 44)`} />
+          ))}
+          <Circle cx={50} cy={44} r={8.5} fill={fg} />
+          {[[50, 40], [46, 46], [54, 46], [50, 49], [45, 41], [55, 41]].map(([x, y], i) => (
+            <Circle key={i} cx={x} cy={y} r={2.6} fill="#E3BE6A" />
+          ))}
+        </G>
+      );
     case 'flag':
       return (
         <G fill={fg}>

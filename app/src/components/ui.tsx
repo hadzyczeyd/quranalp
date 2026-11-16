@@ -90,7 +90,7 @@ const s = StyleSheet.create({
   btnText: { fontFamily: F.bold, fontSize: 17, letterSpacing: 0.3 },
   card: { backgroundColor: C.card, borderRadius: 20, borderCurve: 'continuous', padding: 18, borderWidth: 2, borderColor: C.line },
   label: { fontFamily: F.medium, fontSize: 13, color: C.inkSoft, letterSpacing: 0.8, textTransform: 'uppercase' },
-  body: { fontFamily: F.text, fontSize: 18, color: C.ink, lineHeight: 27 },
+  body: { fontFamily: F.text, fontSize: 18, color: C.ink, lineHeight: 23 },
   track: { width: '100%', overflow: 'hidden' },
   shine: { position: 'absolute', top: 3, left: 8, right: 8, height: 3, backgroundColor: 'rgba(255,255,255,0.35)' },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 20, paddingHorizontal: 11, paddingVertical: 6 },

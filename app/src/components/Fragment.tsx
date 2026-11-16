@@ -26,8 +26,8 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
           return (
             <View key={w.loc} style={[s.word, s.blank, blankFill && (blankFill.ok ? s.correct : s.wrong)]}>
               {blankFill
-                ? <ArabicText size={size}>{blankFill.ar}</ArabicText>
-                : <Text style={[s.q, { fontSize: size * 0.7, lineHeight: size * 2.15 }]}>?</Text>}
+                ? <ArabicText size={size} tight>{blankFill.ar}</ArabicText>
+                : <Text style={[s.q, { fontSize: size * 0.7, lineHeight: size * 1.75 }]}>?</Text>}
             </View>
           );
         }
@@ -39,7 +39,7 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
             accessibilityRole={onPress ? 'button' : 'text'}
             accessibilityLabel={w.ar}
             style={({ pressed }) => [s.word, m && s[m], pressed && { opacity: 0.7, transform: [{ scale: 0.97 }] }]}>
-            <ArabicText size={size}>{w.ar}</ArabicText>
+            <ArabicText size={size} tight>{w.ar}</ArabicText>
             {/* njemački paket ima značenje samo za ciljnu riječ; ostale riječi se samo čuju */}
             {glosses?.has(w.loc) && w.gloss ? (
               <Text style={[s.gloss, { fontSize: 13 * scale, maxWidth: Math.max(90, size * 3.2) }]}>{w.gloss}</Text>
@@ -54,7 +54,7 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
 /** Rečenica primjera s istaknutim značenjem ciljne riječi (`hideTarget`: ne otkrivati ga još). */
 function Context({ ctx, target, size, hideTarget }: { ctx: string; target?: string; size: number; hideTarget?: boolean }) {
   const i = target ? ctx.indexOf(target) : -1;
-  const style = [s.en, { fontSize: size, lineHeight: size * 1.5 }];
+  const style = [s.en, { fontSize: size, lineHeight: size * 1.3 }];
   if (i < 0 || !target) return <Text style={style}>{ctx}</Text>;
   return (
     <Text style={style}>
@@ -78,7 +78,7 @@ export function Translation({ fragment, scale = 1, hideTarget }: { fragment: Fra
       {!sameAsVerse && fragment.verse ? (
         <View style={s.verseBox}>
           <Text style={s.verseLabel}>{tr('Full verse')}</Text>
-          <Text style={[s.verse, { fontSize: 13 * scale, lineHeight: 19 * scale }]}>{fragment.verse}</Text>
+          <Text style={[s.verse, { fontSize: 13 * scale, lineHeight: 16.5 * scale }]}>{fragment.verse}</Text>
         </View>
       ) : null}
     </View>
@@ -86,7 +86,7 @@ export function Translation({ fragment, scale = 1, hideTarget }: { fragment: Fra
 }
 
 const s = StyleSheet.create({
-  arRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', columnGap: 6, rowGap: 4 },
+  arRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', columnGap: 6, rowGap: 0 },
   word: { borderRadius: 14, paddingHorizontal: 8, borderWidth: 2, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   active: { backgroundColor: C.priHi, borderColor: C.pri },
   focus: { borderColor: C.pri, borderStyle: 'dashed', backgroundColor: C.priSoft },

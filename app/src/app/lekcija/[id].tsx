@@ -183,7 +183,8 @@ function LessonScreen({ id }: { id: string }) {
     const lv = levelOfLesson(lesson.id);
     body = (
       <View style={{ gap: 18 }}>
-        <Burst icon={reward?.levelDone ? 'trophy' : 'star'} color={reward?.levelDone ? C.gold : color.main} />
+        {/* naučena riječ: runolist (Edelweiss); kraj etape: pehar */}
+        <Burst icon="trophy" symbol={reward?.levelDone ? undefined : 'edelweiss'} color={reward?.levelDone ? C.gold : color.main} />
         <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark }]}>
           {reward?.levelDone ? tr('Level {n} conquered!', { n: lv?.n ?? '' }) : tr('New word learned!')}
         </Animated.Text>
@@ -334,8 +335,9 @@ const s = StyleSheet.create({
   grammar: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
   levelDone: { fontFamily: F.medium, fontSize: 17, color: C.ink, textAlign: 'center', lineHeight: 25 },
   rewardRow: { flexDirection: 'row', gap: 10 },
-  rewardBox: { flex: 1, borderWidth: 2, borderBottomWidth: 5, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', gap: 6, backgroundColor: C.card },
-  rewardLabel: { fontFamily: F.bold, fontSize: 11, letterSpacing: 1, color: C.inkSoft },
+  rewardBox: { flex: 1, borderWidth: 2, borderBottomWidth: 5, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'space-between', gap: 6, backgroundColor: C.card },
+  // „BERG / KRISTALLE“ ide u dva reda; ostale oznake ostaju u jednom
+  rewardLabel: { fontFamily: F.bold, fontSize: 11, lineHeight: 14, letterSpacing: 1, color: C.inkSoft, textAlign: 'center' },
   rewardVal: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   rewardNum: { fontFamily: F.bold, fontSize: 22 },
   note: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12 },
