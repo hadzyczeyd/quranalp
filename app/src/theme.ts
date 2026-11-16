@@ -48,8 +48,8 @@ export type EtappeSymbol = 'pin' | 'grass' | 'trees2' | 'trees3' | 'hut' | 'sun'
 export type RestKind = keyof typeof REST;
 
 /**
- * Odmorišta (međukoraci za ponavljanje) prema pejzažu u pozadini: Wiese → Rastplatz (klupa),
- * dolina i šuma → Waldhütte, Alm → Almhütte, od Berghang dalje → Berghütte; zadnje na Gipfel → Ziel erreicht.
+ * Odmorišta (međukoraci za ponavljanje) prema pejzažu u pozadini: Tal i Wiese → Rastplatz (klupa),
+ * šuma → Waldhütte, Alm → Almhütte, od Berghang dalje → Berghütte; zadnje na Gipfel → Ziel erreicht.
  * `symbol` je znak odmorišta, `next` tekst dugmeta koje vodi do njega („Wanderung fortsetzen“),
  * `done` naslov kad je završeno („Waldhütte erreicht!“ …).
  */
@@ -67,7 +67,7 @@ export const REST: Record<'rastplatz' | 'waldhuette' | 'almhuette' | 'berghuette
  * sivo-plavo stijenje → ledeno plavi vrh.
  */
 const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s: number }[] = [
-  { land: 'tal', symbol: 'pin', rest: 'waldhuette', h: 125, s: 0.42 },
+  { land: 'tal', symbol: 'pin', rest: 'rastplatz', h: 125, s: 0.42 },
   { land: 'wiese', symbol: 'grass', rest: 'rastplatz', h: 100, s: 0.48 },
   { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 138, s: 0.42 },
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 150, s: 0.44 },
