@@ -57,7 +57,7 @@ export const DE: Record<string, string> = {
   // profil
   'Profile': 'Profil', 'Climbing since {d}': 'Unterwegs seit {d}', 'Rank {n}': 'Rang {n}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
   '{n} XP to {r}': 'noch {n} Höhenmeter bis {r}', 'Highest rank reached — masha’Allah!': 'Höchster Rang erreicht – mā schā’ Allāh!',
-  'words learned': 'gelernte Wörter', 'lessons': 'Lektionen', 'day streak': 'Wandertage in Folge', 'total XP': 'Höhenmeter gesamt', 'gems': 'Bergkristalle', 'stars': 'Sterne',
+  'words learned': 'gelernte Wörter', 'lessons': 'Lektionen', 'day streak': 'Wandertage in Folge', 'total XP': 'Höhenmeter gesamt', 'gems': 'Bergkristalle', 'stars': 'Fähnchen',
   'This week': 'Diese Woche', '{n} XP · goal {g}/day': '{n} Hm · Ziel {g} Hm/Tag', 'S M T W T F S': 'S M D M D F S', 'M T W T F S S': 'M D M D F S S',
   'Streak calendar': 'Wanderkalender', '{n} shield ready': '{n} Regenjacke bereit', '{n} shields ready': '{n} Regenjacken bereit', 'No shields': 'Keine Regenjacke',
   'One missed day never breaks your streak. Shields protect more.': 'Ein verpasster Tag unterbricht deine Wanderserie nie. Regenjacken schützen noch mehr.',
@@ -71,7 +71,7 @@ export const DE: Record<string, string> = {
   '500 words': '500 Wörter', 'Learn 500 words': 'Lerne 500 Wörter', 'Every word': 'Jedes Wort', 'Learn all {n} words': 'Lerne alle {n} Wörter',
   'Warming up': 'Warmlaufen', '3-day streak': '3 Wandertage in Folge', 'One week': 'Eine Woche', '7-day streak': '7 Wandertage in Folge',
   'One month': 'Ein Monat', '30-day streak': '30 Wandertage in Folge', '100 days': '100 Tage', '100-day streak': '100 Wandertage in Folge',
-  'Sharp eye': 'Scharfes Auge', '3 stars in 10 lessons': '3 Sterne in 10 Lektionen',
+  'Sharp eye': 'Scharfes Auge', '3 stars in 10 lessons': '3 Fähnchen in 10 Lektionen',
   'Context reader': 'Kontextleser', 'Recognize 25 words in a new verse': 'Erkenne 25 Wörter in einem neuen Vers',
   'Steady climber': 'Beständiger Wanderer', 'Finish 10 reviews': 'Schließe 10 Wiederholungen ab',
   'First stage': 'Erste Etappe', 'Complete level 1': 'Schließe Etappe 1 ab', 'Complete 5 levels': 'Schließe 5 Etappen ab',
@@ -83,7 +83,7 @@ export const DE: Record<string, string> = {
   'Double XP': 'Rückenwind', 'Your next 3 lessons give double XP.': 'Deine nächsten 3 Lektionen bringen doppelte Höhenmeter.',
   'You have {a} / {b}': 'Du hast {a} / {b}', '{n} boosted lesson left': 'noch {n} Lektion mit Rückenwind', '{n} boosted lessons left': 'noch {n} Lektionen mit Rückenwind',
   'Not active': 'Nicht aktiv', 'Full': 'Voll', '{p} added!': '{p} hinzugefügt!', 'Not enough gems yet.': 'Noch nicht genug Bergkristalle.',
-  'How to earn gems': 'So verdienst du Bergkristalle', 'Finish a lesson': 'Lektion abschließen', '3 stars in a lesson': '3 Sterne in einer Lektion',
+  'How to earn gems': 'So verdienst du Bergkristalle', 'Finish a lesson': 'Lektion abschließen', '3 stars in a lesson': '3 Fähnchen in einer Lektion',
   'Finish a camp': 'Rastplatz oder Hütte erreichen', 'Reach your daily goal': 'Tagesziel erreichen', 'Finish a review': 'Wiederholung abschließen', 'Earn a badge': 'Wandernadel erhalten',
   // profili, dobrodošlica, postavke
   'Profiles': 'Profile', 'Profiles are saved on this phone. Everyone in the family can climb with their own.': 'Profile werden auf diesem Telefon gespeichert. Jeder in der Familie kann mit seinem eigenen wandern.',

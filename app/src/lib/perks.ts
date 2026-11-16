@@ -56,7 +56,7 @@ export const BADGES: Badge[] = [
   { id: 's7', icon: 'footsteps', title: 'One week', desc: '7-day streak', gems: 10, ok: (s) => s.streak >= 7 },
   { id: 's30', icon: 'footsteps', title: 'One month', desc: '30-day streak', gems: 25, ok: (s) => s.streak >= 30 },
   { id: 's100', icon: 'footsteps', title: '100 days', desc: '100-day streak', gems: 50, ok: (s) => s.streak >= 100 },
-  { id: 'p10', icon: 'star', title: 'Sharp eye', desc: '3 stars in 10 lessons', gems: 10, ok: (s) => s.perfect >= 10 },
+  { id: 'p10', icon: 'flag', title: 'Sharp eye', desc: '3 stars in 10 lessons', gems: 10, ok: (s) => s.perfect >= 10 },
   { id: 'r25', icon: 'eye', title: 'Context reader', desc: 'Recognize 25 words in a new verse', gems: 15, ok: (s) => s.recognized >= 25 },
   { id: 'rev10', icon: 'refresh', title: 'Steady climber', desc: 'Finish 10 reviews', gems: 10, ok: (s) => s.reviews >= 10 },
   // etape iz liste „20 Etappen“: Tal (prva), poslije 5 Waldhütte, poslije 10 Aussichtspunkt

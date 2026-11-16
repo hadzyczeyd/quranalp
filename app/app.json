@@ -4,7 +4,7 @@
     "slug": "handhold-darajah-de",
     "version": "0.1.0",
     "orientation": "portrait",
-    "icon": "./assets/images/logo-go.png",
+    "icon": "./assets/images/logo-start.png",
     "scheme": "handhold-de",
     "userInterfaceStyle": "light",
     "backgroundColor": "#EEF4FA",
@@ -45,7 +45,7 @@
         {
           "backgroundColor": "#FFFFFF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 300
+          "imageWidth": 340
         }
       ],
       [

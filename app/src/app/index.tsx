@@ -283,7 +283,7 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
       </Pressable>
       {done && !camp && (
         <View style={[s.stars, { top: CY + size / 2 + 6 }]}>
-          {[1, 2, 3].map((i) => <Ionicons key={i} name="star" size={13} color={i <= stars ? C.gold : C.lockedDark} />)}
+          {[1, 2, 3].map((i) => <Ionicons key={i} name="flag" size={13} color={i <= stars ? C.gold : C.lockedDark} />)}
         </View>
       )}
       {reachable && !camp && (

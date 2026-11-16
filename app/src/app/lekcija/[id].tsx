@@ -199,7 +199,7 @@ function LessonScreen({ id }: { id: string }) {
           <View style={[s.rewardBox, { borderColor: C.gold }]}>
             <Text style={s.rewardLabel}>{tr('STARS')}</Text>
             <View style={s.rewardVal}>
-              {[1, 2, 3].map((i) => <Ionicons key={i} name="star" size={20} color={i <= (reward?.stars ?? 0) ? C.gold : C.lockedDark} />)}
+              {[1, 2, 3].map((i) => <Ionicons key={i} name="flag" size={20} color={i <= (reward?.stars ?? 0) ? C.gold : C.lockedDark} />)}
             </View>
           </View>
         </Animated.View>

@@ -67,7 +67,7 @@ export default function ProfileScreen() {
         <Stat icon="footsteps" color="#D9631E" n={p.streak} label={tr('day streak')} />
         <Stat icon="trending-up" color="#2D64A8" n={p.xp} label={tr('total XP')} />
         <Stat icon="diamond" color="#7B4FC9" n={p.gems} label={tr('gems')} onPress={() => go('/trgovina')} />
-        <Stat icon="star" color={C.gold} n={starsTotal} label={tr('stars')} />
+        <Stat icon="flag" color={C.gold} n={starsTotal} label={tr('stars')} />
       </View>
 
       {/* sedmica */}

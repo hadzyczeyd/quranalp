@@ -72,9 +72,9 @@ function Context({ ctx, target, size, hideTarget }: { ctx: string; target?: stri
  * Izvor (Rowwad, QuranEnc.com, i napomena o radnim prijevodima) se navodi samo jednom, u Quellen (postavke),
  * nikad kod ajeta.
  */
-export function Translation({ fragment, scale = 1, hideTarget, fullVerse = true }: {
+export function Translation({ fragment, scale = 1, hideTarget, fullVerse = false }: {
   fragment: Fragment; scale?: number; hideTarget?: boolean;
-  /** false: bez prijevoda cijelog ajeta (u koraku „Das Wort in Versen“ dovoljan je dio u kontekstu i izvor) */
+  /** true: i prijevod cijelog ajeta. Zadano false — u lekciji i u vježbama dovoljan je dio u kontekstu i izvor (sura:ajet) */
   fullVerse?: boolean;
 }) {
   const sameAsVerse = !!fragment.ctx && fragment.ctx.trim() === fragment.verse.trim();

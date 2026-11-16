@@ -31,7 +31,7 @@ export default function Progress() {
         <Stat icon="eye" color={C.gold} n={recognized} label={tr('recognized in a new verse')} />
         <Stat icon="footsteps" color="#D9631E" n={p.streak} label={tr('day streak')} />
         <Stat icon="trending-up" color="#2D64A8" n={p.xp} label={tr('total XP')} />
-        <Stat icon="star" color={C.gold} n={Object.values(p.stars).reduce((a, b) => a + b, 0)} label={tr('stars')} />
+        <Stat icon="flag" color={C.gold} n={Object.values(p.stars).reduce((a, b) => a + b, 0)} label={tr('stars')} />
       </View>
 
       {started.length > 0 && (
