@@ -104,7 +104,7 @@ export const DE: Record<string, string> = {
   'Type a name to continue.': 'Gib einen Namen ein, um fortzufahren.',
   'Welcome!': 'Willkommen!',
   // Untertitel der App (QuranALP), zweizeilig wie vorgegeben
-  'Discover the most frequent words of the Qur’an in the context of the verses': '950 der häufigsten Quran-Wörter\nim Ayat-Kontext entdecken',
+  'Discover the most frequent words of the Qur’an in the context of the verses': 'QUR’AN APP\nQur’an Traum im Alpen-Raum',
   // doslovni izvod iz Rowwada za 58:11 (ne prepričavati)
   '“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)':
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',

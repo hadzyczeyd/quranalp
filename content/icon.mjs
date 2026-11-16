@@ -76,12 +76,12 @@ if (PREVIEW) {
   const withTag = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
     <rect width="1024" height="1024" fill="#FFFFFF"/>
     <svg x="102" y="110" width="820" height="564" viewBox="99 288 1056 726"><image x="0" y="0" width="1254" height="1254" xlink:href="${ORIG}"/></svg>
-    <text x="512" y="770" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="50" fill="${GREEN}">950 der häufigsten Quran-Wörter</text>
-    <text x="512" y="846" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="50" fill="${GREEN}">im Ayat-Kontext entdecken</text>
+    <text x="512" y="772" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="58" letter-spacing="4" fill="${GREEN}">QUR’AN APP</text>
+    <text x="512" y="850" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="50" fill="${GOLD}">Qur’an Traum im Alpen-Raum</text>
   </svg>`;
   // prva slika u Expo Go, sistemski splash (build) i ekran učitavanja u aplikaciji: ista slika — logo s podnaslovom
   // (novo ime fajla, da Expo Go ne pamti staru ikonicu)
-  png(withTag, 1024, 'logo-start.png');
+  png(withTag, 1024, 'logo-app.png');
   png(withTag, 1024, 'splash-icon.png');
   png(full, 1024, 'icon.png');
   // samo znak (početna traka u aplikaciji) i Android adaptivna ikonica (znak u sigurnoj zoni ~66 %)

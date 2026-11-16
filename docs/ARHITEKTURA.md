@@ -1,7 +1,7 @@
 # QuranALP (Deutsch) — arhitektura (v0.1, 2026-11-15)
 
 Ime i znak: **QuranALP** (planine sa stazom iznad otvorene knjige; „Quran“ tamnozeleno, „ALP“ zlatno),
-podnaslov „950 der häufigsten Quran-Wörter im Ayat-Kontext entdecken“. Koristi se ORIGINALNA slika loga
+podnaslov „QUR’AN APP / Qur’an Traum im Alpen-Raum“. Koristi se ORIGINALNA slika loga
 (`app/assets/images/logo-original.png`, bez izmjena); `node content/icon.mjs` iz nje izreže znak, cijeli logo,
 ikonice i splash.
 
