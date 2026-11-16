@@ -65,7 +65,7 @@ function SingleQuestion({ q, scale, onDone }: {
 
   return (
     <View style={{ gap: 16 }}>
-      <Text style={[s.prompt, { fontSize: 21 * scale }]}>
+      <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>
         {q.kind === 'meaning' && tr('What does the highlighted word mean in this verse?')}
         {q.kind === 'find' && <>{tr('Tap the word that means')} <Text style={s.em}>„{q.gloss}“</Text></>}
         {q.kind === 'listen' && tr('Listen and tap the word you hear.')}
@@ -84,7 +84,7 @@ function SingleQuestion({ q, scale, onDone }: {
             return (
               <Pressable key={o} disabled={done} onPress={() => { buzz.tap(); setPicked(o); }} accessibilityRole="button"
                 style={({ pressed }) => [s.option, state === 'right' && s.optRight, state === 'wrong' && s.optWrong, pressed && s.pressed]}>
-                <Text style={[s.optText, { fontSize: 19 * scale }]}>{o}</Text>
+                <Text style={[s.optText, { fontSize: 17 * scale }]}>{o}</Text>
               </Pressable>
             );
           })}
@@ -134,7 +134,7 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
 
   return (
     <View style={{ gap: 16 }}>
-      <Text style={[s.prompt, { fontSize: 21 * scale }]}>{tr('Match each word with its meaning')}</Text>
+      <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>{tr('Match each word with its meaning')}</Text>
       <View style={s.matchRow}>
         <View style={s.matchCol}>
           {right.map((p) => {
@@ -180,10 +180,10 @@ function Cloze({ q, scale, onDone }: {
   const correct = pick ? pick.loc === q.word.loc : null;
   return (
     <View style={{ gap: 16 }}>
-      <Text style={[s.prompt, { fontSize: 21 * scale }]}>{tr('Which word is missing?')}</Text>
+      <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>{tr('Which word is missing?')}</Text>
       <Card style={{ gap: 10 }}>
         <ArabicLine words={fragment.words} scale={scale} blank={q.word.loc} blankFill={pick ? { ar: pick.ar, ok: !!correct } : null} />
-        <Text style={[s.hint, { fontSize: 17 * scale }]}>{tr('Missing word:')} <Text style={s.em}>„{q.word.gloss}“</Text></Text>
+        <Text style={[s.hint, { fontSize: 15 * scale }]}>{tr('Missing word:')} <Text style={s.em}>„{q.word.gloss}“</Text></Text>
         <Translation fragment={fragment} scale={scale * 0.92} />
       </Card>
       <View style={s.clozeRow}>

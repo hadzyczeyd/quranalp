@@ -9,10 +9,10 @@ export const DE: Record<string, string> = {
   'Look at this word in a verse and discover its meaning from the context.': 'Sieh dir dieses Wort in einem Vers an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'Look at this word in {n} verses and discover its meaning from the context.': 'Sieh dir dieses Wort in {n} Versen an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'See it in verses': 'In Versen ansehen', 'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
-  'Tap the marked word in each verse to see what it means there. You can tap the other words too.': 'Tippe in jedem Vers auf das markierte Wort, um zu sehen, was es dort bedeutet. Andere Wörter: antippen, um sie zu hören und – wenn du sie kennst – ihre Bedeutung zu sehen.',
+  'Tap the marked word in each verse to see what it means there. You can tap the other words too.': 'Markierte Wörter hast du schon gelernt – tippe darauf, um dich an ihre Bedeutung zu erinnern. Mit 📌 speicherst du einen Versteil für deine Liste zum Auswendiglernen (Profil → Gespeicherte Verse, auch als PDF).',
   // slabe riječi (Anki)
   'Practise weak words ({n})': 'Schwache Wörter üben ({n})', 'Weak words': 'Schwache Wörter',
-  'Tap the marked word in the verse to see what it means there. You can tap the other words too.': 'Tippe im Vers auf das markierte Wort, um zu sehen, was es dort bedeutet. Andere Wörter: antippen, um sie zu hören und – wenn du sie kennst – ihre Bedeutung zu sehen.',
+  'Tap the marked word in the verse to see what it means there. You can tap the other words too.': 'Markierte Wörter hast du schon gelernt – tippe darauf, um dich an ihre Bedeutung zu erinnern. Mit 📌 speicherst du einen Versteil für deine Liste zum Auswendiglernen (Profil → Gespeicherte Verse, auch als PDF).',
   'Tap the word in each verse': 'Tippe das Wort in jedem Vers an', 'Here: “{g}”': 'Hier: „{g}“',
   'part of the verse': 'Teil des Verses', 'Listen word by word': 'Wort für Wort anhören', 'Stop': 'Stopp',
   'Close lesson': 'Lektion schließen', 'Close': 'Schließen', 'Lesson not found.': 'Lektion nicht gefunden.',
