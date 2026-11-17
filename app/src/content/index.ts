@@ -39,9 +39,13 @@ export interface Fragment {
   words: Word[];
   /** prijevod cijelog ajeta (Rowwad, tačno kako je objavljen) */
   verse: string;
-  /** rečenica primjera i značenje ciljne riječi u njoj (`target` je uvijek tačan dio `ctx`) */
+  /**
+   * rečenica primjera i istaknuti dio u njoj (`target` je cijela riječ/riječi iz `ctx`, `occ`-to pojavljivanje;
+   * prazno ako rečenica tu riječ ne prevodi posebno, npr. أَنْ bez „dass“)
+   */
   ctx?: string;
   target?: string;
+  occ?: number;
   /** rečenica primjera je radni prijevod "nach Rowwad formuliert", nije doslovni Rowwad tekst */
   arbeits?: boolean;
 }
@@ -64,8 +68,8 @@ export interface Level { n: number; group: string; name: string; subtitle: strin
 interface Text {
   levels: { name: string; subtitle: string }[];
   forms: Record<string, { meaning: string; short: string; pos: string; grammar: string; root?: string }>;
-  /** [rečenica primjera, značenje ciljne riječi, 1 = Arbeitsübersetzung] */
-  ex: Record<string, [string, string, 0 | 1]>;
+  /** [rečenica primjera, istaknuti dio, 1 = Arbeitsübersetzung, značenje ispod riječi?, pojavljivanje?] */
+  ex: Record<string, [string, string, 0 | 1, string?, number?]>;
   verses: Record<string, string>;
 }
 
@@ -116,13 +120,15 @@ export function setLanguage(next: Lang) {
   const T: Text = require('./text/de.json');
   for (const l of LESSONS) {
     for (const e of l.examples) {
-      const [ctx, target, arbeits] = T.ex[e.id] ?? ['', '', 0];
+      // [rečenica, istaknuti dio, radni prijevod, značenje ispod riječi (ako se razlikuje od istaknutog), pojavljivanje]
+      const [ctx, target, arbeits, gloss, occ] = T.ex[e.id] ?? ['', '', 0];
       e.verse = T.verses[e.ref] ?? '';
       e.ctx = ctx;
       e.target = target;
+      e.occ = occ || 1;
       e.arbeits = arbeits === 1;
       // samo ciljna riječ ima značenje (njemački paket nema glose ostalih riječi)
-      for (const w of e.words) w.gloss = w.loc === e.focus ? target : '';
+      for (const w of e.words) w.gloss = w.loc === e.focus ? gloss || target : '';
     }
     const f = T.forms[l.lemma];
     LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', root: f?.root ?? '', example: l.examples[0].focus };

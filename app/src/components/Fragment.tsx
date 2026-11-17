@@ -53,9 +53,25 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
   );
 }
 
+/**
+ * Gdje u rečenici stoji značenje ciljne riječi: samo kao cijela riječ (nikad usred druge riječi, npr. „in“ u „bringen“),
+ * `occ`-to pojavljivanje (1 = prvo). -1 ako ga nema.
+ */
+export function findWhole(ctx: string, target: string, occ = 1): number {
+  if (!target) return -1;
+  const isL = (ch: string | undefined) => !!ch && /\p{L}|\p{N}/u.test(ch);
+  let from = 0; let n = 0;
+  for (;;) {
+    const i = ctx.indexOf(target, from);
+    if (i < 0) return -1;
+    if (!isL(ctx[i - 1]) && !isL(ctx[i + target.length]) && ++n === occ) return i;
+    from = i + 1;
+  }
+}
+
 /** Rečenica primjera s istaknutim značenjem ciljne riječi (`hideTarget`: ne otkrivati ga još). */
-function Context({ ctx, target, size, hideTarget }: { ctx: string; target?: string; size: number; hideTarget?: boolean }) {
-  const i = target ? ctx.indexOf(target) : -1;
+function Context({ ctx, target, occ, size, hideTarget }: { ctx: string; target?: string; occ?: number; size: number; hideTarget?: boolean }) {
+  const i = target ? findWhole(ctx, target, occ) : -1;
   const style = [s.en, { fontSize: size, lineHeight: size * 1.3 }];
   if (i < 0 || !target) return <Text style={style}>{ctx}</Text>;
   return (
@@ -80,7 +96,7 @@ export function Translation({ fragment, scale = 1, hideTarget, fullVerse = false
   const sameAsVerse = !!fragment.ctx && fragment.ctx.trim() === fragment.verse.trim();
   return (
     <View style={{ gap: 6 }}>
-      {fragment.ctx ? <Context ctx={fragment.ctx} target={fragment.target} size={16 * scale} hideTarget={hideTarget} /> : null}
+      {fragment.ctx ? <Context ctx={fragment.ctx} target={fragment.target} occ={fragment.occ} size={16 * scale} hideTarget={hideTarget} /> : null}
       {fullVerse && !sameAsVerse && fragment.verse ? (
         <View style={s.verseBox}>
           <Text style={s.verseLabel}>{tr('Full verse')}</Text>

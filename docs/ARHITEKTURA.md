@@ -33,7 +33,11 @@ Izlaz:
 - `app/src/content/lessons.json`, `levels.json`, `surahs.json` — struktura (identična engleskoj, pa i zvuk odgovara 1:1);
 - `app/src/content/text/de.json`:
   - `forms[key] = { meaning: meaning_de, short: dio prije „;“, pos: pos_de, grammar: grammar_de }`
-  - `ex[id] = [context_de, target_de, 1 ako je de_basis „nach Rowwad formuliert (Arbeitsübersetzung)“]`
+  - `ex[id] = [context_de, istaknuti dio, 1 ako je de_basis „nach Rowwad formuliert (Arbeitsübersetzung)“, značenje ispod riječi?, pojavljivanje?]`
+  - istaknuti dio je `target_de`, osim za 271 primjer ispravljen u `content/target-fixes.json` (pregled svih 2988 primjera
+    prema QAC word-by-word: `target_de` je često obuhvatao i susjedne riječi ili drugu riječ, npr. أَنْ → „vielleicht ist
+    euch etwas zuwider“). Istaknuti dio je uvijek cijela riječ u rečenici (aplikacija ga traži kao cijelu riječ, ne „in“ u
+    „bringen“); prazan je kad rečenica tu riječ ne prevodi posebno — tada se ispod arapske riječi vidi samo značenje.
   - `verses[ref] = ayah_de_rwwad` — tačno kako je u paketu
   - `levels[i] = { name: LEVEL_NAMES.de[i], subtitle: "Wörter a–b nach Häufigkeit" }`
 

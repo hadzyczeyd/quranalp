@@ -55,6 +55,22 @@ for (const g of DE) for (const f of g.forms) {
 const formOf = (ar) => FORM_OF.get(ar) ?? (/^[وف]َ/.test(ar) ? FORM_OF.get(ar.slice(2)) : undefined);
 let linked = 0, wordsTotal = 0;
 
+// Ispravke značenja ciljne riječi (pregled svih primjera prema QAC word-by-word, nakon greške أَنْ → „vielleicht ist euch
+// etwas zuwider“): { id: { target, gloss, occ? } }. `target` = istaknuti dio rečenice (cijele riječi; "" = ništa),
+// `gloss` = značenje ispod arapske riječi. Rečenica (context_de) i Rowwad tekst se ne mijenjaju.
+const FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'target-fixes.json'), 'utf8'));
+const isL = (ch) => !!ch && /\p{L}|\p{N}/u.test(ch);
+function findWhole(ctx, target, occ = 1) {
+  let from = 0, n = 0;
+  for (;;) {
+    const i = ctx.indexOf(target, from);
+    if (i < 0) return -1;
+    if (!isL(ctx[i - 1]) && !isL(ctx[i + target.length]) && ++n === occ) return i;
+    from = i + 1;
+  }
+}
+let fixed = 0;
+
 const lessons = [];
 const levels = [];
 const text = { levels: [], forms: {}, ex: {}, verses: {} };
@@ -95,7 +111,17 @@ DE.forEach((g, gi) => {
       const isArbeits = e.de_basis === ARBEITS;
       if (isArbeits) arbeits++;
       examples.push({ id, ref, surah: e.surah, ayah: e.ayah, partial: !e.whole_ayah, words, focus });
-      text.ex[id] = [e.context_de, e.target_de, isArbeits ? 1 : 0];
+      const fx = FIXES[id];
+      const target = fx ? fx.target : e.target_de;
+      const gloss = fx ? fx.gloss : e.target_de;
+      const occ = fx?.occ ?? 1;
+      if (fx) fixed++;
+      if (!gloss) fail(`${id}: nema značenja`);
+      if (target && findWhole(e.context_de, target, occ) < 0) fail(`${id}: „${target}“ (${occ}.) nije cijela riječ u rečenici`);
+      const row = [e.context_de, target, isArbeits ? 1 : 0];
+      if (gloss !== target || occ > 1) row.push(gloss === target ? '' : gloss);
+      if (occ > 1) row.push(occ);
+      text.ex[id] = row;
       text.verses[ref] = e.ayah_de_rwwad; // Rowwad, bez ikakvih izmjena teksta
     }
     if (!examples.length) fail(`${f.form_id} nema nijedan primjer`);
@@ -118,6 +144,8 @@ fs.writeFileSync(path.join(OUT, 'surahs.json'), JSON.stringify(surahs));
 fs.writeFileSync(path.join(OUT, 'text', 'de.json'), JSON.stringify(text));
 for (const old of ['lemmas.json', 'text/en.json']) fs.rmSync(path.join(OUT, old), { force: true });
 const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);
-console.log(`LingQ: ${linked} od ${wordsTotal} riječi u primjerima povezano s listom oblika`);
+for (const id of Object.keys(FIXES)) if (!(id in text.ex)) fail(`target-fixes.json: nepoznat primjer ${id}`);
+console.log(`Ispravljeno značenje ciljne riječi: ${fixed} primjera`);
+console.log(`LingQ:${linked} od ${wordsTotal} riječi u primjerima povezano s listom oblika`);
 if (skippedForms !== 5) fail(`očekivano 5 oblika riječi Allah, izostavljeno ${skippedForms}`);
 console.log(`Oblika: ${lessons.length} (bez ${skippedForms} oblika riječi Allah); nivoa: ${levels.length}; dionica: ${levels.reduce((s, l) => s + l.sections.length, 0)}; primjera: ${exCount}; Arbeitsübersetzung: ${arbeits}; preskočeno: ${skipped}; ciljna riječ drugačije napisana: ${targetMismatch}`);
