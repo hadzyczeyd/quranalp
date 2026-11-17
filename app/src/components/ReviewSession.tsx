@@ -17,7 +17,9 @@ import { Body, Btn, Label, ProgressBar } from './ui';
  * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
  * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
  */
-export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
+export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
+  /** kratka rečenica za motivaciju ispod naslova (odmorište) */
+  doneText?: string;
   items: ReviewItem[]; label: string; color: string; tint: string;
   /** etapa čiji se pejzaž blijedo vidi u pozadini */
   etappe?: number;
@@ -53,6 +55,7 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
         <View style={{ height: 24 }} />
         {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} /> : empty}
         <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
+        {items.length && doneText ? <Text style={[s.cheer, { color }]}>{doneText}</Text> : null}
         <Body style={{ textAlign: 'center' }}>
           {items.length
             ? tr('Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.', { ok, total, xp: reward?.xp ?? ok * 5, gems: reward?.gems ?? 0 })
@@ -80,4 +83,5 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
 const s = StyleSheet.create({
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
+  cheer: { fontFamily: F.bold, fontSize: 17, textAlign: 'center', lineHeight: 24 },
 });

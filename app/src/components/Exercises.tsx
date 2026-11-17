@@ -12,6 +12,7 @@ import { C, F, type EtappeSymbol } from '@/theme';
 import { ArabicText } from './ArabicText';
 import { SymbolIcon } from './EtappeIcon';
 import { ArabicLine, Translation, type WordMark } from './Fragment';
+import { PinButton } from './PinButton';
 import { Btn, Card } from './ui';
 import { useSound } from './usePlayer';
 
@@ -94,6 +95,7 @@ function SingleQuestion({ q, scale, onDone }: {
         <Card style={{ gap: 6 }}>
           <Text style={[s.ctx, { fontSize: 17 * scale }]}>{fragment.ref}</Text>
           <Translation fragment={fragment} scale={scale * 0.92} />
+          <PinButton fragment={fragment} />
         </Card>
       )}
       {done && (
@@ -185,6 +187,7 @@ function Cloze({ q, scale, onDone }: {
         <ArabicLine words={fragment.words} scale={scale} blank={q.word.loc} blankFill={pick ? { ar: pick.ar, ok: !!correct } : null} />
         <Text style={[s.hint, { fontSize: 15 * scale }]}>{tr('Missing word:')} <Text style={s.em}>„{q.word.gloss}“</Text></Text>
         <Translation fragment={fragment} scale={scale * 0.92} />
+        {pick ? <PinButton fragment={fragment} /> : null}
       </Card>
       <View style={s.clozeRow}>
         {q.options.map((o) => (

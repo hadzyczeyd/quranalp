@@ -176,11 +176,21 @@ const BOOT = {
   strong: { upper: '#F7A21B', shade: '#F59A1A', heel: '#F37E1F', sole: '#A64B22', line: '#4A2A22' },
   pale: { upper: '#EFDCC2', shade: '#EBD5B8', heel: '#E8CBAE', sole: '#D3BBA8', line: '#B7A493' },
 };
+/** Par cipela kao jedan korak (ALP_korr.docx): zadnja cipela gore lijevo, prednja dolje desno. */
 export const BootIcon = memo(function BootIcon({ size = 40, pale }: { size?: number; pale?: boolean }) {
   const c = pale ? BOOT.pale : BOOT.strong;
-  const line = { stroke: c.line, strokeWidth: 3.6, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
   return (
-    <Svg width={size} height={size} viewBox="14 0 92 92">
+    <Svg width={size} height={size} viewBox="0 0 100 100">
+      <G transform="translate(-12,2) scale(0.7)"><Boot c={c} /></G>
+      <G transform="translate(26,36) scale(0.7)"><Boot c={c} /></G>
+    </Svg>
+  );
+});
+
+function Boot({ c }: { c: (typeof BOOT)['strong'] }) {
+  const line = { stroke: c.line, strokeWidth: 4.4, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+  return (
+    <G>
       {/* đon s rebrima */}
       <Path d="M26,64 Q60,71 96,60 Q101,62 100,69 Q98,76 91,77 Q88,82 84,78 Q81,82 77,78 Q74,82 70,78 Q66,73 61,74 L52,74 Q48,74 46,79 Q43,83 39,79 Q36,83 32,79 Q29,83 26,79 Q21,78 21,72 L21,68 Q21,64 26,64 Z" fill={c.sole} {...line} />
       {/* koža */}
@@ -192,6 +202,28 @@ export const BootIcon = memo(function BootIcon({ size = 40, pale }: { size?: num
       {/* petlje pertli */}
       <Path d="M68,18 Q58,17 58,24 Q58,30 66,28 M70,28 Q62,29 63,35 Q64,40 72,37 M75,37 Q68,40 70,45 Q73,49 79,44" fill="none" {...line} strokeWidth={3} />
       <Path d="M69,16 L73,16 M72,30 L75,28 M78,40 L81,37" fill="none" {...line} strokeWidth={3} />
+    </G>
+  );
+}
+
+/**
+ * Wanderabzeichen (umjesto pehara na kraju etape): okrugla planinarska značka s dvije trake,
+ * u sredini znak etape.
+ */
+export const HikeBadge = memo(function HikeBadge({ symbol, size = 120, color = '#C98A1B', dark = '#9A6912' }: { symbol: EtappeSymbol; size?: number; color?: string; dark?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 100 100">
+      {/* trake */}
+      <Path d="M34,62 L24,94 L34,88 L40,97 L48,66 Z" fill={dark} />
+      <Path d="M66,62 L76,94 L66,88 L60,97 L52,66 Z" fill={dark} />
+      {/* nazubljeni rub značke */}
+      <Path d={Array.from({ length: 24 }, (_, i) => {
+        const a = (i * Math.PI) / 12, r = i % 2 ? 37 : 40;
+        return `${i ? 'L' : 'M'}${50 + Math.cos(a) * r},${44 + Math.sin(a) * r}`;
+      }).join(' ') + ' Z'} fill={color} />
+      <Circle cx={50} cy={44} r={31} fill={CREAM} />
+      <Circle cx={50} cy={44} r={27} fill={GREEN} />
+      <G transform="translate(23,17) scale(0.54)"><Glyph symbol={symbol} fg={CREAM} bg={GREEN} /></G>
     </Svg>
   );
 });

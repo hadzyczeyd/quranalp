@@ -64,9 +64,10 @@ export interface Lesson {
   examples: Example[];
 }
 export interface LemmaInfo { ar: string; rank: number; freq: number; pos: string; meaning: string; short: string; grammar: string; root: string; example: string }
-export interface Level { n: number; group: string; name: string; subtitle: string; lessons: string[]; sections: string[][] }
+/** `done`: naslov kad je etapa završena; `cheer`: rečenica za motivaciju na prelazu u sljedeću etapu (može biti prazna) */
+export interface Level { n: number; group: string; name: string; subtitle: string; done: string; cheer: string; lessons: string[]; sections: string[][] }
 interface Text {
-  levels: { name: string; subtitle: string }[];
+  levels: { name: string; subtitle: string; done?: string; cheer?: string }[];
   forms: Record<string, { meaning: string; short: string; pos: string; grammar: string; root?: string }>;
   /** [rečenica primjera, istaknuti dio, 1 = Arbeitsübersetzung, značenje ispod riječi?, pojavljivanje?] */
   ex: Record<string, [string, string, 0 | 1, string?, number?]>;
@@ -78,7 +79,7 @@ export const LESSONS: Lesson[] = (lessonsJson as RawLesson[]).map((l) => ({
   id: l.id, level: l.level, rank: l.rank, title: l.title, lemma: l.key, freq: l.freq,
   examples: l.examples.map((e) => ({ ...e, verse: '', words: e.words.map((w) => ({ ...w, gloss: '' })) })),
 }));
-export const LEVELS: Level[] = (levelsJson as Omit<Level, 'name' | 'subtitle'>[]).map((lv) => ({ ...lv, name: '', subtitle: '' }));
+export const LEVELS: Level[] = (levelsJson as Omit<Level, 'name' | 'subtitle' | 'done' | 'cheer'>[]).map((lv) => ({ ...lv, name: '', subtitle: '', done: '', cheer: '' }));
 export const LEMMAS: Record<string, LemmaInfo> = {};
 export const SURAHS = surahsJson as Record<string, { name: string }>;
 
@@ -135,7 +136,7 @@ export function setLanguage(next: Lang) {
     const f = T.forms[l.lemma];
     LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', root: f?.root ?? '', example: l.examples[0].focus };
   }
-  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Etappe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; });
+  LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Etappe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; lv.done = T.levels[i]?.done ?? ''; lv.cheer = T.levels[i]?.cheer ?? ''; });
   for (const fn of listeners) fn();
 }
 const listeners = new Set<() => void>();

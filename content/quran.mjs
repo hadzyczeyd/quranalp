@@ -75,6 +75,47 @@ export const LEVEL_NAMES = {
   // „20 Etappen – Quran-Wortwanderung“ (lista NAZIVI); simboli i boje su u app/src/theme.ts
   // bez ponavljanja; etapa se nikad ne zove kao odmorište (Rastplatz, Waldhütte, Almhütte, Berghütte) — nazivi puteva
   de: ['Tal', 'Wiese', 'Waldanfang', 'Tiefer Wald', 'Waldweg', 'Lichtung', 'Waldsteig', 'Forstweg',
-    'Alm', 'Berghang', 'Aussichtspunkt', 'Almpfad', 'Hangweg', 'Felsweg', 'Bergsteig', 'Hochgebirge',
-    'Höhensteig', 'Gipfelpfad', 'Letzter Aufstieg', 'Gipfel'],
+    'Alm', 'Berghang', 'Aussichtspunkt', 'Pfad', 'Hangweg', 'Felsweg', 'Bergsteig', 'Hochgebirge',
+    'Höhensteig', 'Gipfelpfad', 'Letzter Aufstieg', 'Zum Gipfel'],
+};
+
+// Kraj etape (ALP_korr.docx): naslov „Die erste Etappe durch das Tal ist geschafft!“ i rečenica za motivaciju na
+// prelazu u sljedeću etapu (rečenice korisnika; prazno = samo „Bravo! … % des Wortschatzes“).
+export const LEVEL_DONE = {
+  de: [
+    'Die erste Etappe durch das Tal ist geschafft!',
+    'Die zweite Etappe über die Wiese ist geschafft!',
+    'Die dritte Etappe bis zum Waldanfang ist geschafft!',
+    'Die vierte Etappe durch den tiefen Wald ist geschafft!',
+    'Die fünfte Etappe auf dem Waldweg ist geschafft!',
+    'Die sechste Etappe bis zur Lichtung ist geschafft!',
+    'Die siebte Etappe über den Waldsteig ist geschafft!',
+    'Die achte Etappe auf dem Forstweg ist geschafft!',
+    'Die neunte Etappe hinauf zur Alm ist geschafft!',
+    'Die zehnte Etappe am Berghang ist geschafft!',
+    'Die elfte Etappe bis zum Aussichtspunkt ist geschafft!',
+    'Die zwölfte Etappe auf dem Pfad ist geschafft!',
+    'Die dreizehnte Etappe über den Hangweg ist geschafft!',
+    'Die vierzehnte Etappe über den Felsweg ist geschafft!',
+    'Die fünfzehnte Etappe auf dem Bergsteig ist geschafft!',
+    'Die sechzehnte Etappe ins Hochgebirge ist geschafft!',
+    'Die siebzehnte Etappe auf dem Höhensteig ist geschafft!',
+    'Die achtzehnte Etappe auf dem Gipfelpfad ist geschafft!',
+    'Die neunzehnte Etappe – der letzte Aufstieg – ist geschafft!',
+    'Die letzte Etappe zum Gipfel ist geschafft – du bist oben!',
+  ],
+};
+export const LEVEL_CHEER = {
+  de: [
+    'Schritt für Schritt zum Ziel.',
+    'Tal und Wiese sind geschafft!',
+    '', '', '', '',
+    'Etappen-Meilenstein erreicht: ein Drittel des Weges gemeistert!',
+    '', '',
+    'Halbzeit im Grünen – und du bist voll im Rhythmus! Bravo … die Hälfte deines Wanderwegs liegt hinter dir.',
+    '', '', '', '', '', '',
+    'Der Gipfel rückt in Sichtweite!',
+    '', '',
+    'Starke Leistung – der Berg gehört jetzt dir!',
+  ],
 };

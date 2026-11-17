@@ -17,6 +17,9 @@ import { levelColor, restOfCamp } from '@/theme';
  * Nosi ime i znak odmorišta prema pejzažu etape (Waldhütte, Almhütte, Berghütte, na kraju Ziel erreicht).
  * Tek poslije kampa se otvara sljedeća dionica puta.
  */
+/** Rečenice za motivaciju na odmorištu (ALP_korr.docx), naizmjence. */
+const CHEERS = ['Take a deep breath.', 'You have truly earned your rest.', 'Step by step to the goal.'];
+
 export default function CampRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
   return <CampScreen key={String(id)} id={String(id)} />;
@@ -39,7 +42,7 @@ function CampScreen({ id }: { id: string }) {
   const memoCount = memoItems(camp.id, p.saved, p.memo).length;
   return (
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
-      doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
+      doneTitle={tr(rest.done)} doneSymbol={rest.symbol} doneText={tr(CHEERS[(camp.level + camp.k) % CHEERS.length])}
       onFinish={(answers, xp) => p.finishCamp(camp.id, answers, xp)}
       extraFooter={memoCount === 0 && !nextLesson ? null : (
         <>

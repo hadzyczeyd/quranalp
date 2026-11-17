@@ -59,13 +59,26 @@ export function warmUpSound(clip?: Clip | null) {
   } catch { /* zvuk nije presudan */ }
 }
 
+/**
+ * Čeka da se novi fajl zaista učita. Bez toga je premotavanje odmah poslije `replace` znalo propasti:
+ * zvuk je krenuo od početka fajla (pogrešna riječ) ili se nije čuo uopšte.
+ */
+async function ready(p: AudioPlayer, my: number) {
+  for (let waited = 0; waited < 4000 && my === seq; waited += 30) {
+    if (p.isLoaded && p.duration > 0) return true;
+    await new Promise((r) => setTimeout(r, 30));
+  }
+  return p.isLoaded;
+}
+
 async function start(clip: Clip) {
   try {
     const p = get();
     stopAt = null;
     p.pause();
-    if (loaded !== clip.file) { p.replace(sourceOf(clip.file) as AudioSource); loaded = clip.file; }
     const my = ++seq;
+    if (loaded !== clip.file) { p.replace(sourceOf(clip.file) as AudioSource); loaded = clip.file; }
+    if (!(await ready(p, my)) || my !== seq) return;
     await p.seekTo(clip.start / 1000);
     if (my !== seq) return; // u međuvremenu je tapnut drugi zvuk
     stopAt = clip.end;

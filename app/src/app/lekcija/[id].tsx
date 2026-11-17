@@ -2,16 +2,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { ArabicText } from '@/components/ArabicText';
-import { SymbolIcon } from '@/components/EtappeIcon';
+import { HikeBadge, SymbolIcon } from '@/components/EtappeIcon';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
+import { PinButton } from '@/components/PinButton';
 import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar } from '@/components/ui';
 import { stopSound, useSound, warmUpSound } from '@/components/usePlayer';
-import { LEMMAS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, refLabel, type Example, type Word } from '@/content';
+import { LEMMAS, LESSONS, LEVELS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, refLabel, type Example, type Word } from '@/content';
 import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
@@ -19,7 +20,7 @@ import { goBack, goReplace } from '@/lib/nav';
 import { badgeById } from '@/lib/perks';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import { lessonExercises } from '@/lib/quiz';
-import { C, F, altitudeLabel, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
 
 /**
  * Lesson = one word form in QAC frequency order:
@@ -183,15 +184,18 @@ function LessonScreen({ id }: { id: string }) {
     const lv = levelOfLesson(lesson.id);
     body = (
       <View style={{ gap: 18 }}>
-        {/* naučena riječ: runolist (Edelweiss); kraj etape: pehar */}
-        <Burst icon="trophy" symbol={reward?.levelDone ? undefined : 'edelweiss'} color={reward?.levelDone ? C.gold : color.main} />
+        {/* naučena riječ: runolist (Edelweiss); kraj etape: Wanderabzeichen sa znakom etape */}
+        {reward?.levelDone && lv
+          ? <Animated.View entering={ZoomIn.springify().damping(9)} style={{ alignSelf: 'center' }}><HikeBadge symbol={etappeOf(lv.n).symbol} size={130} /></Animated.View>
+          : <Burst symbol="edelweiss" color={color.main} />}
         <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark }]}>
-          {reward?.levelDone ? tr('Level {n} conquered!', { n: lv?.n ?? '' }) : tr('New word learned!')}
+          {reward?.levelDone && lv ? (lv.done || tr('Level {n} conquered!', { n: lv.n })) : tr('New word learned!')}
         </Animated.Text>
         {reward?.levelDone && lv && (
-          <Animated.Text entering={FadeInDown.delay(300)} style={s.levelDone}>
-            {tr('You climbed to “{name}” — {alt}. The next stage awaits!', { name: lv.name, alt: altitudeLabel(lv.n) })}
-          </Animated.Text>
+          <Animated.View entering={FadeInDown.delay(300)} style={{ gap: 6 }}>
+            {lv.cheer ? <Text style={[s.levelDone, { fontFamily: F.bold, color: color.dark }]}>{lv.cheer}</Text> : null}
+            <Text style={s.levelDone}>{stageStats(lv.n, completedBefore, lesson.id)}</Text>
+          </Animated.View>
         )}
         <Animated.View entering={FadeInDown.delay(350)} style={s.rewardRow}>
           <RewardBox label={reward?.boosted ? tr('ALTITUDE ×2') : tr('ALTITUDE')} icon="trending-up" color="#2D64A8" value={`+${reward?.xp ?? 0}`} />
@@ -260,6 +264,19 @@ function LessonScreen({ id }: { id: string }) {
   return <Screen header={header} footer={footer} tint={color.soft} etappe={lesson.level} scrollKey={`${step}-${exIdx}`}>{body}</Screen>;
 }
 
+/** „Bravo! 3 Etappen hast du schon geschafft – das sind 15 % des Wortschatzes dieser App.“ (stanje poslije ove lekcije) */
+function stageStats(n: number, before: Set<string>, now: string) {
+  const done = (id: string) => id === now || before.has(id);
+  const stages = LEVELS.filter((lv) => lv.lessons.every(done)).length;
+  const words = LESSONS.filter((l) => done(l.id)).length;
+  const pct = Math.round((100 * words) / Math.max(1, LESSONS.length));
+  const alt = altitudeLabel(n);
+  if (words >= LESSONS.length) return tr('Bravo! You now know all {n} words in this app — {alt}.', { n: LESSONS.length, alt });
+  return stages <= 1
+    ? tr('Bravo! That is already {p}% of the vocabulary in this app — {alt}.', { p: pct, alt })
+    : tr('Bravo! You have completed {n} stages — that is {p}% of the vocabulary in this app — {alt}.', { n: stages, p: pct, alt });
+}
+
 function RewardBox({ label, icon, color, value }: { label: string; icon: 'trending-up' | 'diamond'; color: string; value: string }) {
   return (
     <View style={[s.rewardBox, { borderColor: color }]}>
@@ -275,8 +292,6 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
   onOpen: () => void; play: (loc: string) => void; playingLoc: string | null; onVerse: () => void;
 }) {
   const [shown, setShown] = useState<Set<string>>(new Set());
-  const p = useProgress();
-  const isSaved = p.saved.includes(example.id);
   const target = focusWord(example);
   const marks: Record<string, WordMark> = {};
   // već naučene riječi u ajetu su označene zlatno
@@ -307,10 +322,7 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
       {/* značenje ciljne riječi u prijevodu se otkriva tek kad se riječ tapne */}
       <Translation fragment={example} scale={scale * 0.95} hideTarget={!shown.has(target.loc)} fullVerse={false} />
       {/* 📌 dio ajeta za učenje napamet (lista „Gespeicherte Verse“, PDF) */}
-      <Pressable onPress={() => { buzz.tap(); p.toggleSaved(example.id); }} accessibilityRole="button" hitSlop={6}
-        style={[s.pin, isSaved && { backgroundColor: color.soft, borderColor: color.main }]}>
-        <Text style={[s.pinText, isSaved && { color: color.dark }]}>📌 {isSaved ? tr('Saved') : tr('Save')}</Text>
-      </Pressable>
+      <PinButton fragment={example} color={color} />
     </Card>
   );
 }
@@ -332,8 +344,6 @@ const s = StyleSheet.create({
   wordCard: { backgroundColor: C.card, borderRadius: 28, borderWidth: 3, borderBottomWidth: 7, paddingVertical: 18, alignItems: 'center', gap: 6 },
   speaker: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
   factRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-  pin: { alignSelf: 'flex-end', borderWidth: 1.5, borderColor: C.line, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 5, backgroundColor: C.card },
-  pinText: { fontFamily: F.bold, fontSize: 13, color: C.inkSoft },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7 },
   factText: { fontFamily: F.bold, fontSize: 14 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },

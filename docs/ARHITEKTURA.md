@@ -72,10 +72,17 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Ikona stoji na kartici „Du bist hier“, u zaglavlju scene svake etape i u „Meine Wörter“.
 - `EtappeArt.tsx`: ilustracija svake od 20 etapa prema opisu iz liste (Tal s rijekom i selom, Wiese s cvijećem,
   Waldanfang s putokazom, Tiefer Wald, Waldweg, Lichtung, Waldsteig, Forstweg, Alm, Berghang, Aussichtspunkt s klupom,
-  Almpfad, Hangweg, Felsweg, Bergsteig, Hochgebirge, Höhensteig, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka;
+  Pfad, Hangweg, Felsweg, Bergsteig, Hochgebirge, Höhensteig, Gipfelpfad, Letzter Aufstieg, Zum Gipfel (vrh iznad oblaka);
   nazivi se ne ponavljaju i nijedna etapa se ne zove kao odmorište — Rastplatz/Waldhütte/Almhütte/Berghütte su samo odmorišta). Stil: minimalistički, jednostavni
   oblici, nježne boje, jasne staze; bez državnih zastava. Tri sloja (daleko/srednje/naprijed) za parallax.
-- Čvorovi riječi na stazi: planinarska cipela (`BootIcon`), blijeda dok čvor nije dostignut, punih boja kad jeste.
+- Čvorovi riječi na stazi: par planinarskih cipela kao korak (`BootIcon`), blijed dok čvor nije dostignut, punih boja kad jeste.
+- Kraj etape: Wanderabzeichen (`HikeBadge`, znak etape u znački s trakama) umjesto pehara, naslov iz `LEVEL_DONE`
+  („Die erste Etappe durch das Tal ist geschafft!“), rečenica iz `LEVEL_CHEER` (prazno za većinu etapa) i
+  „Bravo! n Etappen … p % des Wortschatzes dieser App“. Na odmorištu naizmjence: „Tief durchatmen.“,
+  „Du hast dir deine Rast redlich verdient.“, „Schritt für Schritt zum Ziel.“
+- 📌 Speichern stoji uz svaki primjer ajeta (lekcija, vježbe, odmorište, ponavljanje — `PinButton`); isti dio ajeta
+  (iste riječi) se sprema samo jednom, i kad je primjer u više lekcija.
+- Značenja riječi bez stručnih pojmova arapske gramatike: `content/meaning-fixes.json` (79 oblika); red „Grammatik“ ostaje.
 - `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape — samo simbol pejzaža i „Etappe n“.
   Opisi iz liste služe samo kao predložak za crteže, ne prikazuju se. Traka „START“ na Tal, „50 % ERREICHT“ na
   Aussichtspunkt; na kraju puta tabla „Gipfel“ s trakom „ZIEL“ / „ZIEL ERREICHT“.
@@ -84,7 +91,8 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
 - Pozadina staze: boja tla etape (`groundOf`) prelazi u boju sljedeće, od starta do cilja; staza je traka pijeska
   (u snijegu svijetla), uz svaki čvor ukras predjela (`Scenery.tsx` → `Deco`).
 - Međukoraci (kampovi) nose ime i znak odmorišta prema pejzažu u pozadini (`REST` u `theme.ts`, `restOfCamp`):
-  Tal/Wiese/Wald/Lichtung → Waldhütte (kuća), Alm → Almhütte (cvijet), od Berghang dalje → Berghütte (kuća);
+  Tal/Wiese → Rastplatz (klupa), Wald → Waldhütte, Lichtung → Schutzhütte, Forstweg → Forsthütte (kuća),
+  Alm → Almhütte (cvijet), od Berghang dalje → Berghütte (kuća);
   zadnji na Gipfel „Ziel erreicht“ (zastava). Kraj odmorišta: „Waldhütte erreicht!“ itd. sa simbolom. Znak (`SymbolIcon`) stoji na čvoru staze, na dugmetu „Weiter zum
   Rastplatz / zur Waldhütte …“ i na ekranu „… erreicht!“. Riječ „Lager“ i ikona logorske vatre se više ne koriste.
   Značke etapa: Erste Etappe, Waldweg, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.

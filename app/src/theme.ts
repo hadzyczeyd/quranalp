@@ -49,13 +49,17 @@ export type RestKind = keyof typeof REST;
 
 /**
  * Odmorišta (međukoraci za ponavljanje) prema pejzažu u pozadini: Tal i Wiese → Rastplatz (klupa),
- * šuma → Waldhütte, Alm → Almhütte, od Berghang dalje → Berghütte; zadnje na Gipfel → Ziel erreicht.
+ * šuma → Waldhütte (Lichtung → Schutzhütte, Forstweg → Forsthütte), Alm → Almhütte, od Berghang dalje → Berghütte;
+ * zadnje na Gipfel → Ziel erreicht.
  * `symbol` je znak odmorišta, `next` tekst dugmeta koje vodi do njega („Wanderung fortsetzen“),
  * `done` naslov kad je završeno („Waldhütte erreicht!“ …).
  */
-export const REST: Record<'rastplatz' | 'waldhuette' | 'almhuette' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
+export const REST: Record<'rastplatz' | 'waldhuette' | 'schutzhuette' | 'forsthuette' | 'almhuette' | 'berghuette' | 'ziel', { label: string; symbol: EtappeSymbol; next: string; done: string }> = {
   rastplatz: { label: 'Rest stop', symbol: 'bench', next: 'Continue the hike', done: 'Rest stop reached!' },
   waldhuette: { label: 'Forest hut', symbol: 'hut', next: 'Continue the hike', done: 'Forest hut reached!' },
+  // Lichtung → Schutzhütte, Forstweg → Forsthütte (ALP_korr.docx)
+  schutzhuette: { label: 'Shelter hut', symbol: 'hut', next: 'Continue the hike', done: 'Shelter hut reached!' },
+  forsthuette: { label: 'Forester’s hut', symbol: 'hut', next: 'Continue the hike', done: 'Forester’s hut reached!' },
   almhuette: { label: 'Alpine hut', symbol: 'flower', next: 'Continue the hike', done: 'Alpine hut reached!' },
   berghuette: { label: 'Mountain hut', symbol: 'hut', next: 'Continue the hike', done: 'Mountain hut reached!' },
   ziel: { label: 'Goal reached', symbol: 'flag', next: 'Continue the hike', done: 'Goal reached!' },
@@ -72,9 +76,9 @@ const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s:
   { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 138, s: 0.42 },
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 150, s: 0.44 },
   { land: 'wald', symbol: 'path', rest: 'waldhuette', h: 142, s: 0.38 }, // Waldweg
-  { land: 'lichtung', symbol: 'sun', rest: 'waldhuette', h: 82, s: 0.52 },
+  { land: 'lichtung', symbol: 'sun', rest: 'schutzhuette', h: 82, s: 0.52 },
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 152, s: 0.44 }, // Waldsteig
-  { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 144, s: 0.38 }, // Forstweg
+  { land: 'wald', symbol: 'trees2', rest: 'forsthuette', h: 144, s: 0.38 }, // Forstweg
   { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 90, s: 0.48 },
   // od Berghang dalje: Berghütte (osim na drugoj Alm)
   { land: 'hang', symbol: 'slope', rest: 'berghuette', h: 160, s: 0.4 },

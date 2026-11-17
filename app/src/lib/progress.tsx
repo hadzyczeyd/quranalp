@@ -80,6 +80,8 @@ interface Ctx extends Saved {
   setSettings: (s: Partial<Settings>) => void;
   /** 📌 spremi / ukloni dio ajeta (ID primjera) */
   toggleSaved: (exampleId: string) => void;
+  /** je li ovaj dio ajeta već spremljen (i pod drugim primjerom s istim riječima) */
+  isSaved: (exampleId: string) => boolean;
   /** kraj učenja napamet: ocjene po dijelu ajeta (true = „Kann ich“); Höhenmeter za nove „Kann ich“ */
   finishMemo: (ratings: Record<string, boolean>) => Reward;
   createProfile: (p: Omit<Profile, 'id' | 'createdAt'>) => Promise<void>;
@@ -90,6 +92,12 @@ interface Ctx extends Saved {
   restartPath: () => void;
 }
 const ProgressContext = createContext<Ctx | null>(null);
+
+/** Isti dio ajeta (iste riječi) može biti primjer u više lekcija — sprema se samo jednom. */
+const spanOf = (id: string) => {
+  const e = EXAMPLE_BY_ID.get(id);
+  return e ? `${e.words[0].loc}-${e.words[e.words.length - 1].loc}` : id;
+};
 
 function parse(raw: string | null): Saved {
   if (!raw) return EMPTY;
@@ -112,6 +120,9 @@ function parse(raw: string | null): Saved {
     saved.stars = Object.fromEntries(Object.entries(saved.stars).filter(([id]) => known.has(id)));
     // 📌 samo postojeći primjeri (oštećeni ili stari podaci ne smiju srušiti aplikaciju)
     saved.saved = Array.isArray(saved.saved) ? saved.saved.filter((id): id is string => typeof id === 'string' && EXAMPLE_BY_ID.has(id)) : [];
+    // isti dio ajeta spremljen dvaput (pod dva primjera) ostaje samo jednom
+    const spans = new Set<string>();
+    saved.saved = saved.saved.filter((id) => { const k = spanOf(id); if (spans.has(k)) return false; spans.add(k); return true; });
     const memo = saved.memo && typeof saved.memo === 'object' ? saved.memo : {};
     saved.memo = Object.fromEntries(Object.entries(memo).filter(([id, v]) => saved.saved.includes(id) && (v === 'ok' || v === 'again')));
     if (saved.current && !known.has(saved.current)) saved.current = null;
@@ -260,10 +271,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const setSettings = (p: Partial<Settings>) => setState((s) => ({ ...s, settings: { ...s.settings, ...p } }));
   const toggleSaved = (id: string) => setState((s) => {
-    if (!s.saved.includes(id)) return { ...s, saved: [id, ...s.saved] };
-    const memo = { ...s.memo }; delete memo[id];
-    return { ...s, saved: s.saved.filter((x) => x !== id), memo };
+    const k = spanOf(id);
+    const same = s.saved.filter((x) => spanOf(x) === k);
+    if (!same.length) return { ...s, saved: [id, ...s.saved] };
+    const memo = { ...s.memo }; for (const x of same) delete memo[x];
+    return { ...s, saved: s.saved.filter((x) => spanOf(x) !== k), memo };
   });
+  const isSaved = (id: string) => { const k = spanOf(id); return state.saved.some((x) => spanOf(x) === k); };
 
   const finishMemo: Ctx['finishMemo'] = (ratings) => {
     const s = state;
@@ -319,7 +333,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
     nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
-    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, finishMemo, createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
+    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, isSaved, finishMemo, createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
   };
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
