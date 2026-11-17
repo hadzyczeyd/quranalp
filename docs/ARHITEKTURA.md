@@ -13,7 +13,7 @@ sadržajem i sučeljem; kod, zvuk, brzina i sigurnost su isti.
 
 | Tema | Odluka |
 |---|---|
-| Proizvod | Posebna aplikacija, potpuno na njemačkom (sučelje, značenja, rečenice, prijevod); package `app.handholddarajah.de` |
+| Proizvod | Posebna aplikacija, potpuno na njemačkom (sučelje, značenja, rečenice, prijevod); package `app.quranalp.de` (slug `quranalp-de`, scheme `quranalp`) |
 | Šta se uči | Lekcija = jedan **oblik riječi** (QAC-Wortformen), 970 oblika redom po učestalosti (≥ 10 pojava); riječ „Allah“ (5 oblika) se ne uči posebno — to svi znaju |
 | Kontekst | Ajeti u kojima se oblik javlja: **El-Fatiha, pa od sure 114 unazad** (`surahRank = s===1 ? 0 : 115-s`) |
 | Napredovanje | 20 nivoa = grupe G01–G20; dionice od 10 oblika, iza svake **kamp** (98 ukupno) |
@@ -120,7 +120,8 @@ samo `arm64-v8a`, R8, shrink resources. Potpuno offline (blokirani INTERNET i os
 
 ## 6. Otvoreno
 
-- Ime je QuranALP (`app.json`); package id je još `app.handholddarajah.de`, iOS ikonica `assets/expo.icon` je još stara
-- Podnaslov kaže 950 riječi (prema listi), a aplikacija ima 970 oblika
-- Novi EAS projekat (`eas init`) i build — tek kad korisnik kaže
+- iOS ikonica `assets/expo.icon` je još stara (važno samo za iPhone)
+- Aplikacija svuda kaže 970 riječi (broj se računa iz sadržaja)
+- Novi EAS projekat (`eas init`) i build — tek kad korisnik kaže; `eas.json` → `production` pravi AAB za Play Store
+- Prije objave: dozvole QuranEnc (Arbeitsübersetzungen), QAC (GPL), porijeklo zvuka; Datenschutzerklärung na javnoj adresi
 - Ime učača „muallim“ snimaka nije navedeno u datasetu — provjeriti prije objave

@@ -18,6 +18,14 @@ const SOURCES = [
   'Alle Aufnahmen (Wörter und Verse, eine Stimme): „muallim“-Lehrrezitation, zaibihassan/Quranic-Word-By-Word-Audio-Data auf Hugging Face (Apache 2.0)',
 ];
 
+// Datenschutz (kratko; puni tekst za Play Store je u docs/store/datenschutz.md)
+const PRIVACY = [
+  'QuranALP funktioniert vollständig offline. Die App hat keinen Internetzugriff, keine Werbung, keine Analyse- oder Tracking-Dienste und kein Benutzerkonto.',
+  'Profilname, Lernfortschritt, gespeicherte Verse und Einstellungen werden nur auf diesem Gerät gespeichert und nicht an uns oder Dritte übertragen. Es gibt keine automatische Datensicherung in eine Cloud.',
+  'Nur wenn du selbst „Als PDF teilen“ wählst, wird eine PDF-Datei erstellt und an die App übergeben, die du auswählst.',
+  'Beim Löschen eines Profils oder der App werden alle Daten auf dem Gerät gelöscht.',
+];
+
 export default function Settings() {
   const p = useProgress();
   return (
@@ -60,6 +68,10 @@ export default function Settings() {
         <Body style={{ fontSize: 15, color: C.inkSoft, lineHeight: 22 }}>
           {tr('This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.')}
         </Body>
+      </Card>
+      <Card style={{ gap: 8 }}>
+        <Label>{tr('Privacy')}</Label>
+        {PRIVACY.map((t) => <Text key={t} style={s.src}>{t}</Text>)}
       </Card>
     </Screen>
   );

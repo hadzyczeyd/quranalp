@@ -1,4 +1,4 @@
-// Pipeline sadržaja za njemačku verziju "Handhold Darajah" — model OBLIKA RIJEČI (QAC-Wortformen, 975 oblika, 20 grupa).
+// Pipeline sadržaja za njemačku verziju „QuranALP“ — model OBLIKA RIJEČI (QAC-Wortformen, 975 oblika, 20 grupa).
 //
 // Ulazi (data/sources/, ne idu u git):
 //   de/QAC_Formen_G01..G20.json        njemački paket korisnika (meaning_de, context_de, target_de, ayah_de_rwwad)

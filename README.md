@@ -1,14 +1,9 @@
-# Handhold Darajah (Deutsch)
+# QuranALP (Deutsch)
 
-Njemačka verzija aplikacije **Handhold Darajah** — samostalna aplikacija, ista kao engleska
-(`C:\arabic app`): isti izgled, iste funkcije, isti zvuk, ista brzina i sigurnost, ali je
-**sučelje i sav sadržaj na njemačkom**. Android package `app.handholddarajah.de`, pa se obje verzije
-mogu instalirati na isti telefon. Ime je privremeno („Darajah DE“ na telefonu, `name` u `app/app.json`);
-konačno ime još nije izabrano i mijenjaće se.
-
-**Handhold** je hvat pri penjanju, a svaka naučena riječ je jedan hvat. **Darajah** (دَرَجَة)
-znači stepen: „Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen
-gegeben worden ist, um Rangstufen.“ (58:11, Rowwad).
+**QuranALP** — „QUR’AN APP · Qur’an Traum im Alpen-Raum“. Samostalna aplikacija, nastala iz engleske
+verzije (`C:\arabic app`): isti zvuk, ista brzina i sigurnost, ali je **sučelje i sav sadržaj na njemačkom**.
+Android package / iOS bundle `app.quranalp.de` (slug `quranalp-de`, scheme `quranalp`), verzija 1.0.0.
+Tekstovi za Play Store i Datenschutzerklärung: `docs/store/`.
 
 Uči se **970 oblika riječi** (paket korisnika **QAC-Wortformen DE, G01–G20**; učestalost ≥ 10;
 riječ „Allah“ se ne uči posebno), redom po učestalosti (مِن, لَا, …). Uz svaki oblik prikazuju se

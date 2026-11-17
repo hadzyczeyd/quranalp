@@ -1,18 +1,19 @@
 {
   "expo": {
     "name": "QuranALP",
-    "slug": "handhold-darajah-de",
-    "version": "0.1.0",
+    "slug": "quranalp-de",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logo-app.png",
-    "scheme": "handhold-de",
+    "scheme": "quranalp",
     "userInterfaceStyle": "light",
     "backgroundColor": "#EEF4FA",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "app.quranalp.de"
     },
     "android": {
-      "package": "app.handholddarajah.de",
+      "package": "app.quranalp.de",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
