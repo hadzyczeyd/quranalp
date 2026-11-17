@@ -71,10 +71,10 @@ const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s:
   { land: 'wiese', symbol: 'grass', rest: 'rastplatz', h: 100, s: 0.48 },
   { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 138, s: 0.42 },
   { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 150, s: 0.44 },
-  { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 142, s: 0.38 },
+  { land: 'wald', symbol: 'path', rest: 'waldhuette', h: 142, s: 0.38 }, // Waldweg
   { land: 'lichtung', symbol: 'sun', rest: 'waldhuette', h: 82, s: 0.52 },
-  { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 152, s: 0.44 },
-  { land: 'wald', symbol: 'hut', rest: 'waldhuette', h: 144, s: 0.38 },
+  { land: 'wald', symbol: 'trees3', rest: 'waldhuette', h: 152, s: 0.44 }, // Waldsteig
+  { land: 'wald', symbol: 'trees2', rest: 'waldhuette', h: 144, s: 0.38 }, // Forstweg
   { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 90, s: 0.48 },
   // od Berghang dalje: Berghütte (osim na drugoj Alm)
   { land: 'hang', symbol: 'slope', rest: 'berghuette', h: 160, s: 0.4 },

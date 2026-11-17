@@ -41,7 +41,7 @@ export const DE: Record<string, string> = {
   'A word you know — in another verse.': 'Ein Wort, das du kennst – in einem anderen Vers.',
   // odmorišta prema pejzažu (Wiese → Rastplatz, Wald → Waldhütte, Alm → Almhütte, od Berghang → Berghütte)
   'Rest stop': 'Rastplatz', 'Forest hut': 'Waldhütte', 'Alpine hut': 'Almhütte',
-  'Lookout': 'Aussichtspunkt', 'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
+  'Lookout': 'Aussichtspunkt', 'Forest path': 'Waldweg', 'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
   'Continue the hike': 'Wanderung fortsetzen',
   'Rest stop reached!': 'Rastplatz erreicht!', 'Forest hut reached!': 'Waldhütte erreicht!',
   'Alpine hut reached!': 'Almhütte erreicht!', 'Mountain hut reached!': 'Berghütte erreicht!',

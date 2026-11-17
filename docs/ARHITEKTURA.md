@@ -71,8 +71,9 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Priloženi PNG-ovi su bili loše izrezani (odsječeni krugovi, ostaci pozadine), pa se ne koriste direktno.
   Ikona stoji na kartici „Du bist hier“, u zaglavlju scene svake etape i u „Meine Wörter“.
 - `EtappeArt.tsx`: ilustracija svake od 20 etapa prema opisu iz liste (Tal s rijekom i selom, Wiese s cvijećem,
-  Waldanfang s putokazom, Tiefer Wald, Waldhütte, Lichtung, Alm, Berghang, Aussichtspunkt s klupom, Felsweg,
-  Gebirgshütte, Hochgebirge, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka). Stil: minimalistički, jednostavni
+  Waldanfang s putokazom, Tiefer Wald, Waldweg, Lichtung, Waldsteig, Forstweg, Alm, Berghang, Aussichtspunkt s klupom,
+  Almpfad, Hangweg, Felsweg, Berghütte, Hochgebirge, Höhensteig, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka;
+  nazivi se ne ponavljaju i nijedna etapa se ne zove kao odmorište, osim Berghütte — želja korisnika). Stil: minimalistički, jednostavni
   oblici, nježne boje, jasne staze; bez državnih zastava. Tri sloja (daleko/srednje/naprijed) za parallax.
 - Čvorovi riječi na stazi: planinarska cipela (`BootIcon`), blijeda dok čvor nije dostignut, punih boja kad jeste.
 - `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape — samo simbol pejzaža i „Etappe n“.
@@ -86,7 +87,7 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Tal/Wiese/Wald/Lichtung → Waldhütte (kuća), Alm → Almhütte (cvijet), od Berghang dalje → Berghütte (kuća);
   zadnji na Gipfel „Ziel erreicht“ (zastava). Kraj odmorišta: „Waldhütte erreicht!“ itd. sa simbolom. Znak (`SymbolIcon`) stoji na čvoru staze, na dugmetu „Weiter zum
   Rastplatz / zur Waldhütte …“ i na ekranu „… erreicht!“. Riječ „Lager“ i ikona logorske vatre se više ne koriste.
-  Značke etapa: Erste Etappe, Waldhütte, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.
+  Značke etapa: Erste Etappe, Waldweg, Aussichtspunkt, Wanderprofi, Gipfel — sa istim znakovima.
   Valuta se zove „Juwelen“.
   Mijenja se samo izgled; struktura (970 riječi, odmorište iza svakih 10) ostaje ista.
   Struktura učenja je ista (kamp iza svakih 10 riječi).

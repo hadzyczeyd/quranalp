@@ -73,7 +73,8 @@ export const LEVEL_NAMES = {
     'Eagle’s Nest', 'Base Camp', 'Snow Line', 'Frozen Lake', 'Ice Wall', 'High Camp', 'Windy Pass', 'Cloud Line',
     'Glacier', 'Thin Air', 'Last Pitch', 'Great Summit'],
   // „20 Etappen – Quran-Wortwanderung“ (lista NAZIVI); simboli i boje su u app/src/theme.ts
-  de: ['Tal', 'Wiese', 'Waldanfang', 'Tiefer Wald', 'Waldhütte', 'Lichtung', 'Tiefer Wald', 'Waldhütte',
-    'Alm', 'Berghang', 'Aussichtspunkt', 'Alm', 'Berghang', 'Felsweg', 'Gebirgshütte', 'Hochgebirge',
-    'Gebirgshütte', 'Gipfelpfad', 'Letzter Aufstieg', 'Gipfel'],
+  // bez ponavljanja i bez imena odmorišta (Waldhütte) kao etape; Gebirgshütte → Berghütte (želja korisnika)
+  de: ['Tal', 'Wiese', 'Waldanfang', 'Tiefer Wald', 'Waldweg', 'Lichtung', 'Waldsteig', 'Forstweg',
+    'Alm', 'Berghang', 'Aussichtspunkt', 'Almpfad', 'Hangweg', 'Felsweg', 'Berghütte', 'Hochgebirge',
+    'Höhensteig', 'Gipfelpfad', 'Letzter Aufstieg', 'Gipfel'],
 };
