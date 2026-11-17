@@ -82,9 +82,9 @@ const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s:
   { land: 'alm', symbol: 'flower', rest: 'almhuette', h: 92, s: 0.48 },
   { land: 'hang', symbol: 'slope', rest: 'berghuette', h: 165, s: 0.4 },
   { land: 'fels', symbol: 'rocks', rest: 'berghuette', h: 195, s: 0.22 },
-  { land: 'hoch', symbol: 'hut', rest: 'berghuette', h: 200, s: 0.28 },
+  { land: 'hoch', symbol: 'slope', rest: 'berghuette', h: 200, s: 0.28 }, // Bergsteig
   { land: 'hoch', symbol: 'peaks', rest: 'berghuette', h: 208, s: 0.36 },
-  { land: 'hoch', symbol: 'hut', rest: 'berghuette', h: 204, s: 0.3 },
+  { land: 'hoch', symbol: 'path', rest: 'berghuette', h: 204, s: 0.3 }, // Höhensteig
   { land: 'gipfel', symbol: 'path', rest: 'berghuette', h: 212, s: 0.4 },
   { land: 'gipfel', symbol: 'hiker', rest: 'berghuette', h: 220, s: 0.42 },
   { land: 'gipfel', symbol: 'flag', rest: 'berghuette', h: 228, s: 0.45 },

@@ -72,8 +72,8 @@ isti Rowwad tekst za isti ajet u svim primjerima, ciljna riječ u izvodu.
   Ikona stoji na kartici „Du bist hier“, u zaglavlju scene svake etape i u „Meine Wörter“.
 - `EtappeArt.tsx`: ilustracija svake od 20 etapa prema opisu iz liste (Tal s rijekom i selom, Wiese s cvijećem,
   Waldanfang s putokazom, Tiefer Wald, Waldweg, Lichtung, Waldsteig, Forstweg, Alm, Berghang, Aussichtspunkt s klupom,
-  Almpfad, Hangweg, Felsweg, Berghütte, Hochgebirge, Höhensteig, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka;
-  nazivi se ne ponavljaju i nijedna etapa se ne zove kao odmorište, osim Berghütte — želja korisnika). Stil: minimalistički, jednostavni
+  Almpfad, Hangweg, Felsweg, Bergsteig, Hochgebirge, Höhensteig, Gipfelpfad, Letzter Aufstieg, Gipfel iznad oblaka;
+  nazivi se ne ponavljaju i nijedna etapa se ne zove kao odmorište — Rastplatz/Waldhütte/Almhütte/Berghütte su samo odmorišta). Stil: minimalistički, jednostavni
   oblici, nježne boje, jasne staze; bez državnih zastava. Tri sloja (daleko/srednje/naprijed) za parallax.
 - Čvorovi riječi na stazi: planinarska cipela (`BootIcon`), blijeda dok čvor nije dostignut, punih boja kad jeste.
 - `EtappeSign.tsx`: Hinweistafel (drvena tabla) na početku svake etape — samo simbol pejzaža i „Etappe n“.
