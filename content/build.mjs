@@ -132,7 +132,7 @@ DE.forEach((g, gi) => {
   }
   const first = g.forms[0].rank, last = g.forms[g.forms.length - 1].rank;
   levels.push({ n, group: g.group, lessons: ids, sections: sectionsOf(ids) });
-  text.levels.push({ name: LEVEL_NAMES.de[gi], subtitle: `Wörter ${first}–${last}` });
+  text.levels.push({ name: LEVEL_NAMES.de[gi], subtitle: `${ids.length} Wörter · Rang ${first}–${last}` }); // (oblici riječi Allah ne broje se)
 });
 
 const surahs = Object.fromEntries(JSON.parse(read('qac2-chapters.json')).map((c) => [c.chapterNumber, { name: c.phonetic }]));

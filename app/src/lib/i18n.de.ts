@@ -131,7 +131,7 @@ export const DE: Record<string, string> = {
   'Daily goal': 'Tagesziel', 'Daily goal {n} XP': 'Tagesziel {n} Höhenmeter', 'XP / day': 'Hm / Tag',
   'About {n} lessons a day. No penalty if you miss it.': 'Etwa {n} Lektionen am Tag. Keine Strafe, wenn du es nicht schaffst.',
   'Sources': 'Quellen',
-  'This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.': 'Diese App bietet keine Auslegung (Tafsir). Sie zeigt den Originaltext, eine veröffentlichte Übersetzung der Bedeutungen und die Bedeutung jedes Wortes in seinem Vers.',
+  'This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.': 'Diese App bietet keine Auslegung (Tafsir). Sie zeigt den Originaltext, eine veröffentlichte Übersetzung der Bedeutungen und die Bedeutung des gelernten Wortes in seinem Vers.',
   // „Meine Wörter“
   'recognized in a new verse': 'in neuem Vers erkannt', 'words': 'Wörter', 'Levels': 'Etappen',
   'Finish your first lesson and your words will appear here.': 'Schließe deine erste Lektion ab, dann erscheinen hier deine Wörter.',

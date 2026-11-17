@@ -1,4 +1,19 @@
 {
+ "F0010-E01": {
+  "target": "",
+  "gloss": "nicht (… außer)",
+  "why": "ما/إن + إلا = nur; ما/إن selbst = nicht"
+ },
+ "F0010-E02": {
+  "target": "",
+  "gloss": "nicht (… außer)",
+  "why": "ما/إن + إلا = nur; ما/إن selbst = nicht"
+ },
+ "F0010-E03": {
+  "target": "",
+  "gloss": "nicht (… außer)",
+  "why": "ما/إن + إلا = nur; ما/إن selbst = nicht"
+ },
  "F0014-E01": {
   "target": "",
   "gloss": "dass",
@@ -112,10 +127,25 @@
   "occ": 2,
   "why": "erstes 'ihr' = Anrede يا أيها"
  },
+ "F0074-E01": {
+  "target": "",
+  "gloss": "nicht (… außer)",
+  "why": "ما/إن + إلا = nur; ما/إن selbst = nicht"
+ },
  "F0074-E02": {
   "target": "",
-  "gloss": "nicht (… nur)",
-  "why": "'ist es' = هو; in nicht direkt übersetzt"
+  "gloss": "nicht (… außer)",
+  "why": "ما/إن + إلا = nur; ما/إن selbst = nicht"
+ },
+ "F0074-E03": {
+  "target": "",
+  "gloss": "nicht (… außer)",
+  "why": "ما/إن + إلا = nur; ما/إن selbst = nicht"
+ },
+ "F0074-E04": {
+  "target": "",
+  "gloss": "nicht (… außer)",
+  "why": "ما/إن + إلا = nur; ما/إن selbst = nicht"
  },
  "F0077-E01": {
   "target": "nicht",

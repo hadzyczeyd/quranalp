@@ -34,7 +34,7 @@ Izlaz:
 - `app/src/content/text/de.json`:
   - `forms[key] = { meaning: meaning_de, short: dio prije „;“, pos: pos_de, grammar: grammar_de }`
   - `ex[id] = [context_de, istaknuti dio, 1 ako je de_basis „nach Rowwad formuliert (Arbeitsübersetzung)“, značenje ispod riječi?, pojavljivanje?]`
-  - istaknuti dio je `target_de`, osim za 271 primjer ispravljen u `content/target-fixes.json` (pregled svih 2988 primjera
+  - istaknuti dio je `target_de`, osim za 277 primjera ispravljen u `content/target-fixes.json` (pregled svih 2988 primjera
     prema QAC word-by-word: `target_de` je često obuhvatao i susjedne riječi ili drugu riječ, npr. أَنْ → „vielleicht ist
     euch etwas zuwider“). Istaknuti dio je uvijek cijela riječ u rečenici (aplikacija ga traži kao cijelu riječ, ne „in“ u
     „bringen“); prazan je kad rečenica tu riječ ne prevodi posebno — tada se ispod arapske riječi vidi samo značenje.
