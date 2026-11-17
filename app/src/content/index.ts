@@ -90,6 +90,8 @@ export const levelOfLesson = (id: string) => LEVEL_BY_LESSON.get(id);
 export const levelLemmas = (lv: Level) => lv.lessons.map((id) => BY_ID.get(id)?.lemma).filter((k): k is string => !!k);
 /** Svi primjeri po ID-u (📌 spremljeni dijelovi ajeta). */
 export const EXAMPLE_BY_ID = new Map(LESSONS.flatMap((l) => l.examples.map((e) => [e.id, e] as const)));
+/** lekcija (oblik) kojoj primjer pripada — za 📌 dijelove ajeta po dionicama */
+export const LESSON_OF_EXAMPLE = new Map(LESSONS.flatMap((l) => l.examples.map((e) => [e.id, l.id] as const)));
 export const focusWord = (e: Example) => e.words.find((w) => w.loc === e.focus)!;
 
 // ---------- Kampovi (međukoraci) ----------

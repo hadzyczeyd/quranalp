@@ -37,6 +37,8 @@ interface Saved {
   reviews: number;
   /** 📌 gespeicherte Versteile (ID-jevi primjera), najnoviji prvi — za učenje napamet i PDF */
   saved: string[];
+  /** učenje napamet (odmorište): 'ok' = „Kann ich“, 'again' = „Noch üben“ (ID primjera) */
+  memo: Record<string, 'ok' | 'again'>;
 }
 export interface Profile { id: string; name: string; avatar: string; color: string; createdAt: string }
 
@@ -48,8 +50,10 @@ const ACTIVE_KEY = 'hd/active';
 const progressKey = (id: string) => `hd/progress/${id}`;
 const EMPTY: Saved = {
   version: 1, completed: [], current: null, lemmas: {}, days: [], settings: { fontScale: 'm', showTranslation: true, dailyGoal: 30 },
-  xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0, saved: [],
+  xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0, saved: [], memo: {},
 };
+/** Höhenmeter za svaki dio ajeta koji se prvi put zna napamet */
+export const MEMO_XP = 5;
 
 export interface Answer { lemma: string; kind: AnswerKind; correct: boolean }
 export interface Reward {
@@ -76,6 +80,8 @@ interface Ctx extends Saved {
   setSettings: (s: Partial<Settings>) => void;
   /** 📌 spremi / ukloni dio ajeta (ID primjera) */
   toggleSaved: (exampleId: string) => void;
+  /** kraj učenja napamet: ocjene po dijelu ajeta (true = „Kann ich“); Höhenmeter za nove „Kann ich“ */
+  finishMemo: (ratings: Record<string, boolean>) => Reward;
   createProfile: (p: Omit<Profile, 'id' | 'createdAt'>) => Promise<void>;
   updateProfile: (p: Partial<Omit<Profile, 'id' | 'createdAt'>>) => void;
   switchProfile: (id: string) => Promise<void>;
@@ -104,6 +110,8 @@ function parse(raw: string | null): Saved {
     saved.stars = Object.fromEntries(Object.entries(saved.stars).filter(([id]) => known.has(id)));
     // 📌 samo postojeći primjeri (oštećeni ili stari podaci ne smiju srušiti aplikaciju)
     saved.saved = Array.isArray(saved.saved) ? saved.saved.filter((id): id is string => typeof id === 'string' && EXAMPLE_BY_ID.has(id)) : [];
+    const memo = saved.memo && typeof saved.memo === 'object' ? saved.memo : {};
+    saved.memo = Object.fromEntries(Object.entries(memo).filter(([id, v]) => saved.saved.includes(id) && (v === 'ok' || v === 'again')));
     if (saved.current && !known.has(saved.current)) saved.current = null;
     return saved;
   } catch { return EMPTY; }
@@ -249,9 +257,21 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   };
 
   const setSettings = (p: Partial<Settings>) => setState((s) => ({ ...s, settings: { ...s.settings, ...p } }));
-  const toggleSaved = (id: string) => setState((s) => ({
-    ...s, saved: s.saved.includes(id) ? s.saved.filter((x) => x !== id) : [id, ...s.saved],
-  }));
+  const toggleSaved = (id: string) => setState((s) => {
+    if (!s.saved.includes(id)) return { ...s, saved: [id, ...s.saved] };
+    const memo = { ...s.memo }; delete memo[id];
+    return { ...s, saved: s.saved.filter((x) => x !== id), memo };
+  });
+
+  const finishMemo: Ctx['finishMemo'] = (ratings) => {
+    const s = state;
+    const fresh = Object.entries(ratings).filter(([id, ok]) => ok && s.memo[id] !== 'ok').length;
+    const memo = { ...s.memo };
+    for (const [id, ok] of Object.entries(ratings)) if (s.saved.includes(id)) memo[id] = ok ? 'ok' : 'again';
+    const { next, reward } = award({ ...s, memo }, fresh * MEMO_XP, 0);
+    setState(next);
+    return reward;
+  };
 
   const createProfile: Ctx['createProfile'] = async (p) => {
     const id = `p${Date.now().toString(36)}`;
@@ -295,7 +315,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
     nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
-    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, createProfile, updateProfile, switchProfile, deleteProfile,
+    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, finishMemo, createProfile, updateProfile, switchProfile, deleteProfile,
   };
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

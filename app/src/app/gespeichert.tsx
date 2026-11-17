@@ -15,7 +15,7 @@ import { Screen } from '@/components/Screen';
 import { Body, Btn, Card } from '@/components/ui';
 import { EXAMPLE_BY_ID, refLabel, type Example } from '@/content';
 import { tr } from '@/lib/i18n';
-import { goBack } from '@/lib/nav';
+import { go, goBack } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { C, F, scaleOf } from '@/theme';
 
@@ -81,7 +81,8 @@ export default function Saved() {
   return (
     <Screen footer={(
       <>
-        {items.length > 0 && <Btn title={busy ? tr('Creating PDF…') : tr('Share as PDF')} icon="document-text" disabled={busy} onPress={() => void share()} />}
+        {items.length > 0 && <Btn title={tr('Memorise verses')} icon="school" onPress={() => go('/auswendig')} />}
+        {items.length > 0 && <Btn kind="secondary" title={busy ? tr('Creating PDF…') : tr('Share as PDF')} icon="document-text" disabled={busy} onPress={() => void share()} />}
         <Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />
       </>
     )}>
@@ -94,7 +95,10 @@ export default function Saved() {
       {items.map((e) => (
         <Card key={e.id} style={{ gap: 6 }}>
           <View style={s.head}>
-            <Text style={s.ref}>{refLabel(e)}</Text>
+            <Text style={s.ref}>
+              {refLabel(e)}
+              {p.memo[e.id] === 'ok' ? <Text style={s.known}>  ✓ {tr('known by heart')}</Text> : null}
+            </Text>
             <Pressable onPress={() => p.toggleSaved(e.id)} hitSlop={8} accessibilityRole="button" accessibilityLabel={tr('Remove')}>
               <Text style={s.remove}>{tr('Remove')}</Text>
             </Pressable>
@@ -111,6 +115,7 @@ const s = StyleSheet.create({
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   ref: { fontFamily: F.bold, fontSize: 13, color: C.inkSoft },
+  known: { fontFamily: F.bold, fontSize: 13, color: C.ok },
   remove: { fontFamily: F.bold, fontSize: 13, color: C.red },
   de: { fontFamily: F.text, color: C.ink, textAlign: 'center' },
   deBold: { fontFamily: F.bold, color: C.pri },

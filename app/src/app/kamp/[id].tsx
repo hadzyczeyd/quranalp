@@ -6,7 +6,8 @@ import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
 import { PATH, campById, isCamp, lessonById } from '@/content';
 import { tr } from '@/lib/i18n';
-import { goReplace } from '@/lib/nav';
+import { memoItems } from '@/lib/memo';
+import { go, goReplace } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { reviewItems, shuffle } from '@/lib/quiz';
 import { levelColor, restOfCamp } from '@/theme';
@@ -34,14 +35,24 @@ function CampScreen({ id }: { id: string }) {
   const next = PATH[PATH.indexOf(camp.id) + 1];
   const nextLesson = next && !isCamp(next) ? lessonById(next) : undefined;
   const rest = restOfCamp(camp);
+  // 📌 po izboru: pinovani dijelovi ajeta ove dionice (+ ranije „Noch üben“) za učenje napamet
+  const memoCount = memoItems(camp.id, p.saved, p.memo).length;
   return (
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
       onFinish={(answers, xp) => p.finishCamp(camp.id, answers, xp)}
-      extraFooter={nextLesson ? (
-        <Btn title={tr('Next word')} icon="arrow-forward" color={levelColor(nextLesson.level)}
-          onPress={() => goReplace({ pathname: '/lekcija/[id]', params: { id: nextLesson.id } })} />
-      ) : null} />
+      extraFooter={memoCount === 0 && !nextLesson ? null : (
+        <>
+          {memoCount > 0 ? (
+            <Btn kind="secondary" title={`📌 ${tr('Memorise verses')} (${memoCount})`}
+              onPress={() => go({ pathname: '/auswendig', params: { camp: camp.id } })} />
+          ) : null}
+          {nextLesson ? (
+            <Btn title={tr('Next word')} icon="arrow-forward" color={levelColor(nextLesson.level)}
+              onPress={() => goReplace({ pathname: '/lekcija/[id]', params: { id: nextLesson.id } })} />
+          ) : null}
+        </>
+      )} />
   );
 }
 
