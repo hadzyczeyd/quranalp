@@ -107,6 +107,10 @@ Kad ništa nije na redu, a ima riječi s tačnošću < 75 % ili tek pogrešnih, 
 Kamp (`/kamp/[id]`): spoji parove + do 8 pitanja za 10 riječi dionice. Ponavljanje: SRS po obliku
 (1, 3, 7, 14, 30, 60, 120 dana); prepoznavanje u novom ajetu vrijedi više. Napredak se upisuje jednom na kraju.
 
+„Von vorne beginnen“ (Profile, uz potvrdu; vidi se tek kad ima završenih koraka): npr. poslije pauze put kreće od Etappe 1 —
+brišu se naučene riječi, završene lekcije/odmorišta, Fähnchen i ocjene „auswendig“; Höhenmeter, Bergkristalle, Wandertage,
+Wandernadeln, 📌 gespeicherte Verse i postavke ostaju (`restartPath` u `progress.tsx`).
+
 ## 5. Tehnika, brzina, sigurnost
 
 Expo SDK 58, expo-router, expo-audio (jedan globalni plejer, bez `preload()`, priprema zvuka ~380 ms

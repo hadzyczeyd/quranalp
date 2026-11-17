@@ -86,6 +86,8 @@ interface Ctx extends Saved {
   updateProfile: (p: Partial<Omit<Profile, 'id' | 'createdAt'>>) => void;
   switchProfile: (id: string) => Promise<void>;
   deleteProfile: (id: string) => Promise<void>;
+  /** put ispočetka (npr. poslije pauze): riječi, etape i zvjezdice se brišu; XP, Juwelen, niz dana, značke, 📌 i postavke ostaju */
+  restartPath: () => void;
 }
 const ProgressContext = createContext<Ctx | null>(null);
 
@@ -298,6 +300,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const restartPath = () => setState((s) => ({ ...s, completed: [], lemmas: {}, stars: {}, current: null, memo: {} }));
+
   const done = new Set(state.completed);
   // sljedeći korak na putu: prva nezavršena riječ ili kamp
   const nextLesson = (state.current && !done.has(state.current) ? state.current : null) ?? PATH.find((id) => !done.has(id)) ?? null;
@@ -315,7 +319,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
     nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
-    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, finishMemo, createProfile, updateProfile, switchProfile, deleteProfile,
+    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, finishMemo, createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
   };
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

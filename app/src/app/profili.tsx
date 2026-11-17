@@ -25,6 +25,13 @@ export default function Profiles() {
     Alert.alert(tr('Delete profile'), text, [{ text: tr('Cancel'), style: 'cancel' }, { text: tr('Delete'), style: 'destructive', onPress: run }]);
   };
 
+  const confirmRestart = () => {
+    const run = () => { p.restartPath(); goReplace('/'); };
+    const text = tr('Start again from stage 1? Your words, stages and flags are reset so you can repeat everything. XP, jewels, streak, badges and saved verses stay.');
+    if (Platform.OS === 'web') { if (globalThis.confirm?.(text)) run(); return; }
+    Alert.alert(tr('Start from the beginning'), text, [{ text: tr('Cancel'), style: 'cancel' }, { text: tr('Start again'), onPress: run }]);
+  };
+
   if (mode === 'edit' && me) {
     return (
       <Screen footer={<Btn kind="secondary" title={tr('Cancel')} icon="close" onPress={() => setMode('list')} />}>
@@ -63,6 +70,7 @@ export default function Profiles() {
       </Card>
       <Btn icon="create" title={tr('Edit my profile')} onPress={() => setMode('edit')} />
       <Btn kind="secondary" icon="person-add" title={tr('Add a profile')} onPress={() => setMode('new')} />
+      {p.completed.length ? <Btn kind="secondary" icon="refresh" title={tr('Start from the beginning')} onPress={confirmRestart} /> : null}
       <Btn kind="quiet" icon="trash" title={tr('Delete this profile')} color={{ main: 'transparent', dark: 'transparent', fg: C.red }} onPress={confirmDelete} />
     </Screen>
   );
