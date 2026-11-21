@@ -26,6 +26,7 @@ export const DE: Record<string, string> = {
   // Spenden (freiwillig, über Google Play)
   'Donate': 'Spenden', 'Support the project voluntarily – from 1 €': 'Unterstütze das Projekt freiwillig – ab 1 €',
   'Support QuranALP': 'Unterstütze QuranALP', 'Donate {p}': '{p} spenden',
+  'Buy us a coffee – {p}': 'Spendiere uns einen Kaffee – {p}', 'voluntary · unlocks nothing': 'freiwillig · schaltet nichts frei', 'Other amounts': 'Andere Beträge',
   'QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.':
     'QuranALP ist kostenlos und funktioniert vollständig offline – ohne Werbung und ohne Abo. Wenn du das Projekt unterstützen möchtest, kannst du freiwillig einen Betrag deiner Wahl spenden.',
   'Thank you for your support! May Allah reward you with good.': 'Danke für deine Unterstützung! Möge Allah dich dafür mit Gutem belohnen.',

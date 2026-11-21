@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { ArabicText } from '@/components/ArabicText';
+import { CoffeeCard } from '@/components/Donate';
 import { HikeBadge, SymbolIcon } from '@/components/EtappeIcon';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
 import { PinButton } from '@/components/PinButton';
@@ -227,6 +228,8 @@ function LessonScreen({ id }: { id: string }) {
             </Animated.View>
           );
         })}
+        {/* kraj etape: „☕ Spendiere uns einen Kaffee – 1 €“ (freiwillig; samo 20 puta kroz cijeli put) */}
+        {reward?.levelDone && lv ? <Animated.View entering={FadeInDown.delay(560)}><CoffeeCard /></Animated.View> : null}
         <Animated.View entering={FadeInDown.delay(500)}>
           <Card style={{ gap: 8, alignItems: 'center' }}>
             <ArabicText size={48 * scale}>{info?.ar ?? lesson.title}</ArabicText>
