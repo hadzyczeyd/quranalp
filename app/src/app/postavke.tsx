@@ -22,6 +22,8 @@ const SOURCES = [
 // Impressum (Anbieterkennzeichnung, z. B. § 5 DDG / § 5 ECG / § 25 MedienG): stvarno prebivalište autorice; isto kao u
 // docs/store/datenschutz.md. E-Mail je obavezna — upisati čim je autorica da.
 const EMAIL = '';
+/** autor aplikacije (Idee, Inhalte, Entwicklung) — vidi se u „Über die App“ */
+const AUTHOR = 'Zejd Hadzic';
 const IMPRINT = [
   'Anbieter, Medieninhaber und Herausgeber:',
   'Zejd Hadzic',
@@ -95,7 +97,7 @@ export default function Settings() {
       </Card>
       <Card style={{ gap: 8 }}>
         <Label>{tr('About the app')}</Label>
-        <Text style={s.author}>{tr('Idea, content and development: {name}', { name: 'Zejd Hadzic' })}</Text>
+        <Text style={s.author}>{tr('Idea, content and development: {name}', { name: AUTHOR })}</Text>
       </Card>
       <Card style={{ gap: 8 }}>
         <Label>{tr('Copyright')}</Label>
