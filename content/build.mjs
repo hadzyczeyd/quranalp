@@ -84,6 +84,19 @@ function findWhole(ctx, target, occ = 1) {
 }
 let fixed = 0;
 
+// Ispravke očiglednih tipfelera u njemačkom tekstu i granica arapskog izvoda — SAMO ono što je autorica izričito odobrila
+// (lista docs/tippfehler-uebersetzung.md, 2026-11-21). `text`: { ref (ili "*" = svuda), from, to } se primijeni na
+// rečenicu primjera i na cijeli ajet; `excerpts`: { "F0155-E02": { start?: ±n, end?: ±n } } pomjera granice izvoda.
+const TEXT_FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'text-fixes.json'), 'utf8'));
+const textFixUsed = new Map(TEXT_FIXES.text.map((x) => [x, 0]));
+function fixText(ref, s) {
+  for (const x of TEXT_FIXES.text) {
+    if (x.ref !== '*' && x.ref !== ref) continue;
+    if (s.includes(x.from)) { s = s.split(x.from).join(x.to); textFixUsed.set(x, textFixUsed.get(x) + 1); }
+  }
+  return s;
+}
+
 const lessons = [];
 const levels = [];
 const text = { levels: [], forms: {}, ex: {}, verses: {} };
@@ -98,8 +111,11 @@ DE.forEach((g, gi) => {
     const exs = g.examples.filter((e) => e.form_id === f.form_id)
       .sort((x, y) => surahRank(x.surah) - surahRank(y.surah) || x.ayah - y.ayah || x.target_word_position - y.target_word_position);
     const examples = [];
-    for (const e of exs) {
-      const ref = `${e.surah}:${e.ayah}`;
+    for (const e0 of exs) {
+      const ref = `${e0.surah}:${e0.ayah}`;
+      const ox = TEXT_FIXES.excerpts[e0.example_id.replace('QAC-', '')];
+      const e = { ...e0, context_de: fixText(ref, e0.context_de), ayah_de_rwwad: fixText(ref, e0.ayah_de_rwwad), target_de: e0.target_de && fixText(ref, e0.target_de),
+        start_word: e0.start_word + (ox?.start ?? 0), end_word: e0.end_word + (ox?.end ?? 0) };
       if (!BASES.has(e.de_basis)) fail(`${e.example_id}: nepoznat de_basis "${e.de_basis}"`);
       if (!e.target_de || !e.context_de.includes(e.target_de)) fail(`${e.example_id}: target_de nije dio context_de`);
       if (!e.ayah_de_rwwad) fail(`${e.example_id}: nema ayah_de_rwwad`);
@@ -135,7 +151,7 @@ DE.forEach((g, gi) => {
       if (gloss !== target || occ > 1) row.push(gloss === target ? '' : gloss);
       if (occ > 1) row.push(occ);
       text.ex[id] = row;
-      text.verses[ref] = e.ayah_de_rwwad; // Rowwad, bez ikakvih izmjena teksta
+      text.verses[ref] = e.ayah_de_rwwad; // Rowwad, bez izmjena osim odobrenih tipfelera (text-fixes.json)
     }
     if (!examples.length) fail(`${f.form_id} nema nijedan primjer`);
     const id = `f-${f.rank}`;
@@ -170,6 +186,8 @@ const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);
 for (const id of Object.keys(FIXES)) if (!(id in text.ex)) fail(`target-fixes.json: nepoznat primjer ${id}`);
 if (LEVEL_DONE.de.length !== levels.length || LEVEL_CHEER.de.length !== levels.length) fail('LEVEL_DONE/LEVEL_CHEER: treba 20 redova');
 for (const k of Object.keys(MEANING_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`meaning-fixes.json: nepoznat oblik ${k}`);
+for (const [x, n] of textFixUsed) if (!n) fail(`text-fixes.json: „${x.from}“ (${x.ref}) nigdje nije nađeno`);
+for (const id of Object.keys(TEXT_FIXES.excerpts)) if (!(id in text.ex)) fail(`text-fixes.json: nepoznat primjer ${id}`);
 for (const k of Object.keys(GRAMMAR_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`grammar-fixes.json: nepoznat oblik ${k}`);
 // u značenju nema padeža ni transliteracija (stoje samo u redu „Grammatik“)
 for (const [k, f] of Object.entries(text.forms)) if (/\b(Nominativ|Akkusativ|Genitiv|unbestimmt)\b|[āīūʿʾḥṣḍṭẓ]/.test(f.meaning)) console.warn(`  napomena ${k}: „${f.meaning}“`);

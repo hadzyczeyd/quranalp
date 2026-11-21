@@ -1,11 +1,16 @@
-# Mögliche Fehler im deutschen Text (in der App nicht geändert)
+# Mögliche Fehler im deutschen Text
 
 _Stand: 21. November 2026 · gefunden bei der Prüfung aller 2988 Beispielsätze_
 
-Die App übernimmt die Übersetzung des Rowwad Translation Center (QuranEnc.com, german_rwwad v1.0.16) **unverändert**.
-Die folgenden Stellen sehen nach Tipp- oder Satzfehlern aus. Sie wurden **nicht** korrigiert und können dem
-Herausgeber gemeldet werden (QuranEnc.com → Vorschlag zur Übersetzung).
-Unten steht jeweils der **vollständige Vers**, wie er in der App erscheint; die fragliche Stelle ist **fett**.
+Die App übernimmt die Übersetzung des Rowwad Translation Center (QuranEnc.com, german_rwwad v1.0.16) unverändert –
+bis auf die unten mit **✔ korrigiert** markierten offensichtlichen Tippfehler (freigegeben von der Autorin am 21.11.2026,
+umgesetzt in `content/text-fixes.json`). **Nicht korrigiert** wurden 15:98, 40:55, 52:48 („den Lob“) und 2:74 (F0083-E04).
+Alle Stellen können dem Herausgeber gemeldet werden (QuranEnc.com → Vorschlag zur Übersetzung).
+Unten steht jeweils der **vollständige Vers** in der ursprünglichen Fassung; die fragliche Stelle ist **fett**.
+
+✔ korrigiert: 2:8, 2:133, 3:3 („offenbart“ entfernt), 3:89, 6:48, 6:86, 12:94, 14:39, 21:72, 26:16, 41:33, 44:30
+(auch weitere Beispiele mit „lsrails“), 50:1, 50:33, 67:13, 79:11, 2:104 (Anführungszeichen), F0155-E02 und F0677-E03
+(arabischer Auszug um ein Wort ergänzt, mit Ton).
 
 ## 1. Rowwad-Übersetzung
 

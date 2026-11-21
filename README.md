@@ -29,7 +29,7 @@ Pravila su u `app/src/lib/perks.ts`. Ikonica: `node content/icon.mjs`.
 | Arapski tekst | Tanzil Uthmani (`quran-uthmani.txt`) | CC BY-ND 3.0, navesti izvor |
 | Oblici, značenja, rečenice primjera | paket korisnika QAC-Wortformen DE (`data/sources/de/`) | iz QAC 0.4 |
 | Raspored riječi | Quranic Arabic Corpus 0.4 (Kais Dukes) | GNU GPL |
-| Prijevod cijelog ajeta | Rowwad Translation Center, QuranEnc.com `german_rwwad` v1.0.16-csv.1 | **bez ikakvih izmjena teksta**, navesti izvor i verziju |
+| Prijevod cijelog ajeta | Rowwad Translation Center, QuranEnc.com `german_rwwad` v1.0.16-csv.1 | **bez izmjena teksta**, osim očiglednih tipfelera koje je autorica odobrila (`content/text-fixes.json`, popis u `docs/tippfehler-uebersetzung.md`); navesti izvor i verziju |
 | **Sav zvuk** (riječi i ajeti, jedan glas) | HF `zaibihassan/Quranic-Word-By-Word-Audio-Data` (muallim) | Apache 2.0, ugrađeno, radi bez interneta |
 
 - Njemački paket daje značenje samo **ciljnoj riječi** (`target_de`). Ostale riječi ajeta se mogu
