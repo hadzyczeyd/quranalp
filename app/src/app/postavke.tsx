@@ -4,22 +4,33 @@ import { ArabicText } from '@/components/ArabicText';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label } from '@/components/ui';
 import { tr } from '@/lib/i18n';
-import { goBack } from '@/lib/nav';
+import { go, goBack } from '@/lib/nav';
 import { DAILY_GOALS } from '@/lib/perks';
 import { useProgress } from '@/lib/progress';
 import { C, F, FONT_SCALES } from '@/theme';
 
 // Izvori (već na njemačkom, ne prolaze kroz tr)
 const SOURCES = [
-  'Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift, CC BY-ND 3.0',
-  'Wortformen und Wortfolge: Quranic Arabic Corpus von Kais Dukes (corpus.quran.com), GNU GPL',
+  'Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift, Version 1.1, Creative Commons Attribution 3.0 – unverändert',
+  'Wortformen und Wortfolge: Quranic Arabic Corpus von Kais Dukes (corpus.quran.com), GNU General Public License',
   'Wortliste, Bedeutungen und Beispielsätze: QAC-Wortformen, deutsche Ausgabe (G01–G20); die Wortbedeutung im Vers wurde Wort für Wort mit dem Quranic Arabic Corpus abgeglichen',
   'Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com (german_rwwad v1.0.16-csv.1), unverändert bis auf die Korrektur einiger offensichtlicher Tippfehler; einige Beispielsätze sind Arbeitsübersetzungen nach Rowwad',
   'Alle Aufnahmen (Wörter und Verse, eine Stimme): „muallim“-Lehrrezitation, zaibihassan/Quranic-Word-By-Word-Audio-Data auf Hugging Face (Apache 2.0)',
 ];
 
-// Impressum (Anbieterkennzeichnung, isto kao u docs/store/datenschutz.md)
-const IMPRINT = 'Zejd Hadzic\nRoesslergasse 11\n1230 Wien, Österreich';
+// Impressum: Angaben nach § 5 ECG und Offenlegung nach § 25 MedienG (Österreich); isto kao u docs/store/datenschutz.md.
+// E-Mail je obavezna (§ 5 ECG) — upisati čim je autorica da.
+const EMAIL = '';
+const IMPRINT = [
+  'Medieninhaber, Herausgeber und Diensteanbieter:',
+  'Zejd Hadzic',
+  'Roesslergasse 11, 1230 Wien, Österreich',
+  ...(EMAIL ? [`E-Mail: ${EMAIL}`] : []),
+  '',
+  'Unternehmensgegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP.',
+  'Grundlegende Richtung (§ 25 Abs. 4 MedienG): Lern-App, mit der man die häufigsten Wörter des Qur’an im Zusammenhang der Verse kennenlernt. Die App bietet keine Auslegung (Tafsir).',
+].join('\n');
+const COPYRIGHT = '© 2026 Zejd Hadzic. Alle Rechte vorbehalten. Gestaltung, Programmcode, Lernweg, Illustrationen und eigene Texte der App sind urheberrechtlich geschützt. Inhalte Dritter (siehe „Quellen“) und Open-Source-Software unterliegen ihren eigenen Lizenzen.';
 
 // Datenschutz (kratko; puni tekst za Play Store je u docs/store/datenschutz.md)
 const PRIVACY = [
@@ -80,6 +91,11 @@ export default function Settings() {
       <Card style={{ gap: 8 }}>
         <Label>{tr('Imprint')}</Label>
         <Text style={s.src}>{IMPRINT}</Text>
+      </Card>
+      <Card style={{ gap: 8 }}>
+        <Label>{tr('Copyright')}</Label>
+        <Text style={s.src}>{COPYRIGHT}</Text>
+        <Btn kind="secondary" icon="document-text" title={tr('Open-source licences')} onPress={() => go('/lizenzen')} />
       </Card>
     </Screen>
   );

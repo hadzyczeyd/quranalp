@@ -2,12 +2,20 @@
 
 _Stand: 21. November 2026 · gilt für die App „QuranALP – Qur’an Traum im Alpen-Raum“ (Android-Paket `app.quranalp.de`)_
 
-## 1. Verantwortlicher
+## 1. Verantwortlicher und Impressum
+
+Medieninhaber, Herausgeber, Diensteanbieter und Verantwortlicher im Sinne der DSGVO:
 
 Zejd Hadzic
 Roesslergasse 11
 1230 Wien, Österreich
 E-Mail: [E-Mail-Adresse]
+
+Unternehmensgegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP.
+Grundlegende Richtung (§ 25 Abs. 4 MedienG): Lern-App, mit der man die häufigsten Wörter des Qur’an im
+Zusammenhang der Verse kennenlernt. Die App bietet keine Auslegung (Tafsir).
+
+© 2026 Zejd Hadzic. Inhalte Dritter und Open-Source-Software: siehe App → Einstellungen → Quellen / Open-Source-Lizenzen.
 
 ## 2. Kurzfassung
 
