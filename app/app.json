@@ -98,6 +98,9 @@
         "asyncRoutes": {
           "web": true
         }
+      },
+      "eas": {
+        "projectId": "3a1ad76e-1fc4-49af-8449-c46132eadec4"
       }
     },
     "owner": "h.zejdd"
