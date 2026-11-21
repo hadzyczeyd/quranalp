@@ -31,6 +31,10 @@
   - **(a)** objaviti aplikaciju **bez donacija** (pločica i dugme za kafu se sakriju; kod ostaje spreman i uključi se jednim potezom);
   - **(b)** donacije preko **firme ili osobe u podržanoj zemlji** (npr. Austrija), koja je tada i pružalac u Impressumu;
   - **(c)** donacije **izvan aplikacije** (vlastita web-stranica s PayPalom ili sl.), a u aplikaciji bez linka za plaćanje (Google pravila).
+- **Privatna osoba (18 godina, učenik, bez firme):** u Play Console je to „Persönliches Konto“. Merchant profil na privatno ime vezan je za **zemlju prebivališta**, a to je BiH, i ta zemlja nije podržana.
+- **Uplata na austrijski račun:** Google isplaćuje na račun u zemlji merchant profila. Austrijski račun bi radio samo uz austrijski merchant profil, a za to treba stvarno prebivalište (ili firma) u Austriji. Upisivanje austrijske adrese bez prebivališta krši uslove Googlea i Impressum. Moguće je:
+  - da **punoljetna osoba koja stvarno živi u Austriji** (npr. član porodice) bude vlasnik developer naloga i merchant profila s austrijskim računom; tada je **ona pružalac u Impressumu**, a ti si autor;
+  - ili donacije bez Google Play-a, preko vlastite web-stranice (bankovna uplata na AT račun / PayPal), bez linka u aplikaciji.
 - Porez na prihode iz inostranstva u BiH: pitaj poreznog savjetnika (FBiH).
 - Bilježi sve isplate i izvještaje (rok čuvanja dokumentacije).
 

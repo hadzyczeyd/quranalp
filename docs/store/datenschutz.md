@@ -11,7 +11,7 @@ ul. J&M Jakubović
 75000 Tuzla, Bosnien und Herzegowina
 E-Mail: [E-Mail-Adresse]
 
-Unternehmensgegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP.
+Privatperson, kein Unternehmen. Gegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP (privates Lernprojekt).
 Grundlegende Richtung (§ 25 Abs. 4 MedienG): Lern-App, mit der man die häufigsten Wörter des Qur’an im
 Zusammenhang der Verse kennenlernt. Die App bietet keine Auslegung (Tafsir).
 

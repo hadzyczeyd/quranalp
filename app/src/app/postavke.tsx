@@ -28,7 +28,7 @@ const IMPRINT = [
   'ul. J&M Jakubović, 75000 Tuzla, Bosnien und Herzegowina',
   ...(EMAIL ? [`E-Mail: ${EMAIL}`] : []),
   '',
-  'Unternehmensgegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP.',
+  'Privatperson, kein Unternehmen. Gegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP (privates Lernprojekt).',
   'Grundlegende Richtung (§ 25 Abs. 4 MedienG): Lern-App, mit der man die häufigsten Wörter des Qur’an im Zusammenhang der Verse kennenlernt. Die App bietet keine Auslegung (Tafsir).',
 ].join('\n');
 const COPYRIGHT = '© 2026 Zejd Hadzic. Alle Rechte vorbehalten. Gestaltung, Programmcode, Lernweg, Illustrationen und eigene Texte der App sind urheberrechtlich geschützt. Inhalte Dritter (siehe „Quellen“) und Open-Source-Software unterliegen ihren eigenen Lizenzen.';
