@@ -53,6 +53,8 @@ const short = (m) => {
 };
 // jednostavnija značenja bez stručnih pojmova arapske gramatike (ALP_korr.docx; red „Grammatik“ ostaje)
 const MEANING_FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'meaning-fixes.json'), 'utf8'));
+// ispravke reda „Grammatik“ i vrste riječi (pregled 2026-11-21): { "F0123": { "grammar": "…", "pos": "…" } }
+const GRAMMAR_FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'grammar-fixes.json'), 'utf8'));
 const noGloss = () => '';
 
 // LingQ: svaka riječ u ajetima se poveže s oblikom iz liste (preko svih zapisa oblika, `spelling_variants`),
@@ -139,7 +141,8 @@ DE.forEach((g, gi) => {
     const id = `f-${f.rank}`;
     lessons.push({ id, level: n, rank: f.rank, title: f.form_ar, key, freq: f.frequency, examples });
     const meaning = MEANING_FIXES[key] ?? f.meaning_de;
-    text.forms[key] = { meaning, short: short(meaning), pos: f.pos_de || f.category, grammar: f.grammar_de, root: f.root_ar || '' };
+    const gx = GRAMMAR_FIXES[key] ?? {};
+    text.forms[key] = { meaning, short: short(meaning), pos: gx.pos ?? (f.pos_de || f.category), grammar: gx.grammar ?? f.grammar_de, root: f.root_ar || '' };
     ids.push(id);
   }
   const first = g.forms[0].rank, last = g.forms[g.forms.length - 1].rank;
@@ -167,6 +170,9 @@ const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);
 for (const id of Object.keys(FIXES)) if (!(id in text.ex)) fail(`target-fixes.json: nepoznat primjer ${id}`);
 if (LEVEL_DONE.de.length !== levels.length || LEVEL_CHEER.de.length !== levels.length) fail('LEVEL_DONE/LEVEL_CHEER: treba 20 redova');
 for (const k of Object.keys(MEANING_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`meaning-fixes.json: nepoznat oblik ${k}`);
+for (const k of Object.keys(GRAMMAR_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`grammar-fixes.json: nepoznat oblik ${k}`);
+// u značenju nema padeža ni transliteracija (stoje samo u redu „Grammatik“)
+for (const [k, f] of Object.entries(text.forms)) if (/\b(Nominativ|Akkusativ|Genitiv|unbestimmt)\b|[āīūʿʾḥṣḍṭẓ]/.test(f.meaning)) console.warn(`  napomena ${k}: „${f.meaning}“`);
 for (const [k, f] of Object.entries(text.forms)) if (/Jussiv|Subjunktiv|Status constructus/.test(f.meaning)) fail(`${k}: stručni pojam u značenju „${f.meaning}“`);
 console.log(`Ispravljeno značenje ciljne riječi: ${fixed} primjera`);
 console.log(`LingQ:${linked} od ${wordsTotal} riječi u primjerima povezano s listom oblika`);

@@ -5,7 +5,7 @@
 export const DE: Record<string, string> = {
   // lekcija
   'New word': 'Neues Wort', 'The word in verses': 'Das Wort in Versen', 'Practice': 'Üben', 'Done': 'Fertig',
-  'Appears {n} times in the Qur’an': 'Kommt {n}-mal im Quran vor',
+  'Appears {n} times in the Qur’an': 'Kommt {n}-mal im Qur’an vor',
   'Look at this word in a verse and discover its meaning from the context.': 'Sieh dir dieses Wort in einem Vers an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'Look at this word in {n} verses and discover its meaning from the context.': 'Sieh dir dieses Wort in {n} Versen an und entdecke seine Bedeutung aus dem Zusammenhang.',
   'See it in verses': 'In Versen ansehen', 'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
@@ -34,7 +34,7 @@ export const DE: Record<string, string> = {
   'Not quite — no worries.': 'Nicht ganz – kein Problem.', 'Continue': 'Weiter',
   'What does the highlighted word mean in this verse?': 'Was bedeutet das markierte Wort in diesem Vers?',
   'Tap the word that means': 'Tippe auf das Wort, das bedeutet:', 'Listen and tap the word you hear.': 'Hör zu und tippe auf das Wort, das du hörst.',
-  'Find this word in a new verse:': 'Finde dieses Wort in einem neuen Vers:', 'Listen again': 'Nochmal anhören',
+  'Find this word in a new verse:': 'Finde dieses Wort in einem neuen Vers:', 'Listen again': 'Noch einmal anhören',
   'Here it means: “{a}”.': 'Hier bedeutet es: „{a}“.', 'The correct word is marked in green (“{g}”).': 'Das richtige Wort ist grün markiert („{g}“).',
   'The correct word is marked in green.': 'Das richtige Wort ist grün markiert.', 'Match each word with its meaning': 'Ordne jedem Wort seine Bedeutung zu',
   'All pairs matched. The words that tripped you up will come back in review.': 'Alle Paare zugeordnet. Die Wörter, bei denen du gestolpert bist, kommen in der Wiederholung zurück.',
@@ -58,7 +58,7 @@ export const DE: Record<string, string> = {
   'YOU ARE HERE · LEVEL {n}': 'DU BIST HIER · ETAPPE {n}', '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
   'Continue learning': 'Weiterlernen', 'Start learning': 'Beginne deine Wanderung', 'START': 'START', 'Summit': 'Gipfel',
   '50 % REACHED': '50 % ERREICHT', 'GOAL': 'ZIEL', 'GOAL REACHED': 'ZIEL ERREICHT',
-  'The {n} most frequent words of the Qur’an': 'Die {n} häufigsten Wörter des Quran', 'Level {n}': 'Etappe {n}',
+  'The {n} most frequent words of the Qur’an': 'Die {n} häufigsten Wörter des Qur’an', 'Level {n}': 'Etappe {n}',
   'completed': 'abgeschlossen', 'next': 'als Nächstes', 'locked': 'gesperrt',
   // profil
   'Profile': 'Profil', 'Climbing since {d}': 'Unterwegs seit {d}', 'Rank {n}': 'Rang {n}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
@@ -130,12 +130,12 @@ export const DE: Record<string, string> = {
   // doslovni izvod iz Rowwada za 58:11 (ne prepričavati)
   '“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)':
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',
-  'Learn the most frequent words of the Qur’an, one word per lesson.': 'Lerne die häufigsten Wörter des Quran – ein Wort pro Lektion.',
+  'Learn the most frequent words of the Qur’an, one word per lesson.': 'Lerne die häufigsten Wörter des Qur’an – ein Wort pro Lektion.',
   'See each word in real verses and discover its meaning from context.': 'Sieh jedes Wort in echten Versen und entdecke seine Bedeutung aus dem Zusammenhang.',
   'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 20 Etappen mit Hütten unterwegs.',
   'Create your climber': 'Erstelle dein Wanderprofil', 'Start climbing': 'Wanderung beginnen',
   'Your profile and progress are saved on this phone. Several people can each have their own profile.': 'Dein Profil und dein Fortschritt werden auf diesem Telefon gespeichert. Mehrere Personen können jeweils ein eigenes Profil haben.',
-  'Text size': 'Textgröße', 'Text size {s}': 'Textgröße {s}', 'Medium': 'Mittel', 'Large': 'Groß', 'Largest': 'Am größten',
+  'Text size': 'Textgröße', 'Text size {s}': 'Textgröße {s}', 'Medium': 'Mittel', 'Large': 'Groß', 'Largest': 'Sehr groß',
   'Daily goal': 'Tagesziel', 'Daily goal {n} XP': 'Tagesziel {n} Höhenmeter', 'XP / day': 'Hm / Tag',
   'About {n} lessons a day. No penalty if you miss it.': 'Etwa {n} Lektionen am Tag. Keine Strafe, wenn du es nicht schaffst.',
   'Sources': 'Quellen', 'Privacy': 'Datenschutz',
