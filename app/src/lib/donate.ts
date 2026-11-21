@@ -11,13 +11,14 @@ import { Platform } from 'react-native';
  * bez njega ekran pokaže napomenu umjesto da se aplikacija sruši.
  * Aplikacija i dalje nema dozvolu INTERNET: plaćanje obavlja aplikacija Google Play (dozvola com.android.vending.BILLING).
  */
-export const DONATION_SKUS = ['spende_1', 'spende_3', 'spende_5', 'spende_10', 'spende_25'] as const;
+/** iznosi na ekranu „Spenden“ (odluka autorice: 3, 5, 10, 20 €); spende_1 je samo „Kaffee“ na kraju etape */
+export const DONATION_SKUS = ['spende_3', 'spende_5', 'spende_10', 'spende_20'] as const;
 /** „Spendiere uns einen Kaffee“ na kraju etape */
 export const COFFEE_SKU = 'spende_1';
 /** etape na čijem kraju se pokaže „Spendiere uns einen Kaffee“ (odluka autorice: 4 puta kroz cijeli put) */
 export const COFFEE_STAGES = new Set([3, 7, 14, 20]);
 /** prikaz dok se cijene iz Google Play ne učitaju (Play pokaže pravu cijenu u lokalnoj valuti) */
-export const DONATION_LABELS: Record<string, string> = { spende_1: '1 €', spende_3: '3 €', spende_5: '5 €', spende_10: '10 €', spende_25: '25 €' };
+export const DONATION_LABELS: Record<string, string> = { spende_1: '1 €', spende_3: '3 €', spende_5: '5 €', spende_10: '10 €', spende_20: '20 €' };
 
 type Iap = typeof import('expo-iap');
 let cached: Iap | null | undefined;

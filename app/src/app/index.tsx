@@ -128,7 +128,7 @@ export default function Home() {
               <Ionicons name="heart" size={26} color={C.pri} />
               <View style={{ flex: 1 }}>
                 <Text style={s.donateTitle}>{tr('Donate')}</Text>
-                <Text style={s.donateSub}>{tr('Support the project voluntarily – from 1 €')}</Text>
+                <Text style={s.donateSub}>{tr('Support the project voluntarily – from 3 €')}</Text>
               </View>
               <Ionicons name="chevron-forward" size={22} color={C.inkSoft} />
             </Pressable>

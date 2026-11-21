@@ -9,7 +9,7 @@ import { tr } from '@/lib/i18n';
 import { goBack } from '@/lib/nav';
 import { C, F } from '@/theme';
 
-/** Spenden: freiwillige Unterstützung ab 1 € über Google Play. Schaltet nichts frei, keine Zakat/Sadaqa. */
+/** Spenden: freiwillige Unterstützung (3, 5, 10, 20 €) über Google Play. Schaltet nichts frei, keine Zakat/Sadaqa. */
 export default function Donate() {
   const { state, prices, canGive, give } = useDonate(DONATION_SKUS);
   return (

@@ -52,7 +52,8 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 
 💚 KOSTENLOS – FÜR IMMER
 Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterstützen möchte, kann auf der Startseite
-über die Kachel „Spenden“ freiwillig einen Betrag ab 1 € geben (über Google Play). Eine Spende schaltet nichts frei
+über die Kachel „Spenden“ freiwillig 3, 5, 10 oder 20 € geben – oder an einigen Etappenzielen „einen Kaffee“ für 1 €
+spendieren (über Google Play). Eine Spende schaltet nichts frei
 und gilt als Geschenk an das Entwicklerteam – sie ist keine Zakat- oder Sadaqa-Zahlung.
 
 ✍️ ÜBER DEN AUTOR
@@ -86,11 +87,11 @@ Fünf **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen
 
 | Produkt-ID | Name | Preis |
 |---|---|---|
-| `spende_1` | Spende 1 € | 1,00 € |
+| `spende_1` | Kaffee-Spende 1 € (Etappe 3, 7, 14, 20) | 1,00 € |
 | `spende_3` | Spende 3 € | 3,00 € |
 | `spende_5` | Spende 5 € | 5,00 € |
 | `spende_10` | Spende 10 € | 10,00 € |
-| `spende_25` | Spende 25 € | 25,00 € |
+| `spende_20` | Spende 20 € | 20,00 € |
 
 Beschreibung jeweils: „Freiwillige Spende an das Entwicklerteam. Schaltet nichts frei; keine Zakat/Sadaqa.“
 Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Konto als Lizenztester eintragen

@@ -59,7 +59,7 @@ Die App wird über Google Play vertrieben. Beim Herunterladen verarbeitet Google
 der Datenschutzerklärung von Google (https://policies.google.com/privacy). Darauf haben wir keinen Einfluss, und wir
 erhalten daraus keine personenbezogenen Daten über dich.
 
-**Freiwillige Spenden:** Unter „Spenden“ kannst du das Projekt freiwillig mit einem Betrag ab 1 € unterstützen. Die
+**Freiwillige Spenden:** Unter „Spenden“ kannst du das Projekt freiwillig mit 3, 5, 10 oder 20 € unterstützen (an einigen Etappenzielen auch mit einem „Kaffee“ für 1 €). Die
 Zahlung wird vollständig von Google Play abgewickelt (Google Ireland Limited); die App selbst stellt dafür keine
 Internetverbindung her, sondern übergibt den Kauf an die Google-Play-App. Deine Zahlungsdaten (z. B. Karte, PayPal)
 sehen wir nicht. Google stellt uns zu jeder Spende Bestelldaten zur Verfügung (z. B. Bestellnummer, Betrag, Datum und
