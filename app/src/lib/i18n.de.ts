@@ -22,7 +22,8 @@ export const DE: Record<string, string> = {
   'Bravo! You now know all {n} words in this app — {alt}.': 'Bravo! Du kennst jetzt alle {n} Wörter dieser App – {alt}.',
   'Take a deep breath.': 'Tief durchatmen.', 'You have truly earned your rest.': 'Du hast dir deine Rast redlich verdient.', 'Step by step to the goal.': 'Schritt für Schritt zum Ziel.',
   'With your words you already recognise {p}% of all words in the Qur’an.': 'Mit deinen Wörtern erkennst du schon {p} % aller Wörter im Qur’an.',
-  'Imprint': 'Impressum', 'Copyright': 'Urheberrecht', 'Open-source licences': 'Open-Source-Lizenzen',
+  'Imprint': 'Impressum', 'Copyright': 'Urheberrecht', 'About the app': 'Über die App',
+  'Idea, content and development: {name}': 'Idee, Inhalte und Entwicklung: {name}', 'Open-source licences': 'Open-Source-Lizenzen',
   'QuranALP uses the following content and open-source software. Tap an entry to see its licence text.': 'QuranALP verwendet die folgenden Inhalte und Open-Source-Software. Tippe auf einen Eintrag, um den Lizenztext zu sehen.',
   // Spenden (freiwillig, über Google Play)
   'Donate': 'Spenden', 'Support the project voluntarily – from 1 €': 'Unterstütze das Projekt freiwillig – ab 1 €',

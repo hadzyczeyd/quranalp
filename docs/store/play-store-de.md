@@ -55,6 +55,9 @@ Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterst�
 über die Kachel „Spenden“ freiwillig einen Betrag ab 1 € geben (über Google Play). Eine Spende schaltet nichts frei
 und gilt als Geschenk an das Entwicklerteam – sie ist keine Zakat- oder Sadaqa-Zahlung.
 
+✍️ ÜBER DEN AUTOR
+QuranALP ist ein Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
+
 📚 QUELLEN
 • Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift
 • Wortformen und Wortfolge: Quranic Arabic Corpus (corpus.quran.com); jede Wortbedeutung wurde damit abgeglichen

@@ -94,6 +94,10 @@ export default function Settings() {
         <Text style={s.src}>{IMPRINT}</Text>
       </Card>
       <Card style={{ gap: 8 }}>
+        <Label>{tr('About the app')}</Label>
+        <Text style={s.author}>{tr('Idea, content and development: {name}', { name: 'Zejd Hadzic' })}</Text>
+      </Card>
+      <Card style={{ gap: 8 }}>
         <Label>{tr('Copyright')}</Label>
         <Text style={s.src}>{COPYRIGHT}</Text>
         <Btn kind="secondary" icon="document-text" title={tr('Open-source licences')} onPress={() => go('/lizenzen')} />
@@ -109,4 +113,5 @@ const s = StyleSheet.create({
   choiceText: { fontFamily: F.medium, color: C.inkSoft, fontSize: 13 },
   goalN: { fontFamily: F.bold, fontSize: 20, color: C.ink },
   src: { fontFamily: F.text, fontSize: 15, color: C.inkSoft, lineHeight: 22 },
+  author: { fontFamily: F.bold, fontSize: 16, color: C.ink, lineHeight: 23 },
 });
