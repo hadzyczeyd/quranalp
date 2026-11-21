@@ -19,18 +19,19 @@ const SOURCES = [
   'Hinweis: Für das Lernen in der App wurden die Inhalte aufbereitet – passende Versauszüge gewählt, das gelernte Wort im Satz hervorgehoben, Wortbedeutungen vereinfacht und Grammatikangaben ergänzt bzw. korrigiert. Der Wortlaut der Übersetzung (Rowwad) und der arabische Text (Tanzil) bleiben dabei unverändert.',
 ];
 
-// Impressum (Anbieterkennzeichnung, z. B. § 5 DDG / § 5 ECG / § 25 MedienG): stvarno prebivalište autorice; isto kao u
-// docs/store/datenschutz.md. E-Mail je obavezna — upisati čim je autorica da.
+// Impressum (§ 5 ECG / § 25 MedienG, Österreich): pružateljica = vlasnica developer naloga i merchant profila (AT račun);
+// autor aplikacije je Zejd Hadzic. Isto kao u docs/store/datenschutz.md. E-Mail je obavezna — upisati čim stigne.
 const EMAIL = '';
-/** autor aplikacije (Idee, Inhalte, Entwicklung) — vidi se u „Über die App“ */
+/** autor aplikacije (Idee, Inhalte, Entwicklung) — vidi se u „Über die App“ i u Impressumu */
 const AUTHOR = 'Zejd Hadzic';
 const IMPRINT = [
-  'Anbieter, Medieninhaber und Herausgeber:',
-  'Zejd Hadzic',
-  'ul. J&M Jakubović 18, 75000 Tuzla, Bosnien und Herzegowina',
+  'Anbieterin, Medieninhaberin und Herausgeberin:',
+  'Emira Hadzic',
+  'Roesslergasse 11/18, 1230 Wien, Österreich',
   ...(EMAIL ? [`E-Mail: ${EMAIL}`] : []),
   '',
-  'Privatperson, kein Unternehmen. Gegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP (privates Lernprojekt).',
+  `Idee, Inhalte und Entwicklung: ${AUTHOR}`,
+  `Gegenstand: Bereitstellung der Lern-App QuranALP, eines Lern-Projekts von ${AUTHOR}.`,
   'Grundlegende Richtung (§ 25 Abs. 4 MedienG): Lern-App, mit der man die häufigsten Wörter des Qur’an im Zusammenhang der Verse kennenlernt. Die App bietet keine Auslegung (Tafsir).',
 ].join('\n');
 const COPYRIGHT = '© 2026 Zejd Hadzic. Alle Rechte vorbehalten. Gestaltung, Programmcode, Lernweg, Illustrationen und eigene Texte der App sind urheberrechtlich geschützt. Inhalte Dritter (siehe „Quellen“) und Open-Source-Software unterliegen ihren eigenen Lizenzen.';

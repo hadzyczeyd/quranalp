@@ -6,7 +6,7 @@
 
 | Tema | Stanje | Šta treba |
 |---|---|---|
-| Impressum (pružalac usluge) | ✅ ime i adresa u Tuzli (stvarno prebivalište), predmet, osnovni pravac, u aplikaciji i u Datenschutzerklärung | ❗ **e-mail adresa je obavezna**, još fali |
+| Impressum (pružalac usluge) | ✅ pružateljica Emira Hadzic, Roesslergasse 11/18, 1230 Wien (vlasnica developer naloga i merchant profila s AT računom); autor Zejd Hadzic (Idee, Inhalte, Entwicklung) | ❗ **e-mail adresa je obavezna**, još fali; preporuka: kratak pisani dogovor autor ↔ pružateljica (pravo objave i donacije) |
 | Datenschutzerklärung (DSGVO) | ✅ napisana, uključene donacije, nadzorna tijela AT/DE/CH, napomena o čl. 27 DSGVO | objaviti na javnoj adresi i link upisati u Play Console |
 | Copyright | ✅ „© 2026 Zejd Hadzic“ u postavkama i u Datenschutzerklärung | – |
 | Open-Source licence (MIT, BSD, Apache …) | ✅ ekran „Open-Source-Lizenzen“: 558 paketa s tekstom licence | nakon novih paketa: `node content/licenses.mjs` |
@@ -14,8 +14,14 @@
 | Quranic Arabic Corpus (GPL) | ⚠️ izvor, link i napomena su tu | GPL traži da izvedeni podaci budu dostupni pod GPL-om; najjednostavnije je **pitati Kais Dukesa / corpus.quran.com** |
 | QuranEnc / Rowwad (njemački prijevod) | ✅ tekst je original; ispravke čekaju u `rowwad_pending` | poslati QuranEnc-u listu tipfelera i pitati za donacije |
 | Snimci „muallim“ (Apache 2.0) | ✅ tekst licence Apache 2.0 je u aplikaciji | ⚠️ provjeriti ko je učač i da li dataset smije dati ta prava |
-| Donacije (Google Play) | ❗ **Google ne podržava merchant (naplatu) iz Bosne i Hercegovine** | vidi tačku 2 |
+| Donacije (Google Play) | ✅ developer nalog i merchant profil na Emiru Hadzic (AT), isplata na AT račun | Google javno prikazuje njenu adresu (po DSA i telefon/e-mail) na stranici aplikacije; prihod prijavljuje ona u AT |
 | OS-Plattform (EU) | ✅ ugašena 20. 7. 2025, link više nije potreban | – |
+
+## 0. Odluka (21. 11. 2026)
+
+- **Pružateljica i vlasnica naloga:** Emira Hadzic, Roesslergasse 11/18, 1230 Wien (AT račun).
+- **Autor (Idee, Inhalte, Entwicklung):** Zejd Hadzic, Tuzla. Javno ime developera na Google Play: Zejd Hadzic.
+- Tačke 1 i 2 objašnjavaju zašto je tako: Zejd kao pružalac iz BiH ne bi mogao primati donacije.
 
 ## 1. Impressum s adresom u Bosni
 

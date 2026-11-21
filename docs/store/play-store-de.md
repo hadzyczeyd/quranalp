@@ -56,7 +56,7 @@ Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterst�
 und gilt als Geschenk an das Entwicklerteam – sie ist keine Zakat- oder Sadaqa-Zahlung.
 
 ✍️ ÜBER DEN AUTOR
-QuranALP ist ein Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
+QuranALP ist ein Lern-Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
 
 📚 QUELLEN
 • Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift
@@ -69,6 +69,8 @@ Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 
 | Feld | Vorschlag |
 |---|---|
+| Entwicklername (öffentlich) | Zejd Hadzic |
+| Kontoinhaberin / Zahlungsprofil | Emira Hadzic, Roesslergasse 11/18, 1230 Wien (AT-Bankkonto); diese Adresse zeigt Google bei Apps mit Käufen öffentlich an |
 | Kategorie | Bildung |
 | Tags | Sprachen lernen, Bildung, Religion |
 | Kontakt-E-Mail | [E-Mail-Adresse] |

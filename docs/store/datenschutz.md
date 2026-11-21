@@ -4,14 +4,15 @@ _Stand: 21. November 2026 · gilt für die App „QuranALP – Qur’an Traum im
 
 ## 1. Verantwortlicher und Impressum
 
-Anbieter, Medieninhaber, Herausgeber und Verantwortlicher im Sinne der DSGVO:
+Anbieterin, Medieninhaberin, Herausgeberin und Verantwortliche im Sinne der DSGVO:
 
-Zejd Hadzic
-ul. J&M Jakubović 18
-75000 Tuzla, Bosnien und Herzegowina
+Emira Hadzic
+Roesslergasse 11/18
+1230 Wien, Österreich
 E-Mail: [E-Mail-Adresse]
 
-Privatperson, kein Unternehmen. Gegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP (privates Lernprojekt).
+Idee, Inhalte und Entwicklung: Zejd Hadzic
+Gegenstand: Bereitstellung der Lern-App QuranALP, eines Lern-Projekts von Zejd Hadzic.
 Grundlegende Richtung (§ 25 Abs. 4 MedienG): Lern-App, mit der man die häufigsten Wörter des Qur’an im
 Zusammenhang der Verse kennenlernt. Die App bietet keine Auslegung (Tafsir).
 
@@ -75,12 +76,8 @@ Aufbewahrungspflichten). Eine Spende schaltet keine Funktionen frei und ist kein
 Außer den Bestelldaten von Spenden besitzen wir keine Daten von dir. Für Fragen nach der DSGVO (Auskunft,
 Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit) stehen dir alle gesetzlichen Rechte zu;
 schreib uns gerne an die oben genannte Adresse. Du kannst dich außerdem bei der Datenschutz-Aufsichtsbehörde
-deines Landes beschweren (z. B. Österreich: www.dsb.gv.at; Deutschland: die Behörde deines Bundeslandes;
-Schweiz: EDÖB, www.edoeb.admin.ch).
-
-Der Anbieter hat seinen Sitz außerhalb der EU (Bosnien und Herzegowina). Da die App selbst keine personenbezogenen
-Daten erhebt und nur gelegentlich Bestelldaten von Spenden über Google Play anfallen, wird kein Vertreter in der EU
-nach Art. 27 DSGVO benannt (Ausnahme nach Art. 27 Abs. 2 lit. a DSGVO).
+deines Landes beschweren; zuständig für die Anbieterin ist die österreichische Datenschutzbehörde (www.dsb.gv.at),
+in Deutschland die Behörde deines Bundeslandes, in der Schweiz der EDÖB (www.edoeb.admin.ch).
 
 ## 7. Kinder
 
