@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ReviewSession } from '@/components/ReviewSession';
 import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
-import { PATH, campById, isCamp, lessonById } from '@/content';
+import { PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
 import { memoItems } from '@/lib/memo';
 import { go, goReplace } from '@/lib/nav';
@@ -43,6 +43,7 @@ function CampScreen({ id }: { id: string }) {
   return (
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       doneTitle={tr(rest.done)} doneSymbol={rest.symbol} doneText={tr(CHEERS[(camp.level + camp.k) % CHEERS.length])}
+      doneNote={tr('With your words you already recognise {p}% of all words in the Qur’an.', { p: quranCoverage(p.completed) })}
       onFinish={(answers, xp) => p.finishCamp(camp.id, answers, xp)}
       extraFooter={memoCount === 0 && !nextLesson ? null : (
         <>

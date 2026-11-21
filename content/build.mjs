@@ -39,6 +39,7 @@ const BASES = new Set(['Rowwad – ganzer Vers (wörtlich)', 'Rowwad – wörtli
 // to svi znaju (odluka korisnika). U ajetima ostaje; ostale riječi koje Allaha samo spominju u značenju ostaju.
 const SKIP_LEMMA = '{ll~ah'; // lemma_bw (Buckwalter), jer arapski zapis lema ima drugačiji redoslijed harakata
 let skippedForms = 0;
+let allahFreq = 0; // pojavljivanja riječi Allah (svi je znaju) — ulaze u udio poznatih riječi Kur'ana
 
 const skel = (s) => s.replace(/[ً-ٰۖ-ۭ࣓-ࣿـ]/g, '').replace(/[ٱأإآ]/g, 'ا');
 // kratko značenje (za "spoji parove" i "Meine Wörter"): dio prije prvog „;“ koji nije unutar zagrade
@@ -90,7 +91,7 @@ DE.forEach((g, gi) => {
   const n = gi + 1;
   const ids = [];
   for (const f of g.forms) {
-    if (f.lemma_bw === SKIP_LEMMA) { skippedForms++; continue; }
+    if (f.lemma_bw === SKIP_LEMMA) { skippedForms++; allahFreq += f.frequency; continue; }
     const key = f.form_id.replace('QAC-', ''); // "F0001"
     const exs = g.examples.filter((e) => e.form_id === f.form_id)
       .sort((x, y) => surahRank(x.surah) - surahRank(y.surah) || x.ayah - y.ayah || x.target_word_position - y.target_word_position);
@@ -152,6 +153,14 @@ fs.mkdirSync(path.join(OUT, 'text'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'lessons.json'), JSON.stringify(lessons));
 fs.writeFileSync(path.join(OUT, 'levels.json'), JSON.stringify(levels));
 fs.writeFileSync(path.join(OUT, 'surahs.json'), JSON.stringify(surahs));
+// broj riječi u cijelom Kur'anu (QAC mjesta sura:ajet:riječ) — za „x % aller Wörter im Qur'an“ na odmorištu
+const quranLocs = new Set();
+for (const line of read('quranic-corpus-morphology-0.4.txt').split(/\r?\n/)) {
+  const m = line.match(/^\((\d+):(\d+):(\d+):\d+\)/);
+  if (m) quranLocs.add(`${m[1]}:${m[2]}:${m[3]}`);
+}
+if (quranLocs.size < 77000) fail(`premalo riječi Kur'ana: ${quranLocs.size}`);
+fs.writeFileSync(path.join(OUT, 'stats.json'), JSON.stringify({ quranWords: quranLocs.size, allahFreq }));
 fs.writeFileSync(path.join(OUT, 'text', 'de.json'), JSON.stringify(text));
 for (const old of ['lemmas.json', 'text/en.json']) fs.rmSync(path.join(OUT, old), { force: true });
 const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);

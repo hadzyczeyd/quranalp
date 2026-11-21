@@ -15,6 +15,7 @@
  */
 import lessonsJson from './lessons.json';
 import levelsJson from './levels.json';
+import statsJson from './stats.json';
 import surahsJson from './surahs.json';
 
 export type Lang = 'de';
@@ -94,6 +95,17 @@ export const EXAMPLE_BY_ID = new Map(LESSONS.flatMap((l) => l.examples.map((e) =
 /** lekcija (oblik) kojoj primjer pripada — za 📌 dijelove ajeta po dionicama */
 export const LESSON_OF_EXAMPLE = new Map(LESSONS.flatMap((l) => l.examples.map((e) => [e.id, l.id] as const)));
 export const focusWord = (e: Example) => e.words.find((w) => w.loc === e.focus)!;
+
+/**
+ * Udio svih riječi Kur'ana (77.429 mjesta po QAC) koje čine naučeni oblici — svako pojavljivanje se broji.
+ * Riječ „Allah“ se ne uči posebno jer je svi znaju, pa se uvijek računa kao poznata.
+ */
+export function quranCoverage(doneLessonIds: Iterable<string>): number {
+  const { quranWords, allahFreq } = statsJson as { quranWords: number; allahFreq: number };
+  let n = allahFreq;
+  for (const id of doneLessonIds) n += BY_ID.get(id)?.freq ?? 0;
+  return Math.round((100 * n) / Math.max(1, quranWords));
+}
 
 // ---------- Kampovi (međukoraci) ----------
 export interface Camp { id: string; level: number; k: number; lessons: string[] }

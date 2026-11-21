@@ -18,6 +18,9 @@ const SOURCES = [
   'Alle Aufnahmen (Wörter und Verse, eine Stimme): „muallim“-Lehrrezitation, zaibihassan/Quranic-Word-By-Word-Audio-Data auf Hugging Face (Apache 2.0)',
 ];
 
+// Impressum (Anbieterkennzeichnung, isto kao u docs/store/datenschutz.md)
+const IMPRINT = 'Zejd Hadzic\nJ&M br. 18\n75000 Tuzla, Bosnien und Herzegowina';
+
 // Datenschutz (kratko; puni tekst za Play Store je u docs/store/datenschutz.md)
 const PRIVACY = [
   'QuranALP funktioniert vollständig offline. Die App hat keinen Internetzugriff, keine Werbung, keine Analyse- oder Tracking-Dienste und kein Benutzerkonto.',
@@ -72,6 +75,10 @@ export default function Settings() {
       <Card style={{ gap: 8 }}>
         <Label>{tr('Privacy')}</Label>
         {PRIVACY.map((t) => <Text key={t} style={s.src}>{t}</Text>)}
+      </Card>
+      <Card style={{ gap: 8 }}>
+        <Label>{tr('Imprint')}</Label>
+        <Text style={s.src}>{IMPRINT}</Text>
       </Card>
     </Screen>
   );

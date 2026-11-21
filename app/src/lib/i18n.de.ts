@@ -21,6 +21,8 @@ export const DE: Record<string, string> = {
   'Bravo! You have completed {n} stages — that is {p}% of the vocabulary in this app — {alt}.': 'Bravo! {n} Etappen hast du schon geschafft – das sind {p} % des Wortschatzes dieser App – {alt}.',
   'Bravo! You now know all {n} words in this app — {alt}.': 'Bravo! Du kennst jetzt alle {n} Wörter dieser App – {alt}.',
   'Take a deep breath.': 'Tief durchatmen.', 'You have truly earned your rest.': 'Du hast dir deine Rast redlich verdient.', 'Step by step to the goal.': 'Schritt für Schritt zum Ziel.',
+  'With your words you already recognise {p}% of all words in the Qur’an.': 'Mit deinen Wörtern erkennst du schon {p} % aller Wörter im Qur’an.',
+  'Imprint': 'Impressum',
   'GEMS': 'BERG\nKRISTALLE', 'ALTITUDE': 'HÖHEN\nMETER', 'ALTITUDE ×2': 'HÖHEN\nMETER ×2', 'STARS': 'FÄHNCHEN', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
   'New badge: {name}': 'Neue Wandernadel: {name}', '+{n} gems': '+{n} Bergkristalle', 'Meaning in these verses': 'Bedeutung in diesen Versen',
   'This word comes back tomorrow in review, then less and less often as you get to know it.': 'Dieses Wort kommt morgen in der Wiederholung zurück, dann immer seltener, je besser du es kennst.',
