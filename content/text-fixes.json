@@ -1,6 +1,10 @@
 {
-  "_": "Von der Autorin freigegebene Korrekturen offensichtlicher Tippfehler (Liste docs/tippfehler-uebersetzung.md, 21.11.2026). Gilt für Beispielsatz und ganzen Vers.",
+  "_": "Korrekturen am deutschen Text (21.11.2026). QuranEnc erlaubt keine Änderung der Übersetzung: Korrekturen am Rowwad-Text stehen deshalb nur in „rowwad_pending“ und werden NICHT angewendet, bis QuranEnc zustimmt (dann nach „text“ verschieben). Angewendet werden nur Korrekturen an eigenen Arbeitsübersetzungen (field „ctx“ = nur Beispielsatz) und an Auszügen.",
   "text": [
+    { "ref": "2:104", "field": "ctx", "from": "Ra'ina\"", "to": "Ra'ina“" },
+    { "ref": "2:104", "field": "ctx", "from": "Unzurna\"", "to": "Unzurna“" }
+  ],
+  "rowwad_pending": [
     { "ref": "2:8", "from": "Und Unter den", "to": "Und unter den" },
     { "ref": "*", "from": "lsma'il", "to": "Isma'il" },
     { "ref": "3:3", "from": "offenbart hinabgesandt", "to": "hinabgesandt" },
@@ -16,8 +20,6 @@
     { "ref": "50:33", "from": "im verborgenen", "to": "im Verborgenen" },
     { "ref": "67:13", "from": "äußert ihn laut", "to": "äußert es laut" },
     { "ref": "79:11", "from": "verwesenen", "to": "verwesten" },
-    { "ref": "2:104", "from": "Ra'ina\"", "to": "Ra'ina“" },
-    { "ref": "2:104", "from": "Unzurna\"", "to": "Unzurna“" },
     { "ref": "15:98", "from": "preise den Lob deines Herrn", "to": "preise mit Lob deinen Herrn" },
     { "ref": "40:55", "from": "preise den Lob deines Herrn", "to": "preise mit Lob deinen Herrn" },
     { "ref": "52:48", "from": "preise den Lob deines Herrn", "to": "preise mit Lob deinen Herrn" }
@@ -25,5 +27,8 @@
   "excerpts": {
     "F0155-E02": { "end": 1 },
     "F0677-E03": { "start": -1 }
+  },
+  "examples": {
+    "F0083-E04": { "ctx": "und andere, die sich spalten, sodass Wasser aus ihnen herausfließt" }
   }
 }

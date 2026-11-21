@@ -1719,14 +1719,9 @@
     "gloss": "sie haben Gewissheit",
     "why": "Pregled sadržaja 2026-11-21"
   },
-  "F0972-E01": {
-    "target": "mit Lob",
-    "gloss": "mit dem Lob",
-    "why": "Text 15:98/52:48 korrigiert zu „preise mit Lob deinen Herrn“ (Autorin, 21.11.2026)"
-  },
-  "F0972-E03": {
-    "target": "mit Lob",
-    "gloss": "mit dem Lob",
-    "why": "Text 15:98/52:48 korrigiert zu „preise mit Lob deinen Herrn“ (Autorin, 21.11.2026)"
+  "F0083-E04": {
+    "target": "andere",
+    "gloss": "von ihnen (manche)",
+    "why": "Satz an den arabischen Auszug angepasst (Teil des Rowwad-Verses 2:74), 21.11.2026"
   }
 }

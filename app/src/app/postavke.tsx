@@ -14,7 +14,7 @@ const SOURCES = [
   'Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift, Version 1.1, Creative Commons Attribution 3.0 – unverändert',
   'Wortformen und Wortfolge: Quranic Arabic Corpus von Kais Dukes (corpus.quran.com), GNU General Public License',
   'Wortliste, Bedeutungen und Beispielsätze: QAC-Wortformen, deutsche Ausgabe (G01–G20); die Wortbedeutung im Vers wurde Wort für Wort mit dem Quranic Arabic Corpus abgeglichen',
-  'Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com (german_rwwad v1.0.16-csv.1), unverändert bis auf die Korrektur einiger offensichtlicher Tippfehler; einige Beispielsätze sind Arbeitsübersetzungen nach Rowwad',
+  'Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com (german_rwwad v1.0.16-csv.1), unverändert; einige Beispielsätze sind Arbeitsübersetzungen nach Rowwad',
   'Alle Aufnahmen (Wörter und Verse, eine Stimme): „muallim“-Lehrrezitation, zaibihassan/Quranic-Word-By-Word-Audio-Data auf Hugging Face (Apache 2.0)',
 ];
 

@@ -2,16 +2,16 @@
 
 _Stand: 21. November 2026 · gefunden bei der Prüfung aller 2988 Beispielsätze_
 
-Die App übernimmt die Übersetzung des Rowwad Translation Center (QuranEnc.com, german_rwwad v1.0.16) unverändert –
-bis auf die unten mit **✔ korrigiert** markierten offensichtlichen Tippfehler (freigegeben von der Autorin am 21.11.2026,
-umgesetzt in `content/text-fixes.json`). **Nicht korrigiert** wurde nur 2:74 (F0083-E04).
-15:98, 40:55 und 52:48: „preise den Lob deines Herrn“ → „preise mit Lob deinen Herrn“ (Wortlaut der Autorin).
-Alle Stellen können dem Herausgeber gemeldet werden (QuranEnc.com → Vorschlag zur Übersetzung).
+Die App übernimmt die Übersetzung des Rowwad Translation Center (QuranEnc.com, german_rwwad v1.0.16) **unverändert**,
+denn die Bedingungen von QuranEnc erlauben keine Änderung, Ergänzung oder Löschung. Die von der Autorin gewünschten
+Korrekturen (Abschnitt 1, dazu 15:98, 40:55, 52:48 „preise mit Lob deinen Herrn“) liegen fertig in
+`content/text-fixes.json` → `rowwad_pending` und werden erst eingeschaltet, wenn QuranEnc zustimmt.
+**Vorschlag:** diese Liste an QuranEnc schicken (Bitte um Korrektur bzw. Erlaubnis).
 Unten steht jeweils der **vollständige Vers** in der ursprünglichen Fassung; die fragliche Stelle ist **fett**.
 
-✔ korrigiert: 2:8, 2:133, 3:3 („offenbart“ entfernt), 3:89, 6:48, 6:86, 12:94, 14:39, 21:72, 26:16, 41:33, 44:30
-(auch weitere Beispiele mit „lsrails“), 50:1, 50:33, 67:13, 79:11, 2:104 (Anführungszeichen), F0155-E02 und F0677-E03
-(arabischer Auszug um ein Wort ergänzt, mit Ton).
+✔ in der App korrigiert (kein Rowwad-Text): 2:104 Anführungszeichen in der eigenen Arbeitsübersetzung;
+F0083-E04 (2:74) passender Satzteil desselben Verses; F0155-E02 und F0677-E03 arabischer Auszug um ein Wort ergänzt (mit Ton).
+Details zur Kontrolle: `docs/kontrolle-hervorhebungen.md`.
 
 ## 1. Rowwad-Übersetzung
 

@@ -84,14 +84,18 @@ function findWhole(ctx, target, occ = 1) {
 }
 let fixed = 0;
 
-// Ispravke očiglednih tipfelera u njemačkom tekstu i granica arapskog izvoda — SAMO ono što je autorica izričito odobrila
-// (lista docs/tippfehler-uebersetzung.md, 2026-11-21). `text`: { ref (ili "*" = svuda), from, to } se primijeni na
-// rečenicu primjera i na cijeli ajet; `excerpts`: { "F0155-E02": { start?: ±n, end?: ±n } } pomjera granice izvoda.
+// Ispravke njemačkog teksta i granica arapskog izvoda — SAMO ono što je autorica izričito odobrila
+// (lista docs/tippfehler-uebersetzung.md, 2026-11-21). QuranEnc ne dozvoljava izmjene prijevoda, pa se ispravke
+// Rowwad teksta čuvaju u `rowwad_pending` i NE primjenjuju dok QuranEnc ne odobri.
+// `text`: { ref (ili "*"), field? ("ctx" = samo rečenica primjera), from, to };
+// `excerpts`: { "F0155-E02": { start?: ±n, end?: ±n } } pomjera granice arapskog izvoda;
+// `examples`: { id: { ctx } } druga njemačka rečenica primjera — mora biti doslovni dio ajeta (Rowwad).
 const TEXT_FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'text-fixes.json'), 'utf8'));
 const textFixUsed = new Map(TEXT_FIXES.text.map((x) => [x, 0]));
-function fixText(ref, s) {
+function fixText(ref, s, field) {
   for (const x of TEXT_FIXES.text) {
     if (x.ref !== '*' && x.ref !== ref) continue;
+    if (x.field && x.field !== field) continue;
     if (s.includes(x.from)) { s = s.split(x.from).join(x.to); textFixUsed.set(x, textFixUsed.get(x) + 1); }
   }
   return s;
@@ -114,7 +118,10 @@ DE.forEach((g, gi) => {
     for (const e0 of exs) {
       const ref = `${e0.surah}:${e0.ayah}`;
       const ox = TEXT_FIXES.excerpts[e0.example_id.replace('QAC-', '')];
-      const e = { ...e0, context_de: fixText(ref, e0.context_de), ayah_de_rwwad: fixText(ref, e0.ayah_de_rwwad), target_de: e0.target_de && fixText(ref, e0.target_de),
+      const cx = TEXT_FIXES.examples?.[e0.example_id.replace('QAC-', '')];
+      if (cx && !e0.ayah_de_rwwad.includes(cx.ctx)) fail(`${e0.example_id}: nova rečenica nije doslovni dio ajeta`);
+      const e = { ...e0, context_de: cx?.ctx ?? fixText(ref, e0.context_de, 'ctx'), ayah_de_rwwad: fixText(ref, e0.ayah_de_rwwad, 'verse'),
+        target_de: e0.target_de && fixText(ref, e0.target_de, 'ctx'),
         start_word: e0.start_word + (ox?.start ?? 0), end_word: e0.end_word + (ox?.end ?? 0) };
       if (!BASES.has(e.de_basis)) fail(`${e.example_id}: nepoznat de_basis "${e.de_basis}"`);
       // (ako primjer ima ispravku u target-fixes.json, provjerava se ispravljeni target niže)
@@ -188,7 +195,7 @@ for (const id of Object.keys(FIXES)) if (!(id in text.ex)) fail(`target-fixes.js
 if (LEVEL_DONE.de.length !== levels.length || LEVEL_CHEER.de.length !== levels.length) fail('LEVEL_DONE/LEVEL_CHEER: treba 20 redova');
 for (const k of Object.keys(MEANING_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`meaning-fixes.json: nepoznat oblik ${k}`);
 for (const [x, n] of textFixUsed) if (!n) fail(`text-fixes.json: „${x.from}“ (${x.ref}) nigdje nije nađeno`);
-for (const id of Object.keys(TEXT_FIXES.excerpts)) if (!(id in text.ex)) fail(`text-fixes.json: nepoznat primjer ${id}`);
+for (const id of [...Object.keys(TEXT_FIXES.excerpts), ...Object.keys(TEXT_FIXES.examples ?? {})]) if (!(id in text.ex)) fail(`text-fixes.json: nepoznat primjer ${id}`);
 for (const k of Object.keys(GRAMMAR_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`grammar-fixes.json: nepoznat oblik ${k}`);
 // u značenju nema padeža ni transliteracija (stoje samo u redu „Grammatik“)
 for (const [k, f] of Object.entries(text.forms)) if (/\b(Nominativ|Akkusativ|Genitiv|unbestimmt)\b|[āīūʿʾḥṣḍṭẓ]/.test(f.meaning)) console.warn(`  napomena ${k}: „${f.meaning}“`);
