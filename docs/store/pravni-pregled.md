@@ -6,7 +6,7 @@
 
 | Tema | Stanje | Šta treba |
 |---|---|---|
-| Impressum (pružalac usluge) | ✅ ime i adresa u Tuzli (stvarno prebivalište), predmet, osnovni pravac, u aplikaciji i u Datenschutzerklärung | ❗ **e-mail adresa je obavezna**, još fali; ❗ **kućni broj** fali u adresi |
+| Impressum (pružalac usluge) | ✅ ime i adresa u Tuzli (stvarno prebivalište), predmet, osnovni pravac, u aplikaciji i u Datenschutzerklärung | ❗ **e-mail adresa je obavezna**, još fali |
 | Datenschutzerklärung (DSGVO) | ✅ napisana, uključene donacije, nadzorna tijela AT/DE/CH, napomena o čl. 27 DSGVO | objaviti na javnoj adresi i link upisati u Play Console |
 | Copyright | ✅ „© 2026 Zejd Hadzic“ u postavkama i u Datenschutzerklärung | – |
 | Open-Source licence (MIT, BSD, Apache …) | ✅ ekran „Open-Source-Lizenzen“: 558 paketa s tekstom licence | nakon novih paketa: `node content/licenses.mjs` |
@@ -72,3 +72,4 @@ Uslovi za ponovno objavljivanje na QuranEnc.com:
 - [IHK Osnabrück – OS-Plattform seit 20.07.2025 eingestellt](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/einstellung-os-plattform-6474562)
 - [QuranEnc – Bedingungen für die Wiederveröffentlichung](https://quranenc.com/bs/browse/afar_hamza)
 - [Google Play – Supported locations for developer & merchant registration](https://support.google.com/googleplay/android-developer/answer/9306917)
+

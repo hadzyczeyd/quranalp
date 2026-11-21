@@ -25,7 +25,7 @@ const EMAIL = '';
 const IMPRINT = [
   'Anbieter, Medieninhaber und Herausgeber:',
   'Zejd Hadzic',
-  'ul. J&M Jakubović, 75000 Tuzla, Bosnien und Herzegowina',
+  'ul. J&M Jakubović 18, 75000 Tuzla, Bosnien und Herzegowina',
   ...(EMAIL ? [`E-Mail: ${EMAIL}`] : []),
   '',
   'Privatperson, kein Unternehmen. Gegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP (privates Lernprojekt).',
