@@ -81,6 +81,12 @@ export default function Settings() {
         </View>
         <Text style={s.src}>{tr('About {n} lessons a day. No penalty if you miss it.', { n: Math.max(1, Math.ceil(p.settings.dailyGoal / 25)) })}</Text>
       </Card>
+      {/* jedini način doniranja: ekran „Spenden“ (Google Play) */}
+      <Card style={{ gap: 8 }}>
+        <Label>{tr('Donate')}</Label>
+        <Text style={s.src}>{tr('QuranALP is free. You can support the project voluntarily via Google Play (3, 5, 10 or 20 €). A donation unlocks nothing.')}</Text>
+        <Btn kind="secondary" icon="heart" title={tr('Donate')} onPress={() => go('/spenden')} />
+      </Card>
       <Card style={{ gap: 8 }}>
         <Label>{tr('Sources')}</Label>
         {SOURCES.map((t) => <Text key={t} style={s.src}>• {t}</Text>)}

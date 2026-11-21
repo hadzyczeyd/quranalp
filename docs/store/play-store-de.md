@@ -51,9 +51,8 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 • Alle Daten bleiben auf deinem Gerät
 
 💚 KOSTENLOS – FÜR IMMER
-Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterstützen möchte, kann auf der Startseite
-über die Kachel „Spenden“ freiwillig 3, 5, 10 oder 20 € geben – oder an einigen Etappenzielen „einen Kaffee“ für 3 €
-spendieren (über Google Play). Eine Spende schaltet nichts frei
+Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterstützen möchte, kann unter
+Einstellungen → „Spenden“ freiwillig 3, 5, 10 oder 20 € geben (über Google Play). Eine Spende schaltet nichts frei
 und gilt als Geschenk an das Entwicklerteam – sie ist keine Zakat- oder Sadaqa-Zahlung.
 
 ✍️ ÜBER DEN AUTOR
@@ -87,7 +86,7 @@ Vier **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen 
 
 | Produkt-ID | Name | Preis |
 |---|---|---|
-| `spende_3` | Spende 3 € (auch „Kaffee“ an Etappe 3, 7, 14, 20) | 3,00 € |
+| `spende_3` | Spende 3 € | 3,00 € |
 | `spende_5` | Spende 5 € | 5,00 € |
 | `spende_10` | Spende 10 € | 10,00 € |
 | `spende_20` | Spende 20 € | 20,00 € |

@@ -122,16 +122,6 @@ export default function Home() {
               // Anki: nema ničeg na redu, ali ima riječi koje su često pogrešne
               <Btn kind="secondary" icon="barbell" title={tr('Practise weak words ({n})', { n: p.weakLemmas.length })} onPress={() => go('/ponavljanje')} />
             ) : null}
-            {/* Spenden-Kachel: freiwillig, schaltet nichts frei */}
-            <Pressable onPress={() => go('/spenden')} accessibilityRole="button" accessibilityLabel={tr('Donate')}
-              style={({ pressed }) => [s.donate, pressed && { transform: [{ translateY: 2 }] }]}>
-              <Ionicons name="heart" size={26} color={C.pri} />
-              <View style={{ flex: 1 }}>
-                <Text style={s.donateTitle}>{tr('Donate')}</Text>
-                <Text style={s.donateSub}>{tr('Support the project voluntarily – from 3 €')}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={22} color={C.inkSoft} />
-            </Pressable>
           </View>
         }
         renderItem={({ item: lv, index }) => (
@@ -323,12 +313,6 @@ const s = StyleSheet.create({
   scroll: { paddingTop: PAD, paddingBottom: 40 },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16, gap: 22 },
   // bez tamne donje ivice: meka sjenka u boji nivoa
-  donate: {
-    flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', borderRadius: 18,
-    borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, paddingVertical: 12, paddingHorizontal: 16,
-  },
-  donateTitle: { fontFamily: F.bold, fontSize: 17, color: C.ink },
-  donateSub: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, marginTop: 2 },
   levelCard: {
     borderRadius: 24, padding: 18, gap: 10, overflow: 'hidden', marginBottom: 4,
     boxShadow: '0 6px 18px rgba(15, 34, 54, 0.22)', borderCurve: 'continuous',

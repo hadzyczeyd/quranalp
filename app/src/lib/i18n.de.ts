@@ -26,9 +26,11 @@ export const DE: Record<string, string> = {
   'Idea, content and development: {name}': 'Idee, Inhalte und Entwicklung: {name}', 'Open-source licences': 'Open-Source-Lizenzen',
   'QuranALP uses the following content and open-source software. Tap an entry to see its licence text.': 'QuranALP verwendet die folgenden Inhalte und Open-Source-Software. Tippe auf einen Eintrag, um den Lizenztext zu sehen.',
   // Spenden (freiwillig, über Google Play)
-  'Donate': 'Spenden', 'Support the project voluntarily – from 3 €': 'Unterstütze das Projekt freiwillig – ab 3 €',
+  'Donate': 'Spenden',
+  'QuranALP is free. You can support the project voluntarily via Google Play (3, 5, 10 or 20 €). A donation unlocks nothing.': 'QuranALP ist kostenlos. Du kannst das Projekt freiwillig über Google Play unterstützen (3, 5, 10 oder 20 €). Eine Spende schaltet nichts frei.',
+  'Do you enjoy QuranALP?': 'Gefällt dir QuranALP?',
+  'You can support the project voluntarily – via Google Play. It unlocks nothing.': 'Du kannst das Projekt freiwillig unterstützen – über Google Play. Es wird nichts freigeschaltet.',
   'Support QuranALP': 'Unterstütze QuranALP', 'Donate {p}': '{p} spenden',
-  'Buy us a coffee – {p}': 'Spendiere uns einen Kaffee – {p}', 'voluntary · unlocks nothing': 'freiwillig · schaltet nichts frei', 'Other amounts': 'Andere Beträge',
   'QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.':
     'QuranALP ist kostenlos und funktioniert vollständig offline – ohne Werbung und ohne Abo. Wenn du das Projekt unterstützen möchtest, kannst du freiwillig einen Betrag deiner Wahl spenden.',
   'Thank you for your support! May Allah reward you with good.': 'Danke für deine Unterstützung! Möge Allah dich dafür mit Gutem belohnen.',

@@ -5,8 +5,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import { ArabicText } from '@/components/ArabicText';
-import { CoffeeCard } from '@/components/Donate';
-import { COFFEE_STAGES } from '@/lib/donate';
+import { DonateReminder } from '@/components/Donate';
+import { REMINDER_STAGES } from '@/lib/donate';
 import { HikeBadge, SymbolIcon } from '@/components/EtappeIcon';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
 import { PinButton } from '@/components/PinButton';
@@ -229,8 +229,8 @@ function LessonScreen({ id }: { id: string }) {
             </Animated.View>
           );
         })}
-        {/* kraj etape 3, 7, 14 i 20: „☕ Spendiere uns einen Kaffee – 1 €“ (freiwillig) */}
-        {reward?.levelDone && lv && COFFEE_STAGES.has(lv.n) ? <Animated.View entering={FadeInDown.delay(560)}><CoffeeCard /></Animated.View> : null}
+        {/* kraj etape 3, 7, 14 i 20: samo podsjetnik — vodi na ekran „Spenden“ (Google Play) */}
+        {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <Animated.View entering={FadeInDown.delay(560)}><DonateReminder /></Animated.View> : null}
         <Animated.View entering={FadeInDown.delay(500)}>
           <Card style={{ gap: 8, alignItems: 'center' }}>
             <ArabicText size={48 * scale}>{info?.ar ?? lesson.title}</ArabicText>
