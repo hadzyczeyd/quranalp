@@ -5,8 +5,8 @@ _Stand: 17. November 2026 · gilt für die App „QuranALP – Qur’an Traum im
 ## 1. Verantwortlicher
 
 Zejd Hadzic
-J&M br. 18
-75000 Tuzla, Bosnien und Herzegowina
+Roesslergasse 11
+1230 Wien, Österreich
 E-Mail: [E-Mail-Adresse]
 
 ## 2. Kurzfassung

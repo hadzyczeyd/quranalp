@@ -19,7 +19,7 @@ const SOURCES = [
 ];
 
 // Impressum (Anbieterkennzeichnung, isto kao u docs/store/datenschutz.md)
-const IMPRINT = 'Zejd Hadzic\nJ&M br. 18\n75000 Tuzla, Bosnien und Herzegowina';
+const IMPRINT = 'Zejd Hadzic\nRoesslergasse 11\n1230 Wien, Österreich';
 
 // Datenschutz (kratko; puni tekst za Play Store je u docs/store/datenschutz.md)
 const PRIVACY = [
