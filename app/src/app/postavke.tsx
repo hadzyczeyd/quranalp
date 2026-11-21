@@ -19,13 +19,13 @@ const SOURCES = [
   'Hinweis: Für das Lernen in der App wurden die Inhalte aufbereitet – passende Versauszüge gewählt, das gelernte Wort im Satz hervorgehoben, Wortbedeutungen vereinfacht und Grammatikangaben ergänzt bzw. korrigiert. Der Wortlaut der Übersetzung (Rowwad) und der arabische Text (Tanzil) bleiben dabei unverändert.',
 ];
 
-// Impressum: Angaben nach § 5 ECG und Offenlegung nach § 25 MedienG (Österreich); isto kao u docs/store/datenschutz.md.
-// E-Mail je obavezna (§ 5 ECG) — upisati čim je autorica da.
+// Impressum (Anbieterkennzeichnung, z. B. § 5 DDG / § 5 ECG / § 25 MedienG): stvarno prebivalište autorice; isto kao u
+// docs/store/datenschutz.md. E-Mail je obavezna — upisati čim je autorica da.
 const EMAIL = '';
 const IMPRINT = [
-  'Medieninhaber, Herausgeber und Diensteanbieter:',
+  'Anbieter, Medieninhaber und Herausgeber:',
   'Zejd Hadzic',
-  'Roesslergasse 11, 1230 Wien, Österreich',
+  'ul. J&M Jakubović, 75000 Tuzla, Bosnien und Herzegowina',
   ...(EMAIL ? [`E-Mail: ${EMAIL}`] : []),
   '',
   'Unternehmensgegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP.',

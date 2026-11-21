@@ -1,44 +1,38 @@
-# Pravni pregled QuranALP (stanje 21. 11. 2026)
+﻿# Pravni pregled QuranALP (stanje 21. 11. 2026)
 
-> Ovo je stručna provjera, a ne pravni savjet. Za porez i obrt pitaj poreznog savjetnika ili WKO (besplatno savjetovanje za osnivače).
+> Ovo je stručna provjera, a ne pravni savjet. Za porez pitaj poreznog savjetnika u BiH.
 
 ## Sažetak
 
 | Tema | Stanje | Šta treba |
 |---|---|---|
-| Impressum (§ 5 ECG) i Offenlegung (§ 25 MedienG) | ✅ ime, adresa, predmet, osnovni pravac, u aplikaciji i u Datenschutzerklärung | ❗ **e-mail adresa je obavezna**, još fali |
-| Datenschutzerklärung (DSGVO) | ✅ napisana, uključene donacije, austrijska Datenschutzbehörde | objaviti na javnoj adresi i link upisati u Play Console |
+| Impressum (pružalac usluge) | ✅ ime i adresa u Tuzli (stvarno prebivalište), predmet, osnovni pravac, u aplikaciji i u Datenschutzerklärung | ❗ **e-mail adresa je obavezna**, još fali; ❗ **kućni broj** fali u adresi |
+| Datenschutzerklärung (DSGVO) | ✅ napisana, uključene donacije, nadzorna tijela AT/DE/CH, napomena o čl. 27 DSGVO | objaviti na javnoj adresi i link upisati u Play Console |
 | Copyright | ✅ „© 2026 Zejd Hadzic“ u postavkama i u Datenschutzerklärung | – |
 | Open-Source licence (MIT, BSD, Apache …) | ✅ ekran „Open-Source-Lizenzen“: 558 paketa s tekstom licence | nakon novih paketa: `node content/licenses.mjs` |
 | Tanzil (arapski tekst) | ✅ izvor, link tanzil.net i puna napomena o autorskim pravima; tekst nije mijenjan | – |
-| Quranic Arabic Corpus (GPL) | ⚠️ izvor, link i napomena su tu | GPL traži da izvedeni podaci budu dostupni pod GPL-om; najjednostavnije je **pitati Kais Dukesa / corpus.quran.com** ili podatke o oblicima riječi ponuditi pod GPL-om |
-| QuranEnc / Rowwad (njemački prijevod) | ❗ uslovi QuranEnc-a kažu „**no modification, addition, or deletion**“ i traže navođenje izvora i verzije | 18 ispravljenih tipfelera je **suprotno uslovima** ako QuranEnc to ne odobri; vidi dolje |
+| Quranic Arabic Corpus (GPL) | ⚠️ izvor, link i napomena su tu | GPL traži da izvedeni podaci budu dostupni pod GPL-om; najjednostavnije je **pitati Kais Dukesa / corpus.quran.com** |
+| QuranEnc / Rowwad (njemački prijevod) | ✅ tekst je original; ispravke čekaju u `rowwad_pending` | poslati QuranEnc-u listu tipfelera i pitati za donacije |
 | Snimci „muallim“ (Apache 2.0) | ✅ tekst licence Apache 2.0 je u aplikaciji | ⚠️ provjeriti ko je učač i da li dataset smije dati ta prava |
-| Donacije (Google Play) | ✅ nema paywalla, jasno „Geschenk, keine Zakat/Sadaqa“, plaćanje samo preko Google Play Billing | merchant profil u Austriji; prihod je oporeziv |
+| Donacije (Google Play) | ❗ **Google ne podržava merchant (naplatu) iz Bosne i Hercegovine** | vidi tačku 2 |
 | OS-Plattform (EU) | ✅ ugašena 20. 7. 2025, link više nije potreban | – |
 
-## 1. Impressum: Njemačka, Austrija, Švicarska
+## 1. Impressum s adresom u Bosni
 
-- **Mjerodavno je pravo zemlje u kojoj si ti** (načelo zemlje porijekla iz EU direktive o e-trgovini). Pošto živiš u Beču, važi **austrijsko** pravo:
-  - **§ 5 ECG:** ime, adresa, **e-mail**, za obrt još i komora/organ nadzora ako postoji.
-  - **§ 25 MedienG (Offenlegung):** ime, mjesto stanovanja, predmet djelatnosti i, za veće medije, „grundlegende Richtung“. Sve je upisano.
-- **Njemačka (DDG § 5)** se primjenjuje na pružaoce sa sjedištem u Njemačkoj. Za tebe važi austrijsko pravo, a isti podaci pokrivaju i njemačke zahtjeve.
-- **Švicarska (UWG čl. 3 st. 1 lit. s):** kod prodaje na internetu traži jasan identitet i kontakt (adresa i e-mail). Isti Impressum je dovoljan.
-- **Može li u Impressumu biti adresa u Bosni?** **Ne, ako stvarno živiš u Beču.**
-  - Mora stajati adresa na kojoj si stvarno dostupna za službenu poštu („ladungsfähige Anschrift“). Netačna adresa je prekršaj, a po ECG-u kazna ide do 3.000 €.
-  - Google za aplikacije s plaćanjem javno prikazuje adresu iz merchant profila, a ta adresa mora biti ista kao u Impressumu.
-  - Ako ne želiš kućnu adresu javno: može **poslovna adresa ili adresa za dostavu u Austriji** (npr. virtuelna kancelarija ili coworking s prijemom pošte). Poštanski pretinac (Postfach) nije dovoljan.
+- U Impressumu mora stajati **stvarno prebivalište**, i to je sada Tuzla. Kućni broj je dio pune adrese za službenu poštu („ladungsfähige Anschrift“), pa ga treba dopisati.
+- Pošto pružalac nije u EU, načelo zemlje porijekla ne važi. Za korisnike u Njemačkoj, Austriji i Švicarskoj vrijede zahtjevi tih zemalja: ime, puna adresa, e-mail, predmet. Isti Impressum ih pokriva.
+- **DSGVO** važi i za pružaoca izvan EU koji nudi aplikaciju u EU (čl. 3 st. 2). Predstavnik u EU (čl. 27) inače je obavezan, ali postoji izuzetak za rijetku obradu malog rizika. QuranALP sam ne prikuplja podatke, pa izuzetak važi. To je navedeno u Datenschutzerklärung.
 
-## 2. Plaćanje i bankovni račun u Austriji
+## 2. Plaćanje (donacije) iz Bosne i Hercegovine
 
-- U Play Console napravi **Zahlungsprofil (merchant)** s bečkom adresom i austrijskim IBAN-om. Austrija je podržana zemlja.
-- **PDV (USt):** za prodaju krajnjim kupcima u EU i u Švicarskoj **Google obračunava i plaća PDV**, a ti dobiješ iznos bez PDV-a i bez Google-ove provizije (15 %).
-- **Porez na dohodak:** primljene donacije su prihod (Einkünfte), pa idu u godišnju poreznu prijavu (Arbeitnehmerveranlagung / Einkommensteuer).
-  - Prihod do 730 € godišnje uz plaću je oslobođen (Veranlagungsfreibetrag).
-  - Prihod do 55.000 € godišnje se ne oporezuje PDV-om (Kleinunternehmerregelung).
-  - Pitaj poreznog savjetnika.
-- **Obrt (Gewerbe):** za povremene male prihode od jedne aplikacije obično nije potrebna Gewerbeanmeldung („Softwareentwicklung“ je slobodan obrt). Ako prihodi rastu, prijavi se u WKO.
-- Bilježi sve isplate i izvještaje iz Play Console (porezni rok čuvanja je 7 godina).
+- Google Play u svojoj tabeli zemalja navodi BiH kao zemlju u kojoj se **može registrovati developer**, ali **ne i merchant**. Iz BiH se zato ne može napraviti Zahlungsprofil, pa ni primati novac preko Google Play (ni donacije ni plaćene aplikacije).
+- Austrijski bankovni račun ne pomaže sam po sebi: zemlja merchant profila mora biti zemlja u kojoj stvarno živiš ili imaš firmu, i ista adresa se javno prikazuje.
+- **Mogućnosti:**
+  - **(a)** objaviti aplikaciju **bez donacija** (pločica i dugme za kafu se sakriju; kod ostaje spreman i uključi se jednim potezom);
+  - **(b)** donacije preko **firme ili osobe u podržanoj zemlji** (npr. Austrija), koja je tada i pružalac u Impressumu;
+  - **(c)** donacije **izvan aplikacije** (vlastita web-stranica s PayPalom ili sl.), a u aplikaciji bez linka za plaćanje (Google pravila).
+- Porez na prihode iz inostranstva u BiH: pitaj poreznog savjetnika (FBiH).
+- Bilježi sve isplate i izvještaje (rok čuvanja dokumentacije).
 
 ## 3. Njemački prijevod (QuranEnc / Rowwad), važno
 
@@ -73,3 +67,4 @@ Uslovi za ponovno objavljivanje na QuranEnc.com:
 - [WKO OÖ – OS-Plattform eingestellt](https://www.wko.at/ooe/news/os-plattform)
 - [IHK Osnabrück – OS-Plattform seit 20.07.2025 eingestellt](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/einstellung-os-plattform-6474562)
 - [QuranEnc – Bedingungen für die Wiederveröffentlichung](https://quranenc.com/bs/browse/afar_hamza)
+- [Google Play – Supported locations for developer & merchant registration](https://support.google.com/googleplay/android-developer/answer/9306917)

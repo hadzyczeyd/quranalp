@@ -4,11 +4,11 @@ _Stand: 21. November 2026 · gilt für die App „QuranALP – Qur’an Traum im
 
 ## 1. Verantwortlicher und Impressum
 
-Medieninhaber, Herausgeber, Diensteanbieter und Verantwortlicher im Sinne der DSGVO:
+Anbieter, Medieninhaber, Herausgeber und Verantwortlicher im Sinne der DSGVO:
 
 Zejd Hadzic
-Roesslergasse 11
-1230 Wien, Österreich
+ul. J&M Jakubović
+75000 Tuzla, Bosnien und Herzegowina
 E-Mail: [E-Mail-Adresse]
 
 Unternehmensgegenstand: Entwicklung und Bereitstellung der Lern-App QuranALP.
@@ -74,8 +74,13 @@ Aufbewahrungspflichten). Eine Spende schaltet keine Funktionen frei und ist kein
 
 Außer den Bestelldaten von Spenden besitzen wir keine Daten von dir. Für Fragen nach der DSGVO (Auskunft,
 Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit) stehen dir alle gesetzlichen Rechte zu;
-schreib uns gerne an die oben genannte Adresse. Du kannst dich außerdem bei der österreichischen
-Datenschutzbehörde (www.dsb.gv.at) beschweren.
+schreib uns gerne an die oben genannte Adresse. Du kannst dich außerdem bei der Datenschutz-Aufsichtsbehörde
+deines Landes beschweren (z. B. Österreich: www.dsb.gv.at; Deutschland: die Behörde deines Bundeslandes;
+Schweiz: EDÖB, www.edoeb.admin.ch).
+
+Der Anbieter hat seinen Sitz außerhalb der EU (Bosnien und Herzegowina). Da die App selbst keine personenbezogenen
+Daten erhebt und nur gelegentlich Bestelldaten von Spenden über Google Play anfallen, wird kein Vertreter in der EU
+nach Art. 27 DSGVO benannt (Ausnahme nach Art. 27 Abs. 2 lit. a DSGVO).
 
 ## 7. Kinder
 
