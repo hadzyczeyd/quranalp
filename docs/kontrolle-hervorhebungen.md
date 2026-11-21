@@ -122,7 +122,7 @@ Bedeutung: „Wir haben“ → „Wir haben gesetzt“
 **14. F0148-E03 · 53:58** – nur Bedeutung  
 ⟦لَيْسَ⟧ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ  
 Satz: **niemand** außer Allah kann sie (also die Stunde) beheben.  
-Bedeutung: „niemand“ → „es gibt nicht“
+Bedeutung: „niemand“ → „es gibt keinen“
 
 **15. F0165-E02 · 2:286** – nur Bedeutung  
 لَهَا مَا كَسَبَتْ ⟦وَعَلَيْهَا⟧ مَا ٱكْتَسَبَتْ  
@@ -329,7 +329,7 @@ Bedeutung: „ungläubig bleiben“ → „sie sind ungläubig“
 فَـَٔاتِ ذَا ٱلْقُرْبَىٰ حَقَّهُۥ وَٱلْمِسْكِينَ ⟦وَٱبْنَ⟧ ٱلسَّبِيلِ  
 Vorher: So lass dem Verwandten sein Recht zukommen, ebenso dem Bedürftigen und **dem Sohn des Weges**.  
 Jetzt: So lass dem Verwandten sein Recht zukommen, ebenso dem Bedürftigen und **dem Sohn** des Weges.  
-Bedeutung: „dem Sohn des Weges“ → „dem Sohn“
+Bedeutung: „dem Sohn des Weges“ → „dem Sohn des Weges (dem Reisenden)“
 
 **53. F0692-E02 · 34:28** – nur Bedeutung  
 وَمَآ ⟦أَرْسَلْنَٰكَ⟧ إِلَّا كَآفَّةً لِّلنَّاسِ بَشِيرًا وَنَذِيرًا وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ  
