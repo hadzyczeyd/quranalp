@@ -50,6 +50,11 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 • Keine Werbung, kein Tracking, kein Konto
 • Alle Daten bleiben auf deinem Gerät
 
+💚 KOSTENLOS – FÜR IMMER
+Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterstützen möchte, kann auf der Startseite
+über die Kachel „Spenden“ freiwillig einen Betrag ab 1 € geben (über Google Play). Eine Spende schaltet nichts frei
+und gilt als Geschenk an das Entwicklerteam – sie ist keine Zakat- oder Sadaqa-Zahlung.
+
 📚 QUELLEN
 • Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift
 • Wortformen und Wortfolge: Quranic Arabic Corpus (corpus.quran.com); jede Wortbedeutung wurde damit abgeglichen
@@ -66,19 +71,38 @@ Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 | Kontakt-E-Mail | [E-Mail-Adresse] |
 | Datenschutzerklärung (URL) | [öffentliche Adresse von datenschutz.md, z. B. eigene Website oder GitHub Pages] |
 | Preis | kostenlos |
+| In-App-Käufe | Ja – nur freiwillige Spenden (verbrauchbare Produkte, siehe unten) |
 | Werbung | Nein |
 | Zielgruppe | 13 Jahre und älter (bei „unter 13“ gilt die strengere Familienrichtlinie) |
 
+### In-App-Produkte für Spenden (Play Console → Monetarisieren → In-App-Produkte)
+
+Fünf **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen (die App fragt sie so ab):
+
+| Produkt-ID | Name | Preis |
+|---|---|---|
+| `spende_1` | Spende 1 € | 1,00 € |
+| `spende_3` | Spende 3 € | 3,00 € |
+| `spende_5` | Spende 5 € | 5,00 € |
+| `spende_10` | Spende 10 € | 10,00 € |
+| `spende_25` | Spende 25 € | 25,00 € |
+
+Beschreibung jeweils: „Freiwillige Spende an das Entwicklerteam. Schaltet nichts frei; keine Zakat/Sadaqa.“
+Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Konto als Lizenztester eintragen
+(Einstellungen → Lizenztests) – dann wird nichts abgebucht.
+
 ### Datensicherheit (Data safety)
 
-- Erhebt die App Nutzerdaten? **Nein** (alles bleibt auf dem Gerät; nichts wird übertragen)
+- Erhebt die App Nutzerdaten? **Nein** – die App selbst überträgt nichts. Spenden laufen über Google Play
+  (Kaufverlauf/Zahlungsdaten verarbeitet Google). Ob „Kaufverlauf“ trotzdem anzugeben ist, beim Ausfüllen anhand der
+  Google-Hilfe zum Formular „Datensicherheit“ prüfen.
 - Teilt die App Daten mit Dritten? **Nein**
 - Werden Daten bei der Übertragung verschlüsselt? Entfällt – keine Übertragung
 - Können Nutzer das Löschen ihrer Daten beantragen? Daten werden in der App gelöscht (Profil löschen) oder durch Deinstallation
 
 ### Einstufung (IARC-Fragebogen)
 
-Keine Gewalt, keine sexuellen Inhalte, keine Schimpfwörter, kein Glücksspiel, keine Käufe, keine Interaktion zwischen
+Keine Gewalt, keine sexuellen Inhalte, keine Schimpfwörter, kein Glücksspiel, nur freiwillige Spenden als digitale Käufe, keine Interaktion zwischen
 Nutzern, kein Standort. Religiöser Bildungsinhalt.
 
 ### Grafiken (noch zu erstellen)

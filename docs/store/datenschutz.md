@@ -1,6 +1,6 @@
 # Datenschutzerklärung – QuranALP
 
-_Stand: 17. November 2026 · gilt für die App „QuranALP – Qur’an Traum im Alpen-Raum“ (Android-Paket `app.quranalp.de`)_
+_Stand: 21. November 2026 · gilt für die App „QuranALP – Qur’an Traum im Alpen-Raum“ (Android-Paket `app.quranalp.de`)_
 
 ## 1. Verantwortlicher
 
@@ -18,7 +18,8 @@ QuranALP funktioniert **vollständig offline**. Die App
 - verlangt **kein Benutzerkonto**, keine E-Mail-Adresse und keine Anmeldung,
 - greift **nicht** auf Kamera, Mikrofon, Standort, Kontakte, Fotos oder Dateien zu.
 
-Wir als Anbieter erhalten **keine** Daten von dir.
+Wir als Anbieter erhalten **keine** Daten von dir – einzige Ausnahme sind die Bestelldaten einer freiwilligen Spende
+(siehe Abschnitt 5), und auch die nur, wenn du selbst spendest.
 
 ## 3. Welche Daten auf deinem Gerät gespeichert werden
 
@@ -49,16 +50,24 @@ Die App wird über Google Play vertrieben. Beim Herunterladen verarbeitet Google
 der Datenschutzerklärung von Google (https://policies.google.com/privacy). Darauf haben wir keinen Einfluss, und wir
 erhalten daraus keine personenbezogenen Daten über dich.
 
+**Freiwillige Spenden:** Unter „Spenden“ kannst du das Projekt freiwillig mit einem Betrag ab 1 € unterstützen. Die
+Zahlung wird vollständig von Google Play abgewickelt (Google Ireland Limited); die App selbst stellt dafür keine
+Internetverbindung her, sondern übergibt den Kauf an die Google-Play-App. Deine Zahlungsdaten (z. B. Karte, PayPal)
+sehen wir nicht. Google stellt uns zu jeder Spende Bestelldaten zur Verfügung (z. B. Bestellnummer, Betrag, Datum und
+Land), die wir für Buchhaltung und Steuer benötigen und nach den gesetzlichen Aufbewahrungsfristen aufbewahren.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Abwicklung der Spende) und Art. 6 Abs. 1 lit. c DSGVO (gesetzliche
+Aufbewahrungspflichten). Eine Spende schaltet keine Funktionen frei und ist keine Zakat- oder Sadaqa-Zahlung.
+
 ## 6. Löschen
 
 - Ein einzelnes Profil löschst du in der App unter **Profil → Mein Profil bearbeiten → Dieses Profil löschen**.
 - Mit **Von vorne beginnen** setzt du den Lernweg eines Profils zurück.
 - Wenn du die App deinstallierst oder in den Android-Einstellungen „Speicher leeren“ wählst, werden alle Daten gelöscht.
 
-Da wir keine Daten von dir besitzen, können wir auch keine Daten herausgeben, berichtigen oder löschen. Für Fragen
-nach der DSGVO (Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit) und für eine
-Beschwerde bei einer Datenschutz-Aufsichtsbehörde stehen dir dennoch alle gesetzlichen Rechte zu; schreib uns
-gerne an die oben genannte Adresse.
+Außer den Bestelldaten von Spenden besitzen wir keine Daten von dir. Für Fragen nach der DSGVO (Auskunft,
+Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit) stehen dir alle gesetzlichen Rechte zu;
+schreib uns gerne an die oben genannte Adresse. Du kannst dich außerdem bei der österreichischen
+Datenschutzbehörde (www.dsb.gv.at) beschweren.
 
 ## 7. Kinder
 
