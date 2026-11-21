@@ -68,7 +68,7 @@ Uslovi za ponovno objavljivanje na QuranEnc.com:
 
 - Nalog za developere (privatna osoba): provjera identiteta, zatvoreni test sa 12 testera tokom 14 dana.
 - Formulari: Datenschutz-URL, Data safety, starosna ocjena (IARC), ciljna grupa, „Enthält Werbung: Nein“, „In-App-Käufe: Ja“.
-- Proizvodi za donacije: `spende_1`, `spende_3`, `spende_5`, `spende_10`, `spende_20`, svi kao verbrauchbar (vidi `play-store-de.md`).
+- Proizvodi za donacije: `spende_3`, `spende_5`, `spende_10`, `spende_20`, svi kao verbrauchbar (vidi `play-store-de.md`).
 
 ## Izvori
 
@@ -78,5 +78,6 @@ Uslovi za ponovno objavljivanje na QuranEnc.com:
 - [IHK Osnabrück – OS-Plattform seit 20.07.2025 eingestellt](https://www.ihk.de/osnabrueck/recht-und-fair-play/recht/internetrecht/einstellung-os-plattform-6474562)
 - [QuranEnc – Bedingungen für die Wiederveröffentlichung](https://quranenc.com/bs/browse/afar_hamza)
 - [Google Play – Supported locations for developer & merchant registration](https://support.google.com/googleplay/android-developer/answer/9306917)
+
 
 

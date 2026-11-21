@@ -17,8 +17,8 @@ export function DonateStatus({ state, hideUnavailable }: { state: DonateState; h
 }
 
 /**
- * „☕ Spendiere uns einen Kaffee – 1 €“ na kraju etapa 3, 7, 14 i 20 (COFFEE_STAGES; na odmorištima ne).
- * Dodir odmah otvori Google Play plaćanje od 1 €; „Andere Beträge“ vodi na ekran Spenden.
+ * „☕ Spendiere uns einen Kaffee – 3 €“ na kraju etapa 3, 7, 14 i 20 (COFFEE_STAGES; na odmorištima ne).
+ * Dodir odmah otvori Google Play plaćanje od 3 €; „Andere Beträge“ vodi na ekran Spenden.
  * Bez Google Play (web, Expo Go) dodir vodi na ekran Spenden, gdje stoji objašnjenje.
  */
 export function CoffeeCard() {
@@ -58,4 +58,5 @@ const s = StyleSheet.create({
   thanksText: { fontFamily: F.bold, fontSize: 17, color: C.pri, textAlign: 'center', lineHeight: 24 },
   note: { color: C.inkSoft, textAlign: 'center', fontSize: 15 },
 });
+
 

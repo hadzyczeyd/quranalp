@@ -1,4 +1,4 @@
-# Google Play – Store-Eintrag (Deutsch)
+﻿# Google Play – Store-Eintrag (Deutsch)
 
 ## App-Name (max. 30 Zeichen)
 
@@ -52,7 +52,7 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 
 💚 KOSTENLOS – FÜR IMMER
 Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterstützen möchte, kann auf der Startseite
-über die Kachel „Spenden“ freiwillig 3, 5, 10 oder 20 € geben – oder an einigen Etappenzielen „einen Kaffee“ für 1 €
+über die Kachel „Spenden“ freiwillig 3, 5, 10 oder 20 € geben – oder an einigen Etappenzielen „einen Kaffee“ für 3 €
 spendieren (über Google Play). Eine Spende schaltet nichts frei
 und gilt als Geschenk an das Entwicklerteam – sie ist keine Zakat- oder Sadaqa-Zahlung.
 
@@ -83,12 +83,11 @@ Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 
 ### In-App-Produkte für Spenden (Play Console → Monetarisieren → In-App-Produkte)
 
-Fünf **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen (die App fragt sie so ab):
+Vier **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen (die App fragt sie so ab):
 
 | Produkt-ID | Name | Preis |
 |---|---|---|
-| `spende_1` | Kaffee-Spende 1 € (Etappe 3, 7, 14, 20) | 1,00 € |
-| `spende_3` | Spende 3 € | 3,00 € |
+| `spende_3` | Spende 3 € (auch „Kaffee“ an Etappe 3, 7, 14, 20) | 3,00 € |
 | `spende_5` | Spende 5 € | 5,00 € |
 | `spende_10` | Spende 10 € | 10,00 € |
 | `spende_20` | Spende 20 € | 20,00 € |
@@ -117,3 +116,4 @@ Nutzern, kein Standort. Religiöser Bildungsinhalt.
 - Feature-Grafik 1024 × 500 px
 - 4–8 Screenshots (Telefon, Hochformat): Startbildschirm mit Wanderweg · Neues Wort · Wort im Vers mit Bedeutung ·
   Üben · Rastplatz · Auswendig lernen · Profil
+
