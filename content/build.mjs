@@ -117,7 +117,8 @@ DE.forEach((g, gi) => {
       const e = { ...e0, context_de: fixText(ref, e0.context_de), ayah_de_rwwad: fixText(ref, e0.ayah_de_rwwad), target_de: e0.target_de && fixText(ref, e0.target_de),
         start_word: e0.start_word + (ox?.start ?? 0), end_word: e0.end_word + (ox?.end ?? 0) };
       if (!BASES.has(e.de_basis)) fail(`${e.example_id}: nepoznat de_basis "${e.de_basis}"`);
-      if (!e.target_de || !e.context_de.includes(e.target_de)) fail(`${e.example_id}: target_de nije dio context_de`);
+      // (ako primjer ima ispravku u target-fixes.json, provjerava se ispravljeni target niže)
+      if (!FIXES[e.example_id.replace('QAC-', '')] && (!e.target_de || !e.context_de.includes(e.target_de))) fail(`${e.example_id}: target_de nije dio context_de`);
       if (!e.ayah_de_rwwad) fail(`${e.example_id}: nema ayah_de_rwwad`);
       if (text.verses[ref] !== undefined && text.verses[ref] !== e.ayah_de_rwwad) fail(`${ref}: različit Rowwad tekst u dva primjera`);
       let aw = ayahWords(e.surah, e.ayah, e.start_word, e.end_word, noGloss);

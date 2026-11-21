@@ -4,7 +4,8 @@ _Stand: 21. November 2026 · gefunden bei der Prüfung aller 2988 Beispielsätze
 
 Die App übernimmt die Übersetzung des Rowwad Translation Center (QuranEnc.com, german_rwwad v1.0.16) unverändert –
 bis auf die unten mit **✔ korrigiert** markierten offensichtlichen Tippfehler (freigegeben von der Autorin am 21.11.2026,
-umgesetzt in `content/text-fixes.json`). **Nicht korrigiert** wurden 15:98, 40:55, 52:48 („den Lob“) und 2:74 (F0083-E04).
+umgesetzt in `content/text-fixes.json`). **Nicht korrigiert** wurde nur 2:74 (F0083-E04).
+15:98, 40:55 und 52:48: „preise den Lob deines Herrn“ → „preise mit Lob deinen Herrn“ (Wortlaut der Autorin).
 Alle Stellen können dem Herausgeber gemeldet werden (QuranEnc.com → Vorschlag zur Übersetzung).
 Unten steht jeweils der **vollständige Vers** in der ursprünglichen Fassung; die fragliche Stelle ist **fett**.
 

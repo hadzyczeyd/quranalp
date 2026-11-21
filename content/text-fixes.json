@@ -17,7 +17,10 @@
     { "ref": "67:13", "from": "äußert ihn laut", "to": "äußert es laut" },
     { "ref": "79:11", "from": "verwesenen", "to": "verwesten" },
     { "ref": "2:104", "from": "Ra'ina\"", "to": "Ra'ina“" },
-    { "ref": "2:104", "from": "Unzurna\"", "to": "Unzurna“" }
+    { "ref": "2:104", "from": "Unzurna\"", "to": "Unzurna“" },
+    { "ref": "15:98", "from": "preise den Lob deines Herrn", "to": "preise mit Lob deinen Herrn" },
+    { "ref": "40:55", "from": "preise den Lob deines Herrn", "to": "preise mit Lob deinen Herrn" },
+    { "ref": "52:48", "from": "preise den Lob deines Herrn", "to": "preise mit Lob deinen Herrn" }
   ],
   "excerpts": {
     "F0155-E02": { "end": 1 },
