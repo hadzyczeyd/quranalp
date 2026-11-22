@@ -61,6 +61,8 @@ function LessonScreen({ id }: { id: string }) {
   // What the learner knew BEFORE this lesson (frozen when the lesson opens).
   const [knownBefore] = useState(() => new Set(Object.keys(p.lemmas)));
   const [completedBefore] = useState(() => new Set(p.completed));
+  // naučene riječi poslije ove lekcije (bez odmorišta)
+  const learnedNow = [...new Set([...completedBefore, lesson?.id ?? ''])].filter((id) => id && !isCamp(id)).length;
   const [praise] = useState(nextPraise);
   const [exercises] = useState(() => (lesson ? lessonExercises(lesson, [...knownBefore].filter((k) => k !== lesson.lemma), LEMMAS[lesson.lemma]?.ar ?? lesson.title) : []));
 
@@ -140,10 +142,7 @@ function LessonScreen({ id }: { id: string }) {
           <Fact icon="stats-chart" color={C.goldDark} bg={C.goldSoft} text={tr('{n}× in the Qur’an', { n: info?.freq ?? '?' })} />
           {info?.pos ? <Fact icon="pricetag" color={color.dark} bg={color.soft} text={info.pos} /> : null}
         </View>
-        {/* riječ i ajeti na jednom ekranu (ranije dva koraka) — manje klikova i skrolanja */}
-        <Body style={{ fontSize: 15, lineHeight: 21 }}>{contextExamples.length > 1
-          ? tr('Tap the word in each verse. Marked words you already know.')
-          : tr('Tap the word in the verse. Marked words you already know.')}</Body>
+        {/* riječ i ajeti na jednom ekranu — nalog „Tippe das Wort …“ stoji samo na zelenom dugmetu dolje */}
         {/* 📌: na početku puta objašnjenje, poslije samo kratak podsjetnik */}
         <Body style={{ fontSize: 14, lineHeight: 20, color: C.inkSoft }}>
           {completedBefore.size < 3
@@ -190,12 +189,13 @@ function LessonScreen({ id }: { id: string }) {
           </Animated.Text>
         ) : (
           // naučena riječ: arapska pohvala + koliko riječi Kur'ana sada prepoznaješ i visina (pređeni put)
-          <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 2 }}>
+          <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 6, alignItems: 'center' }}>
             <ArabicText size={30} style={{ color: color.dark }}>{praise}</ArabicText>
-            <Text style={s.levelDone}>
-              {tr('With your words you already recognise {p}% of all words in the Qur’an.', { p: quranCoverage([...completedBefore, lesson.id]) })}
-              {' · '}{altitudeWordsLabel([...completedBefore, lesson.id].filter((id) => !isCamp(id)).length)}
-            </Text>
+            <Text style={s.known}>{tr('You know {n} of the {t} most frequent words.', { n: learnedNow, t: LESSONS.length })}</Text>
+            <View style={s.factRow}>
+              <Fact icon="book" color={color.dark} bg={color.soft} text={tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })} />
+              <Fact icon="trending-up" color={C.goldDark} bg={C.goldSoft} text={altitudeWordsLabel(learnedNow)} />
+            </View>
           </Animated.View>
         )}
         {reward?.levelDone && lv && (
@@ -340,7 +340,7 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
   );
 }
 
-function Fact({ icon, color, bg, text }: { icon: 'stats-chart' | 'pricetag'; color: string; bg: string; text: string }) {
+function Fact({ icon, color, bg, text }: { icon: 'stats-chart' | 'pricetag' | 'book' | 'trending-up'; color: string; bg: string; text: string }) {
   return (
     <View style={[s.fact, { backgroundColor: bg }]}>
       <Ionicons name={icon} size={16} color={color} />
@@ -370,6 +370,7 @@ const s = StyleSheet.create({
   meaningAll: { fontFamily: F.bold, color: C.ink, textAlign: 'center' },
   grammar: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
   levelDone: { fontFamily: F.medium, fontSize: 17, color: C.ink, textAlign: 'center', lineHeight: 25 },
+  known: { fontFamily: F.bold, fontSize: 16, color: C.ink, textAlign: 'center', lineHeight: 22 },
   rewardLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, alignSelf: 'center', backgroundColor: C.card, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, paddingVertical: 8, paddingHorizontal: 18 },
   rewardEq: { fontFamily: F.bold, fontSize: 20, color: C.inkSoft },
   rewardHint: { fontFamily: F.text, fontSize: 12, color: C.inkSoft, textAlign: 'center', marginTop: -6 },

@@ -5,7 +5,7 @@ import { Kiosk } from '@/components/Kiosk';
 import { ReviewSession } from '@/components/ReviewSession';
 import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
-import { PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
+import { LESSONS, PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
 import { memoItems } from '@/lib/memo';
 import { go, goReplace } from '@/lib/nav';
@@ -38,10 +38,11 @@ function CampScreen({ id }: { id: string }) {
   const rest = restOfCamp(camp);
   // 📌 po izboru: pinovani dijelovi ajeta ove dionice (+ ranije „Noch üben“) za učenje napamet
   const memoCount = memoItems(camp.id, p.saved, p.memo).length;
+  const learned = p.completed.filter((x) => !isCamp(x)).length;
   return (
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
-      doneNote={`${tr('With your words you already recognise {p}% of all words in the Qur’an.', { p: quranCoverage(p.completed) })}\n${tr('You are now at {m}.', { m: altitudeWordsLabel(p.completed.filter((x) => !isCamp(x)).length) })}`}
+      doneNote={`${tr('You know {n} of the {t} most frequent words – that is {p}% of the Qur’an text.', { n: learned, t: LESSONS.length, p: quranCoverage(p.completed) })}\n${tr('You are now at {m}.', { m: altitudeWordsLabel(learned) })}`}
       onFinish={(answers) => p.finishCamp(camp.id, answers)}
       doneExtra={<Kiosk />}
       extraFooter={memoCount === 0 && !nextLesson ? null : (
