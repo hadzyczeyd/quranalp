@@ -208,7 +208,7 @@ DE.forEach((g, gi) => {
   }
   const first = g.forms[0].rank, last = g.forms[g.forms.length - 1].rank;
   levels.push({ n, group: g.group, lessons: ids, sections: sectionsOf(ids) });
-  text.levels.push({ name: LEVEL_NAMES.de[gi], subtitle: `${ids.length} Wörter · Rang ${first}–${last}`, done: LEVEL_DONE.de[gi], cheer: LEVEL_CHEER.de[gi] }); // (oblici riječi Allah ne broje se)
+  text.levels.push({ name: LEVEL_NAMES.de[gi], subtitle: `${ids.length} neue Wörter (${first}–${last})`, done: LEVEL_DONE.de[gi], cheer: LEVEL_CHEER.de[gi] }); // (oblici riječi Allah ne broje se)
 });
 
 // imena sura: vlastita lista s velikim slovima (content/surah-names.json), ne QAC zapis („Āl ʿim'rān“)
