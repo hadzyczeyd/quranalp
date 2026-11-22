@@ -55,7 +55,7 @@ export const DE: Record<string, string> = {
   'Find this word in a new verse:': 'Finde das Wort im Vers:', 'Listen again': 'Noch einmal anhören',
   'Here it means: “{a}”.': 'Hier bedeutet es: „{a}“.', 'The correct word is marked in green (“{g}”).': 'Richtig ist das grüne Wort („{g}“).',
   'The correct word is marked in green.': 'Richtig ist das grüne Wort.', 'Match each word with its meaning': 'Finde die Paare',
-  'All pairs matched. The words that tripped you up will come back in review.': 'Alle Paare gefunden. Schwierige Wörter kommen in der Wiederholung wieder.',
+  'All pairs matched. The words that tripped you up will come back in review.': 'Schwierige Wörter kommen später wieder.',
   'Which word is missing?': 'Welches Wort fehlt?', 'Missing word:': 'Fehlendes Wort:', 'The correct word is {w}.': 'Das richtige Wort ist {w}.',
   // ponavljanje i kamp
   'Review': 'Wiederholung', 'Review complete!': 'Wiederholung geschafft!', 'All caught up': 'Alles erledigt',
