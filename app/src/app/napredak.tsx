@@ -5,7 +5,7 @@ import { ArabicText } from '@/components/ArabicText';
 import { EtappeIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar, type IconName } from '@/components/ui';
-import { LEMMAS, LEMMA_CONTEXT, LESSONS, LEVELS, isCamp, levelLemmas } from '@/content';
+import { LEMMAS, LEMMA_CONTEXT, LESSONS, LEVELS, levelLemmas } from '@/content';
 import { tr } from '@/lib/i18n';
 import { goBack } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
@@ -26,11 +26,9 @@ export default function Progress() {
     <Screen footer={<Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
       <Text style={s.h1}>{tr('My words')}</Text>
       <View style={s.stats}>
-        <Stat icon="checkmark-done" color={C.pri} n={p.completed.filter((id) => !isCamp(id)).length} of={LESSONS.length} label={tr('lessons')} />
-        <Stat icon="book" color={C.pri} n={entries.length} label={tr('words')} />
+        {/* samo riječi (Wandertage i Fähnchen su u profilu; Lektionen = Wörter, pa jedna kartica) */}
+        <Stat icon="book" color={C.pri} n={entries.length} of={LESSONS.length} label={tr('words learned')} />
         <Stat icon="eye" color={C.gold} n={recognized} label={tr('recognized in a new verse')} />
-        <Stat icon="footsteps" color="#D9631E" n={p.streak} label={tr('day streak')} />
-        <Stat icon="flag" color={C.gold} n={Object.values(p.stars).reduce((a, b) => a + b, 0)} label={tr('stars')} />
       </View>
 
       {started.length > 0 && (

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Avatar } from '@/components/Avatar';
 import { EtappeIcon } from '@/components/EtappeIcon';
@@ -19,6 +19,7 @@ const dayOfWeek = (d: string) => { const [y, m, dd] = d.split('-').map(Number); 
 /** Profil: jednostavne brojke, Wandertage, Mein Rucksack (kiosk) i Wanderabzeichen (etape). */
 export default function ProfileScreen() {
   const p = useProgress();
+  const { width } = useWindowDimensions();
   const profile = p.profile;
   const t = today();
   const words = Object.keys(p.lemmas).filter((k) => LEMMA_CONTEXT[k]).length;
@@ -30,6 +31,7 @@ export default function ProfileScreen() {
   const cal = Array.from({ length: 35 }, (_, i) => addDays(startCal, i));
   const learned = new Set([...p.days, ...p.shieldDays]);
   const pack = KIOSK.filter((k) => p.rucksack[k.id]);
+  const narrow = width < 380;
 
   if (!profile) return null;
   return (
@@ -46,13 +48,14 @@ export default function ProfileScreen() {
         </Pressable>
       </View>
 
+      {/* uski telefon: 2 kolone (inače 3), da se oznake ne lome usred riječi */}
       <View style={s.stats}>
-        <Stat icon="book" color={C.pri} n={words} label={tr('words learned')} />
-        <Stat icon="flag" color={C.gold} n={flags} label={tr('flags')} />
-        <Stat icon="diamond" color="#7B4FC9" n={p.gems} label={tr('crystals')} onPress={() => go('/trgovina')} />
-        <Stat icon="footsteps" color="#D9631E" n={p.streak} label={tr('hiking days in a row')} />
-        <Stat icon="checkmark-done" color={C.ok} n={p.completed.filter((id) => !isCamp(id)).length} of={LESSONS.length} label={tr('lessons')} />
-        <Stat icon="ribbon" color={C.goldDark} n={stagesDone.length} of={LEVELS.length} label={tr('stages')} />
+        <Stat narrow={narrow} icon="book" color={C.pri} n={words} label={tr('words learned')} />
+        <Stat narrow={narrow} icon="flag" color={C.gold} n={flags} label={tr('flags')} />
+        <Stat narrow={narrow} icon="diamond" color="#7B4FC9" n={p.gems} label={tr('crystals')} onPress={() => go('/trgovina')} />
+        <Stat narrow={narrow} icon="footsteps" color="#D9631E" n={p.streak} label={tr('hiking days in a row')} />
+        <Stat narrow={narrow} icon="checkmark-done" color={C.ok} n={p.completed.filter((id) => !isCamp(id)).length} of={LESSONS.length} label={tr('lessons')} />
+        <Stat narrow={narrow} icon="ribbon" color={C.goldDark} n={stagesDone.length} of={LEVELS.length} label={tr('stages')} />
       </View>
 
       {/* Wandertage */}
@@ -116,19 +119,21 @@ export default function ProfileScreen() {
   );
 }
 
-function Stat({ icon, color, n, of, label, onPress }: { icon: IconName; color: string; n: number; of?: number; label: string; onPress?: () => void }) {
+function Stat({ icon, color, n, of, label, onPress, narrow }: { icon: IconName; color: string; n: number; of?: number; label: string; onPress?: () => void; narrow: boolean }) {
+  const box = [s.stat, narrow && { flexBasis: '45%' as const }];
   const body = (
     <>
       <View style={s.statTop}>
         <Ionicons name={icon} size={16} color={color} />
-        <Text style={[s.statN, { color }]}>{n}{of ? <Text style={s.statOf}> / {of}</Text> : null}</Text>
+        {/* uzak ekran ili veliki font: broj i oznaka se smanje umjesto da se riječ prelomi */}
+        <Text style={[s.statN, { color, flexShrink: 1 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{n}{of ? <Text style={s.statOf}>/{of}</Text> : null}</Text>
       </View>
-      <Text style={s.statL} numberOfLines={2}>{label}</Text>
+      <Text style={s.statL} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75} maxFontSizeMultiplier={1.2}>{label}</Text>
     </>
   );
   return onPress
-    ? <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [s.stat, pressed && { opacity: 0.8 }]}>{body}</Pressable>
-    : <View style={s.stat}>{body}</View>;
+    ? <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [box, pressed && { opacity: 0.8 }]}>{body}</Pressable>
+    : <View style={box}>{body}</View>;
 }
 
 const s = StyleSheet.create({

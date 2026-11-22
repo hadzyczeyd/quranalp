@@ -7,7 +7,7 @@ import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { ArabicText } from '@/components/ArabicText';
 import { DonateReminder } from '@/components/Donate';
 import { REMINDER_STAGES } from '@/lib/donate';
-import { HikeBadge, SymbolIcon } from '@/components/EtappeIcon';
+import { HikeBadge } from '@/components/EtappeIcon';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
 import { PinButton } from '@/components/PinButton';
 import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
@@ -22,7 +22,7 @@ import { go, goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import { lessonExercises } from '@/lib/quiz';
 import { nextPraise } from '@/lib/praise';
-import { C, F, altitudeLabel, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
+import { C, F, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
 
 /**
  * Lesson = one word form in QAC frequency order:
@@ -128,7 +128,7 @@ function LessonScreen({ id }: { id: string }) {
       <View style={{ gap: 14 }}>
         <View style={[s.kicker, { backgroundColor: color.soft }]}>
           <Ionicons name="sparkles" size={16} color={color.dark} />
-          <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{lesson.rank}</Text>
+          <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{LESSONS.indexOf(lesson) + 1}</Text>
         </View>
         {/* kompaktno: zvuk i riječ u istom redu (manje skrolanja) */}
         <View style={[s.wordCard, { borderColor: color.main, borderBottomColor: color.dark }]}>
@@ -199,7 +199,7 @@ function LessonScreen({ id }: { id: string }) {
         {reward?.levelDone && lv && (
           <Animated.View entering={FadeInDown.delay(300)} style={{ gap: 6 }}>
             {lv.cheer ? <Text style={[s.levelDone, { fontFamily: F.bold, color: color.dark }]}>{lv.cheer}</Text> : null}
-            <Text style={s.levelDone}>{stageStats(lv.n, completedBefore, lesson.id)}</Text>
+            <Text style={s.levelDone}>{stageStats(completedBefore, lesson.id)}</Text>
           </Animated.View>
         )}
         {/* etape 3, 7, 14, 20: podsjetnik na donaciju — odmah vidljiv (bez animacije i skrolanja), ostaje dok se ekran ne napusti */}
@@ -284,16 +284,12 @@ function LessonScreen({ id }: { id: string }) {
 }
 
 /** „Bravo! 3 Etappen hast du schon geschafft – das sind 15 % des Wortschatzes dieser App.“ (stanje poslije ove lekcije) */
-function stageStats(n: number, before: Set<string>, now: string) {
+/** kraj etape: koliko je riječi naučeno (metri su samo u pozadini staze) */
+function stageStats(before: Set<string>, now: string) {
   const done = (id: string) => id === now || before.has(id);
-  const stages = LEVELS.filter((lv) => lv.lessons.every(done)).length;
   const words = LESSONS.filter((l) => done(l.id)).length;
-  const pct = Math.round((100 * words) / Math.max(1, LESSONS.length));
-  const alt = altitudeLabel(n);
-  if (words >= LESSONS.length) return tr('Bravo! You now know all {n} words in this app — {alt}.', { n: LESSONS.length, alt });
-  return stages <= 1
-    ? tr('Bravo! That is already {p}% of the vocabulary in this app — {alt}.', { p: pct, alt })
-    : tr('Bravo! You have completed {n} stages — that is {p}% of the vocabulary in this app — {alt}.', { n: stages, p: pct, alt });
+  if (words >= LESSONS.length) return tr('Bravo! You now know all {n} words in this app.', { n: LESSONS.length });
+  return tr('Bravo! Words learned so far: {w} of {t}.', { w: words, t: LESSONS.length });
 }
 
 

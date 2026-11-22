@@ -44,7 +44,7 @@ export default function Profiles() {
     return (
       <Screen footer={<Btn kind="secondary" title={tr('Cancel')} icon="close" onPress={() => setMode('list')} />}>
         <Text style={s.h1}>{tr('New profile')}</Text>
-        <Text style={s.lead}>{tr('Each profile has its own words, streak, XP and badges.')}</Text>
+        <Text style={s.lead}>{tr('Each profile has its own words, crystals, boots and badges.')}</Text>
         <ProfileForm submit={tr('Create profile')} onSubmit={(v) => { void p.createProfile(v).then(() => goReplace('/')); }} />
       </Screen>
     );
