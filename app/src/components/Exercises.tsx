@@ -6,6 +6,7 @@ import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 import type { Word } from '@/content';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
+import { nextPraise } from '@/lib/praise';
 import { isFindCorrect, isSpotCorrect, shuffle, type Exercise, type Pair } from '@/lib/quiz';
 import { C, F, type EtappeSymbol } from '@/theme';
 
@@ -16,16 +17,13 @@ import { PinButton } from './PinButton';
 import { Btn, Card } from './ui';
 import { useSound } from './usePlayer';
 
-/** Pohvala za tačan odgovor: arapski izrazi (odluka autorice), redom jedan za drugim. */
-const PRAISE_AR = ['ٱلْحَمْدُ لِلَّهِ', 'مَا شَآءَ ٱللَّهُ', 'تَبَارَكَ ٱللَّهُ', 'ٱللَّهُمَّ بَارِكْ'];
-let praiseNext = 0;
 
 /** Result of an exercise: correct/incorrect per lemma ("match pairs" covers several words). */
 export type ExerciseResult = { lemmas: string[]; correct: boolean }[];
 
 /** Bottom feedback panel (game style), never punishing. */
 function FeedbackBar({ correct, text, onNext }: { correct: boolean; text?: string; onNext: () => void }) {
-  const [praise] = useState(() => PRAISE_AR[praiseNext++ % PRAISE_AR.length]);
+  const [praise] = useState(nextPraise);
   return (
     <Animated.View entering={FadeInDown.duration(250)} style={[s.feedback, { backgroundColor: correct ? C.okSoft : C.goldSoft }]}>
       <View style={s.fbHead}>

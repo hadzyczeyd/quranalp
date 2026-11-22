@@ -6,13 +6,13 @@ QuranALP – Quran-Wörter lernen
 
 ## Kurzbeschreibung (max. 80 Zeichen)
 
-Die 948 häufigsten Wörter des Qur’an lernen – direkt im Vers, offline.
+Die 938 häufigsten Wörter des Qur’an lernen – direkt im Vers, offline.
 
 ## Vollständige Beschreibung (max. 4000 Zeichen)
 
 QUR’AN APP – Qur’an Traum im Alpen-Raum
 
-Verstehe, was du liest: Mit QuranALP lernst du die 948 häufigsten Wortformen des Qur’an – Schritt für Schritt,
+Verstehe, was du liest: Mit QuranALP lernst du die 938 häufigsten Wortformen des Qur’an – Schritt für Schritt,
 immer im echten Vers. Diese Wörter machen zusammen fast zwei Drittel des gesamten Qur’an-Textes aus.
 
 🏔️ EINE WANDERUNG IN 20 ETAPPEN

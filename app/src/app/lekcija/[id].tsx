@@ -14,14 +14,15 @@ import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar } from '@/components/ui';
 import { stopSound, useSound, warmUpSound } from '@/components/usePlayer';
-import { LEMMAS, LESSONS, LEVELS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, refLabel, type Example, type Word } from '@/content';
+import { LEMMAS, LESSONS, LEVELS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, quranCoverage, refLabel, type Example, type Word } from '@/content';
 import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
 import { go, goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import { lessonExercises } from '@/lib/quiz';
-import { C, F, altitudeLabel, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
+import { nextPraise } from '@/lib/praise';
+import { C, F, altitudeLabel, altitudeWordsLabel, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
 
 /**
  * Lesson = one word form in QAC frequency order:
@@ -60,6 +61,7 @@ function LessonScreen({ id }: { id: string }) {
   // What the learner knew BEFORE this lesson (frozen when the lesson opens).
   const [knownBefore] = useState(() => new Set(Object.keys(p.lemmas)));
   const [completedBefore] = useState(() => new Set(p.completed));
+  const [praise] = useState(nextPraise);
   const [exercises] = useState(() => (lesson ? lessonExercises(lesson, [...knownBefore].filter((k) => k !== lesson.lemma), LEMMAS[lesson.lemma]?.ar ?? lesson.title) : []));
 
   const [step, setStep] = useState(0);
@@ -182,9 +184,20 @@ function LessonScreen({ id }: { id: string }) {
         {reward?.levelDone && lv
           ? <Animated.View entering={ZoomIn.springify().damping(9)} style={{ alignSelf: 'center' }}><HikeBadge symbol={etappeOf(lv.n).symbol} size={100} /></Animated.View>
           : <Burst symbol="edelweiss" color={color.main} size={72} />}
-        <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark, fontSize: 23 }]}>
-          {reward?.levelDone && lv ? (lv.done || tr('Level {n} conquered!', { n: lv.n })) : tr('New word learned!')}
-        </Animated.Text>
+        {reward?.levelDone && lv ? (
+          <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark, fontSize: 23 }]}>
+            {lv.done || tr('Level {n} conquered!', { n: lv.n })}
+          </Animated.Text>
+        ) : (
+          // naučena riječ: arapska pohvala + koliko riječi Kur'ana sada prepoznaješ i visina (pređeni put)
+          <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 2 }}>
+            <ArabicText size={30} style={{ color: color.dark }}>{praise}</ArabicText>
+            <Text style={s.levelDone}>
+              {tr('With your words you already recognise {p}% of all words in the Qur’an.', { p: quranCoverage([...completedBefore, lesson.id]) })}
+              {' · '}{altitudeWordsLabel([...completedBefore, lesson.id].filter((id) => !isCamp(id)).length)}
+            </Text>
+          </Animated.View>
+        )}
         {reward?.levelDone && lv && (
           <Animated.View entering={FadeInDown.delay(300)} style={{ gap: 6 }}>
             {lv.cheer ? <Text style={[s.levelDone, { fontFamily: F.bold, color: color.dark }]}>{lv.cheer}</Text> : null}

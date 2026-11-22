@@ -39,10 +39,11 @@ const BASES = new Set(['Rowwad – ganzer Vers (wörtlich)', 'Rowwad – wörtli
 // to svi znaju (odluka korisnika). U ajetima ostaje; ostale riječi koje Allaha samo spominju u značenju ostaju.
 const SKIP_LEMMA = '{ll~ah'; // lemma_bw (Buckwalter), jer arapski zapis lema ima drugačiji redoslijed harakata
 let skippedForms = 0;
-// Vlastita imena osoba i naroda (Musa, Fir'aun, Ibrahim …) se ne uče kao riječi (odluka autorice 22.11.2026);
-// u ajetima ostaju. Pojmovi kao Dschahannam, Paradies, Schaitan, Qur'an ostaju na listi.
+// Vlastita imena (osobe, narodi) i poznati pojmovi (Qur'an, Schaitan, Dschahannam, Paradies, Muslime) se ne uče
+// kao nove riječi (odluka autorice 22.11.2026); u ajetima ostaju.
 const NAME_SKIP = new Set(['F0075', 'F0363', 'F0168', 'F0479', 'F0202', 'F0206', 'F0293', 'F0391', 'F0930', 'F0453', 'F0519',
-  'F0579', 'F0580', 'F0607', 'F0676', 'F0726', 'F0953', 'F0788', 'F0823', 'F0829', 'F0872', 'F0967']);
+  'F0579', 'F0580', 'F0607', 'F0676', 'F0726', 'F0953', 'F0788', 'F0823', 'F0829', 'F0872', 'F0967',
+  'F0390', 'F0532', 'F0253', 'F0465', 'F0936', 'F0161', 'F0495', 'F0339', 'F0485', 'F0871']);
 let skippedNames = 0;
 let allahFreq = 0; // pojavljivanja riječi Allah (svi je znaju) — ulaze u udio poznatih riječi Kur'ana
 

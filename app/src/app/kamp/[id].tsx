@@ -11,7 +11,7 @@ import { memoItems } from '@/lib/memo';
 import { go, goReplace } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { reviewItems, shuffle } from '@/lib/quiz';
-import { levelColor, restOfCamp } from '@/theme';
+import { altitudeWordsLabel, levelColor, restOfCamp } from '@/theme';
 
 /**
  * Kamp = međukorak na kraju dionice (10 riječi): kratko ponavljanje upravo naučenih riječi.
@@ -41,7 +41,7 @@ function CampScreen({ id }: { id: string }) {
   return (
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
-      doneNote={tr('With your words you already recognise {p}% of all words in the Qur’an.', { p: quranCoverage(p.completed) })}
+      doneNote={`${tr('With your words you already recognise {p}% of all words in the Qur’an.', { p: quranCoverage(p.completed) })}\n${tr('You are now at {m}.', { m: altitudeWordsLabel(p.completed.filter((x) => !isCamp(x)).length) })}`}
       onFinish={(answers) => p.finishCamp(camp.id, answers)}
       doneExtra={<Kiosk />}
       extraFooter={memoCount === 0 && !nextLesson ? null : (

@@ -116,12 +116,21 @@ export function restOf(n: number, last = false) {
 /** Odmorište kampa (međukoraka) `c`. */
 export const restOfCamp = (c: { level: number; k: number }) => restOf(c.level, c.k === LEVELS[c.level - 1]?.sections.length);
 
-/** Visina nivoa: vrh zadnjeg nivoa je na 8.848 m. */
-export const altitudeOf = (n: number) => Math.round((8848 * n) / Math.max(1, LEVELS.length) / 10) * 10;
+/**
+ * Höhenmeter = pređeni put: svaka naučena riječ je korak uzbrdo, vrh (sve riječi) je na 8.848 m.
+ * Visina etape = visina na njenom kraju; odmorište i trenutna visina se računaju istom formulom.
+ */
+const SUMMIT_M = 8848;
+const TOTAL_WORDS = LEVELS.reduce((n, lv) => n + lv.lessons.length, 0);
+export const altitudeAtWords = (words: number) => Math.round((SUMMIT_M * Math.min(words, TOTAL_WORDS)) / Math.max(1, TOTAL_WORDS) / 10) * 10;
+/** Visina na kraju etape `n` */
+export const altitudeOf = (n: number) => altitudeAtWords(LEVELS.slice(0, n).reduce((k, lv) => k + lv.lessons.length, 0));
 // Intl formateri se prave jednom (skupo ih je praviti pri svakom iscrtavanju)
 const NUM = new Intl.NumberFormat('de');
 export const fmtNum = (n: number) => NUM.format(n);
 export const altitudeLabel = (n: number) => `${NUM.format(altitudeOf(n))} m`;
+/** visina za broj naučenih riječi (pređeni put), npr. „1.240 m“ */
+export const altitudeWordsLabel = (words: number) => `${NUM.format(altitudeAtWords(words))} m`;
 const MONTH_YEAR = new Intl.DateTimeFormat('de', { month: 'long', year: 'numeric' });
 /** "2026-11-09" -> "November 2026" */
 export const monthYear = (day: string) => { const [y, m] = day.split('-').map(Number); return MONTH_YEAR.format(new Date(y, m - 1, 1)); };

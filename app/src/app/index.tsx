@@ -20,7 +20,7 @@ import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level 
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
-import { C, F, altitudeLabel, etappeOf, groundOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, altitudeWordsLabel, etappeOf, groundOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
 
 // Staza: svaki čvor ima red fiksne visine; pomak lijevo-desno daje vijugavu stazu.
 const OFFSETS = [0, 56, 88, 56, 0, -56, -88, -56];
@@ -177,7 +177,8 @@ function CurrentLevelCard({ level }: { level: Level }) {
         </View>
         <View style={s.altitude}>
           <Ionicons name="trending-up" size={14} color="#fff" />
-          <Text style={s.altitudeText}>{altitudeLabel(level.n)}</Text>
+          {/* trenutna visina = pređeni put (naučene riječi); etapa završava na altitudeLabel(level.n) */}
+          <Text style={s.altitudeText}>{altitudeWordsLabel(p.completed.filter((id) => !isCamp(id)).length)}</Text>
         </View>
       </View>
       <ProgressBar value={lemmas.length ? learned / lemmas.length : 0} color="#fff" track="rgba(255,255,255,0.28)" />
