@@ -20,7 +20,6 @@ export const DE: Record<string, string> = {
   'Bravo! That is already {p}% of the vocabulary in this app — {alt}.': 'Bravo! Das sind schon {p} % des Wortschatzes dieser App – {alt}.',
   'Bravo! You have completed {n} stages — that is {p}% of the vocabulary in this app — {alt}.': 'Bravo! {n} Etappen hast du schon geschafft – das sind {p} % des Wortschatzes dieser App – {alt}.',
   'Bravo! You now know all {n} words in this app — {alt}.': 'Bravo! Du kennst jetzt alle {n} Wörter dieser App – {alt}.',
-  'Take a deep breath.': 'Tief durchatmen.', 'You have truly earned your rest.': 'Du hast dir deine Rast redlich verdient.', 'Step by step to the goal.': 'Schritt für Schritt zum Ziel.',
   'With your words you already recognise {p}% of all words in the Qur’an.': 'Mit deinen Wörtern erkennst du schon {p} % aller Wörter im Qur’an.',
   'Imprint': 'Impressum', 'Copyright': 'Urheberrecht', 'About the app': 'Über die App',
   'Idea, content and development: {name}': 'Idee, Inhalte und Entwicklung: {name}', 'Open-source licences': 'Open-Source-Lizenzen',
