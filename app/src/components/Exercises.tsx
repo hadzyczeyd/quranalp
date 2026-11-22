@@ -16,21 +16,25 @@ import { PinButton } from './PinButton';
 import { Btn, Card } from './ui';
 import { useSound } from './usePlayer';
 
-const PRAISE = ['Correct!', 'Excellent!', 'Well done!', 'Great job!', 'Nice!', 'Brilliant!'];
+/** Pohvala za tačan odgovor: arapski izrazi (odluka autorice), redom jedan za drugim. */
+const PRAISE_AR = ['ٱلْحَمْدُ لِلَّهِ', 'مَا شَآءَ ٱللَّهُ', 'تَبَارَكَ ٱللَّهُ', 'ٱللَّهُمَّ بَارِكْ'];
+let praiseNext = 0;
 
 /** Result of an exercise: correct/incorrect per lemma ("match pairs" covers several words). */
 export type ExerciseResult = { lemmas: string[]; correct: boolean }[];
 
 /** Bottom feedback panel (game style), never punishing. */
 function FeedbackBar({ correct, text, onNext }: { correct: boolean; text?: string; onNext: () => void }) {
-  const [praise] = useState(() => tr(PRAISE[Math.floor(Math.random() * PRAISE.length)]));
+  const [praise] = useState(() => PRAISE_AR[praiseNext++ % PRAISE_AR.length]);
   return (
     <Animated.View entering={FadeInDown.duration(250)} style={[s.feedback, { backgroundColor: correct ? C.okSoft : C.goldSoft }]}>
       <View style={s.fbHead}>
         <View style={[s.fbIcon, { backgroundColor: correct ? C.ok : C.gold }]}>
           <Ionicons name={correct ? 'checkmark' : 'bulb'} size={22} color="#fff" />
         </View>
-        <Text style={[s.fbTitle, { color: correct ? C.okDark : C.goldDark }]}>{correct ? praise : tr('Not quite — no worries.')}</Text>
+        {correct
+          ? <ArabicText size={24} center={false} style={{ color: C.okDark, flexShrink: 1 }}>{praise}</ArabicText>
+          : <Text style={[s.fbTitle, { color: C.goldDark }]}>{tr('Not quite — no worries.')}</Text>}
       </View>
       {text ? <Text style={s.fbText}>{text}</Text> : null}
       <Btn title={tr('Continue')} kind={correct ? 'primary' : 'gold'} color={correct ? { main: C.ok, dark: C.okDark } : undefined} onPress={onNext} />

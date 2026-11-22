@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Njemački tekst sučelja. Ključ = engleski tekst iz koda (tr('…')), vrijednost = njemački prijevod.
  * `{n}`, `{name}` … se popunjavaju u tr(). Provjera da nijedan ključ ne nedostaje: `node scripts/check-i18n.mjs`.
  */
@@ -49,7 +49,6 @@ export const DE: Record<string, string> = {
   // prijevod ajeta (izvor Rowwad stoji samo u Quellen)
   'Full verse': 'Ganzer Vers',
   // vježbe
-  'Correct!': 'Richtig!', 'Excellent!': 'Ausgezeichnet!', 'Well done!': 'Gut gemacht!', 'Great job!': 'Super!', 'Nice!': 'Schön!', 'Brilliant!': 'Großartig!',
   'Not quite — no worries.': 'Nicht ganz – kein Problem.', 'Continue': 'Weiter',
   'What does the highlighted word mean in this verse?': 'Was bedeutet das markierte Wort?',
   'Tap the word that means': 'Tippe auf das Wort für:', 'Listen and tap the word you hear.': 'Hör zu und tippe das Wort an.',
