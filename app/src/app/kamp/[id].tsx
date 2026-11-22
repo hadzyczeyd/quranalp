@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
+import { Kiosk } from '@/components/Kiosk';
 import { ReviewSession } from '@/components/ReviewSession';
 import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
@@ -41,7 +42,8 @@ function CampScreen({ id }: { id: string }) {
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
       doneNote={tr('With your words you already recognise {p}% of all words in the Qur’an.', { p: quranCoverage(p.completed) })}
-      onFinish={(answers, xp) => p.finishCamp(camp.id, answers, xp)}
+      onFinish={(answers) => p.finishCamp(camp.id, answers)}
+      doneExtra={<Kiosk />}
       extraFooter={memoCount === 0 && !nextLesson ? null : (
         <>
           {memoCount > 0 ? (

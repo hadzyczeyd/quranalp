@@ -1,4 +1,4 @@
-﻿# Google Play – Store-Eintrag (Deutsch)
+# Google Play – Store-Eintrag (Deutsch)
 
 ## App-Name (max. 30 Zeichen)
 
@@ -6,13 +6,13 @@ QuranALP – Quran-Wörter lernen
 
 ## Kurzbeschreibung (max. 80 Zeichen)
 
-Die 970 häufigsten Wörter des Qur’an lernen – direkt im Vers, offline.
+Die 948 häufigsten Wörter des Qur’an lernen – direkt im Vers, offline.
 
 ## Vollständige Beschreibung (max. 4000 Zeichen)
 
 QUR’AN APP – Qur’an Traum im Alpen-Raum
 
-Verstehe, was du liest: Mit QuranALP lernst du die 970 häufigsten Wortformen des Qur’an – Schritt für Schritt,
+Verstehe, was du liest: Mit QuranALP lernst du die 948 häufigsten Wortformen des Qur’an – Schritt für Schritt,
 immer im echten Vers. Diese Wörter machen zusammen fast zwei Drittel des gesamten Qur’an-Textes aus.
 
 🏔️ EINE WANDERUNG IN 20 ETAPPEN
@@ -31,7 +31,7 @@ Jedes Wort und jeder Vers ist vertont. Tippe auf ein Wort, um es zu hören, oder
 🔁 WIEDERHOLEN, DAMIT ES BLEIBT
 Die App erinnert dich zum richtigen Zeitpunkt an deine Wörter (wachsende Abstände wie bei Karteikarten).
 Schwache Wörter kommen öfter dran. Nach einer längeren Pause kannst du jederzeit „Von vorne beginnen“ –
-deine Höhenmeter und Wandernadeln bleiben.
+deine Bergkristalle, dein Rucksack und deine Wanderschuhe bleiben.
 
 📌 AUSWENDIG LERNEN
 Speichere Versteile mit 📌 und lerne sie an den Rastplätzen Schritt für Schritt auswendig: erst hören und lesen,
@@ -39,8 +39,9 @@ dann werden immer mehr Wörter ausgeblendet, bis du den Teil aus dem Gedächtnis
 kannst du auch als PDF teilen.
 
 🥾 MOTIVATION OHNE DRUCK
-Höhenmeter, Fähnchen, Bergkristalle, Wandernadeln und Wandertage in Folge – aber ohne Strafen. Ein verpasster Tag
-wird verziehen, und ein Tagesziel wählst du selbst.
+Für jede Lektion gibt es 1–3 Fähnchen – jedes Fähnchen ist ein Bergkristall. Am Rastplatz gönnst du dir damit im
+Hüttenkiosk etwas (Tee, Kakao, Pizza …) oder kaufst neue Wanderschuhe. Am Ende jeder Etappe wartet ein Wanderabzeichen.
+Ohne Strafen: Ein verpasster Tag wird verziehen.
 
 👨‍👩‍👧 FÜR DIE GANZE FAMILIE
 Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. Die Textgröße lässt sich vergrößern.

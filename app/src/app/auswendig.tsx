@@ -81,7 +81,7 @@ function MemoScreen({ campId }: { campId: string | null }) {
         <Text style={[s.h1, { color: color.main, textAlign: 'center' }]}>{items.length ? tr('Well memorised!') : tr('Nothing to memorise here')}</Text>
         <Body style={{ textAlign: 'center' }}>
           {items.length
-            ? tr('You know {ok} of {total} by heart (+{xp} Hm). “Keep practising” comes back at the next rest stop.', { ok, total: items.length, xp: reward?.xp ?? 0 })
+            ? tr('You know {ok} of {total} by heart (+{gems} crystals). “Keep practising” comes back at the next rest stop.', { ok, total: items.length, gems: reward?.gems ?? 0 })
             : tr('Save parts of verses with 📌 in the lessons — they come back here to memorise.')}
         </Body>
       </Screen>

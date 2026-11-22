@@ -20,7 +20,7 @@ export default function Review() {
   const etappe = (p.nextLesson ? levelOfItem(p.nextLesson)?.n : undefined) ?? LEVELS.length;
   return (
     <ReviewSession items={items} label={weakMode ? tr('Weak words') : tr('Review')} color={C.gold} tint={C.goldSoft} etappe={etappe} doneTitle={tr('Review complete!')}
-      onFinish={(answers, xp) => p.finishReview(answers, xp)}
+      onFinish={(answers) => p.finishReview(answers)}
       empty={(
         <View style={s.empty}>
           <Svg width={180} height={110}>

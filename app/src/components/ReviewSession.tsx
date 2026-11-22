@@ -17,15 +17,17 @@ import { Body, Btn, Label, ProgressBar } from './ui';
  * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
  * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
  */
-export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
+export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneExtra, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
   /** kratka rečenica za motivaciju ispod naslova (odmorište) */
   doneText?: string;
   /** dodatni red ispod nje (odmorište: udio riječi Kur'ana) */
   doneNote?: string;
+  /** dodatni dio na završnom ekranu (odmorište: Hüttenkiosk) */
+  doneExtra?: ReactNode;
   items: ReviewItem[]; label: string; color: string; tint: string;
   /** etapa čiji se pejzaž blijedo vidi u pozadini */
   etappe?: number;
-  onFinish: (answers: Answer[], xp: number) => Reward; doneTitle: string; doneIcon?: 'ribbon' | 'trophy'; doneSymbol?: EtappeSymbol;
+  onFinish: (answers: Answer[]) => Reward; doneTitle: string; doneIcon?: 'ribbon' | 'trophy'; doneSymbol?: EtappeSymbol;
   empty?: ReactNode; extraFooter?: ReactNode;
 }) {
   const p = useProgress();
@@ -61,9 +63,10 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
         {items.length && doneNote ? <Body style={{ textAlign: 'center', fontFamily: F.bold }}>{doneNote}</Body> : null}
         <Body style={{ textAlign: 'center' }}>
           {items.length
-            ? tr('Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.', { ok, total, xp: reward?.xp ?? ok * 5, gems: reward?.gems ?? 0 })
+            ? (reward?.gems ? tr('Correct: {ok} of {total} · +{gems} crystals', { ok, total, gems: reward.gems }) : tr('Correct: {ok} of {total}', { ok, total }))
             : tr('No words to review right now. Come back tomorrow.')}
         </Body>
+        {items.length ? doneExtra : null}
       </Screen>
     );
   }
@@ -76,7 +79,7 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
         for (const x of r) for (const k of x.lemmas) answers.current.push({ lemma: k, kind: it.kind, correct: x.correct });
         const good = r.filter((x) => x.correct).length;
         setOk(ok + good); setTotal(total + r.length);
-        if (i + 1 >= items.length) setReward(onFinish(answers.current, 10 + (ok + good) * 5));
+        if (i + 1 >= items.length) setReward(onFinish(answers.current));
         setI(i + 1);
       }} />
     </Screen>

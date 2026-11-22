@@ -1,4 +1,4 @@
-﻿// Pipeline sadržaja za njemačku verziju „QuranALP“ — model OBLIKA RIJEČI (QAC-Wortformen, 975 oblika, 20 grupa).
+// Pipeline sadržaja za njemačku verziju „QuranALP“ — model OBLIKA RIJEČI (QAC-Wortformen, 975 oblika, 20 grupa).
 //
 // Ulazi (data/sources/, ne idu u git):
 //   de/QAC_Formen_G01..G20.json        njemački paket korisnika (meaning_de, context_de, target_de, ayah_de_rwwad)
@@ -39,6 +39,11 @@ const BASES = new Set(['Rowwad – ganzer Vers (wörtlich)', 'Rowwad – wörtli
 // to svi znaju (odluka korisnika). U ajetima ostaje; ostale riječi koje Allaha samo spominju u značenju ostaju.
 const SKIP_LEMMA = '{ll~ah'; // lemma_bw (Buckwalter), jer arapski zapis lema ima drugačiji redoslijed harakata
 let skippedForms = 0;
+// Vlastita imena osoba i naroda (Musa, Fir'aun, Ibrahim …) se ne uče kao riječi (odluka autorice 22.11.2026);
+// u ajetima ostaju. Pojmovi kao Dschahannam, Paradies, Schaitan, Qur'an ostaju na listi.
+const NAME_SKIP = new Set(['F0075', 'F0363', 'F0168', 'F0479', 'F0202', 'F0206', 'F0293', 'F0391', 'F0930', 'F0453', 'F0519',
+  'F0579', 'F0580', 'F0607', 'F0676', 'F0726', 'F0953', 'F0788', 'F0823', 'F0829', 'F0872', 'F0967']);
+let skippedNames = 0;
 let allahFreq = 0; // pojavljivanja riječi Allah (svi je znaju) — ulaze u udio poznatih riječi Kur'ana
 
 const skel = (s) => s.replace(/[ً-ٰۖ-ۭ࣓-ࣿـ]/g, '').replace(/[ٱأإآ]/g, 'ا');
@@ -142,6 +147,7 @@ DE.forEach((g, gi) => {
   for (const f of g.forms) {
     if (f.lemma_bw === SKIP_LEMMA) { skippedForms++; allahFreq += f.frequency; continue; }
     const key = f.form_id.replace('QAC-', ''); // "F0001"
+    if (NAME_SKIP.has(key)) { skippedNames++; continue; }
     const exs = g.examples.filter((e) => e.form_id === f.form_id)
       .sort((x, y) => surahRank(x.surah) - surahRank(y.surah) || x.ayah - y.ayah || x.target_word_position - y.target_word_position);
     const examples = [];
@@ -224,16 +230,20 @@ fs.writeFileSync(path.join(OUT, 'stats.json'), JSON.stringify({ quranWords: qura
 fs.writeFileSync(path.join(OUT, 'text', 'de.json'), JSON.stringify(text));
 for (const old of ['lemmas.json', 'text/en.json']) fs.rmSync(path.join(OUT, old), { force: true });
 const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);
-for (const id of Object.keys(FIXES)) if (!(id in text.ex)) fail(`target-fixes.json: nepoznat primjer ${id}`);
+// ispravke za izostavljena vlastita imena se tiho preskaču (ostaju u fajlovima ako se imena opet uključe)
+const isNameFix = (id) => NAME_SKIP.has(id.slice(0, 5));
+for (const id of Object.keys(FIXES)) if (!(id in text.ex) && !isNameFix(id)) fail(`target-fixes.json: nepoznat primjer ${id}`);
 if (LEVEL_DONE.de.length !== levels.length || LEVEL_CHEER.de.length !== levels.length) fail('LEVEL_DONE/LEVEL_CHEER: treba 20 redova');
-for (const k of Object.keys(MEANING_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`meaning-fixes.json: nepoznat oblik ${k}`);
+for (const k of Object.keys(MEANING_FIXES)) if (k !== '_' && !(k in text.forms) && !isNameFix(k)) fail(`meaning-fixes.json: nepoznat oblik ${k}`);
 for (const [x, n] of textFixUsed) if (!n) fail(`text-fixes.json: „${x.from}“ (${x.ref}) nigdje nije nađeno`);
-for (const id of [...Object.keys(TEXT_FIXES.excerpts), ...Object.keys(TEXT_FIXES.examples ?? {})]) if (!(id in text.ex)) fail(`text-fixes.json: nepoznat primjer ${id}`);
-for (const k of Object.keys(GRAMMAR_FIXES)) if (k !== '_' && !(k in text.forms)) fail(`grammar-fixes.json: nepoznat oblik ${k}`);
+for (const id of [...Object.keys(TEXT_FIXES.excerpts), ...Object.keys(TEXT_FIXES.examples ?? {})]) if (!(id in text.ex) && !isNameFix(id)) fail(`text-fixes.json: nepoznat primjer ${id}`);
+for (const k of Object.keys(GRAMMAR_FIXES)) if (k !== '_' && !(k in text.forms) && !isNameFix(k)) fail(`grammar-fixes.json: nepoznat oblik ${k}`);
 // u značenju nema padeža ni transliteracija (stoje samo u redu „Grammatik“)
 for (const [k, f] of Object.entries(text.forms)) if (/\b(Nominativ|Akkusativ|Genitiv|unbestimmt)\b|[āīūʿʾḥṣḍṭẓ]/.test(f.meaning)) console.warn(`  napomena ${k}: „${f.meaning}“`);
 for (const [k, f] of Object.entries(text.forms)) if (/Jussiv|Subjunktiv|Status constructus/.test(f.meaning)) fail(`${k}: stručni pojam u značenju „${f.meaning}“`);
 console.log(`Ispravljeno značenje ciljne riječi: ${fixed} primjera`);
 console.log(`LingQ:${linked} od ${wordsTotal} riječi u primjerima povezano s listom oblika`);
 if (skippedForms !== 5) fail(`očekivano 5 oblika riječi Allah, izostavljeno ${skippedForms}`);
+if (skippedNames !== NAME_SKIP.size) fail(`vlastita imena: očekivano ${NAME_SKIP.size}, izostavljeno ${skippedNames}`);
+console.log(`Izostavljena vlastita imena: ${skippedNames}`);
 console.log(`Oblika: ${lessons.length} (bez ${skippedForms} oblika riječi Allah); nivoa: ${levels.length}; dionica: ${levels.reduce((s, l) => s + l.sections.length, 0)}; primjera: ${exCount}; Arbeitsübersetzung: ${arbeits}; preskočeno: ${skipped}; ciljna riječ drugačije napisana: ${targetMismatch}`);

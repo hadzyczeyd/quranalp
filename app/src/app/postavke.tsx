@@ -5,7 +5,6 @@ import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label } from '@/components/ui';
 import { tr } from '@/lib/i18n';
 import { go, goBack } from '@/lib/nav';
-import { DAILY_GOALS } from '@/lib/perks';
 import { useProgress } from '@/lib/progress';
 import { C, F, FONT_SCALES } from '@/theme';
 
@@ -64,22 +63,6 @@ export default function Settings() {
             );
           })}
         </View>
-      </Card>
-      <Card style={{ gap: 12 }}>
-        <Label>{tr('Daily goal')}</Label>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          {DAILY_GOALS.map((g) => {
-            const on = p.settings.dailyGoal === g;
-            return (
-              <Pressable key={g} onPress={() => p.setSettings({ dailyGoal: g })} accessibilityRole="button" accessibilityState={{ selected: on }}
-                accessibilityLabel={tr('Daily goal {n} XP', { n: g })} style={[s.choice, { minHeight: 64 }, on && s.choiceOn]}>
-                <Text style={[s.goalN, on && { color: '#fff' }]}>{g}</Text>
-                <Text style={[s.choiceText, on && { color: '#fff' }]}>{tr('XP / day')}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-        <Text style={s.src}>{tr('About {n} lessons a day. No penalty if you miss it.', { n: Math.max(1, Math.ceil(p.settings.dailyGoal / 25)) })}</Text>
       </Card>
       {/* jedini način doniranja: ekran „Spenden“ (Google Play) */}
       <Card style={{ gap: 8 }}>

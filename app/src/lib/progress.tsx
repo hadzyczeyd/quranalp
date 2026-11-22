@@ -1,15 +1,20 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, isCamp } from '@/content';
+import { EXAMPLE_BY_ID, LEMMA_CONTEXT, PATH } from '@/content';
 import type { FontScaleKey } from '@/theme';
 
-import { BADGES, BOOST_LESSONS, GEMS, shieldsToUse, streakOf, type BadgeStats, type Perk } from './perks';
+import { streakOf } from './perks';
+import { BOOTS, GEMS, type KioskItem } from './rewards';
 import { answer, introduce, today, type AnswerKind, type LemmaState } from './srs';
 import { loadItem, removeItem, saveItem } from './storage';
 
 /**
  * Napredak se čuva lokalno na telefonu, posebno za svaki PROFIL (više ljudi može učiti na istom telefonu).
  * Tokom lekcije se ništa ne upisuje (staza ispod se ne iscrtava ponovo) — sve se upiše odjednom na kraju.
+ *
+ * Nagrade (jednostavno, vidi lib/rewards.ts): Fähnchen (1–3) po lekciji = isto toliko Bergkristalle;
+ * kristali se troše u Hüttenkiosku na odmorištu i na Wanderschuhe. Polja xp/shields/boost/badges su
+ * iz ranije verzije — ostaju u zapisu radi kompatibilnosti, ali se više ne koriste.
  */
 interface Settings { fontScale: FontScaleKey; showTranslation: boolean; dailyGoal: number }
 interface Saved {
@@ -20,9 +25,9 @@ interface Saved {
   lemmas: Record<string, LemmaState>;
   days: string[];
   settings: Settings;
-  /** ukupni bodovi iskustva */
+  /** (stara verzija) bodovi iskustva — ne koristi se */
   xp: number;
-  /** najbolji rezultat po lekciji: 1–3 zvjezdice */
+  /** najbolji rezultat po lekciji: 1–3 Fähnchen */
   stars: Record<string, number>;
   /** verzija redoslijeda lekcija; kad se promijeni, napredak se prevodi preko lema */
   contentVersion?: number;
@@ -30,15 +35,18 @@ interface Saved {
   xpByDay: Record<string, number>;
   shields: number;
   shieldDays: string[];
-  /** preostale lekcije s dvostrukim XP-om */
   boost: number;
-  /** značka -> datum */
   badges: Record<string, string>;
   reviews: number;
   /** 📌 gespeicherte Versteile (ID-jevi primjera), najnoviji prvi — za učenje napamet i PDF */
   saved: string[];
   /** učenje napamet (odmorište): 'ok' = „Kann ich“, 'again' = „Noch üben“ (ID primjera) */
   memo: Record<string, 'ok' | 'again'>;
+  /** Hüttenkiosk: šta je učenik sebi „priuštio“ na odmorištu (id -> broj) — „Mein Rucksack“ */
+  rucksack: Record<string, number>;
+  /** obučene Wanderschuhe (boja na stazi) i kupljene boje */
+  boots: string;
+  ownedBoots: string[];
 }
 export interface Profile { id: string; name: string; avatar: string; color: string; createdAt: string }
 
@@ -51,14 +59,12 @@ const progressKey = (id: string) => `hd/progress/${id}`;
 const EMPTY: Saved = {
   version: 1, completed: [], current: null, lemmas: {}, days: [], settings: { fontScale: 'm', showTranslation: true, dailyGoal: 30 },
   xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0, saved: [], memo: {},
+  rucksack: {}, boots: 'orange', ownedBoots: ['orange'],
 };
-/** Höhenmeter za svaki dio ajeta koji se prvi put zna napamet */
-export const MEMO_XP = 5;
 
 export interface Answer { lemma: string; kind: AnswerKind; correct: boolean }
-export interface Reward {
-  xp: number; gems: number; boosted: boolean; goalReached: boolean; badges: string[];
-}
+/** nagrada na kraju lekcije, ponavljanja, odmorišta ili učenja napamet: samo Bergkristalle */
+export interface Reward { gems: number }
 
 interface Ctx extends Saved {
   ready: boolean;
@@ -70,25 +76,28 @@ interface Ctx extends Saved {
   /** slabe riječi (nisu na redu, ali su često pogrešne ili tek pogrešno odgovorene) — najslabije prve */
   weakLemmas: string[];
   streak: number;
-  todayXp: number;
   startLesson: (id: string) => void;
-  finishLesson: (id: string, lemmaKey: string, r: { xp: number; stars: number }, answers: Answer[]) => Reward;
-  finishReview: (answers: Answer[], xp: number) => Reward;
-  /** kamp (međukorak) na kraju dionice: ponavljanje njenih riječi */
-  finishCamp: (id: string, answers: Answer[], xp: number) => Reward;
-  buy: (perk: Perk) => boolean;
+  /** kraj lekcije: Fähnchen (1–3) = isto toliko Bergkristalle */
+  finishLesson: (id: string, lemmaKey: string, r: { stars: number }, answers: Answer[]) => Reward;
+  finishReview: (answers: Answer[]) => Reward;
+  /** kamp (odmorište) na kraju dionice: kratko igranje s njenim riječima; kristali se troše u kiosku */
+  finishCamp: (id: string, answers: Answer[]) => Reward;
+  /** Hüttenkiosk: zamijeni Bergkristalle za hranu/piće (false = nema dovoljno) */
+  buyKiosk: (item: KioskItem) => boolean;
+  /** Wanderschuhe: kupi (ako još nisu kupljene) i obuj */
+  buyBoots: (id: string) => boolean;
   setSettings: (s: Partial<Settings>) => void;
   /** 📌 spremi / ukloni dio ajeta (ID primjera) */
   toggleSaved: (exampleId: string) => void;
   /** je li ovaj dio ajeta već spremljen (i pod drugim primjerom s istim riječima) */
   isSaved: (exampleId: string) => boolean;
-  /** kraj učenja napamet: ocjene po dijelu ajeta (true = „Kann ich“); Höhenmeter za nove „Kann ich“ */
+  /** kraj učenja napamet: ocjene po dijelu ajeta (true = „Kann ich“); +1 💎 za svaki novi „Kann ich“ */
   finishMemo: (ratings: Record<string, boolean>) => Reward;
   createProfile: (p: Omit<Profile, 'id' | 'createdAt'>) => Promise<void>;
   updateProfile: (p: Partial<Omit<Profile, 'id' | 'createdAt'>>) => void;
   switchProfile: (id: string) => Promise<void>;
   deleteProfile: (id: string) => Promise<void>;
-  /** put ispočetka (npr. poslije pauze): riječi, etape i zvjezdice se brišu; XP, Juwelen, niz dana, značke, 📌 i postavke ostaju */
+  /** put ispočetka (npr. poslije pauze): riječi, etape i Fähnchen se brišu; kristali, niz dana, rucksack, cipele, 📌 i postavke ostaju */
   restartPath: () => void;
 }
 const ProgressContext = createContext<Ctx | null>(null);
@@ -105,8 +114,7 @@ function parse(raw: string | null): Saved {
     const saved = { ...EMPTY, ...(JSON.parse(raw) as Partial<Saved>) };
     saved.settings = { ...EMPTY.settings, ...saved.settings };
     if (saved.contentVersion !== CONTENT_VERSION) {
-      // Sadržaj je prešao s lema na oblike riječi: put kreće ispočetka,
-      // a XP, dragulji, niz dana, štitovi i značke ostaju.
+      // Sadržaj je prešao s lema na oblike riječi: put kreće ispočetka, a kristali i niz dana ostaju.
       saved.completed = [];
       saved.lemmas = {};
       saved.stars = {};
@@ -126,51 +134,22 @@ function parse(raw: string | null): Saved {
     const memo = saved.memo && typeof saved.memo === 'object' ? saved.memo : {};
     saved.memo = Object.fromEntries(Object.entries(memo).filter(([id, v]) => saved.saved.includes(id) && (v === 'ok' || v === 'again')));
     if (saved.current && !known.has(saved.current)) saved.current = null;
+    // kiosk i cipele (oštećeni podaci ne smiju srušiti aplikaciju)
+    const rs = saved.rucksack && typeof saved.rucksack === 'object' ? saved.rucksack : {};
+    saved.rucksack = Object.fromEntries(Object.entries(rs).filter(([, n]) => typeof n === 'number' && n > 0));
+    const owned = Array.isArray(saved.ownedBoots) ? saved.ownedBoots.filter((b) => BOOTS.some((x) => x.id === b)) : [];
+    saved.ownedBoots = owned.includes('orange') ? owned : ['orange', ...owned];
+    if (!saved.ownedBoots.includes(saved.boots)) saved.boots = 'orange';
+    if (typeof saved.gems !== 'number' || !(saved.gems >= 0)) saved.gems = 0;
     return saved;
   } catch { return EMPTY; }
 }
 
-/** Štitovi za propuštene dane se troše pri otvaranju aplikacije. */
-function withShields(s: Saved): Saved {
-  const use = shieldsToUse(s.days, s.shieldDays, s.shields);
-  return use.length ? { ...s, shields: s.shields - use.length, shieldDays: [...s.shieldDays, ...use] } : s;
-}
-
-function statsOf(s: Saved): BadgeStats {
-  const done = new Set(s.completed);
-  return {
-    words: Object.keys(s.lemmas).filter((k) => LEMMA_CONTEXT[k]).length,
-    completed: s.completed.filter((id) => !isCamp(id)).length,
-    streak: streakOf(s.days, s.shieldDays),
-    perfect: Object.values(s.stars).filter((n) => n >= 3).length,
-    recognized: Object.values(s.lemmas).filter((v) => v.recognize.ok > 0).length,
-    reviews: s.reviews,
-    levelsDone: LEVELS.filter((lv) => lv.lessons.every((id) => done.has(id))).length,
-    camps: s.completed.filter(isCamp).length,
-  };
-}
-
-/** Zajednički kraj lekcije i ponavljanja: XP, dnevni cilj, dragulji, nove značke. */
-function award(s: Saved, xpRaw: number, gemsBase: number): { next: Saved; reward: Reward } {
+/** Zajednički kraj lekcije, ponavljanja, odmorišta i učenja napamet: današnji dan (niz) i Bergkristalle. */
+function award(s: Saved, gems: number): { next: Saved; reward: Reward } {
   const t = today();
-  const xp = xpRaw;
-  const before = s.xpByDay[t] ?? 0;
-  const goalReached = before < s.settings.dailyGoal && before + xp >= s.settings.dailyGoal;
-  let next: Saved = {
-    ...s,
-    xp: s.xp + xp,
-    xpByDay: { ...s.xpByDay, [t]: before + xp },
-    days: s.days.includes(t) ? s.days : [...s.days, t],
-  };
-  let gems = gemsBase + (goalReached ? GEMS.dailyGoal : 0);
-  const stats = statsOf(next);
-  const fresh = BADGES.filter((b) => !next.badges[b.id] && b.ok(stats));
-  if (fresh.length) {
-    next = { ...next, badges: { ...next.badges, ...Object.fromEntries(fresh.map((b) => [b.id, t])) } };
-    gems += fresh.reduce((n, b) => n + b.gems, 0);
-  }
-  next = { ...next, gems: next.gems + gems };
-  return { next, reward: { xp, gems, boosted: false, goalReached, badges: fresh.map((b) => b.id) } };
+  const next: Saved = { ...s, days: s.days.includes(t) ? s.days : [...s.days, t], gems: s.gems + gems };
+  return { next, reward: { gems } };
 }
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
@@ -191,7 +170,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const id = (await loadItem(ACTIVE_KEY)) ?? ps[0]?.id ?? null;
       setProfiles(ps);
       if (id && ps.some((p) => p.id === id)) {
-        setState(withShields(parse(await loadItem(progressKey(id)))));
+        setState(parse(await loadItem(progressKey(id))));
         setActive(id);
         loaded.current = id;
       }
@@ -203,7 +182,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const load = async (id: string) => {
     loaded.current = null;
-    const s = withShields(parse(await loadItem(progressKey(id))));
+    const s = parse(await loadItem(progressKey(id)));
     setState(s);
     setActive(id);
     loaded.current = id;
@@ -224,48 +203,49 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const s = state;
     const lemmas = apply(s, answers, lemmaKey);
     lemmas[lemmaKey] = introduce(lemmas[lemmaKey]);
-    const boosted = s.boost > 0;
     const base: Saved = {
       ...s, lemmas,
       completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
       current: null,
       stars: { ...s.stars, [id]: Math.max(s.stars[id] ?? 0, r.stars) },
-      boost: Math.max(0, s.boost - 1),
     };
-    const { next, reward } = award(base, boosted ? r.xp * 2 : r.xp, GEMS.lesson + (r.stars >= 3 ? GEMS.perfect : 0));
+    // 1 Fähnchen = 1 Bergkristall
+    const { next, reward } = award(base, Math.max(1, Math.min(3, r.stars)));
     setState(next);
-    return { ...reward, boosted };
+    return reward;
   };
 
-  const finishReview: Ctx['finishReview'] = (answers, xp) => {
+  const finishReview: Ctx['finishReview'] = (answers) => {
     const s = state;
-    const base: Saved = { ...s, lemmas: apply(s, answers), reviews: s.reviews + 1 };
-    const { next, reward } = award(base, xp, GEMS.review);
+    const { next, reward } = award({ ...s, lemmas: apply(s, answers), reviews: s.reviews + 1 }, GEMS.review);
     setState(next);
-    return { ...reward, boosted: false };
+    return reward;
   };
 
-  const finishCamp: Ctx['finishCamp'] = (id, answers, xp) => {
+  const finishCamp: Ctx['finishCamp'] = (id, answers) => {
     const s = state;
     const base: Saved = {
       ...s, lemmas: apply(s, answers),
       completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
       current: null,
     };
-    const { next, reward } = award(base, xp, GEMS.camp);
+    const { next, reward } = award(base, 0);
     setState(next);
     return reward;
   };
 
-  const buy = (perk: Perk) => {
-    const s = state;
-    if (s.gems < perk.cost) return false;
-    if (perk.id === 'shield' && s.shields >= (perk.max ?? 2)) return false;
-    setState({
-      ...s, gems: s.gems - perk.cost,
-      shields: perk.id === 'shield' ? s.shields + 1 : s.shields,
-      boost: perk.id === 'boost' ? s.boost + BOOST_LESSONS : s.boost,
-    });
+  const buyKiosk = (item: KioskItem) => {
+    if (state.gems < item.price) return false;
+    setState((s) => (s.gems < item.price ? s : { ...s, gems: s.gems - item.price, rucksack: { ...s.rucksack, [item.id]: (s.rucksack[item.id] ?? 0) + 1 } }));
+    return true;
+  };
+
+  const buyBoots = (id: string) => {
+    const b = BOOTS.find((x) => x.id === id);
+    if (!b) return false;
+    if (state.ownedBoots.includes(id)) { setState((s) => ({ ...s, boots: id })); return true; }
+    if (state.gems < b.price) return false;
+    setState((s) => (s.gems < b.price ? s : { ...s, gems: s.gems - b.price, ownedBoots: [...s.ownedBoots, id], boots: id }));
     return true;
   };
 
@@ -284,7 +264,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const fresh = Object.entries(ratings).filter(([id, ok]) => ok && s.memo[id] !== 'ok').length;
     const memo = { ...s.memo };
     for (const [id, ok] of Object.entries(ratings)) if (s.saved.includes(id)) memo[id] = ok ? 'ok' : 'again';
-    const { next, reward } = award({ ...s, memo }, fresh * MEMO_XP, 0);
+    const { next, reward } = award({ ...s, memo }, fresh * GEMS.memo);
     setState(next);
     return reward;
   };
@@ -332,8 +312,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     .sort((a, b) => acc(a[1]) - acc(b[1])).map(([k]) => k);
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
-    nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays), todayXp: state.xpByDay[t] ?? 0,
-    startLesson, finishLesson, finishReview, finishCamp, buy, setSettings, toggleSaved, isSaved, finishMemo, createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
+    nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays),
+    startLesson, finishLesson, finishReview, finishCamp, buyKiosk, buyBoots, setSettings, toggleSaved, isSaved, finishMemo,
+    createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
   };
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

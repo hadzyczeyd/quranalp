@@ -1,26 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { BootIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Btn, Card, Label } from '@/components/ui';
 import { buzz } from '@/lib/feedback';
-import { tr, tn } from '@/lib/i18n';
+import { tr } from '@/lib/i18n';
 import { goBack } from '@/lib/nav';
-import { GEMS, PERKS } from '@/lib/perks';
 import { useProgress } from '@/lib/progress';
+import { BOOTS } from '@/lib/rewards';
 import { C, F } from '@/theme';
 
-const EARN: [string, string][] = [
-  ['Finish a lesson', `+${GEMS.lesson}`],
-  ['3 stars in a lesson', `+${GEMS.perfect}`],
-  ['Finish a camp', `+${GEMS.camp}`],
-  ['Reach your daily goal', `+${GEMS.dailyGoal}`],
-  ['Finish a review', `+${GEMS.review}`],
-  ['Earn a badge', '+5 … +100'],
-];
-
-/** Perkovi za dragulje. Ništa se ne kupuje pravim novcem. */
+/** Ausrüstung: nove Wanderschuhe (boja cipela na stazi) za Bergkristalle. Ništa se ne kupuje pravim novcem. */
 export default function Shop() {
   const p = useProgress();
   const [msg, setMsg] = useState<string | null>(null);
@@ -29,46 +21,45 @@ export default function Shop() {
       <View style={s.head}>
         <Text style={s.h1}>{tr('Shop')}</Text>
         <View style={s.balance}>
-          <Ionicons name="diamond" size={20} color="#7B4FC9" />
+          <Ionicons name="diamond" size={18} color="#7B4FC9" />
           <Text style={s.balanceN}>{p.gems}</Text>
         </View>
       </View>
-      <Text style={s.lead}>{tr('Gems are earned by learning — never bought. Spend them on perks that help you keep climbing.')}</Text>
+      <Text style={s.lead}>{tr('New hiking boots for your path. Your boots appear on every step.')}</Text>
 
-      {PERKS.map((perk) => {
-        const owned = perk.id === 'shield' ? p.shields : p.boost;
-        const full = perk.id === 'shield' && p.shields >= (perk.max ?? 2);
-        const afford = p.gems >= perk.cost;
-        return (
-          <Card key={perk.id} style={s.perk}>
-            <View style={[s.perkIcon, { backgroundColor: perk.id === 'shield' ? C.ok : '#2D64A8' }]}>
-              <Ionicons name={perk.icon} size={28} color="#fff" />
-            </View>
-            <View style={{ flex: 1, gap: 4 }}>
-              <Text style={s.perkTitle}>{tr(perk.title)}</Text>
-              <Text style={s.perkDesc}>{tr(perk.desc)}</Text>
-              <Text style={s.perkOwned}>
-                {perk.id === 'shield' ? tr('You have {a} / {b}', { a: owned, b: perk.max ?? 2 }) : owned ? tn(owned, '{n} boosted lesson left', '{n} boosted lessons left') : tr('Not active')}
-              </Text>
-              <Btn kind={afford && !full ? 'primary' : 'secondary'} icon="diamond" title={full ? tr('Full') : `${perk.cost}`} disabled={!afford || full}
-                color={afford && !full ? { main: '#7B4FC9', dark: '#5A3596' } : undefined} style={{ marginTop: 6, alignSelf: 'flex-start', minWidth: 120 }}
+      <Card style={{ gap: 10, padding: 12 }}>
+        <Label>{tr('Hiking boots')}</Label>
+        <View style={s.grid}>
+          {BOOTS.map((b) => {
+            const owned = p.ownedBoots.includes(b.id);
+            const worn = p.boots === b.id;
+            const afford = p.gems >= b.price;
+            return (
+              <Pressable key={b.id} disabled={worn || (!owned && !afford)} accessibilityRole="button" accessibilityState={{ selected: worn }}
+                accessibilityLabel={`${tr(b.name)}, ${owned ? tr('owned') : b.price}`}
                 onPress={() => {
-                  if (p.buy(perk)) { buzz.ok(); setMsg(tr('{p} added!', { p: tr(perk.title) })); } else setMsg(tr('Not enough gems yet.'));
-                }} />
-            </View>
-          </Card>
-        );
-      })}
+                  if (p.buyBoots(b.id)) { buzz.ok(); setMsg(owned ? tr('You are now wearing: {x}', { x: tr(b.name) }) : tr('New boots: {x}!', { x: tr(b.name) })); }
+                  else setMsg(tr('Not enough crystals yet.'));
+                }}
+                style={({ pressed }) => [s.boot, worn && s.bootOn, !owned && !afford && { opacity: 0.5 }, pressed && { transform: [{ translateY: 2 }] }]}>
+                <BootIcon size={58} color={b.id} />
+                <Text style={s.bootName}>{tr(b.name)}</Text>
+                {worn ? <Text style={s.worn}>✓ {tr('wearing')}</Text>
+                  : owned ? <Text style={s.owned}>{tr('put on')}</Text>
+                    : <View style={s.price}><Ionicons name="diamond" size={12} color="#7B4FC9" /><Text style={s.priceN}>{b.price}</Text></View>}
+              </Pressable>
+            );
+          })}
+        </View>
+      </Card>
       {msg ? <Text style={s.msg}>{msg}</Text> : null}
 
-      <Card style={{ gap: 8 }}>
-        <Label>{tr('How to earn gems')}</Label>
-        {EARN.map(([what, n]) => (
-          <View key={what} style={s.earnRow}>
-            <Text style={s.earnWhat}>{tr(what)}</Text>
-            <View style={s.earnN}><Ionicons name="diamond" size={13} color="#7B4FC9" /><Text style={s.earnNText}>{n}</Text></View>
-          </View>
-        ))}
+      <Card style={{ gap: 6, padding: 12 }}>
+        <Label>{tr('How to earn crystals')}</Label>
+        <Text style={s.earn}>🚩 {tr('Every flag in a lesson = 1 crystal')}</Text>
+        <Text style={s.earn}>🔁 {tr('Review words = +2 crystals')}</Text>
+        <Text style={s.earn}>📌 {tr('A part of a verse learned by heart = +1 crystal')}</Text>
+        <Text style={s.earn}>🏠 {tr('Spend them at the hut kiosk at every rest stop – or here on new boots.')}</Text>
       </Card>
     </Screen>
   );
@@ -76,18 +67,18 @@ export default function Shop() {
 
 const s = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  h1: { fontFamily: F.bold, fontSize: 28, color: C.ink },
-  balance: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#fff', borderRadius: 18, paddingHorizontal: 14, paddingVertical: 8, borderWidth: 2, borderColor: '#DCCDF4' },
-  balanceN: { fontFamily: F.bold, fontSize: 20, color: '#7B4FC9' },
-  lead: { fontFamily: F.text, fontSize: 15, color: C.inkSoft, lineHeight: 22 },
-  perk: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
-  perkIcon: { width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  perkTitle: { fontFamily: F.bold, fontSize: 18, color: C.ink },
-  perkDesc: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, lineHeight: 20 },
-  perkOwned: { fontFamily: F.medium, fontSize: 13, color: C.pri },
+  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
+  balance: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#fff', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 6, borderWidth: 2, borderColor: '#DCCDF4' },
+  balanceN: { fontFamily: F.bold, fontSize: 18, color: '#7B4FC9' },
+  lead: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, lineHeight: 20 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  boot: { width: '31%', flexGrow: 1, backgroundColor: '#fff', borderRadius: 14, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, alignItems: 'center', paddingVertical: 8, gap: 2 },
+  bootOn: { borderColor: C.ok, backgroundColor: C.okSoft },
+  bootName: { fontFamily: F.bold, fontSize: 13, color: C.ink },
+  worn: { fontFamily: F.bold, fontSize: 12, color: C.okDark },
+  owned: { fontFamily: F.medium, fontSize: 12, color: C.pri },
+  price: { flexDirection: 'row', alignItems: 'center', gap: 3 },
+  priceN: { fontFamily: F.bold, fontSize: 13, color: '#7B4FC9' },
   msg: { fontFamily: F.bold, fontSize: 15, color: '#7B4FC9', textAlign: 'center' },
-  earnRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: C.line, paddingVertical: 6 },
-  earnWhat: { fontFamily: F.medium, fontSize: 15, color: C.ink },
-  earnN: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  earnNText: { fontFamily: F.bold, fontSize: 14, color: '#7B4FC9' },
+  earn: { fontFamily: F.text, fontSize: 14, color: C.ink, lineHeight: 20 },
 });

@@ -6,6 +6,7 @@
 import { memo } from 'react';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 
+import { bootColor } from '@/lib/rewards';
 import { etappeOf, type EtappeSymbol } from '@/theme';
 
 const GREEN = '#2F5E3E';
@@ -177,8 +178,9 @@ const BOOT = {
   pale: { upper: '#EFDCC2', shade: '#EBD5B8', heel: '#E8CBAE', sole: '#D3BBA8', line: '#B7A493' },
 };
 /** Par cipela kao jedan korak (ALP_korr.docx): zadnja cipela gore lijevo, prednja dolje desno. */
-export const BootIcon = memo(function BootIcon({ size = 40, pale }: { size?: number; pale?: boolean }) {
-  const c = pale ? BOOT.pale : BOOT.strong;
+export const BootIcon = memo(function BootIcon({ size = 40, pale, color }: { size?: number; pale?: boolean; /** id boje iz Ausrüstung (lib/rewards BOOTS) */ color?: string }) {
+  const b = bootColor(color);
+  const c = pale ? BOOT.pale : { ...BOOT.strong, upper: b.upper, shade: b.shade, heel: b.heel };
   return (
     <Svg width={size} height={size} viewBox="0 0 100 100">
       <G transform="translate(-12,2) scale(0.7)"><Boot c={c} /></G>

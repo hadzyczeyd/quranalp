@@ -19,7 +19,6 @@ import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
 import { go, goBack, goReplace } from '@/lib/nav';
-import { badgeById } from '@/lib/perks';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import { lessonExercises } from '@/lib/quiz';
 import { C, F, altitudeLabel, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
@@ -89,10 +88,9 @@ function LessonScreen({ id }: { id: string }) {
     const ok = all.filter((r) => r.correct).length;
     const acc = all.length ? ok / all.length : 1;
     const stars = acc >= 0.9 ? 3 : acc >= 0.6 ? 2 : 1;
-    const xp = 10 + ok * 5;
     const lv = levelOfLesson(lesson.id);
     const levelDone = !!lv && lv.lessons.every((x) => x === lesson.id || completedBefore.has(x)) && !completedBefore.has(lesson.id);
-    const r = p.finishLesson(lesson.id, lesson.lemma, { xp, stars }, answers.current);
+    const r = p.finishLesson(lesson.id, lesson.lemma, { stars }, answers.current);
     setReward({ ...r, stars, levelDone });
     buzz.ok();
   };
@@ -193,6 +191,8 @@ function LessonScreen({ id }: { id: string }) {
             <Text style={s.levelDone}>{stageStats(lv.n, completedBefore, lesson.id)}</Text>
           </Animated.View>
         )}
+        {/* etape 3, 7, 14, 20: podsjetnik na donaciju — odmah vidljiv (bez animacije i skrolanja), ostaje dok se ekran ne napusti */}
+        {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <DonateReminder /> : null}
         {/* naučena riječ i njena značenja u ajetima — odmah ispod naslova, da se vidi bez skrolanja */}
         <Animated.View entering={FadeInDown.delay(300)}>
           <Card style={{ gap: 8, alignItems: 'center' }}>
@@ -212,36 +212,18 @@ function LessonScreen({ id }: { id: string }) {
             })}
           </Card>
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(350)} style={s.rewardRow}>
-          <RewardBox label={reward?.boosted ? tr('ALTITUDE ×2') : tr('ALTITUDE')} icon="trending-up" color="#2D64A8" value={`+${reward?.xp ?? 0}`} />
-          <RewardBox label={tr('GEMS')} icon="diamond" color="#7B4FC9" value={`+${reward?.gems ?? 0}`} />
-          <View style={[s.rewardBox, { borderColor: C.gold }]}>
-            <Text style={s.rewardLabel}>{tr('STARS')}</Text>
-            <View style={s.rewardVal}>
-              {[1, 2, 3].map((i) => <Ionicons key={i} name="flag" size={20} color={i <= (reward?.stars ?? 0) ? C.gold : C.lockedDark} />)}
-            </View>
+        {/* nagrada: Fähnchen (ocjena) = isto toliko Bergkristalle — vidljiva veza */}
+        <Animated.View entering={FadeInDown.delay(350)} style={s.rewardLine}>
+          <View style={s.rewardVal}>
+            {[1, 2, 3].map((i) => <Ionicons key={i} name="flag" size={22} color={i <= (reward?.stars ?? 0) ? C.gold : C.lockedDark} />)}
+          </View>
+          <Text style={s.rewardEq}>=</Text>
+          <View style={s.rewardVal}>
+            <Ionicons name="diamond" size={20} color="#7B4FC9" />
+            <Text style={[s.rewardNum, { color: '#7B4FC9' }]}>+{reward?.gems ?? 0}</Text>
           </View>
         </Animated.View>
-        {reward?.goalReached && (
-          <Animated.View entering={FadeInDown.delay(420)} style={[s.note, { backgroundColor: C.okSoft }]}>
-            <Ionicons name="checkmark-circle" size={22} color={C.ok} />
-            <Text style={[s.noteText, { color: C.okDark }]}>{tr('Daily goal reached — beautiful consistency!')}</Text>
-          </Animated.View>
-        )}
-        {reward?.badges.map((b, i) => {
-          const badge = badgeById(b);
-          return badge && (
-            <Animated.View key={b} entering={FadeInDown.delay(480 + i * 80)} style={[s.note, { backgroundColor: C.goldSoft }]}>
-              <View style={s.badgeIcon}>
-                {badge.symbol ? <SymbolIcon symbol={badge.symbol} size={24} bg={C.gold} /> : <Ionicons name={badge.icon} size={20} color="#fff" />}
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={[s.noteText, { color: C.goldDark }]}>{tr('New badge: {name}', { name: tr(badge.title) })}</Text>
-                <Text style={s.noteSub}>{tr(badge.desc, badge.vars)} · {tr('+{n} gems', { n: badge.gems })}</Text>
-              </View>
-            </Animated.View>
-          );
-        })}
+        <Text style={s.rewardHint}>{tr('1 flag = 1 crystal · spend them at the hut kiosk')}</Text>
         {/* kraj etape 3, 7, 14 i 20: samo podsjetnik — vodi na ekran „Spenden“ (Google Play) */}
         {/* prelaz u novu etapu: savjet za 📌 spremljene versteile kao PDF */}
         {reward?.levelDone && lv ? (
@@ -258,7 +240,6 @@ function LessonScreen({ id }: { id: string }) {
             </Pressable>
           </Animated.View>
         ) : null}
-        {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <Animated.View entering={FadeInDown.delay(560)}><DonateReminder /></Animated.View> : null}
         <Body style={{ color: C.inkSoft, textAlign: 'center' }}>{tr('This word comes back tomorrow in review, then less and less often as you get to know it.')}</Body>
       </View>
     );
@@ -291,14 +272,6 @@ function stageStats(n: number, before: Set<string>, now: string) {
     : tr('Bravo! You have completed {n} stages — that is {p}% of the vocabulary in this app — {alt}.', { n: stages, p: pct, alt });
 }
 
-function RewardBox({ label, icon, color, value }: { label: string; icon: 'trending-up' | 'diamond'; color: string; value: string }) {
-  return (
-    <View style={[s.rewardBox, { borderColor: color }]}>
-      <Text style={s.rewardLabel} numberOfLines={2}>{label}</Text>
-      <View style={s.rewardVal}><Ionicons name={icon} size={20} color={color} /><Text style={[s.rewardNum, { color }]}>{value}</Text></View>
-    </View>
-  );
-}
 
 /** One verse as an example: the target word is marked; tapping shows its meaning in this verse. */
 function ContextCard({ example, index, color, scale, known, lemma, onOpen, play, playingLoc, onVerse }: {
@@ -371,8 +344,9 @@ const s = StyleSheet.create({
   meaningAll: { fontFamily: F.bold, color: C.ink, textAlign: 'center' },
   grammar: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
   levelDone: { fontFamily: F.medium, fontSize: 17, color: C.ink, textAlign: 'center', lineHeight: 25 },
-  rewardRow: { flexDirection: 'row', gap: 10 },
-  rewardBox: { flex: 1, borderWidth: 2, borderBottomWidth: 4, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'space-between', gap: 2, backgroundColor: C.card },
+  rewardLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, alignSelf: 'center', backgroundColor: C.card, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, paddingVertical: 8, paddingHorizontal: 18 },
+  rewardEq: { fontFamily: F.bold, fontSize: 20, color: C.inkSoft },
+  rewardHint: { fontFamily: F.text, fontSize: 12, color: C.inkSoft, textAlign: 'center', marginTop: -6 },
   // „BERG / KRISTALLE“ ide u dva reda; ostale oznake ostaju u jednom
   // manji font: „KRISTALLE“ i „METER“ staju u jedan red
   rewardLabel: { fontFamily: F.bold, fontSize: 9.5, lineHeight: 12, letterSpacing: 0.3, color: C.inkSoft, textAlign: 'center' },

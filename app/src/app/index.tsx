@@ -11,7 +11,6 @@ import Svg, { Path } from 'react-native-svg';
 
 import { ArabicText } from '@/components/ArabicText';
 import { Avatar } from '@/components/Avatar';
-import { GoalRing } from '@/components/GoalRing';
 import { BootIcon, EtappeIcon, SymbolIcon } from '@/components/EtappeIcon';
 import { EtappeSign, SIGN_H } from '@/components/EtappeSign';
 import { BrandName, Logo } from '@/components/Logo';
@@ -49,7 +48,6 @@ const OFFSETS_Y = LEVELS.reduce<number[]>((acc, lv, i) => [...acc, i === 0 ? 0 :
 export default function Home() {
   const p = useProgress();
   const { width: vw, height: vh } = useWindowDimensions();
-  const streak = p.streak;
   const list = useAnimatedRef<Animated.FlatList<Level>>();
   const scrollY = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => { scrollY.set(e.contentOffset.y); });
@@ -89,15 +87,16 @@ export default function Home() {
             <BrandName size={20} />
           </View>
           <View style={s.chips}>
-            <Chip icon="footsteps" text={streak} color={streak ? '#D9631E' : C.inkSoft} bg={streak ? '#FBE6D6' : C.locked} label={tr('{n} day streak', { n: streak })} />
+            {/* 👣 = trenutna etapa (1–20) */}
+            <Chip icon="footsteps" text={currentLevel.n} color="#D9631E" bg="#FBE6D6" label={tr('Level {n}', { n: currentLevel.n })} />
             <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" accessibilityLabel={tr('{n} gems, open shop', { n: p.gems })}>
               <Chip icon="diamond" text={p.gems} color="#7B4FC9" bg="#EEE6FA" />
             </Pressable>
-            {p.shields > 0 && <Chip icon="umbrella" text={p.shields} color={C.ok} bg={C.okSoft} label={tr('{n} streak shields', { n: p.shields })} />}
           </View>
         </View>
-        <Pressable onPress={() => go('/profil')} accessibilityRole="button" accessibilityLabel={tr('Today {a} of {b} XP', { a: p.todayXp, b: p.settings.dailyGoal })}>
-          <GoalRing value={p.todayXp} goal={p.settings.dailyGoal} />
+        {/* „So funktioniert's“: kratko objašnjenje nagrada */}
+        <Pressable onPress={() => go('/regeln')} accessibilityRole="button" accessibilityLabel={tr('How it works')} hitSlop={8} style={s.helpBtn}>
+          <Ionicons name="help" size={24} color={C.pri} />
         </Pressable>
       </View>
 
@@ -130,7 +129,7 @@ export default function Home() {
             <LinearGradient colors={lv.n === 1 ? [`${groundOf(1)}00`, groundOf(1), groundOf(2)] : [groundOf(lv.n), groundOf(lv.n + 1)]}
               locations={lv.n === 1 ? [0, 60 / levelHeight(lv), 1] : undefined} style={s.band} pointerEvents="none" />
             <LevelSection level={lv} width={contentW} vh={vh} scrollY={scrollY} baseY={PAD + headerH + OFFSETS_Y[index]}
-              completed={p.completed} next={p.nextLesson} stars={p.stars} onOpen={open} />
+              completed={p.completed} next={p.nextLesson} stars={p.stars} boots={p.boots} onOpen={open} />
           </View>
         )}
         ListFooterComponent={
@@ -193,9 +192,11 @@ function CurrentLevelCard({ level }: { level: Level }) {
 }
 
 /** Jedan nivo: ilustrovana scena (parallax) + vijugava staza s čvorovima. */
-const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, baseY: baseYProp, completed, next, stars, onOpen }: {
+const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, baseY: baseYProp, completed, next, stars, boots, onOpen }: {
   level: Level; width: number; vh: number; scrollY: SharedValue<number>; baseY: number;
   completed: string[]; next: string | null; stars: Record<string, number>;
+  /** boja Wanderschuhe (Ausrüstung) */
+  boots: string;
   onOpen: (id: string) => void;
 }) {
   const color = levelColor(level.n);
@@ -228,7 +229,7 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
                 a11y={camp ? `${tr(rest!.label)} ${camp.level}.${camp.k}` : undefined} camp={!!camp}
                 color={color} done={completed.includes(id)} current={id === next}
                 stars={stars[id] ?? 0} tagLeft={OFFSETS[i % OFFSETS.length] > 0}
-                startTip={!(level.n === 1 && i === 0)}
+                startTip={!(level.n === 1 && i === 0)} boots={boots}
                 onPress={() => onOpen(id)} />
             </View>
           );
@@ -255,10 +256,10 @@ function StartTooltip({ color, top }: { color: string; top: number }) {
 }
 
 /** Čvor puta: riječ (planinarska cipela — blijeda dok nije dostignuta) ili odmorište (znak iz liste etapa, međukorak na kraju dionice). */
-function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, tagLeft, startTip, onPress }: {
+function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, tagLeft, startTip, boots, onPress }: {
   title: string; a11y?: string; restSymbol?: EtappeSymbol; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean;
   /** oznaka „START“ iznad trenutnog čvora (ne na prvom čvoru — tamo je već Start-Tafel) */
-  startTip: boolean; onPress: () => void;
+  startTip: boolean; boots: string; onPress: () => void;
 }) {
   const reachable = done || current;
   const size = current ? 82 : camp ? 76 : 70;
@@ -276,7 +277,7 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
               camp && current && { borderWidth: 4, borderColor: '#fff' }]}>
               {camp && restSymbol
                 ? <SymbolIcon symbol={restSymbol} size={current ? 46 : 42} color={reachable ? '#fff' : C.lockedDark} bg={reachable ? C.gold : C.locked} />
-                : <BootIcon size={current ? 60 : 50} pale={!reachable} />}
+                : <BootIcon size={current ? 60 : 50} pale={!reachable} color={boots} />}
             </View>
           </View>
         )}
@@ -310,6 +311,7 @@ const s = StyleSheet.create({
   // originalni logo ima bijelu pozadinu: mala bijela pločica, da se ne vidi ivica slike
   logoBadge: { backgroundColor: '#fff', borderRadius: 8, paddingHorizontal: 3, paddingVertical: 2 },
   chips: { flexDirection: 'row', gap: 6, alignItems: 'center' },
+  helpBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', borderWidth: 2, borderColor: C.priSoft, alignItems: 'center', justifyContent: 'center' },
   scroll: { paddingTop: PAD, paddingBottom: 40 },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16, gap: 22 },
   // bez tamne donje ivice: meka sjenka u boji nivoa
