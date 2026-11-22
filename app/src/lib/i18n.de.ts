@@ -43,7 +43,7 @@ export const DE: Record<string, string> = {
   'The payment is a gift to the developer team. It is not a Zakat or Sadaqa payment, and no receipt is issued for it.': 'Die Zahlung gilt als Geschenk an das Entwicklerteam. Sie ist keine Zakat- oder Sadaqa-Zahlung, und es wird keine Quittung dafür ausgestellt.',
   'Payment is processed securely by Google Play (e.g. Google Pay, card, PayPal or Play balance – depending on what Google offers in your country). We do not see your payment details.': 'Die Zahlung läuft sicher über Google Play (z. B. Google Pay, Karte, PayPal oder Play-Guthaben – je nachdem, was Google in deinem Land anbietet). Deine Zahlungsdaten sehen wir nicht.',
   'GEMS': 'BERG\nKRISTALLE', 'ALTITUDE': 'HÖHEN\nMETER', 'ALTITUDE ×2': 'HÖHEN\nMETER ×2', 'STARS': 'FÄHNCHEN', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
-  'New badge: {name}': 'Neue Wandernadel: {name}', '+{n} gems': '+{n} Bergkristalle', 'Meaning in these verses': 'Bedeutung in diesen Versen',
+  'New badge: {name}': 'Neue Wandernadel: {name}', '+{n} gems': '+{n} Bergkristalle', 'Meaning in these verses': 'Bedeutung im Kontext',
   'This word comes back tomorrow in review, then less and less often as you get to know it.': 'Morgen kommt das Wort zur Wiederholung – danach immer seltener.',
   'Next word': 'Nächstes Wort', 'Back to the path': 'Zurück zum Pfad',
   // prijevod ajeta (izvor Rowwad stoji samo u Quellen)
