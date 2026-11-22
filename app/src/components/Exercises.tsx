@@ -139,6 +139,9 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
     setSelL(null); setSelR(null);
   };
 
+  // Amiri Quran je visok font (na Androidu ~2,8 × veličina slova s razmakom) — pločice su zato iste visine u obje kolone
+  // i dovoljno visoke da arapska riječ s harakatima stane cijela.
+  const tileH = { height: Math.round(78 * scale) };
   return (
     <View style={{ gap: 10 }}>
       <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>{tr('Match each word with its meaning')}</Text>
@@ -149,8 +152,8 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
             return (
               <Pressable key={p.id} disabled={isDone} accessibilityRole="button"
                 onPress={() => { buzz.tap(); setSelR(p.id); attempt(selL, p.id); }}
-                style={[s.tile, sel && s.tileSel, bad && s.tileBad, isDone && s.tileDone]}>
-                <Text style={[s.tileText, { fontSize: 16 * scale }, isDone && { color: C.okDark }]}>{p.gloss}</Text>
+                style={[s.tile, tileH, sel && s.tileSel, bad && s.tileBad, isDone && s.tileDone]}>
+                <Text style={[s.tileText, { fontSize: 16 * scale }, isDone && { color: C.okDark }]} numberOfLines={2} adjustsFontSizeToFit>{p.gloss}</Text>
               </Pressable>
             );
           })}
@@ -161,8 +164,8 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
             return (
               <Pressable key={p.id} disabled={isDone} accessibilityRole="button" accessibilityLabel={p.ar}
                 onPress={() => { sound.word(p.loc); setSelL(p.id); attempt(p.id, selR); }}
-                style={[s.tile, sel && s.tileSel, bad && s.tileBad, isDone && s.tileDone]}>
-                <ArabicText size={26 * scale} tight style={isDone ? { color: C.pri } : undefined}>{p.ar}</ArabicText>
+                style={[s.tile, tileH, sel && s.tileSel, bad && s.tileBad, isDone && s.tileDone]}>
+                <ArabicText size={23 * scale} tight style={isDone ? { color: C.pri } : undefined}>{p.ar}</ArabicText>
               </Pressable>
             );
           })}
@@ -249,7 +252,7 @@ const s = StyleSheet.create({
   fbText: { fontFamily: F.text, fontSize: 17, color: C.ink, lineHeight: 25 },
   matchRow: { flexDirection: 'row', gap: 10 },
   matchCol: { flex: 1, gap: 10 },
-  tile: { height: 70, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  tile: { borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   tileSel: { borderColor: C.pri, backgroundColor: C.priSoft },
   tileBad: { borderColor: C.red, backgroundColor: C.redSoft },
   tileDone: { borderColor: C.okHi, backgroundColor: C.okSoft, opacity: 0.55 },

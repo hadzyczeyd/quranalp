@@ -12,10 +12,10 @@ import Svg, { Path } from 'react-native-svg';
 import { ArabicText } from '@/components/ArabicText';
 import { Avatar } from '@/components/Avatar';
 import { BootIcon, EtappeIcon, SymbolIcon } from '@/components/EtappeIcon';
-import { EtappeSign, SIGN_H } from '@/components/EtappeSign';
+import { EtappeMiniSign, EtappeSign, SIGN_H } from '@/components/EtappeSign';
 import { BrandName, Logo } from '@/components/Logo';
 import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
-import { Btn, Chip, ProgressBar, type IconName } from '@/components/ui';
+import { Btn, Chip, ProgressBar } from '@/components/ui';
 import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
@@ -87,8 +87,8 @@ export default function Home() {
             <BrandName size={20} />
           </View>
           <View style={s.chips}>
-            {/* 👣 = trenutna etapa (1–20) */}
-            <Chip icon="footsteps" text={currentLevel.n} color="#D9631E" bg="#FBE6D6" label={tr('Level {n}', { n: currentLevel.n })} />
+            {/* mala tabla etape = trenutna etapa (1–20) */}
+            <EtappeMiniSign n={currentLevel.n} label={tr('Level {n}', { n: currentLevel.n })} />
             <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" accessibilityLabel={tr('{n} gems, open shop', { n: p.gems })}>
               <Chip icon="diamond" text={p.gems} color="#7B4FC9" bg="#EEE6FA" />
             </Pressable>
@@ -129,7 +129,7 @@ export default function Home() {
             <LinearGradient colors={lv.n === 1 ? [`${groundOf(1)}00`, groundOf(1), groundOf(2)] : [groundOf(lv.n), groundOf(lv.n + 1)]}
               locations={lv.n === 1 ? [0, 60 / levelHeight(lv), 1] : undefined} style={s.band} pointerEvents="none" />
             <LevelSection level={lv} width={contentW} vh={vh} scrollY={scrollY} baseY={PAD + headerH + OFFSETS_Y[index]}
-              completed={p.completed} next={p.nextLesson} stars={p.stars} boots={p.boots} onOpen={open} />
+              completed={p.completed} next={p.nextLesson} stars={p.stars} boots={p.bootsOf(lv.n)} onOpen={open} />
           </View>
         )}
         ListFooterComponent={

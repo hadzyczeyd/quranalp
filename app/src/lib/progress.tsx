@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-import { EXAMPLE_BY_ID, LEMMA_CONTEXT, PATH } from '@/content';
+import { EXAMPLE_BY_ID, LEMMA_CONTEXT, PATH, lessonById } from '@/content';
 import type { FontScaleKey } from '@/theme';
 
 import { streakOf } from './perks';
@@ -47,6 +47,8 @@ interface Saved {
   /** obučene Wanderschuhe (boja na stazi) i kupljene boje */
   boots: string;
   ownedBoots: string[];
+  /** boja cipela po etapi (broj etape -> boja): određuje se na prvoj lekciji etape; nove cipele vrijede od sljedeće etape */
+  stageBoots: Record<string, string>;
 }
 export interface Profile { id: string; name: string; avatar: string; color: string; createdAt: string }
 
@@ -59,7 +61,7 @@ const progressKey = (id: string) => `hd/progress/${id}`;
 const EMPTY: Saved = {
   version: 1, completed: [], current: null, lemmas: {}, days: [], settings: { fontScale: 'm', showTranslation: true, dailyGoal: 30 },
   xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0, saved: [], memo: {},
-  rucksack: {}, boots: 'orange', ownedBoots: ['orange'],
+  rucksack: {}, boots: 'orange', ownedBoots: ['orange'], stageBoots: {},
 };
 
 export interface Answer { lemma: string; kind: AnswerKind; correct: boolean }
@@ -83,7 +85,9 @@ interface Ctx extends Saved {
   /** kamp (odmorište) na kraju dionice: kratko igranje s njenim riječima; kristali se troše u kiosku */
   finishCamp: (id: string, answers: Answer[]) => Reward;
   /** Hüttenkiosk: zamijeni Bergkristalle za hranu/piće (false = nema dovoljno) */
-  buyKiosk: (item: KioskItem) => boolean;
+  buyKiosk: (items: KioskItem[]) => boolean;
+  /** boja cipela na stazi za etapu n (završene etape zadržavaju svoju boju) */
+  bootsOf: (level: number) => string;
   /** Wanderschuhe: kupi (ako još nisu kupljene) i obuj */
   buyBoots: (id: string) => boolean;
   setSettings: (s: Partial<Settings>) => void;
@@ -140,6 +144,8 @@ function parse(raw: string | null): Saved {
     const owned = Array.isArray(saved.ownedBoots) ? saved.ownedBoots.filter((b) => BOOTS.some((x) => x.id === b)) : [];
     saved.ownedBoots = owned.includes('orange') ? owned : ['orange', ...owned];
     if (!saved.ownedBoots.includes(saved.boots)) saved.boots = 'orange';
+    const sb = saved.stageBoots && typeof saved.stageBoots === 'object' ? saved.stageBoots : {};
+    saved.stageBoots = Object.fromEntries(Object.entries(sb).filter(([, b]) => typeof b === 'string' && BOOTS.some((x) => x.id === b)));
     if (typeof saved.gems !== 'number' || !(saved.gems >= 0)) saved.gems = 0;
     return saved;
   } catch { return EMPTY; }
@@ -203,8 +209,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const s = state;
     const lemmas = apply(s, answers, lemmaKey);
     lemmas[lemmaKey] = introduce(lemmas[lemmaKey]);
+    // prva lekcija etape: etapa dobija cipele koje su sada obučene (kasnije kupljene vrijede od sljedeće etape)
+    const lv = String(lessonById(id)?.level ?? '');
+    const stageBoots = lv && !s.stageBoots[lv] ? { ...s.stageBoots, [lv]: s.boots } : s.stageBoots;
     const base: Saved = {
-      ...s, lemmas,
+      ...s, lemmas, stageBoots,
       completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
       current: null,
       stars: { ...s.stars, [id]: Math.max(s.stars[id] ?? 0, r.stars) },
@@ -234,11 +243,18 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     return reward;
   };
 
-  const buyKiosk = (item: KioskItem) => {
-    if (state.gems < item.price) return false;
-    setState((s) => (s.gems < item.price ? s : { ...s, gems: s.gems - item.price, rucksack: { ...s.rucksack, [item.id]: (s.rucksack[item.id] ?? 0) + 1 } }));
+  const buyKiosk = (items: KioskItem[]) => {
+    const price = items.reduce((n, it) => n + it.price, 0);
+    if (!items.length || state.gems < price) return false;
+    setState((s) => {
+      if (s.gems < price) return s;
+      const rucksack = { ...s.rucksack };
+      for (const it of items) rucksack[it.id] = (rucksack[it.id] ?? 0) + 1;
+      return { ...s, gems: s.gems - price, rucksack };
+    });
     return true;
   };
+  const bootsOf = (level: number) => state.stageBoots[String(level)] ?? state.boots;
 
   const buyBoots = (id: string) => {
     const b = BOOTS.find((x) => x.id === id);
@@ -294,7 +310,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const restartPath = () => setState((s) => ({ ...s, completed: [], lemmas: {}, stars: {}, current: null, memo: {} }));
+  const restartPath = () => setState((s) => ({ ...s, completed: [], lemmas: {}, stars: {}, current: null, memo: {}, stageBoots: {} }));
 
   const done = new Set(state.completed);
   // sljedeći korak na putu: prva nezavršena riječ ili kamp
@@ -313,7 +329,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
     nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays),
-    startLesson, finishLesson, finishReview, finishCamp, buyKiosk, buyBoots, setSettings, toggleSaved, isSaved, finishMemo,
+    startLesson, finishLesson, finishReview, finishCamp, buyKiosk, bootsOf, buyBoots, setSettings, toggleSaved, isSaved, finishMemo,
     createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
   };
 

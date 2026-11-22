@@ -39,7 +39,22 @@ export function EtappeSign({ n, title, ribbon, locked, a11y }: {
   );
 }
 
+/** Mala drvena tabla za gornju traku početnog ekrana: znak i broj trenutne etape. */
+export function EtappeMiniSign({ n, label }: { n: number; label: string }) {
+  return (
+    <View style={s.mini} accessible accessibilityLabel={label}>
+      <EtappeIcon n={n} size={22} ring />
+      <Text style={s.miniText}>{label}</Text>
+    </View>
+  );
+}
+
 const s = StyleSheet.create({
+  mini: {
+    flexDirection: 'row', alignItems: 'center', gap: 6, height: 32, paddingLeft: 5, paddingRight: 10,
+    backgroundColor: WOOD, borderColor: WOOD_EDGE, borderWidth: 1.5, borderBottomWidth: 3, borderRadius: 9,
+  },
+  miniText: { fontFamily: F.bold, fontSize: 14, color: INK },
   wrap: { height: SIGN_H, alignItems: 'center' },
   posts: { position: 'absolute', top: 40, bottom: 0, width: 150, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 22 },
   post: { width: 9, borderRadius: 3, backgroundColor: WOOD_DARK },

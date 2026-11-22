@@ -9,11 +9,11 @@ import { C, F } from '@/theme';
 /** „So funktioniert's“: cijeli sistem nagrada u nekoliko redova (jednostavno i povezano). */
 const ROWS: [string, string, string][] = [
   ['🥾', 'Learn words', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.'],
-  ['👣', 'Stage', 'The number with the footprints at the top shows which stage you are on (1–20).'],
+  ['📍', 'Stage', 'The small sign at the top shows which stage you are on (1–20).'],
   ['🚩', 'Flags', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.'],
   ['💎', 'Crystals', 'Every flag gives you 1 crystal. Reviewing words gives +2.'],
   ['🏠', 'Rest stop', 'After every 10 words you reach a rest stop: a short review, then get a refreshment at the hut kiosk.'],
-  ['👟', 'Equipment', 'Buy new hiking boots with crystals – they appear on your path.'],
+  ['👟', 'Equipment', 'Buy new hiking boots with crystals – you wear them from the next stage.'],
   ['📅', 'Hiking days', 'How many days in a row you learn (in your profile). One missed day does not break it.'],
   ['🏅', 'Hiking badge', 'At the end of each stage you receive its badge.'],
 ];

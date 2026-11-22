@@ -253,6 +253,19 @@ function LessonScreen({ id }: { id: string }) {
             </Pressable>
           </Animated.View>
         ) : null}
+        {/* prije nove etape: ponuda za nove Wanderschuhe (vrijede od sljedeće etape, stare etape zadržavaju svoju boju) */}
+        {reward?.levelDone && lv && lv.n < LEVELS.length ? (
+          <Animated.View entering={FadeInDown.delay(560)}>
+            <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" style={({ pressed }) => [s.tip, pressed && { opacity: 0.8 }]}>
+              <Text style={s.tipIcon}>🥾</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={s.tipTitle}>{tr('New hiking boots for stage {n}?', { n: lv.n + 1 })}</Text>
+                <Text style={s.tipText}>{tr('You have {g} crystals. Choose new boots in the equipment shop.', { g: p.gems })}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
+            </Pressable>
+          </Animated.View>
+        ) : null}
         <Body style={{ color: C.inkSoft, textAlign: 'center' }}>{tr('This word comes back tomorrow in review, then less and less often as you get to know it.')}</Body>
       </View>
     );

@@ -8,31 +8,31 @@
 /** Bergkristalle: 1 Fähnchen = 1 💎; ponavljanje +2; versteil novo naučen napamet +1 */
 export const GEMS = { review: 2, memo: 1 } as const;
 
-export interface KioskItem { id: string; emoji: string; name: string; price: number }
-/** Hüttenkiosk: 15 stvari, na svakom odmorištu se nude 3 (nasumično). */
+export type KioskKind = 'fruit' | 'drink' | 'food';
+export interface KioskItem { id: string; emoji: string; name: string; price: number; kind: KioskKind }
+/** Hüttenkiosk: 15 stvari; na svakom odmorištu ponuda je uvijek 1 voće + 1 piće + 1 jelo (nasumično). */
 export const KIOSK: KioskItem[] = [
-  { id: 'wasser', emoji: '💧', name: 'Water', price: 2 },
-  { id: 'apfel', emoji: '🍎', name: 'Apple', price: 2 },
-  { id: 'banane', emoji: '🍌', name: 'Banana', price: 2 },
-  { id: 'orange', emoji: '🍊', name: 'Orange', price: 2 },
-  { id: 'kekse', emoji: '🍪', name: 'Biscuits', price: 4 },
-  { id: 'schokolade', emoji: '🍫', name: 'Chocolate', price: 4 },
-  { id: 'tee', emoji: '🍵', name: 'Tea', price: 3 },
-  { id: 'saft', emoji: '🧃', name: 'Juice', price: 4 },
-  { id: 'kaffee', emoji: '☕', name: 'Coffee', price: 5 },
-  { id: 'kakao', emoji: '🥛', name: 'Cocoa', price: 5 },
-  { id: 'toast', emoji: '🍞', name: 'Toast', price: 6 },
-  { id: 'kaesebrot', emoji: '🥪', name: 'Cheese sandwich', price: 7 },
-  { id: 'pommes', emoji: '🍟', name: 'Fries', price: 8 },
-  { id: 'pizza', emoji: '🍕', name: 'Pizza', price: 10 },
-  { id: 'kebab', emoji: '🥙', name: 'Kebab', price: 12 },
+  { id: 'apfel', emoji: '🍎', name: 'Apple', price: 2, kind: 'fruit' },
+  { id: 'banane', emoji: '🍌', name: 'Banana', price: 2, kind: 'fruit' },
+  { id: 'orange', emoji: '🍊', name: 'Orange', price: 2, kind: 'fruit' },
+  { id: 'wasser', emoji: '💧', name: 'Water', price: 2, kind: 'drink' },
+  { id: 'tee', emoji: '🍵', name: 'Tea', price: 3, kind: 'drink' },
+  { id: 'saft', emoji: '🧃', name: 'Juice', price: 4, kind: 'drink' },
+  { id: 'kaffee', emoji: '☕', name: 'Coffee', price: 5, kind: 'drink' },
+  { id: 'kakao', emoji: '🥛', name: 'Cocoa', price: 5, kind: 'drink' },
+  { id: 'kekse', emoji: '🍪', name: 'Biscuits', price: 4, kind: 'food' },
+  { id: 'schokolade', emoji: '🍫', name: 'Chocolate', price: 4, kind: 'food' },
+  { id: 'toast', emoji: '🍞', name: 'Toast', price: 6, kind: 'food' },
+  { id: 'kaesebrot', emoji: '🥪', name: 'Cheese sandwich', price: 7, kind: 'food' },
+  { id: 'pommes', emoji: '🍟', name: 'Fries', price: 8, kind: 'food' },
+  { id: 'pizza', emoji: '🍕', name: 'Pizza', price: 10, kind: 'food' },
+  { id: 'kebab', emoji: '🥙', name: 'Kebab', price: 12, kind: 'food' },
 ];
 export const kioskItem = (id: string) => KIOSK.find((k) => k.id === id);
-/** 3 različite ponude za jedno odmorište */
-export function kioskOffer(n = 3): KioskItem[] {
-  const a = [...KIOSK];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a.slice(0, n).sort((x, y) => x.price - y.price);
+const pick = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+/** ponuda za jedno odmorište: uvijek jedno voće, jedno piće i jedno jelo */
+export function kioskOffer(): KioskItem[] {
+  return (['fruit', 'drink', 'food'] as const).map((k) => pick(KIOSK.filter((it) => it.kind === k)));
 }
 
 export interface BootColor { id: string; name: string; price: number; upper: string; shade: string; heel: string }

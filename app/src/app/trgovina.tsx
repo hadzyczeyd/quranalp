@@ -25,7 +25,7 @@ export default function Shop() {
           <Text style={s.balanceN}>{p.gems}</Text>
         </View>
       </View>
-      <Text style={s.lead}>{tr('New hiking boots for your path. Your boots appear on every step.')}</Text>
+      <Text style={s.lead}>{tr('New hiking boots for your path – you wear them from the next stage. Earlier stages keep their colour.')}</Text>
 
       <Card style={{ gap: 10, padding: 12 }}>
         <Label>{tr('Hiking boots')}</Label>
