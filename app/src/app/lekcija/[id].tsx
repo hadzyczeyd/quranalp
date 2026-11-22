@@ -191,7 +191,7 @@ function LessonScreen({ id }: { id: string }) {
           // naučena riječ: arapska pohvala + koliko riječi Kur'ana sada prepoznaješ i visina (pređeni put)
           <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 6, alignItems: 'center' }}>
             <ArabicText size={30} style={{ color: color.dark }}>{praise}</ArabicText>
-            <Text style={s.known}>{tr('You know {n} of the {t} most frequent words.', { n: learnedNow, t: LESSONS.length })}</Text>
+            <Text style={s.known}>{tr('Words learned so far: {n}', { n: learnedNow })}</Text>
             <View style={s.factRow}>
               <Fact icon="book" color={color.dark} bg={color.soft} text={tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })} />
               <Fact icon="trending-up" color={C.goldDark} bg={C.goldSoft} text={altitudeWordsLabel(learnedNow)} />

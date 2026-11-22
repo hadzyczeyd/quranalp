@@ -96,7 +96,7 @@ export default function Home() {
         </View>
         {/* „So funktioniert's“: kratko objašnjenje nagrada */}
         <Pressable onPress={() => go('/regeln')} accessibilityRole="button" accessibilityLabel={tr('How it works')} hitSlop={8} style={s.helpBtn}>
-          <Ionicons name="help" size={24} color={C.pri} />
+          <View style={s.helpDot}><Text style={s.helpI}>i</Text></View>
         </Pressable>
       </View>
 
@@ -312,7 +312,10 @@ const s = StyleSheet.create({
   // originalni logo ima bijelu pozadinu: mala bijela pločica, da se ne vidi ivica slike
   logoBadge: { backgroundColor: '#fff', borderRadius: 8, paddingHorizontal: 3, paddingVertical: 2 },
   chips: { flexDirection: 'row', gap: 6, alignItems: 'center' },
-  helpBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', borderWidth: 2, borderColor: C.priSoft, alignItems: 'center', justifyContent: 'center' },
+  // drvena info-tabla (kao tabla etape) s bijelim „i“ u zelenom krugu
+  helpBtn: { width: 44, height: 44, borderRadius: 10, backgroundColor: '#E8C994', borderWidth: 1.5, borderBottomWidth: 4, borderColor: '#BE9059', alignItems: 'center', justifyContent: 'center' },
+  helpDot: { width: 28, height: 28, borderRadius: 14, backgroundColor: '#2F5E3E', alignItems: 'center', justifyContent: 'center' },
+  helpI: { fontFamily: F.bold, fontSize: 19, lineHeight: 22, color: '#FBF7EE' },
   scroll: { paddingTop: PAD, paddingBottom: 40 },
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16, gap: 22 },
   // bez tamne donje ivice: meka sjenka u boji nivoa

@@ -5,13 +5,13 @@ import { Kiosk } from '@/components/Kiosk';
 import { ReviewSession } from '@/components/ReviewSession';
 import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
-import { LESSONS, PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
+import { PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
 import { memoItems } from '@/lib/memo';
 import { go, goReplace } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { reviewItems, shuffle } from '@/lib/quiz';
-import { altitudeWordsLabel, levelColor, restOfCamp } from '@/theme';
+import { levelColor, restOfCamp } from '@/theme';
 
 /**
  * Kamp = međukorak na kraju dionice (10 riječi): kratko ponavljanje upravo naučenih riječi.
@@ -42,7 +42,7 @@ function CampScreen({ id }: { id: string }) {
   return (
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       doneTitle={tr(rest.done)} doneSymbol={rest.symbol}
-      doneNote={`${tr('You know {n} of the {t} most frequent words – that is {p}% of the Qur’an text.', { n: learned, t: LESSONS.length, p: quranCoverage(p.completed) })}\n${tr('You are now at {m}.', { m: altitudeWordsLabel(learned) })}`}
+      doneNote={`${tr('Words learned so far: {n}', { n: learned })}\n${tr('That is {p}% of the Qur’an text.', { p: quranCoverage(p.completed) })}`}
       onFinish={(answers) => p.finishCamp(camp.id, answers)}
       doneExtra={<Kiosk />}
       extraFooter={memoCount === 0 && !nextLesson ? null : (
