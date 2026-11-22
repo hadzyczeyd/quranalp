@@ -18,7 +18,7 @@ import { LEMMAS, LESSONS, LEVELS, PATH, campById, focusWord, isCamp, lessonById,
 import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
-import { goBack, goReplace } from '@/lib/nav';
+import { go, goBack, goReplace } from '@/lib/nav';
 import { badgeById } from '@/lib/perks';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import { lessonExercises } from '@/lib/quiz';
@@ -243,6 +243,21 @@ function LessonScreen({ id }: { id: string }) {
           );
         })}
         {/* kraj etape 3, 7, 14 i 20: samo podsjetnik — vodi na ekran „Spenden“ (Google Play) */}
+        {/* prelaz u novu etapu: savjet za 📌 spremljene versteile kao PDF */}
+        {reward?.levelDone && lv ? (
+          <Animated.View entering={FadeInDown.delay(520)}>
+            <Pressable onPress={() => go('/gespeichert')} accessibilityRole="button" style={({ pressed }) => [s.tip, pressed && { opacity: 0.8 }]}>
+              <Text style={s.tipIcon}>📌</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={s.tipTitle}>{tr('Tip: your saved verses as a PDF')}</Text>
+                <Text style={s.tipText}>{p.saved.length
+                  ? tr('You have saved {n} parts of verses. Save them as a PDF and learn them by heart – also without the app.', { n: p.saved.length })
+                  : tr('Save parts of verses with 📌 – then you can keep them as a PDF and learn them by heart.')}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
+            </Pressable>
+          </Animated.View>
+        ) : null}
         {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <Animated.View entering={FadeInDown.delay(560)}><DonateReminder /></Animated.View> : null}
         <Body style={{ color: C.inkSoft, textAlign: 'center' }}>{tr('This word comes back tomorrow in review, then less and less often as you get to know it.')}</Body>
       </View>
@@ -366,5 +381,9 @@ const s = StyleSheet.create({
   note: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12 },
   noteText: { fontFamily: F.bold, fontSize: 15, flexShrink: 1 },
   noteSub: { fontFamily: F.text, fontSize: 13, color: C.inkSoft },
+  tip: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12, backgroundColor: C.priSoft },
+  tipIcon: { fontSize: 22 },
+  tipTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink },
+  tipText: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, lineHeight: 18, marginTop: 2 },
   badgeIcon: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
 });
