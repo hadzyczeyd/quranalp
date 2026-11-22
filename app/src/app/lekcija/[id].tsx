@@ -153,9 +153,15 @@ function LessonScreen({ id }: { id: string }) {
     body = (
       <View style={{ gap: 16 }}>
         <Text style={s.h1}>{tr(STEPS[1])}</Text>
-        <Body>{contextExamples.length > 1
-          ? tr('Tap the marked word in each verse to see what it means there. You can tap the other words too.')
-          : tr('Tap the marked word in the verse to see what it means there. You can tap the other words too.')}</Body>
+        <Body style={{ fontSize: 15, lineHeight: 21 }}>{contextExamples.length > 1
+          ? tr('Tap the word in each verse. Marked words you already know.')
+          : tr('Tap the word in the verse. Marked words you already know.')}</Body>
+        {/* 📌: na početku puta objašnjenje, poslije samo kratak podsjetnik */}
+        <Body style={{ fontSize: 14, lineHeight: 20, color: C.inkSoft }}>
+          {completedBefore.size < 3
+            ? tr('With 📌 you save part of a verse to learn by heart – you practise it at the next stop (also under Profile → Saved verses).')
+            : tr('📌 = save part of a verse')}
+        </Body>
         {contextExamples.map((e, i) => (
           <ContextCard key={e.ref} example={e} index={i} color={color} scale={scale} known={knownBefore} lemma={lesson.lemma}
             onOpen={() => setOpened((o) => new Set(o).add(e.ref))} play={(loc) => sound.word(loc, locsOf(e))}
