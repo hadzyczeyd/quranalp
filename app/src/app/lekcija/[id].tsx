@@ -139,10 +139,10 @@ function LessonScreen({ id }: { id: string }) {
           <Fact icon="stats-chart" color={C.goldDark} bg={C.goldSoft} text={tr('Appears {n} times in the Qur’an', { n: info?.freq ?? '?' })} />
           {info?.pos ? <Fact icon="pricetag" color={color.dark} bg={color.soft} text={info.pos} /> : null}
         </View>
-        <Body style={{ textAlign: 'center' }}>
+        <Body style={{ textAlign: 'center', fontSize: 15, lineHeight: 21, color: C.inkSoft }}>
           {contextExamples.length > 1
-            ? tr('Look at this word in {n} verses and discover its meaning from the context.', { n: contextExamples.length })
-            : tr('Look at this word in a verse and discover its meaning from the context.')}
+            ? tr('Discover its meaning in {n} verses.', { n: contextExamples.length })
+            : tr('Discover its meaning in a verse.')}
         </Body>
       </View>
     );

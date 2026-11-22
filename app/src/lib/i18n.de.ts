@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Njemački tekst sučelja. Ključ = engleski tekst iz koda (tr('…')), vrijednost = njemački prijevod.
  * `{n}`, `{name}` … se popunjavaju u tr(). Provjera da nijedan ključ ne nedostaje: `node scripts/check-i18n.mjs`.
  */
@@ -6,8 +6,8 @@ export const DE: Record<string, string> = {
   // lekcija
   'New word': 'Neues Wort', 'The word in verses': 'Das Wort in Versen', 'Practice': 'Üben', 'Done': 'Fertig',
   'Appears {n} times in the Qur’an': 'Kommt {n}-mal im Qur’an vor',
-  'Look at this word in a verse and discover its meaning from the context.': 'Sieh dir dieses Wort in einem Vers an und entdecke seine Bedeutung aus dem Zusammenhang.',
-  'Look at this word in {n} verses and discover its meaning from the context.': 'Sieh dir dieses Wort in {n} Versen an und entdecke seine Bedeutung aus dem Zusammenhang.',
+  'Discover its meaning in a verse.': 'Entdecke seine Bedeutung im Vers.',
+  'Discover its meaning in {n} verses.': 'Entdecke seine Bedeutung in {n} Versen.',
   'See it in verses': 'In Versen ansehen', 'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
   'Tap the marked word in each verse to see what it means there. You can tap the other words too.': 'Markierte Wörter hast du schon gelernt – tippe darauf, um dich an ihre Bedeutung zu erinnern. Mit 📌 speicherst du einen Versteil zum Auswendiglernen – beim nächsten Halt kannst du ihn üben (auch unter Profil → Gespeicherte Verse, als PDF).',
   // slabe riječi (Anki)

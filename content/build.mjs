@@ -1,4 +1,4 @@
-// Pipeline sadržaja za njemačku verziju „QuranALP“ — model OBLIKA RIJEČI (QAC-Wortformen, 975 oblika, 20 grupa).
+﻿// Pipeline sadržaja za njemačku verziju „QuranALP“ — model OBLIKA RIJEČI (QAC-Wortformen, 975 oblika, 20 grupa).
 //
 // Ulazi (data/sources/, ne idu u git):
 //   de/QAC_Formen_G01..G20.json        njemački paket korisnika (meaning_de, context_de, target_de, ayah_de_rwwad)
@@ -56,6 +56,36 @@ const MEANING_FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'mea
 // ispravke reda „Grammatik“ i vrste riječi (pregled 2026-11-21): { "F0123": { "grammar": "…", "pos": "…" } }
 const GRAMMAR_FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'grammar-fixes.json'), 'utf8'));
 const noGloss = () => '';
+
+// Vrsta riječi i red „Grammatik“ jednostavnim školskim njemačkim (bez fakultetskih pojmova; odluka autorice 22.11.2026).
+const POS_SIMPLE = [
+  ['Konditionalpartikel', 'Bedingungswort'], ['Negationspartikel', 'Verneinung'], ['Fragepartikel', 'Fragewort'],
+  ['Akkusativpartikel', 'Partikel'], ['Partikel der Gewissheit', 'Bekräftigung'], ['Bekräftigungspartikel', 'Bekräftigung'],
+  ['Anfangspartikel', 'Einleitungswort'], ['Erläuterungspartikel', 'Erklärungswort'], ['Erklärungspartikel', 'Erklärungswort'],
+  ['Antwortpartikel', 'Antwortwort'], ['Überraschungspartikel', 'Ausruf (Überraschung)'], ['Einschränkungspartikel', 'Einschränkung'],
+  ['Verbotspartikel', 'Verbot'], ['Verhinderungspartikel', 'Verneinung'], ['Widerrufspartikel', 'Widerspruch (sondern)'],
+  ['Ausnahmepartikel', 'Ausnahme (außer)'], ['Berichtigungspartikel', 'Berichtigung'], ['Aufforderungspartikel', 'Aufforderung'],
+  ['Futurpartikel', 'Zukunft (wird)'], ['Abwehrpartikel', 'Abwehr (keineswegs)'], ['Ergänzungspartikel', 'Verstärkung'],
+  ['Vokativpartikel', 'Anrede'], ['unterordnende Konjunktion', 'Bindewort'], ['beiordnende Konjunktion', 'Bindewort'],
+  ['Personalpronomen', 'Fürwort'], ['Demonstrativpronomen', 'Hinweiswort'], ['Relativpronomen', 'Bezugswort'],
+  ['Fragepronomen', 'Fragewort'], ['Ortsadverb', 'Ortsangabe'], ['Zeitadverb', 'Zeitangabe'], ['Eigenname', 'Name'],
+  ['Präposition', 'Verhältniswort'], ['Konjunktion', 'Bindewort'],
+];
+const simplePos = (s) => { for (const [a, b] of POS_SIMPLE) s = s.split(a).join(b); return s; };
+const simpleGrammar = (s) => simplePos(s
+  .replace(/ \+ Subjektpronomen \([^)]*\)/g, '')
+  .replace(/,? ?\((inna|kāna) und seine Schwestern\)/g, '').replace(/,? ?(inna|kāna) und seine Schwestern/g, '')
+  .replace(/, Stamm [IVX]+\b/g, '').replace(/\bStamm [IVX]+,? ?/g, '')
+  .replace(/\bImperfekt\b/g, 'Gegenwart/Zukunft').replace(/\bPerfekt\b/g, 'Vergangenheit').replace(/\bImperativ\b/g, 'Befehlsform')
+  .replace(/\bJussiv\b/g, 'Kurzform').replace(/\bSubjunktiv\b/g, 'Form nach „dass“')
+  .replace(/\bVerbalnomen\b/g, 'Nomen vom Verb').replace(/,? ?\(?maṣdar\)?/g, '').replace(/,? ?\(?tafsīr\)?/g, '')
+  .replace(/\bPartizip Aktiv\b/g, 'Partizip').replace(/\bPartizip Passiv\b/g, 'Partizip (Passiv)')
+  .replace(/\bunbestimmt\b/g, 'ohne Artikel').replace(/\bbestimmt \(al-\)/g, 'mit Artikel al-').replace(/\bbestimmt\b/g, 'mit Artikel')
+  .replace(/\bmaskulin\b/g, 'männlich').replace(/\bfeminin\b/g, 'weiblich')
+  .replace(/\bSingular\b/g, 'Einzahl').replace(/\bPlural\b/g, 'Mehrzahl').replace(/\bDual\b/g, 'Zweizahl')
+  .replace(/\bSubjektpronomen\b/g, 'Fürwort').replace(/\bObjektpronomen\b/g, 'Fürwort (Objekt)').replace(/angehängtes Pronomen/g, 'angehängtes Fürwort')
+  .replace(/Bekräftigungs-nūn/g, 'Verstärkung (-nna)')
+  .replace(/\s+,/g, ',').replace(/,\s*,/g, ',').replace(/,\s*$/, '').replace(/\s{2,}/g, ' ').trim());
 
 // LingQ: svaka riječ u ajetima se poveže s oblikom iz liste (preko svih zapisa oblika, `spelling_variants`),
 // da se pri tapu odmah vidi značenje, korijen i drugi primjeri. Prefiks wa-/fa- se skida ako puni zapis nije na listi.
@@ -166,7 +196,7 @@ DE.forEach((g, gi) => {
     lessons.push({ id, level: n, rank: f.rank, title: f.form_ar, key, freq: f.frequency, examples });
     const meaning = MEANING_FIXES[key] ?? f.meaning_de;
     const gx = GRAMMAR_FIXES[key] ?? {};
-    text.forms[key] = { meaning, short: short(meaning), pos: gx.pos ?? (f.pos_de || f.category), grammar: gx.grammar ?? f.grammar_de, root: f.root_ar || '' };
+    text.forms[key] = { meaning, short: short(meaning), pos: simplePos(gx.pos ?? (f.pos_de || f.category)), grammar: simpleGrammar(gx.grammar ?? f.grammar_de), root: f.root_ar || '' };
     ids.push(id);
   }
   const first = g.forms[0].rank, last = g.forms[g.forms.length - 1].rank;
