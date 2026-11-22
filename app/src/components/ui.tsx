@@ -19,8 +19,10 @@ const KIND: Record<Kind, { bg: string; edge: string; fg: string; border?: string
 };
 
 /** "3D" dugme u stilu igre: donja ivica tamnija, pri pritisku se spusti. */
-export function Btn({ title, onPress, kind = 'primary', disabled, style, big, icon, symbol, color }: {
+export function Btn({ title, onPress, kind = 'primary', disabled, style, big, small, icon, symbol, color }: {
   title: string; onPress: () => void; kind?: Kind; disabled?: boolean; style?: StyleProp<ViewStyle>; big?: boolean; icon?: IconName;
+  /** manji tekst u jednom redu (dugmad jedno pored drugog) — smanji se sam ako ne stane */
+  small?: boolean;
   /** znak etape/odmorišta umjesto Ionicons ikone */
   symbol?: EtappeSymbol;
   color?: { main: string; dark: string; fg?: string };
@@ -36,8 +38,9 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style, big, ic
           <View style={[s.btn, { backgroundColor: bg, marginTop: raised && pressed ? 3 : 0 }, k.border && { borderWidth: 2, borderColor: k.border },
             big && { minHeight: 66, borderRadius: 20 }]}>
             {symbol ? <SymbolIcon symbol={symbol} size={big ? 28 : 24} color={k.fg} bg={bg} />
-              : icon && <Ionicons name={icon} size={big ? 24 : 20} color={k.fg} />}
-            <Text style={[s.btnText, { color: k.fg }, big && { fontSize: 21 }]}>{title}</Text>
+              : icon && <Ionicons name={icon} size={big ? 24 : small ? 18 : 20} color={k.fg} />}
+            <Text style={[s.btnText, { color: k.fg }, big && { fontSize: 21 }, small && { fontSize: 15, flexShrink: 1 }]}
+              {...(small ? { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.7, maxFontSizeMultiplier: 1.15 } : null)}>{title}</Text>
           </View>
         </View>
       )}

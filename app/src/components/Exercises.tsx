@@ -6,7 +6,6 @@ import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 import type { Word } from '@/content';
 import { buzz } from '@/lib/feedback';
 import { tr } from '@/lib/i18n';
-import { nextPraise } from '@/lib/praise';
 import { isFindCorrect, isSpotCorrect, shuffle, type Exercise, type Pair } from '@/lib/quiz';
 import { C, F, type EtappeSymbol } from '@/theme';
 
@@ -23,7 +22,7 @@ export type ExerciseResult = { lemmas: string[]; correct: boolean }[];
 
 /** Bottom feedback panel (game style), never punishing. */
 function FeedbackBar({ correct, text, onNext }: { correct: boolean; text?: string; onNext: () => void }) {
-  const [praise] = useState(nextPraise);
+  // arapska pohvala je samo na kraju lekcije (uz Edelweiss), ovdje kratko „Richtig!“
   return (
     <Animated.View entering={FadeInDown.duration(250)} style={[s.feedback, { backgroundColor: correct ? C.okSoft : C.goldSoft }]}>
       <View style={s.fbHead}>
@@ -31,7 +30,7 @@ function FeedbackBar({ correct, text, onNext }: { correct: boolean; text?: strin
           <Ionicons name={correct ? 'checkmark' : 'bulb'} size={22} color="#fff" />
         </View>
         {correct
-          ? <ArabicText size={24} center={false} style={{ color: C.okDark, flexShrink: 1 }}>{praise}</ArabicText>
+          ? <Text style={[s.fbTitle, { color: C.okDark }]}>{tr('Correct!')}</Text>
           : <Text style={[s.fbTitle, { color: C.goldDark }]}>{tr('Not quite — no worries.')}</Text>}
       </View>
       {text ? <Text style={s.fbText}>{text}</Text> : null}

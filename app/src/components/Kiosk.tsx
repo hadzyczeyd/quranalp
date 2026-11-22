@@ -29,7 +29,7 @@ export function Kiosk() {
         <Text style={s.title}>🏠 {tr('Hut kiosk')}</Text>
         <View style={s.balance}><Ionicons name="diamond" size={15} color="#7B4FC9" /><Text style={s.balanceN}>{p.gems}</Text></View>
       </View>
-      <Text style={s.lead}>{tr('Treat yourself to something – or save your crystals.')}</Text>
+      <Text style={s.lead}>{tr('Treat yourself to something – or save your crystals for new hiking boots.')}</Text>
       <View style={s.row}>
         {offer.map((it) => {
           const afford = p.gems >= it.price;

@@ -104,13 +104,13 @@ export default function ProfileScreen() {
       </Card>
 
       <View style={s.links}>
-        <Btn kind="secondary" icon="list" title={tr('My words')} onPress={() => go('/napredak')} style={{ flex: 1 }} />
-        <Btn kind="secondary" icon="bag-handle" title={tr('Shop')} onPress={() => go('/trgovina')} style={{ flex: 1 }} />
+        <Btn small kind="secondary" icon="list" title={tr('My words')} onPress={() => go('/napredak')} style={{ flex: 1 }} />
+        <Btn small kind="secondary" icon="bag-handle" title={tr('Shop')} onPress={() => go('/trgovina')} style={{ flex: 1 }} />
       </View>
-      <Btn kind="secondary" icon="bookmark" title={`📌 ${tr('Saved verses')} (${p.saved.length})`} onPress={() => go('/gespeichert')} />
+      <Btn small kind="secondary" icon="bookmark" title={`${tr('Saved verses')} (${p.saved.length})`} onPress={() => go('/gespeichert')} />
       <View style={s.links}>
-        <Btn kind="quiet" icon="help-circle" title={tr('How it works')} onPress={() => go('/regeln')} style={{ flex: 1 }} />
-        <Btn kind="quiet" icon="settings" title={tr('Settings')} onPress={() => go('/postavke')} style={{ flex: 1 }} />
+        <Btn small kind="quiet" icon="help-circle" title={tr('How it works')} onPress={() => go('/regeln')} style={{ flex: 1 }} />
+        <Btn small kind="quiet" icon="settings" title={tr('Settings')} onPress={() => go('/postavke')} style={{ flex: 1 }} />
       </View>
     </Screen>
   );

@@ -74,7 +74,6 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
   return (
     <Screen header={header} tint={tint} etappe={etappe} scrollKey={i}>
       <Label>{label} · {i + 1} / {items.length}</Label>
-      {it.kind === 'recognize' ? <Body style={{ color: C.inkSoft }}>{tr('A word you know — in another verse.')}</Body> : null}
       <ExerciseView key={i} ex={it.ex} scale={scale} onDone={(r) => {
         for (const x of r) for (const k of x.lemmas) answers.current.push({ lemma: k, kind: it.kind, correct: x.correct });
         const good = r.filter((x) => x.correct).length;

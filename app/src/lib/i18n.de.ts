@@ -55,7 +55,7 @@ export const DE: Record<string, string> = {
   'Not quite — no worries.': 'Nicht ganz – kein Problem.', 'Continue': 'Weiter',
   'What does the highlighted word mean in this verse?': 'Was bedeutet das markierte Wort?',
   'Tap the word that means': 'Tippe auf das Wort für:', 'Listen and tap the word you hear.': 'Hör zu und tippe das Wort an.',
-  'Find this word in a new verse:': 'Finde das Wort im Vers:', 'Listen again': 'Noch einmal anhören',
+  'Find this word in a new verse:': 'Finde das bekannte Wort im neuen Vers:', 'Correct!': 'Richtig!', 'Listen again': 'Noch einmal anhören',
   'Here it means: “{a}”.': 'Hier bedeutet es: „{a}“.', 'The correct word is marked in green (“{g}”).': 'Richtig ist das grüne Wort („{g}“).',
   'The correct word is marked in green.': 'Richtig ist das grüne Wort.', 'Match each word with its meaning': 'Finde die Paare',
   'All pairs matched. The words that tripped you up will come back in review.': 'Schwierige Wörter kommen später wieder.',
@@ -186,7 +186,7 @@ export const DE: Record<string, string> = {
   'Spend them at the hut kiosk at every rest stop – or here on new boots.': 'Einlösen im Hüttenkiosk an jedem Halt – oder hier für neue Wanderschuhe.',
   'Voluntary, from 3 € via Google Play. Unlocks nothing; not Zakat or Sadaqa.': 'Freiwillig, ab 3 € über Google Play. Schaltet nichts frei; keine Zakat oder Sadaqa.',
   'You are now at {m}.': 'Du bist jetzt auf {m} Höhe.',
-  'Hut kiosk': 'Hüttenkiosk', 'Treat yourself to something – or save your crystals.': 'Gönn dir etwas – oder spare deine Bergkristalle.',
+  'Hut kiosk': 'Hüttenkiosk', 'Treat yourself to something – or save your crystals for new hiking boots.': 'Gönn dir etwas – oder spare deine Bergkristalle für neue Wanderschuhe.',
   'Yum!': 'Lecker!', 'All three': 'Alle drei', 'Both': 'Beide',
   'Correct: {ok} of {total} · +{gems} crystals': 'Richtig: {ok} von {total} · +{gems} Bergkristalle', 'Correct: {ok} of {total}': 'Richtig: {ok} von {total}',
   // Hüttenkiosk
