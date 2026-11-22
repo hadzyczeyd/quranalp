@@ -217,10 +217,11 @@ export function ExerciseView({ ex, scale, onDone }: { ex: Exercise; scale: numbe
 }
 
 /** Big flag/trophy for celebrations; `symbol` = znak odmorišta umjesto ikone. */
-export function Burst({ icon = 'flag', symbol, color = C.gold }: { icon?: 'flag' | 'trophy' | 'ribbon'; symbol?: EtappeSymbol; color?: string }) {
+export function Burst({ icon = 'flag', symbol, color = C.gold, size = 120 }: { icon?: 'flag' | 'trophy' | 'ribbon'; symbol?: EtappeSymbol; color?: string; size?: number }) {
+  const k = size / 120;
   return (
-    <Animated.View entering={ZoomIn.springify().damping(9)} style={[s.burst, { backgroundColor: color }]}>
-      {symbol ? <SymbolIcon symbol={symbol} size={74} bg={color} /> : <Ionicons name={icon} size={64} color="#fff" />}
+    <Animated.View entering={ZoomIn.springify().damping(9)} style={[s.burst, { backgroundColor: color, width: size, height: size, borderRadius: size / 2 }]}>
+      {symbol ? <SymbolIcon symbol={symbol} size={74 * k} bg={color} /> : <Ionicons name={icon} size={64 * k} color="#fff" />}
     </Animated.View>
   );
 }

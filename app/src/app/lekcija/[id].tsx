@@ -195,7 +195,7 @@ function LessonScreen({ id }: { id: string }) {
         {/* naučena riječ: runolist (Edelweiss); kraj etape: Wanderabzeichen sa znakom etape */}
         {reward?.levelDone && lv
           ? <Animated.View entering={ZoomIn.springify().damping(9)} style={{ alignSelf: 'center' }}><HikeBadge symbol={etappeOf(lv.n).symbol} size={130} /></Animated.View>
-          : <Burst symbol="edelweiss" color={color.main} />}
+          : <Burst symbol="edelweiss" color={color.main} size={84} />}
         <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark }]}>
           {reward?.levelDone && lv ? (lv.done || tr('Level {n} conquered!', { n: lv.n })) : tr('New word learned!')}
         </Animated.Text>
@@ -205,6 +205,25 @@ function LessonScreen({ id }: { id: string }) {
             <Text style={s.levelDone}>{stageStats(lv.n, completedBefore, lesson.id)}</Text>
           </Animated.View>
         )}
+        {/* naučena riječ i njena značenja u ajetima — odmah ispod naslova, da se vidi bez skrolanja */}
+        <Animated.View entering={FadeInDown.delay(300)}>
+          <Card style={{ gap: 8, alignItems: 'center' }}>
+            <ArabicText size={44 * scale}>{info?.ar ?? lesson.title}</ArabicText>
+            {info?.meaning ? <Text style={[s.meaningAll, { fontSize: 18 * scale }]}>{info.meaning}</Text> : null}
+            {info?.grammar ? <Text style={s.grammar}>{info.grammar}</Text> : null}
+            <Label>{tr('Meaning in these verses')}</Label>
+            {lesson.examples.map((e) => {
+              const w = focusWord(e);
+              return (
+                <Pressable key={e.ref} onPress={() => sound.word(w.loc, locsOf(e))} style={s.row} accessibilityRole="button" accessibilityLabel={tr('Listen to {w}', { w: w.ar })}>
+                  <ArabicText size={28 * scale} center={false}>{w.ar}</ArabicText>
+                  <Text style={[s.rowEn, { fontSize: 17 * scale }]}>„{w.gloss}“</Text>
+                  <Text style={s.rowRef}>{e.ref}</Text>
+                </Pressable>
+              );
+            })}
+          </Card>
+        </Animated.View>
         <Animated.View entering={FadeInDown.delay(350)} style={s.rewardRow}>
           <RewardBox label={reward?.boosted ? tr('ALTITUDE ×2') : tr('ALTITUDE')} icon="trending-up" color="#2D64A8" value={`+${reward?.xp ?? 0}`} />
           <RewardBox label={tr('GEMS')} icon="diamond" color="#7B4FC9" value={`+${reward?.gems ?? 0}`} />
@@ -237,24 +256,6 @@ function LessonScreen({ id }: { id: string }) {
         })}
         {/* kraj etape 3, 7, 14 i 20: samo podsjetnik — vodi na ekran „Spenden“ (Google Play) */}
         {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <Animated.View entering={FadeInDown.delay(560)}><DonateReminder /></Animated.View> : null}
-        <Animated.View entering={FadeInDown.delay(500)}>
-          <Card style={{ gap: 8, alignItems: 'center' }}>
-            <ArabicText size={48 * scale}>{info?.ar ?? lesson.title}</ArabicText>
-            {info?.meaning ? <Text style={[s.meaningAll, { fontSize: 18 * scale }]}>{info.meaning}</Text> : null}
-            {info?.grammar ? <Text style={s.grammar}>{info.grammar}</Text> : null}
-            <Label>{tr('Meaning in these verses')}</Label>
-            {lesson.examples.map((e) => {
-              const w = focusWord(e);
-              return (
-                <Pressable key={e.ref} onPress={() => sound.word(w.loc, locsOf(e))} style={s.row} accessibilityRole="button" accessibilityLabel={tr('Listen to {w}', { w: w.ar })}>
-                  <ArabicText size={28 * scale} center={false}>{w.ar}</ArabicText>
-                  <Text style={[s.rowEn, { fontSize: 17 * scale }]}>„{w.gloss}“</Text>
-                  <Text style={s.rowRef}>{e.ref}</Text>
-                </Pressable>
-              );
-            })}
-          </Card>
-        </Animated.View>
         <Body style={{ color: C.inkSoft, textAlign: 'center' }}>{tr('This word comes back tomorrow in review, then less and less often as you get to know it.')}</Body>
       </View>
     );
