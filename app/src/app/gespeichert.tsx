@@ -103,7 +103,7 @@ export default function Saved() {
               <Text style={s.remove}>{tr('Remove')}</Text>
             </Pressable>
           </View>
-          <ArabicText size={26 * scale} tight>{arabicOf(e)}</ArabicText>
+          <ArabicText size={24 * scale} tight>{arabicOf(e)}</ArabicText>
           <Sentence e={e} size={16 * scale} />
         </Card>
       ))}

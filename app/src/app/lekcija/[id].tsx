@@ -129,7 +129,7 @@ function LessonScreen({ id }: { id: string }) {
           <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{lesson.rank}</Text>
         </View>
         <View style={[s.wordCard, { borderColor: color.main, borderBottomColor: color.dark }]}>
-          <ArabicText size={64 * scale}>{info?.ar ?? lesson.title}</ArabicText>
+          <ArabicText size={54 * scale}>{info?.ar ?? lesson.title}</ArabicText>
           <Pressable onPress={() => sound.word(first.loc, locsOf(lesson.examples[0]))} accessibilityRole="button" accessibilityLabel={tr('Listen to the word')}
             style={({ pressed }) => [s.speaker, { backgroundColor: color.main, transform: [{ scale: pressed ? 0.92 : 1 }] }]}>
             <Ionicons name="volume-high" size={26} color="#fff" />
@@ -208,7 +208,7 @@ function LessonScreen({ id }: { id: string }) {
         {/* naučena riječ i njena značenja u ajetima — odmah ispod naslova, da se vidi bez skrolanja */}
         <Animated.View entering={FadeInDown.delay(300)}>
           <Card style={{ gap: 8, alignItems: 'center' }}>
-            <ArabicText size={44 * scale}>{info?.ar ?? lesson.title}</ArabicText>
+            <ArabicText size={40 * scale}>{info?.ar ?? lesson.title}</ArabicText>
             {info?.meaning ? <Text style={[s.meaningAll, { fontSize: 18 * scale }]}>{info.meaning}</Text> : null}
             {info?.grammar ? <Text style={s.grammar}>{info.grammar}</Text> : null}
             <Label>{tr('Meaning in these verses')}</Label>
@@ -216,7 +216,7 @@ function LessonScreen({ id }: { id: string }) {
               const w = focusWord(e);
               return (
                 <Pressable key={e.ref} onPress={() => sound.word(w.loc, locsOf(e))} style={s.row} accessibilityRole="button" accessibilityLabel={tr('Listen to {w}', { w: w.ar })}>
-                  <ArabicText size={28 * scale} center={false}>{w.ar}</ArabicText>
+                  <ArabicText size={24 * scale} center={false}>{w.ar}</ArabicText>
                   <Text style={[s.rowEn, { fontSize: 17 * scale }]}>„{w.gloss}“</Text>
                   <Text style={s.rowRef}>{e.ref}</Text>
                 </Pressable>

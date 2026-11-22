@@ -19,7 +19,7 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
   /** značenje ispod riječi (zadano: značenje u ovom ajetu; lekcija dodaje i već naučene riječi) */
   glossOf?: (w: Word) => string;
 }) {
-  const size = 30 * scale;
+  const size = 26 * scale;
   return (
     <View style={s.arRow}>
       {words.map((w) => {

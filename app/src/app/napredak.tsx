@@ -60,7 +60,7 @@ export default function Progress() {
             const ctx = LEMMA_CONTEXT[k];
             return (
               <View key={k} style={s.row}>
-                <ArabicText size={28 * scale} center={false}>{LEMMAS[k]?.ar ?? ctx.word.ar}</ArabicText>
+                <ArabicText size={24 * scale} center={false}>{LEMMAS[k]?.ar ?? ctx.word.ar}</ArabicText>
                 <Text style={[s.bs, { fontSize: 16 * scale }]}>{LEMMAS[k]?.short || ctx.word.gloss || '—'}</Text>
               </View>
             );
