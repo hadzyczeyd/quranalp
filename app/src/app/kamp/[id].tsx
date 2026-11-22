@@ -26,8 +26,8 @@ function CampScreen({ id }: { id: string }) {
   const camp = campById(id);
   const p = useProgress();
   const keys = (camp?.lessons ?? []).map((l) => lessonById(l)?.lemma).filter((k): k is string => !!k);
-  // vježbe za sve riječi dionice (najviše 8 pitanja + spoji parove), redom pomiješano
-  const [items] = useState(() => reviewItems(shuffle(keys), 8));
+  // kratko igranje za riječi dionice (najviše 8 pitanja, bez „Finde die Paare“ — to je u vježbama lekcije), pomiješano
+  const [items] = useState(() => reviewItems(shuffle(keys), 8, { match: false }));
   if (!camp) {
     return <Screen><Body>{tr('Lesson not found.')}</Body><Btn title={tr('Back to the path')} onPress={() => goReplace('/')} /></Screen>;
   }

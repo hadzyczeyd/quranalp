@@ -96,10 +96,11 @@ export interface ReviewItem { ex: Exercise; kind: 'choice' | 'recognize' }
  * Niz vježbi za skup riječi (ponavljanje, kamp): prvo "spoji parove", zatim po jedno pitanje za svaku riječ.
  * Ako riječ ima još primjera, češće se traži da je učenik prepozna u drugom ajetu.
  */
-export function reviewItems(keys: string[], max: number): ReviewItem[] {
+export function reviewItems(keys: string[], max: number, opts: { match?: boolean } = {}): ReviewItem[] {
   const chosen = keys.filter((k) => LEMMA_CONTEXT[k]).slice(0, max);
   const out: ReviewItem[] = [];
-  if (chosen.length >= 3) {
+  // „Finde die Paare“ je vježba lekcije (i ponavljanja); odmorište je za kratko igranje i odmor — bez parova
+  if (opts.match !== false && chosen.length >= 3) {
     const pairs = shuffle(chosen).slice(0, 4).map((k) => LEMMA_CONTEXT[k].word)
       .filter((w, i, a) => w.gloss && a.findIndex((x) => x.gloss === w.gloss) === i)
       .map((w) => ({ id: w.loc, ar: w.ar, gloss: w.gloss, lemmas: w.lemmas, loc: w.loc }));
