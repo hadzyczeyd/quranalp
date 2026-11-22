@@ -10,7 +10,7 @@ import { C, F } from '@/theme';
 
 /**
  * Hüttenkiosk na odmorištu: uvijek jedno voće, jedno piće i jedno jelo (svaki put drugo).
- * Učenik bira jednu ili više stvari, ili sve tri odjednom, za Bergkristalle.
+ * Učenik može kupiti svaku stvar posebno — jednu, dvije ili sve tri — za Bergkristalle.
  * Samo za zabavu i odmor — ništa se ne otključava. Kupljeno ide u „Mein Rucksack“ (profil).
  */
 export function Kiosk() {
@@ -20,8 +20,6 @@ export function Kiosk() {
   const take = (items: KioskItem[]) => {
     if (p.buyKiosk(items)) { buzz.ok(); setBought((b) => [...b, ...items.map((it) => it.id)]); } else buzz.wrong();
   };
-  const left = offer.filter((o) => !bought.includes(o.id));
-  const allPrice = left.reduce((n, it) => n + it.price, 0);
   const got = offer.filter((o) => bought.includes(o.id));
   return (
     <View style={s.box}>
@@ -47,14 +45,6 @@ export function Kiosk() {
           );
         })}
       </View>
-      {left.length > 1 ? (
-        <Pressable disabled={p.gems < allPrice} onPress={() => take(left)} accessibilityRole="button"
-          accessibilityLabel={`${tr(left.length === 3 ? 'All three' : 'Both')}, ${allPrice}`}
-          style={({ pressed }) => [s.all, p.gems < allPrice && s.itemOff, pressed && { transform: [{ translateY: 2 }] }]}>
-          <Text style={s.allText}>{tr(left.length === 3 ? 'All three' : 'Both')} {left.map((it) => it.emoji).join(' ')}</Text>
-          <View style={s.price}><Ionicons name="diamond" size={13} color="#7B4FC9" /><Text style={s.priceN}>{allPrice}</Text></View>
-        </Pressable>
-      ) : null}
       {got.length ? <Text style={s.thanks}>{tr('Yum!')} {got.map((it) => it.emoji).join(' ')}</Text> : null}
     </View>
   );
@@ -75,7 +65,5 @@ const s = StyleSheet.create({
   name: { fontFamily: F.bold, fontSize: 13, color: C.ink, textAlign: 'center' },
   price: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   priceN: { fontFamily: F.bold, fontSize: 13, color: '#7B4FC9' },
-  all: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: '#fff', borderRadius: 14, borderWidth: 2, borderBottomWidth: 4, borderColor: '#E9C98F', paddingVertical: 8 },
-  allText: { fontFamily: F.bold, fontSize: 14, color: C.ink },
   thanks: { fontFamily: F.bold, fontSize: 15, color: C.okDark, textAlign: 'center' },
 });

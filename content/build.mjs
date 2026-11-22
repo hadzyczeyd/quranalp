@@ -142,6 +142,7 @@ const levels = [];
 const text = { levels: [], forms: {}, ex: {}, verses: {} };
 let skipped = 0, targetMismatch = 0, arbeits = 0;
 
+let learnedSoFar = 0;
 DE.forEach((g, gi) => {
   const n = gi + 1;
   const ids = [];
@@ -206,7 +207,9 @@ DE.forEach((g, gi) => {
     text.forms[key] = { meaning, short: short(meaning), pos: simplePos(gx.pos ?? (f.pos_de || f.category)), grammar: simpleGrammar(gx.grammar ?? f.grammar_de), root: f.root_ar || '' };
     ids.push(id);
   }
-  const first = g.forms[0].rank, last = g.forms[g.forms.length - 1].rank;
+  // redni brojevi naučenih riječi u aplikaciji (1–938), isti kao „Bisher gelernte Wörter“ — ne rang u QAC listi
+  const first = learnedSoFar + 1, last = learnedSoFar + ids.length;
+  learnedSoFar = last;
   levels.push({ n, group: g.group, lessons: ids, sections: sectionsOf(ids) });
   text.levels.push({ name: LEVEL_NAMES.de[gi], subtitle: `${ids.length} neue Wörter (${first}–${last})`, done: LEVEL_DONE.de[gi], cheer: LEVEL_CHEER.de[gi] }); // (oblici riječi Allah ne broje se)
 });
