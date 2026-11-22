@@ -22,7 +22,7 @@ import { go, goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
 import { lessonExercises } from '@/lib/quiz';
 import { nextPraise } from '@/lib/praise';
-import { C, F, altitudeLabel, altitudeWordsLabel, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
+import { C, F, altitudeLabel, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
 
 /**
  * Lesson = one word form in QAC frequency order:
@@ -193,9 +193,7 @@ function LessonScreen({ id }: { id: string }) {
             <ArabicText size={30} style={{ color: color.dark }}>{praise}</ArabicText>
             <Text style={s.known}>{tr('Words learned so far: {n}', { n: learnedNow })}</Text>
             <View style={s.factRow}>
-              <Fact icon="book" color={color.dark} bg={color.soft} text={tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })} />
-              <Fact icon="trending-up" color={C.goldDark} bg={C.goldSoft} text={altitudeWordsLabel(learnedNow)} />
-            </View>
+              <Fact icon="book" color={color.dark} bg={color.soft} text={tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })} />            </View>
           </Animated.View>
         )}
         {reward?.levelDone && lv && (
