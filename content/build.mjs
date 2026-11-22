@@ -204,7 +204,10 @@ DE.forEach((g, gi) => {
   text.levels.push({ name: LEVEL_NAMES.de[gi], subtitle: `${ids.length} Wörter · Rang ${first}–${last}`, done: LEVEL_DONE.de[gi], cheer: LEVEL_CHEER.de[gi] }); // (oblici riječi Allah ne broje se)
 });
 
-const surahs = Object.fromEntries(JSON.parse(read('qac2-chapters.json')).map((c) => [c.chapterNumber, { name: c.phonetic }]));
+// imena sura: vlastita lista s velikim slovima (content/surah-names.json), ne QAC zapis („Āl ʿim'rān“)
+const SURAH_NAMES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'surah-names.json'), 'utf8')).names;
+if (SURAH_NAMES.length !== 114) fail(`surah-names.json: treba 114 imena, ima ${SURAH_NAMES.length}`);
+const surahs = Object.fromEntries(JSON.parse(read('qac2-chapters.json')).map((c) => [c.chapterNumber, { name: SURAH_NAMES[c.chapterNumber - 1] }]));
 
 fs.mkdirSync(path.join(OUT, 'text'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'lessons.json'), JSON.stringify(lessons));

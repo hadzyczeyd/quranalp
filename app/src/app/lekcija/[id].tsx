@@ -123,36 +123,24 @@ function LessonScreen({ id }: { id: string }) {
   if (step === 0) {
     // Bez animacije pri otvaranju lekcije (na zahtjev korisnika).
     body = (
-      <View style={{ gap: 18 }}>
+      <View style={{ gap: 14 }}>
         <View style={[s.kicker, { backgroundColor: color.soft }]}>
           <Ionicons name="sparkles" size={16} color={color.dark} />
           <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{lesson.rank}</Text>
         </View>
+        {/* kompaktno: zvuk i riječ u istom redu (manje skrolanja) */}
         <View style={[s.wordCard, { borderColor: color.main, borderBottomColor: color.dark }]}>
-          <ArabicText size={54 * scale}>{info?.ar ?? lesson.title}</ArabicText>
           <Pressable onPress={() => sound.word(first.loc, locsOf(lesson.examples[0]))} accessibilityRole="button" accessibilityLabel={tr('Listen to the word')}
-            style={({ pressed }) => [s.speaker, { backgroundColor: color.main, transform: [{ scale: pressed ? 0.92 : 1 }] }]}>
-            <Ionicons name="volume-high" size={26} color="#fff" />
+            hitSlop={8} style={({ pressed }) => [s.speaker, { backgroundColor: color.main, transform: [{ scale: pressed ? 0.92 : 1 }] }]}>
+            <Ionicons name="volume-high" size={22} color="#fff" />
           </Pressable>
+          <ArabicText size={46 * scale} style={{ flexShrink: 1 }}>{info?.ar ?? lesson.title}</ArabicText>
         </View>
         <View style={s.factRow}>
-          <Fact icon="stats-chart" color={C.goldDark} bg={C.goldSoft} text={tr('Appears {n} times in the Qur’an', { n: info?.freq ?? '?' })} />
+          <Fact icon="stats-chart" color={C.goldDark} bg={C.goldSoft} text={tr('{n}× in the Qur’an', { n: info?.freq ?? '?' })} />
           {info?.pos ? <Fact icon="pricetag" color={color.dark} bg={color.soft} text={info.pos} /> : null}
         </View>
-        <Body style={{ textAlign: 'center', fontSize: 15, lineHeight: 21, color: C.inkSoft }}>
-          {contextExamples.length > 1
-            ? tr('Discover its meaning in {n} verses.', { n: contextExamples.length })
-            : tr('Discover its meaning in a verse.')}
-        </Body>
-      </View>
-    );
-    footer = <Btn title={tr('See it in verses')} icon="book" color={color} onPress={() => goto(1)} />;
-  }
-
-  if (step === 1) {
-    body = (
-      <View style={{ gap: 16 }}>
-        <Text style={s.h1}>{tr(STEPS[1])}</Text>
+        {/* riječ i ajeti na jednom ekranu (ranije dva koraka) — manje klikova i skrolanja */}
         <Body style={{ fontSize: 15, lineHeight: 21 }}>{contextExamples.length > 1
           ? tr('Tap the word in each verse. Marked words you already know.')
           : tr('Tap the word in the verse. Marked words you already know.')}</Body>
@@ -352,8 +340,8 @@ const s = StyleSheet.create({
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
   kicker: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6 },
   kickerText: { fontFamily: F.bold, fontSize: 14 },
-  wordCard: { backgroundColor: C.card, borderRadius: 28, borderWidth: 3, borderBottomWidth: 7, paddingVertical: 18, alignItems: 'center', gap: 6 },
-  speaker: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  wordCard: { backgroundColor: C.card, borderRadius: 24, borderWidth: 3, borderBottomWidth: 6, paddingVertical: 8, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18 },
+  speaker: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
   factRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7 },
   factText: { fontFamily: F.bold, fontSize: 14 },
