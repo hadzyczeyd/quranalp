@@ -179,12 +179,12 @@ function LessonScreen({ id }: { id: string }) {
   if (step === 3) {
     const lv = levelOfLesson(lesson.id);
     body = (
-      <View style={{ gap: 18 }}>
+      <View style={{ gap: 12 }}>
         {/* naučena riječ: runolist (Edelweiss); kraj etape: Wanderabzeichen sa znakom etape */}
         {reward?.levelDone && lv
-          ? <Animated.View entering={ZoomIn.springify().damping(9)} style={{ alignSelf: 'center' }}><HikeBadge symbol={etappeOf(lv.n).symbol} size={130} /></Animated.View>
-          : <Burst symbol="edelweiss" color={color.main} size={84} />}
-        <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark }]}>
+          ? <Animated.View entering={ZoomIn.springify().damping(9)} style={{ alignSelf: 'center' }}><HikeBadge symbol={etappeOf(lv.n).symbol} size={100} /></Animated.View>
+          : <Burst symbol="edelweiss" color={color.main} size={72} />}
+        <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark, fontSize: 23 }]}>
           {reward?.levelDone && lv ? (lv.done || tr('Level {n} conquered!', { n: lv.n })) : tr('New word learned!')}
         </Animated.Text>
         {reward?.levelDone && lv && (
@@ -306,22 +306,22 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
     if (w.loc === target.loc) onOpen();
   };
   return (
-    <Card style={{ gap: 10 }}>
+    <Card style={{ gap: 4, padding: 12 }}>
+      {/* kompaktno zaglavlje: broj · sura i ajet · 📌 · ▶ */}
       <View style={s.cardHead}>
         <View style={[s.num, { backgroundColor: color.main }]}><Text style={s.numText}>{index + 1}</Text></View>
-        <Text style={s.ref}>{refLabel(example)}{example.partial ? ` · ${tr('part of the verse')}` : ''}</Text>
+        <Text style={s.ref} numberOfLines={1}>{refLabel(example)}</Text>
+        <PinButton fragment={example} color={color} compact />
         <Pressable onPress={onVerse} accessibilityRole="button" accessibilityLabel={playingLoc ? tr('Stop') : tr('Listen word by word')} hitSlop={8}>
           <Ionicons name={playingLoc ? 'stop-circle' : 'play-circle'} size={34} color={color.main} />
         </Pressable>
       </View>
       <ArabicLine words={example.words} marks={marks} scale={scale} onPress={tap} glosses={shown} glossOf={glossOf} />
       {shown.has(target.loc) && (
-        <Text style={[s.meaning, { fontSize: 21 * scale, color: color.dark }]}>{tr('Here: “{g}”', { g: target.gloss })}</Text>
+        <Text style={[s.meaning, { fontSize: 18 * scale, color: color.dark }]}>{tr('Here: “{g}”', { g: target.gloss })}</Text>
       )}
       {/* značenje ciljne riječi u prijevodu se otkriva tek kad se riječ tapne */}
-      <Translation fragment={example} scale={scale * 0.95} hideTarget={!shown.has(target.loc)} fullVerse={false} />
-      {/* 📌 dio ajeta za učenje napamet (lista „Gespeicherte Verse“, PDF) */}
-      <PinButton fragment={example} color={color} />
+      <Translation fragment={example} scale={scale * 0.9} hideTarget={!shown.has(target.loc)} fullVerse={false} />
     </Card>
   );
 }
@@ -345,10 +345,10 @@ const s = StyleSheet.create({
   factRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7 },
   factText: { fontFamily: F.bold, fontSize: 14 },
-  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  num: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  numText: { fontFamily: F.bold, color: '#fff', fontSize: 14 },
-  ref: { fontFamily: F.medium, fontSize: 15, color: C.inkSoft, flex: 1 },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  num: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  numText: { fontFamily: F.bold, color: '#fff', fontSize: 13 },
+  ref: { fontFamily: F.medium, fontSize: 14, color: C.inkSoft, flex: 1 },
   meaning: { fontFamily: F.bold, textAlign: 'center' },
   row: { flexDirection: 'row-reverse', alignItems: 'center', gap: 12, borderBottomWidth: 1, borderBottomColor: C.line, paddingBottom: 4, alignSelf: 'stretch' },
   rowEn: { fontFamily: F.medium, color: C.ink, flex: 1 },
@@ -357,12 +357,12 @@ const s = StyleSheet.create({
   grammar: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
   levelDone: { fontFamily: F.medium, fontSize: 17, color: C.ink, textAlign: 'center', lineHeight: 25 },
   rewardRow: { flexDirection: 'row', gap: 10 },
-  rewardBox: { flex: 1, borderWidth: 2, borderBottomWidth: 5, borderRadius: 18, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'space-between', gap: 6, backgroundColor: C.card },
+  rewardBox: { flex: 1, borderWidth: 2, borderBottomWidth: 4, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'space-between', gap: 2, backgroundColor: C.card },
   // „BERG / KRISTALLE“ ide u dva reda; ostale oznake ostaju u jednom
   // manji font: „KRISTALLE“ i „METER“ staju u jedan red
   rewardLabel: { fontFamily: F.bold, fontSize: 9.5, lineHeight: 12, letterSpacing: 0.3, color: C.inkSoft, textAlign: 'center' },
   rewardVal: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  rewardNum: { fontFamily: F.bold, fontSize: 22 },
+  rewardNum: { fontFamily: F.bold, fontSize: 18 },
   note: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12 },
   noteText: { fontFamily: F.bold, fontSize: 15, flexShrink: 1 },
   noteSub: { fontFamily: F.text, fontSize: 13, color: C.inkSoft },

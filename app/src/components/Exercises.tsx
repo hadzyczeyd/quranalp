@@ -69,15 +69,15 @@ function SingleQuestion({ q, scale, onDone }: {
   }
 
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: 10 }}>
       <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>
         {q.kind === 'meaning' && tr('What does the highlighted word mean in this verse?')}
         {q.kind === 'find' && <>{tr('Tap the word that means')} <Text style={s.em}>„{q.gloss}“</Text></>}
         {q.kind === 'listen' && tr('Listen and tap the word you hear.')}
         {q.kind === 'spot' && tr('Find this word in a new verse:')}
       </Text>
-      {q.kind === 'spot' && <ArabicText size={36 * scale} style={{ color: C.pri }}>{q.lemmaAr}</ArabicText>}
-      <Card>
+      {q.kind === 'spot' && <ArabicText size={32 * scale} style={{ color: C.pri }}>{q.lemmaAr}</ArabicText>}
+      <Card style={{ padding: 12 }}>
         <ArabicLine words={fragment.words} marks={marks} scale={scale} glosses={done ? new Set([q.word.loc]) : undefined}
           onPress={q.kind !== 'meaning' && !done ? (w) => { setTapped(w); sound.word(w.loc, fl); } : undefined} />
       </Card>
@@ -95,18 +95,21 @@ function SingleQuestion({ q, scale, onDone }: {
           })}
         </View>
       )}
-      {done && (
-        <Card style={{ gap: 6 }}>
-          <Text style={[s.ctx, { fontSize: 17 * scale }]}>{fragment.ref}</Text>
-          <Translation fragment={fragment} scale={scale * 0.92} />
-          <PinButton fragment={fragment} />
-        </Card>
-      )}
+      {/* prvo „Weiter“ (vidljivo bez skrolanja), ispod prijevod ajeta */}
       {done && (
         <FeedbackBar correct={!!correct}
           text={correct ? undefined : q.kind === 'meaning' ? tr('Here it means: “{a}”.', { a: q.answer })
             : q.word.gloss ? tr('The correct word is marked in green (“{g}”).', { g: q.word.gloss }) : tr('The correct word is marked in green.')}
           onNext={() => onDone([{ lemmas: q.kind === 'spot' ? [q.lemma] : q.word.lemmas, correct: !!correct }])} />
+      )}
+      {done && (
+        <Card style={{ gap: 4, padding: 12 }}>
+          <View style={s.refRow}>
+            <Text style={[s.ctx, { fontSize: 14 * scale, flex: 1, textAlign: 'left' }]}>{fragment.ref}</Text>
+            <PinButton fragment={fragment} compact />
+          </View>
+          <Translation fragment={fragment} scale={scale * 0.9} />
+        </Card>
       )}
     </View>
   );
@@ -139,7 +142,7 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
   };
 
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: 10 }}>
       <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>{tr('Match each word with its meaning')}</Text>
       <View style={s.matchRow}>
         <View style={s.matchCol}>
@@ -161,7 +164,7 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
               <Pressable key={p.id} disabled={isDone} accessibilityRole="button" accessibilityLabel={p.ar}
                 onPress={() => { sound.word(p.loc); setSelL(p.id); attempt(p.id, selR); }}
                 style={[s.tile, sel && s.tileSel, bad && s.tileBad, isDone && s.tileDone]}>
-                <ArabicText size={26 * scale} style={isDone ? { color: C.pri } : undefined}>{p.ar}</ArabicText>
+                <ArabicText size={26 * scale} tight style={isDone ? { color: C.pri } : undefined}>{p.ar}</ArabicText>
               </Pressable>
             );
           })}
@@ -185,13 +188,13 @@ function Cloze({ q, scale, onDone }: {
   const [pick, setPick] = useState<{ ar: string; loc: string } | null>(null);
   const correct = pick ? pick.loc === q.word.loc : null;
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: 10 }}>
       <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>{tr('Which word is missing?')}</Text>
-      <Card style={{ gap: 10 }}>
+      <Card style={{ gap: 6, padding: 12 }}>
         <ArabicLine words={fragment.words} scale={scale} blank={q.word.loc} blankFill={pick ? { ar: pick.ar, ok: !!correct } : null} />
         <Text style={[s.hint, { fontSize: 15 * scale }]}>{tr('Missing word:')} <Text style={s.em}>„{q.word.gloss}“</Text></Text>
         <Translation fragment={fragment} scale={scale * 0.92} />
-        {pick ? <PinButton fragment={fragment} /> : null}
+        {pick ? <PinButton fragment={fragment} compact /> : null}
       </Card>
       <View style={s.clozeRow}>
         {q.options.map((o) => (
@@ -235,7 +238,8 @@ const s = StyleSheet.create({
   em: { fontFamily: F.bold, color: C.pri },
   ctx: { fontFamily: F.medium, color: C.inkSoft, textAlign: 'center' },
   hint: { fontFamily: F.medium, color: C.ink, textAlign: 'center' },
-  option: { minHeight: 58, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, backgroundColor: C.card, justifyContent: 'center', paddingHorizontal: 18 },
+  refRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  option: { minHeight: 50, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, backgroundColor: C.card, justifyContent: 'center', paddingHorizontal: 18 },
   optRight: { borderColor: C.ok, backgroundColor: C.okHi },
   optWrong: { borderColor: C.red, backgroundColor: C.redSoft },
   optText: { fontFamily: F.medium, color: C.ink, textAlign: 'center' },
@@ -247,7 +251,7 @@ const s = StyleSheet.create({
   fbText: { fontFamily: F.text, fontSize: 17, color: C.ink, lineHeight: 25 },
   matchRow: { flexDirection: 'row', gap: 10 },
   matchCol: { flex: 1, gap: 10 },
-  tile: { minHeight: 70, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
+  tile: { height: 70, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, backgroundColor: C.card, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 },
   tileSel: { borderColor: C.pri, backgroundColor: C.priSoft },
   tileBad: { borderColor: C.red, backgroundColor: C.redSoft },
   tileDone: { borderColor: C.okHi, backgroundColor: C.okSoft, opacity: 0.55 },

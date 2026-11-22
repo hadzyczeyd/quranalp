@@ -54,8 +54,8 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
   if (items.length === 0 || i >= items.length) {
     return (
       <Screen header={header} tint={tint} etappe={etappe} footer={<>{extraFooter}<Btn kind={extraFooter ? 'secondary' : 'primary'} title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} /></>}>
-        <View style={{ height: 24 }} />
-        {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} /> : empty}
+        <View style={{ height: 4 }} />
+        {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} size={88} /> : empty}
         <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
         {items.length && doneText ? <Text style={[s.cheer, { color }]}>{doneText}</Text> : null}
         {items.length && doneNote ? <Body style={{ textAlign: 'center', fontFamily: F.bold }}>{doneNote}</Body> : null}
@@ -85,6 +85,6 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
 
 const s = StyleSheet.create({
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
+  h1: { fontFamily: F.bold, fontSize: 23, color: C.ink },
   cheer: { fontFamily: F.bold, fontSize: 17, textAlign: 'center', lineHeight: 24 },
 });
