@@ -99,7 +99,7 @@ export interface ReviewItem { ex: Exercise; kind: 'choice' | 'recognize' }
 export function reviewItems(keys: string[], max: number, opts: { match?: boolean } = {}): ReviewItem[] {
   const chosen = keys.filter((k) => LEMMA_CONTEXT[k]).slice(0, max);
   const out: ReviewItem[] = [];
-  // „Finde die Paare“ je vježba lekcije (i ponavljanja); odmorište je za kratko igranje i odmor — bez parova
+  // „Finde die Paare“ na početku ponavljanja (odmorište ima svoje parove: campPairs)
   if (opts.match !== false && chosen.length >= 3) {
     const pairs = shuffle(chosen).slice(0, 4).map((k) => LEMMA_CONTEXT[k].word)
       .filter((w, i, a) => w.gloss && a.findIndex((x) => x.gloss === w.gloss) === i)
@@ -115,6 +115,34 @@ export function reviewItems(keys: string[], max: number, opts: { match?: boolean
     } else if (ctx.word.gloss) {
       out.push({ kind: 'choice', ex: meaningQuestion(ctx.word, ctx.fragment) });
     }
+  }
+  return out;
+}
+
+/**
+ * Odmorište (Rastplatz/Hütte): samo „Finde die Paare“ — 10 riječi na 2 ekrana (po 5 parova).
+ * Mix: riječi ove dionice (najviše 6) + ranije naučene riječi iz prošlih lekcija, pomiješano.
+ */
+export function campPairs(sectionKeys: string[], learnedKeys: string[], total = 10, perScreen = 5): ReviewItem[] {
+  const words: Word[] = [];
+  const seenMeaning = new Set<string>(); const seenAr = new Set<string>(); const seenKey = new Set<string>();
+  const add = (k: string) => {
+    const w = LEMMA_CONTEXT[k]?.word;
+    if (words.length >= total || !w || seenKey.has(k) || !w.gloss || !w.lemmas.length || w.gloss.length > 26) return;
+    if (seenMeaning.has(norm(w.gloss)) || seenAr.has(skel(w.ar))) return;
+    seenKey.add(k); seenMeaning.add(norm(w.gloss)); seenAr.add(skel(w.ar));
+    words.push(w);
+  };
+  const section = new Set(sectionKeys);
+  shuffle(sectionKeys).slice(0, 6).forEach(add);
+  shuffle(learnedKeys.filter((k) => !section.has(k))).forEach(add);
+  shuffle(sectionKeys).forEach(add); // prvo odmorište: još nema starijih riječi
+  const mixed = shuffle(words).map((w) => ({ id: w.loc, ar: w.ar, gloss: w.gloss, lemmas: w.lemmas, loc: w.loc }));
+  const out: ReviewItem[] = [];
+  for (let i = 0; i < mixed.length; i += perScreen) {
+    const pairs = mixed.slice(i, i + perScreen);
+    if (pairs.length >= 3) out.push({ ex: { kind: 'match', pairs }, kind: 'choice' });
+    else if (out.length) (out[out.length - 1].ex as Extract<Exercise, { kind: 'match' }>).pairs.push(...pairs);
   }
   return out;
 }

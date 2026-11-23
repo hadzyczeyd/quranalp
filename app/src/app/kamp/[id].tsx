@@ -10,7 +10,7 @@ import { tr } from '@/lib/i18n';
 import { memoItems } from '@/lib/memo';
 import { go, goReplace } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
-import { reviewItems, shuffle } from '@/lib/quiz';
+import { campPairs } from '@/lib/quiz';
 import { levelColor, restOfCamp } from '@/theme';
 
 /**
@@ -27,8 +27,8 @@ function CampScreen({ id }: { id: string }) {
   const camp = campById(id);
   const p = useProgress();
   const keys = (camp?.lessons ?? []).map((l) => lessonById(l)?.lemma).filter((k): k is string => !!k);
-  // kratko igranje za riječi dionice (najviše 8 pitanja, bez „Finde die Paare“ — to je u vježbama lekcije), pomiješano
-  const [items] = useState(() => reviewItems(shuffle(keys), 8, { match: false }));
+  // odmorište: samo „Finde die Paare“ — 10 riječi (ova dionica + ranije naučene) na 2 ekrana
+  const [items] = useState(() => campPairs(keys, Object.keys(p.lemmas)));
   if (!camp) {
     return <Screen><Body>{tr('Lesson not found.')}</Body><Btn title={tr('Back to the path')} onPress={() => goReplace('/')} /></Screen>;
   }

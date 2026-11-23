@@ -200,7 +200,7 @@ export const DE: Record<string, string> = {
   'Learn words': 'Wörter lernen', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.': 'Jedes Wort ist ein Schritt auf deinem Weg – durch 20 Etappen vom Tal bis zum Gipfel.',
   'Flags': 'Fähnchen', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.': 'Nach jeder Lektion bekommst du 1–3 Fähnchen: 3 = ohne Fehler. Du kannst eine Lektion wiederholen.',
   'Crystals': 'Bergkristalle', 'Every flag gives you 1 crystal. Reviewing words gives +2.': 'Jedes Fähnchen bringt 1 Bergkristall. Wiederholen bringt +2.',
-  'After every 10 words you reach a rest stop: a short review, then get a refreshment at the hut kiosk.': 'Nach je 10 Wörtern kommt ein Rastplatz: kurz wiederholen und im Hüttenkiosk eine Erfrischung holen.',
+  'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.': 'Nach je 10 Wörtern kommt ein Rastplatz: Paare finden und im Hüttenkiosk eine Erfrischung holen.',
   'Equipment': 'Ausrüstung', 'Buy new hiking boots with crystals – you wear them from the next stage.': 'Mit Bergkristallen neue Wanderschuhe kaufen – du trägst sie ab der nächsten Etappe.',
   'After each lesson': 'Nach jeder Lektion',
   'How many days in a row you learn (in your profile). One missed day does not break it.': 'So viele Tage lernst du hintereinander (im Profil). Ein verpasster Tag unterbricht es nicht.',
