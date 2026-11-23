@@ -191,7 +191,7 @@ export const DE: Record<string, string> = {
   'Yum!': 'Lecker!',
   'Correct: {ok} of {total} · +{gems} crystals': 'Richtig: {ok} von {total} · +{gems} Bergkristalle', 'Correct: {ok} of {total}': 'Richtig: {ok} von {total}',
   // Hüttenkiosk
-  'Water': 'Wasser', 'Apple': 'Apfel', 'Banana': 'Banane', 'Orange': 'Orange', 'Biscuits': 'Kekse', 'Chocolate': 'Schokolade',
+  'Water': 'Wasser', 'Apple': 'Apfel', 'Banana': 'Banane', 'Orange': 'Orange', 'Biscuits': 'Kekse', 'Chocolate': 'Schoki',
   'Tea': 'Tee', 'Juice': 'Saft', 'Coffee': 'Kaffee', 'Cocoa': 'Kakao', 'Toast': 'Toast', 'Cheese sandwich': 'Käsebrot',
   'Fries': 'Pommes', 'Pizza': 'Pizza', 'Kebab': 'Kebab',
   // Wanderschuhe (boje)

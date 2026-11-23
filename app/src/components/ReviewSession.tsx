@@ -60,7 +60,7 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
         {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} size={88} /> : empty}
         <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
         {items.length && doneText ? <Text style={[s.cheer, { color }]}>{doneText}</Text> : null}
-        {items.length && doneNote ? <Body style={{ textAlign: 'center', fontFamily: F.bold }}>{doneNote}</Body> : null}
+        {items.length && doneNote ? <Body style={{ textAlign: 'center', fontFamily: F.medium, fontSize: 16, lineHeight: 22 }}>{doneNote}</Body> : null}
         <Body style={{ textAlign: 'center' }}>
           {items.length
             ? (reward?.gems ? tr('Correct: {ok} of {total} · +{gems} crystals', { ok, total, gems: reward.gems }) : tr('Correct: {ok} of {total}', { ok, total }))
