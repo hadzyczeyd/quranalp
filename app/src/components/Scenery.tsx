@@ -5,18 +5,16 @@
  * - Trail: staza od pijeska kroz čvorove + ukrasi predjela sa strane (borovi, cvijeće, kamenje, snijeg)
  * Predio, simbol i boja svake etape su u theme.ts (lista „20 Etappen – Quran-Wortwanderung“).
  */
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient as Gradient } from 'expo-linear-gradient';
 import { useMemo, type ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 
 import { tr } from '@/lib/i18n';
-import { C, F, altitudeLabel, type Land, type LevelColor } from '@/theme';
+import { C, type Land, type LevelColor } from '@/theme';
 
 import { ART_H, ART_W, Bush, P, Pine, Rock, Tree, artOf } from './EtappeArt';
-import { EtappeIcon } from './EtappeIcon';
 
 /** Deterministički "slučajni" brojevi da isti nivo uvijek ima iste vrhove. */
 function rng(seed: number) {
@@ -94,8 +92,8 @@ function MountainLayer({ seed, width, height, fill, count, minH, maxH, snow, tre
 }
 
 /** Razglednica nivoa s parallaxom: dalji slojevi se pri skrolu pomjeraju manje od bližih. */
-export function LevelScene({ n, name, subtitle, unlocked, scrollY, baseY, vh, width }: {
-  n: number; name: string; subtitle: string; unlocked: boolean;
+export function LevelScene({ n, name, unlocked, scrollY, baseY, vh, width }: {
+  n: number; name: string; unlocked: boolean;
   scrollY: SharedValue<number>; baseY: SharedValue<number>; vh: number; width: number;
 }) {
   const H = 170;
@@ -120,17 +118,7 @@ export function LevelScene({ n, name, subtitle, unlocked, scrollY, baseY, vh, wi
       <View style={StyleSheet.absoluteFill} pointerEvents="none">{svg(art.front)}</View>
       {/* zaključana etapa: ista slika, prekrivena svijetlom maglom */}
       {unlocked ? null : <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(243,246,249,0.62)' }]} pointerEvents="none" />}
-      <View style={s.sceneLabel}>
-        <View>
-          <EtappeIcon n={n} size={36} locked={!unlocked} />
-          {unlocked ? null : <View style={s.lock}><Ionicons name="lock-closed" size={10} color="#fff" /></View>}
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={s.sceneTitle}>{tr('Level {n}', { n })} · {name}</Text>
-          <Text style={s.sceneSub}>{subtitle}</Text>
-        </View>
-        <View style={s.alt}><Text style={s.altText}>{altitudeLabel(n)}</Text></View>
-      </View>
+      {/* naziv, broj riječi i visina su na drvenoj tabli ispod slike (ne dvaput) */}
     </View>
   );
 }
@@ -261,13 +249,4 @@ function Deco({ land, x, y, i }: { land: Land; x: number; y: number; i: number }
 
 const s = StyleSheet.create({
   scene: { borderRadius: 22, overflow: 'hidden', borderWidth: 2, borderColor: 'rgba(255,255,255,0.8)' },
-  sceneLabel: {
-    position: 'absolute', left: 10, right: 10, top: 10, flexDirection: 'row', alignItems: 'center', gap: 10,
-    backgroundColor: 'rgba(255,255,255,0.86)', borderRadius: 16, paddingVertical: 7, paddingHorizontal: 10,
-  },
-  lock: { position: 'absolute', right: -3, bottom: -3, width: 18, height: 18, borderRadius: 9, backgroundColor: C.inkSoft, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
-  sceneTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink },
-  sceneSub: { fontFamily: F.text, fontSize: 12, color: C.inkSoft },
-  alt: { backgroundColor: C.ink, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
-  altText: { fontFamily: F.bold, fontSize: 11, color: '#fff' },
 });

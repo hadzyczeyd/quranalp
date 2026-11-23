@@ -212,11 +212,12 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
   const ribbon = level.n === 1 ? tr('START') : level.n === HALFWAY ? tr('50 % REACHED') : undefined;
   return (
     <View>
-      <LevelScene n={level.n} name={level.name} subtitle={level.subtitle}
+      <LevelScene n={level.n} name={level.name}
         unlocked={unlocked} scrollY={scrollY} baseY={baseY} vh={vh} width={width} />
       <View style={{ marginTop: SIGN_GAP }}>
-        <EtappeSign n={level.n} title={tr('Level {n}', { n: level.n })} ribbon={ribbon} locked={!unlocked}
-          a11y={`${tr('Level {n}', { n: level.n })} · ${level.name}${ribbon ? `. ${ribbon}` : ''}`} />
+        <EtappeSign n={level.n} title={`${tr('Level {n}', { n: level.n })} · ${level.name}`} subtitle={level.subtitle}
+          alt={altitudeLabel(level.n)} ribbon={ribbon} locked={!unlocked}
+          a11y={`${tr('Level {n}', { n: level.n })} · ${level.name}. ${level.subtitle}. ${altitudeLabel(level.n)}${ribbon ? `. ${ribbon}` : ''}${unlocked ? '' : `, ${tr('locked')}`}`} />
       </View>
       <View style={{ height: items.length * ROW, marginTop: GAP }}>
         <Trail xs={xs} row={ROW} cy={CY} width={width} doneUpTo={Math.max(lastDone + 1, currentIdx)} color={color}
