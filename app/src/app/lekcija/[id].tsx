@@ -234,7 +234,8 @@ function LessonScreen({ id }: { id: string }) {
             <Text style={[s.rewardNum, { color: '#7B4FC9' }]}>+{reward?.gems ?? 0}</Text>
           </View>
         </Animated.View>
-        <Text style={s.rewardHint}>{tr('1 flag = 1 crystal · spend them at the hut kiosk')}</Text>
+        {/* objašnjenja samo na početku puta (prvih 5 riječi), poslije ih učenik zna */}
+        {completedBefore.size < 5 ? <Text style={s.rewardHint}>{tr('1 flag = 1 crystal · spend them at the hut kiosk')}</Text> : null}
         {/* kraj etape 3, 7, 14 i 20: samo podsjetnik — vodi na ekran „Spenden“ (Google Play) */}
         {/* prelaz u novu etapu: savjet za 📌 spremljene versteile kao PDF */}
         {reward?.levelDone && lv ? (
@@ -264,7 +265,7 @@ function LessonScreen({ id }: { id: string }) {
             </Pressable>
           </Animated.View>
         ) : null}
-        <Body style={{ color: C.inkSoft, textAlign: 'center' }}>{tr('This word comes back tomorrow in review, then less and less often as you get to know it.')}</Body>
+        {completedBefore.size < 5 ? <Body style={{ color: C.inkSoft, textAlign: 'center' }}>{tr('This word comes back tomorrow in review, then less and less often as you get to know it.')}</Body> : null}
       </View>
     );
     footer = (

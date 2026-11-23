@@ -1,3 +1,5 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ArabicText } from '@/components/ArabicText';
@@ -70,35 +72,49 @@ export default function Settings() {
         <Text style={s.src}>{tr('QuranALP is free. You can support the project voluntarily via Google Play (3, 5, 10 or 20 €). A donation unlocks nothing.')}</Text>
         <Btn kind="secondary" icon="heart" title={tr('Donate')} onPress={() => go('/spenden')} />
       </Card>
-      <Card style={{ gap: 8 }}>
-        <Label>{tr('Sources')}</Label>
-        {SOURCES.map((t) => <Text key={t} style={s.src}>• {t}</Text>)}
-        <Body style={{ fontSize: 15, color: C.inkSoft, lineHeight: 22 }}>
-          {tr('This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.')}
-        </Body>
-      </Card>
-      <Card style={{ gap: 8 }}>
-        <Label>{tr('Privacy')}</Label>
-        {PRIVACY.map((t) => <Text key={t} style={s.src}>{t}</Text>)}
-      </Card>
-      <Card style={{ gap: 8 }}>
-        <Label>{tr('Imprint')}</Label>
-        <Text style={s.src}>{IMPRINT}</Text>
-      </Card>
-      <Card style={{ gap: 8 }}>
-        <Label>{tr('About the app')}</Label>
-        <Text style={s.author}>{tr('Idea, content and development: {name}', { name: AUTHOR })}</Text>
-      </Card>
-      <Card style={{ gap: 8 }}>
-        <Label>{tr('Copyright')}</Label>
-        <Text style={s.src}>{COPYRIGHT}</Text>
-        <Btn kind="secondary" icon="document-text" title={tr('Open-source licences')} onPress={() => go('/lizenzen')} />
+      {/* dugi pravni tekstovi: zatvoreni, jedan dodir otvara (manje skrolanja; Impressum ostaje direktno dostupan) */}
+      <Card style={{ gap: 0, paddingVertical: 4 }}>
+        <Text style={[s.author, { paddingVertical: 10 }]}>{tr('Idea, content and development: {name}', { name: AUTHOR })}</Text>
+        <Section title={tr('Sources')}>
+          {SOURCES.map((t) => <Text key={t} style={s.src}>• {t}</Text>)}
+          <Body style={{ fontSize: 15, color: C.inkSoft, lineHeight: 22 }}>
+            {tr('This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.')}
+          </Body>
+        </Section>
+        <Section title={tr('Privacy')}>
+          {PRIVACY.map((t) => <Text key={t} style={s.src}>{t}</Text>)}
+        </Section>
+        <Section title={tr('Imprint')}>
+          <Text style={s.src}>{IMPRINT}</Text>
+        </Section>
+        <Section title={tr('Copyright')} last>
+          <Text style={s.src}>{COPYRIGHT}</Text>
+          <Btn kind="secondary" icon="document-text" title={tr('Open-source licences')} onPress={() => go('/lizenzen')} />
+        </Section>
       </Card>
     </Screen>
   );
 }
 
+/** Sklopiva sekcija: naslov s strelicom, sadržaj tek na dodir. */
+function Section({ title, children, last }: { title: string; children: ReactNode; last?: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={[s.section, !last && s.sectionLine]}>
+      <Pressable onPress={() => setOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={s.sectionHead} hitSlop={4}>
+        <Text style={s.sectionTitle}>{title}</Text>
+        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color={C.inkSoft} />
+      </Pressable>
+      {open ? <View style={{ gap: 8, paddingBottom: 12 }}>{children}</View> : null}
+    </View>
+  );
+}
+
 const s = StyleSheet.create({
+  section: {},
+  sectionLine: { borderBottomWidth: 1, borderBottomColor: C.line },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14 },
+  sectionTitle: { fontFamily: F.bold, fontSize: 16, color: C.ink },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
   choice: { flex: 1, minHeight: 104, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, overflow: 'hidden' },
   choiceOn: { backgroundColor: C.pri, borderColor: C.pri },

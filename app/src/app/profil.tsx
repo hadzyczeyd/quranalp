@@ -6,7 +6,7 @@ import { Avatar } from '@/components/Avatar';
 import { EtappeIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Btn, Card, Label, type IconName } from '@/components/ui';
-import { LEMMA_CONTEXT, LESSONS, LEVELS, isCamp } from '@/content';
+import { LEMMA_CONTEXT, LESSONS, LEVELS } from '@/content';
 import { tr } from '@/lib/i18n';
 import { goBack, go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
@@ -26,9 +26,9 @@ export default function ProfileScreen() {
   const flags = Object.values(p.stars).reduce((a, b) => a + b, 0);
   const done = new Set(p.completed);
   const stagesDone = LEVELS.filter((lv) => lv.lessons.every((id) => done.has(id)));
-  // kalendar: zadnjih 5 sedmica, sedmica počinje ponedjeljkom
-  const startCal = addDays(t, -((dayOfWeek(t) + 6) % 7) - 28);
-  const cal = Array.from({ length: 35 }, (_, i) => addDays(startCal, i));
+  // kalendar: zadnje 3 sedmice (manje skrolanja), sedmica počinje ponedjeljkom
+  const startCal = addDays(t, -((dayOfWeek(t) + 6) % 7) - 14);
+  const cal = Array.from({ length: 21 }, (_, i) => addDays(startCal, i));
   const learned = new Set([...p.days, ...p.shieldDays]);
   const pack = KIOSK.filter((k) => p.rucksack[k.id]);
   const narrow = width < 380;
@@ -50,15 +50,33 @@ export default function ProfileScreen() {
 
       {/* uski telefon: 2 kolone (inače 3), da se oznake ne lome usred riječi */}
       <View style={s.stats}>
-        <Stat narrow={narrow} icon="book" color={C.pri} n={words} label={tr('words learned')} />
+        {/* Lektionen = gelernte Wörter, zato samo jedna kartica */}
+        <Stat narrow={narrow} icon="book" color={C.pri} n={words} of={LESSONS.length} label={tr('words learned')} />
         <Stat narrow={narrow} icon="flag" color={C.gold} n={flags} label={tr('flags')} />
         <Stat narrow={narrow} icon="diamond" color="#7B4FC9" n={p.gems} label={tr('crystals')} onPress={() => go('/trgovina')} />
         <Stat narrow={narrow} icon="footsteps" color="#D9631E" n={p.streak} label={tr('hiking days in a row')} />
-        <Stat narrow={narrow} icon="checkmark-done" color={C.ok} n={p.completed.filter((id) => !isCamp(id)).length} of={LESSONS.length} label={tr('lessons')} />
         <Stat narrow={narrow} icon="ribbon" color={C.goldDark} n={stagesDone.length} of={LEVELS.length} label={tr('stages')} />
       </View>
 
-      {/* Wandertage */}
+      {/* meni odmah ispod brojki: jedan red po stavci (ništa se ne skraćuje, manje mjesta nego dugmad) */}
+      <Card style={{ paddingVertical: 2, gap: 0 }}>
+        {([
+          ['list', tr('My words'), '/napredak'],
+          ['bag-handle', tr('Shop'), '/trgovina'],
+          ['bookmark', `${tr('Saved verses')} (${p.saved.length})`, '/gespeichert'],
+          ['help-circle', tr('How it works'), '/regeln'],
+          ['settings', tr('Settings'), '/postavke'],
+        ] as const).map(([icon, title, href], i, all) => (
+          <Pressable key={href} onPress={() => go(href)} accessibilityRole="button"
+            style={({ pressed }) => [s.menuRow, i < all.length - 1 && s.menuLine, pressed && { opacity: 0.6 }]}>
+            <Ionicons name={icon} size={20} color={C.pri} />
+            <Text style={s.menuText} numberOfLines={1}>{title}</Text>
+            <Ionicons name="chevron-forward" size={18} color={C.inkSoft} />
+          </Pressable>
+        ))}
+      </Card>
+
+      {/* Wandertage: zadnje 3 sedmice */}
       <Card style={{ gap: 8, padding: 12 }}>
         <Label>{tr('Hiking days')}</Label>
         <View style={s.calHead}>{tr('M T W T F S S').split(' ').map((d, i) => <Text key={i} style={s.calDay}>{d}</Text>)}</View>
@@ -72,7 +90,6 @@ export default function ProfileScreen() {
             );
           })}
         </View>
-        <Text style={s.note}>{tr('One missed day does not break your hiking days.')}</Text>
       </Card>
 
       {/* Mein Rucksack: šta je učenik sebi priuštio u Hüttenkiosku */}
@@ -105,16 +122,6 @@ export default function ProfileScreen() {
           })}
         </View>
       </Card>
-
-      <View style={s.links}>
-        <Btn small kind="secondary" icon="list" title={tr('My words')} onPress={() => go('/napredak')} style={{ flex: 1 }} />
-        <Btn small kind="secondary" icon="bag-handle" title={tr('Shop')} onPress={() => go('/trgovina')} style={{ flex: 1 }} />
-      </View>
-      <Btn small kind="secondary" icon="bookmark" title={`${tr('Saved verses')} (${p.saved.length})`} onPress={() => go('/gespeichert')} />
-      <View style={s.links}>
-        <Btn small kind="quiet" icon="help-circle" title={tr('How it works')} onPress={() => go('/regeln')} style={{ flex: 1 }} />
-        <Btn small kind="quiet" icon="settings" title={tr('Settings')} onPress={() => go('/postavke')} style={{ flex: 1 }} />
-      </View>
     </Screen>
   );
 }
@@ -162,5 +169,7 @@ const s = StyleSheet.create({
   badges: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 10 },
   badge: { width: '20%', alignItems: 'center', gap: 2 },
   badgeName: { fontFamily: F.medium, fontSize: 10, color: C.ink, textAlign: 'center' },
-  links: { flexDirection: 'row', gap: 10 },
+  menuRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13 },
+  menuLine: { borderBottomWidth: 1, borderBottomColor: C.line },
+  menuText: { flex: 1, fontFamily: F.bold, fontSize: 16, color: C.ink },
 });
