@@ -39,8 +39,10 @@ export function Btn({ title, onPress, kind = 'primary', disabled, style, big, sm
             big && { minHeight: 66, borderRadius: 20 }]}>
             {symbol ? <SymbolIcon symbol={symbol} size={big ? 28 : 24} color={k.fg} bg={bg} />
               : icon && <Ionicons name={icon} size={big ? 24 : small ? 18 : 20} color={k.fg} />}
-            <Text style={[s.btnText, { color: k.fg }, big && { fontSize: 21 }, small && { fontSize: 15, flexShrink: 1 }]}
-              {...(small ? { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.7, maxFontSizeMultiplier: 1.15 } : null)}>{title}</Text>
+            {/* veliki sistemski font: tekst se smanji (najviše 1,2×) umjesto da se lomi usred riječi */}
+            <Text style={[s.btnText, { color: k.fg, flexShrink: 1 }, big && { fontSize: 21 }, small && { fontSize: 15 }]}
+              {...(small ? { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.7, maxFontSizeMultiplier: 1.15 }
+                : { numberOfLines: 2, adjustsFontSizeToFit: true, minimumFontScale: 0.75, maxFontSizeMultiplier: 1.2 })}>{title}</Text>
           </View>
         </View>
       )}

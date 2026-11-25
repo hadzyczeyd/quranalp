@@ -172,13 +172,14 @@ function CurrentLevelCard({ level }: { level: Level }) {
       <View style={s.levelCardHead}>
         <EtappeIcon n={level.n} size={54} ring />
         <View style={{ flex: 1 }}>
-          <Text style={s.levelKicker}>{tr('YOU ARE HERE · LEVEL {n}', { n: level.n })}</Text>
-          <Text style={s.levelTitle}>{level.name}</Text>
+          {/* naziv etape uvijek u jednom redu (veliki sistemski font ga ne lomi usred riječi) */}
+          <Text style={s.levelKicker} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2}>{tr('YOU ARE HERE · LEVEL {n}', { n: level.n })}</Text>
+          <Text style={s.levelTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.2}>{level.name}</Text>
         </View>
         <View style={s.altitude}>
           <Ionicons name="trending-up" size={14} color="#fff" />
           {/* trenutna visina = pređeni put (naučene riječi); etapa završava na altitudeLabel(level.n) */}
-          <Text style={s.altitudeText}>{altitudeWordsLabel(p.completed.filter((id) => !isCamp(id)).length)}</Text>
+          <Text style={s.altitudeText} numberOfLines={1} maxFontSizeMultiplier={1.2}>{altitudeWordsLabel(p.completed.filter((id) => !isCamp(id)).length)}</Text>
         </View>
       </View>
       <ProgressBar value={lemmas.length ? learned / lemmas.length : 0} color="#fff" track="rgba(255,255,255,0.28)" />

@@ -27,7 +27,7 @@ export function Kiosk() {
         <Text style={s.title}>🏠 {tr('Hut kiosk')}</Text>
         <View style={s.balance}><Ionicons name="diamond" size={15} color="#7B4FC9" /><Text style={s.balanceN}>{p.gems}</Text></View>
       </View>
-      <Text style={s.lead}>{tr('Treat yourself to something – or save your crystals for new hiking boots.')}</Text>
+      <Text style={s.lead} maxFontSizeMultiplier={1.2}>{tr('Treat yourself to something – or save your crystals for new hiking boots in your profile.')}</Text>
       <View style={s.row}>
         {offer.map((it) => {
           const afford = p.gems >= it.price;
@@ -37,7 +37,8 @@ export function Kiosk() {
               accessibilityLabel={`${tr(it.name)}, ${it.price}`}
               style={({ pressed }) => [s.item, !afford && !isBought && s.itemOff, isBought && s.itemOn, pressed && { transform: [{ translateY: 2 }] }]}>
               <Text style={s.emoji}>{it.emoji}</Text>
-              <Text style={s.name} numberOfLines={2}>{tr(it.name)}</Text>
+              {/* svi nazivi u jednom redu, iste veličine pločice */}
+              <Text style={s.name} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.15}>{tr(it.name)}</Text>
               {isBought ? <Ionicons name="checkmark-circle" size={16} color={C.ok} /> : (
                 <View style={s.price}><Ionicons name="diamond" size={12} color={afford ? '#7B4FC9' : C.inkSoft} /><Text style={[s.priceN, !afford && { color: C.inkSoft }]}>{it.price}</Text></View>
               )}

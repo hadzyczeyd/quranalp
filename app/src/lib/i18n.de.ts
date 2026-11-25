@@ -187,7 +187,7 @@ export const DE: Record<string, string> = {
   'Spend them at the hut kiosk at every rest stop – or here on new boots.': 'Einlösen: Hüttenkiosk oder neue Schuhe.',
   'Voluntary, from 3 € via Google Play. Unlocks nothing; not Zakat or Sadaqa.': 'Freiwillig, ab 3 € über Google Play. Schaltet nichts frei; keine Zakat oder Sadaqa.',
   'You are now at {m}.': 'Du bist jetzt auf {m} Höhe.',
-  'Hut kiosk': 'Hüttenkiosk', 'Treat yourself to something – or save your crystals for new hiking boots.': 'Gönn dir etwas – oder spare deine Bergkristalle für neue Wanderschuhe.',
+  'Hut kiosk': 'Hüttenkiosk', 'Treat yourself to something – or save your crystals for new hiking boots in your profile.': 'Gönn dir etwas – oder spare deine Bergkristalle für neue Wanderschuhe im Profil.',
   'Yum!': 'Lecker!',
   'Correct: {ok} of {total} · +{gems} crystals': 'Richtig: {ok} von {total} · +{gems} Bergkristalle', 'Correct: {ok} of {total}': 'Richtig: {ok} von {total}',
   // Hüttenkiosk
