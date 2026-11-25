@@ -16,6 +16,8 @@ let stopAt: number | null = null;
 let seq = 0;
 let verseNow: { id: string; clip: Clip } | null = null;
 let playing: { id: string; loc: string } | null = null;
+/** poziva se kad riječ odsvira do kraja (slušanje cijele liste u „Meine Wörter“) */
+let doneCb: (() => void) | null = null;
 const subs = new Set<() => void>();
 
 function emit(p: { id: string; loc: string } | null) {
@@ -32,6 +34,7 @@ function onStatus(st: AudioStatus) {
     player?.pause();
     verseNow = null;
     emit(null);
+    const cb = doneCb; doneCb = null; cb?.();
     return;
   }
   const v = verseNow;
@@ -71,23 +74,27 @@ async function ready(p: AudioPlayer, my: number) {
   return p.isLoaded;
 }
 
-async function start(clip: Clip) {
+/** false = nije zasviralo (fajl se nije učitao, greška); null = u međuvremenu je pušten drugi zvuk */
+async function start(clip: Clip): Promise<boolean | null> {
   try {
     const p = get();
     stopAt = null;
     p.pause();
     const my = ++seq;
     if (loaded !== clip.file) { p.replace(sourceOf(clip.file) as AudioSource); loaded = clip.file; }
-    if (!(await ready(p, my)) || my !== seq) return;
+    if (!(await ready(p, my))) return my === seq ? false : null;
+    if (my !== seq) return null;
     await p.seekTo(clip.start / 1000);
-    if (my !== seq) return; // u međuvremenu je tapnut drugi zvuk
+    if (my !== seq) return null; // u međuvremenu je tapnut drugi zvuk
     stopAt = clip.end;
     p.play();
-  } catch { /* zvuk nije presudan — lekcija radi i bez njega */ }
+    return true;
+  } catch { return false; /* zvuk nije presudan — lekcija radi i bez njega */ }
 }
 
 export function stopSound() {
   stopAt = null;
+  doneCb = null;
   seq++;
   try { player?.pause(); } catch { /* */ }
   verseNow = null;
@@ -98,11 +105,26 @@ export function playWord(loc: string, inLocs?: string[]) {
   const c = wordClip(loc, inLocs);
   if (!c) return;
   verseNow = null;
+  doneCb = null;
   emit(null);
   void start(c);
 }
 
+/**
+ * Pusti riječ i javi kad je gotova (`done`). Bez snimka ili ako ne zasvira: `done` odmah, da se lista
+ * nastavi. Ako se u međuvremenu pusti drugi zvuk ili zaustavi, `done` se ne poziva.
+ */
+export function playWordThen(loc: string, inLocs: string[] | undefined, done: () => void) {
+  const c = wordClip(loc, inLocs);
+  if (!c) { setTimeout(done, 0); return; }
+  verseNow = null;
+  emit(null);
+  doneCb = done;
+  void start(c).then((ok) => { if (ok === false && doneCb === done) { doneCb = null; setTimeout(done, 300); } });
+}
+
 export function playVerse(id: string, locs: string[]) {
+  doneCb = null;
   if (verseNow?.id === id) { stopSound(); return; } // drugi dodir zaustavlja
   const c = verseClip(locs);
   if (!c) return;

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-import { EXAMPLE_BY_ID, LEMMA_CONTEXT, PATH, lessonById } from '@/content';
+import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, lessonById } from '@/content';
 import type { FontScaleKey } from '@/theme';
 
 import { streakOf } from './perks';
@@ -256,12 +256,19 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   };
   const bootsOf = (level: number) => state.stageBoots[String(level)] ?? state.boots;
 
+  // Prije promjene cipela: svaka već započeta etapa zadrži cipele koje je do sada imala
+  // (i etape iz vremena prije ove funkcije, koje nemaju zapis) — nove cipele vrijede tek od sljedeće nove etape.
+  const freezeStarted = (s: Saved): Record<string, string> => {
+    const sb = { ...s.stageBoots };
+    for (const lv of LEVELS) if (!sb[lv.n] && lv.lessons.some((x) => s.completed.includes(x))) sb[lv.n] = s.boots;
+    return sb;
+  };
   const buyBoots = (id: string) => {
     const b = BOOTS.find((x) => x.id === id);
     if (!b) return false;
-    if (state.ownedBoots.includes(id)) { setState((s) => ({ ...s, boots: id })); return true; }
+    if (state.ownedBoots.includes(id)) { setState((s) => ({ ...s, stageBoots: freezeStarted(s), boots: id })); return true; }
     if (state.gems < b.price) return false;
-    setState((s) => (s.gems < b.price ? s : { ...s, gems: s.gems - b.price, ownedBoots: [...s.ownedBoots, id], boots: id }));
+    setState((s) => (s.gems < b.price ? s : { ...s, stageBoots: freezeStarted(s), gems: s.gems - b.price, ownedBoots: [...s.ownedBoots, id], boots: id }));
     return true;
   };
 

@@ -17,6 +17,7 @@ export const DE: Record<string, string> = {
   '📌 = save part of a verse': '📌 = Versteil speichern',
   'Tap the word in each verse': 'Tippe das Wort in jedem Vers an', 'Here: “{g}”': 'Hier: „{g}“',
   'part of the verse': 'Teil des Verses', 'Listen word by word': 'Wort für Wort anhören', 'Stop': 'Stopp',
+  'Listen to all words ({n})': 'Alle Wörter anhören ({n})', 'listen': 'anhören',
   'Close lesson': 'Lektion schließen', 'Close': 'Schließen', 'Lesson not found.': 'Lektion nicht gefunden.',
   'Level {n} conquered!': 'Etappe {n} geschafft!', 'New word learned!': 'Neues Wort gelernt!',
   'Bravo! Words learned so far: {w} of {t}.': 'Bravo! Bisher gelernte Wörter: {w} von {t}.',

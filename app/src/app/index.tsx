@@ -169,11 +169,12 @@ function CurrentLevelCard({ level }: { level: Level }) {
         <Path d="M0,90 L60,40 L95,62 L150,18 L205,58 L250,34 L320,80 L360,52 L420,90 Z" fill="rgba(255,255,255,0.10)" />
         <Path d="M140,30 L150,18 L160,30 L153,27 L150,32 Z" fill="rgba(255,255,255,0.45)" />
       </Svg>
+      {/* „Du bist hier · Etappe N“ preko cijele širine kartice — jedan red */}
+      <Text style={s.levelKicker} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2}>{tr('YOU ARE HERE · LEVEL {n}', { n: level.n })}</Text>
       <View style={s.levelCardHead}>
         <EtappeIcon n={level.n} size={54} ring />
         <View style={{ flex: 1 }}>
           {/* naziv etape uvijek u jednom redu (veliki sistemski font ga ne lomi usred riječi) */}
-          <Text style={s.levelKicker} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2}>{tr('YOU ARE HERE · LEVEL {n}', { n: level.n })}</Text>
           <Text style={s.levelTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.2}>{level.name}</Text>
         </View>
         <View style={s.altitude}>
@@ -327,7 +328,7 @@ const s = StyleSheet.create({
   },
   cardMountains: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   levelCardHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  levelKicker: { fontFamily: F.bold, fontSize: 12, color: 'rgba(255,255,255,0.85)', letterSpacing: 1.2 },
+  levelKicker: { fontFamily: F.bold, fontSize: 12, color: 'rgba(255,255,255,0.85)', letterSpacing: 1.2, marginBottom: -4 },
   levelTitle: { fontFamily: F.bold, fontSize: 26, color: '#fff', marginTop: 2 },
   levelMeta: { fontFamily: F.medium, fontSize: 14, color: 'rgba(255,255,255,0.92)' },
   altitude: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0,0,0,0.18)', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5 },
