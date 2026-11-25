@@ -265,7 +265,7 @@ function LessonScreen({ id }: { id: string }) {
             </Pressable>
           </Animated.View>
         ) : null}
-        {completedBefore.size < 5 ? <Body style={{ color: C.inkSoft, textAlign: 'center' }}>{tr('This word comes back tomorrow in review, then less and less often as you get to know it.')}</Body> : null}
+        {completedBefore.size < 5 ? <Text style={s.reviewHint}>{tr('This word comes back for review – less and less often.')}</Text> : null}
       </View>
     );
     footer = (
@@ -369,6 +369,7 @@ const s = StyleSheet.create({
   rewardLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, alignSelf: 'center', backgroundColor: C.card, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, paddingVertical: 8, paddingHorizontal: 18 },
   rewardEq: { fontFamily: F.bold, fontSize: 20, color: C.inkSoft },
   rewardHint: { fontFamily: F.text, fontSize: 12, color: C.inkSoft, textAlign: 'center', marginTop: -6 },
+  reviewHint: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
   // „BERG / KRISTALLE“ ide u dva reda; ostale oznake ostaju u jednom
   // manji font: „KRISTALLE“ i „METER“ staju u jedan red
   rewardLabel: { fontFamily: F.bold, fontSize: 9.5, lineHeight: 12, letterSpacing: 0.3, color: C.inkSoft, textAlign: 'center' },
