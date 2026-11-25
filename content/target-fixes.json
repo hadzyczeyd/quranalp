@@ -1,4 +1,29 @@
 {
+  "F0034-E01": {
+    "target": "pflegten",
+    "gloss": "sie pflegten (zu …)",
+    "why": "كانوا + Verb = sie pflegten zu …; das Verb (lügen) ist ein eigenes Wort"
+  },
+  "F0034-E02": {
+    "target": "pflegten",
+    "gloss": "sie pflegten (zu …)",
+    "why": "كانوا + Verb = sie pflegten zu …; das Verb (schlafen) ist ein eigenes Wort"
+  },
+  "F0034-E04": {
+    "target": "pflegten",
+    "gloss": "sie pflegten (zu …)",
+    "why": "كانوا + Verb = sie pflegten zu …; das Verb (tun) ist ein eigenes Wort"
+  },
+  "F0108-E03": {
+    "target": "wir pflegten",
+    "gloss": "wir pflegten (zu …)",
+    "why": "كنا + Verb = wir pflegten zu …; das Verb (eingehen) ist ein eigenes Wort"
+  },
+  "F0528-E03": {
+    "target": "pflege",
+    "gloss": "ich pflege (zu …)",
+    "why": "كنت + Verb = ich pflege zu …; das Verb (entscheiden) ist ein eigenes Wort"
+  },
   "F0010-E01": {
     "target": "nur",
     "gloss": "nicht (… außer)",
