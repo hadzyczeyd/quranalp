@@ -78,6 +78,11 @@ const POS_SIMPLE = [
   ['Präposition', 'Verhältniswort'], ['Konjunktion', 'Bindewort'],
 ];
 const simplePos = (s) => { for (const [a, b] of POS_SIMPLE) s = s.split(a).join(b); return s; };
+// isti školski izrazi i u značenjima/glosama (npr. „(maskulin Plural)“ → „(männlich Mehrzahl)“; odluka autorice 25.11.2026)
+const schoolTerms = (s) => s && s
+  .replace(/\bmaskulin\b/g, 'männlich').replace(/\bfeminin\b/g, 'weiblich')
+  .replace(/\bSingular\b/g, 'Einzahl').replace(/\bPlural\b/g, 'Mehrzahl').replace(/\bDual\b/g, 'Zweizahl')
+  .replace(/\bGenus\b/g, 'Geschlecht');
 const simpleGrammar = (s) => simplePos(s
   .replace(/ \+ Subjektpronomen \([^)]*\)/g, '')
   .replace(/,? ?\((inna|kāna) und seine Schwestern\)/g, '').replace(/,? ?(inna|kāna) und seine Schwestern/g, '')
@@ -188,7 +193,7 @@ DE.forEach((g, gi) => {
       examples.push({ id, ref, surah: e.surah, ayah: e.ayah, partial: !e.whole_ayah, words, focus });
       const fx = FIXES[id];
       const target = fx ? fx.target : e.target_de;
-      const gloss = fx ? fx.gloss : e.target_de;
+      const gloss = fx ? schoolTerms(fx.gloss) : e.target_de;
       const occ = fx?.occ ?? 1;
       if (fx) fixed++;
       if (!gloss) fail(`${id}: nema značenja`);
@@ -202,7 +207,7 @@ DE.forEach((g, gi) => {
     if (!examples.length) fail(`${f.form_id} nema nijedan primjer`);
     const id = `f-${f.rank}`;
     lessons.push({ id, level: n, rank: f.rank, title: f.form_ar, key, freq: f.frequency, examples });
-    const meaning = MEANING_FIXES[key] ?? f.meaning_de;
+    const meaning = schoolTerms(MEANING_FIXES[key] ?? f.meaning_de);
     const gx = GRAMMAR_FIXES[key] ?? {};
     text.forms[key] = { meaning, short: short(meaning), pos: simplePos(gx.pos ?? (f.pos_de || f.category)), grammar: simpleGrammar(gx.grammar ?? f.grammar_de), root: f.root_ar || '' };
     ids.push(id);
