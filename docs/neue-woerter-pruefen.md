@@ -7,8 +7,8 @@ _27.11.2026 · 112 Wörter. Bedeutung und Markierung bitte prüfen; der Rowwad-T
 Etappe 19 · 2× im Qur’an · Verb قَتَلَ, Gegenwart/Zukunft, 3. Person männlich Mehrzahl
 
 - 25:68: und nicht die Seele **töten**, die Allah (zu töten) verboten hat, außer aus einem rechtmäßigen Grund,  _(unter dem Wort: sie töten)_
-- 5:70: bezichtigten sie einen Teil (der Gesandten) der Lüge und **töteten** einen (anderen) Teil.  _(unter dem Wort: sie töten(ten))_
-- 3:21: die Propheten zu Unrecht **töten**  _(unter dem Wort: und sie töten)_
+- 5:70: Wir haben bereits mit den Kindern Israils ein Abkommen getroffen und sandten zu ihnen Gesandte. Jedes Mal, wenn ein Gesandter zu ihnen kam mit etwas, wozu sie selbst nicht neigten, bezichtigten sie einen Teil (der Gesandten) der Lüge und **töteten** einen (anderen) Teil.  _(unter dem Wort: sie töten(ten))_
+- 3:21: Wahrlich, diejenigen, die die Zeichen Allahs verleugnen, die Propheten zu Unrecht **töten** und diejenigen unter den Menschen töten, die Gerechtigkeit befehlen, so verkünde ihnen schmerzhafte Strafe.  _(unter dem Wort: und sie töten)_
 
 ## 2. وُجُوهٌ — (manche) Gesichter
 
@@ -23,15 +23,15 @@ Etappe 19 · 6× im Qur’an · Nomen وَجْه, männlich Mehrzahl, Nominativ,
 Etappe 19 · 8× im Qur’an · Nomen بَيْت, Genitiv, mit Artikel al-
 
 - 106:3: So sollen sie dem Herrn dieses **Hauses** dienen,  _(unter dem Wort: das Haus)_
-- 22:33: hierauf liegt ihr Schlachtort beim alt(ehrwürdig)en **Haus**.
+- 22:33: Ihr habt an ihnen (also an diesen Opfergaben) allerlei Nutzen auf eine festgesetzte Frist, hierauf liegt ihr Schlachtort beim alt(ehrwürdig)en **Haus**.
 - 8:35: Und ihr Gebet beim **Haus** war ja nur Pfeifen und Klatschen.
 
 ## 4. أَصَابَهُمْ — es traf sie, es befiel sie
 
 Etappe 19 · 3× im Qur’an · Verb أَصَابَ, Vergangenheit, 3. Person männlich Einzahl + angehängtes Fürwort (3. Person männlich Mehrzahl)
 
-- 22:35: die das geduldig ertragen, was **sie trifft**,  _(unter dem Wort: es hat sie getroffen)_
-- 11:81: Wahrlich, es wird sie das treffen, was **jene trifft**.  _(unter dem Wort: es trifft sie)_
+- 22:35: denjenigen, deren Herzen sich vor Ehrfurcht regen, wenn Allahs gedacht wird, die das geduldig ertragen, was **sie trifft**, das Gebet verrichten und von dem, womit Wir sie versorgt haben, ausgeben.  _(unter dem Wort: es hat sie getroffen)_
+- 11:81: Sie sagten: „O Lut, wir sind die Gesandten deines Herrn. Sie werden nicht zu dir gelangen. So zieh mit deinen Angehörigen in einem Teil der Nacht fort, und niemand von euch soll sich umdrehen - außer deiner Frau! Wahrlich, es wird sie das treffen, was **jene trifft**.  _(unter dem Wort: es trifft sie)_
 - 3:146: Sie erlahmten nicht wegen dessen, was **sie** auf dem Weg Allahs **traf**,  _(unter dem Wort: es traf sie)_
 
 ## 5. عُيُونٍ — Quellen
@@ -46,9 +46,9 @@ Etappe 19 · 0× im Qur’an · Nomen عَيْن, weiblich Mehrzahl, Genitiv, oh
 
 Etappe 19 · 6× im Qur’an · Verb مَسَّ, Vergangenheit, 3. Person männlich Einzahl
 
-- 30:33: Und wenn die Menschen ein Schaden **trifft**,  _(unter dem Wort: es trifft, es berührt)_
-- 10:12: Und wenn dem Menschen Schaden **zustößt**,  _(unter dem Wort: es trifft, es berührt)_
-- 7:95: Bereits unseren Vätern **ist** Leid und (auch) Freude **widerfahren**.  _(unter dem Wort: es hat getroffen)_
+- 30:33: Und wenn die Menschen ein Schaden **trifft**, rufen sie ihren Herrn an, indem sie sich Ihm reumütig zuwenden. Wenn Er sie hierauf Barmherzigkeit von Sich kosten lässt, gesellt sogleich eine Gruppe von ihnen ihrem Herrn (andere) bei,  _(unter dem Wort: es trifft, es berührt)_
+- 10:12: Und wenn dem Menschen Schaden **zustößt**, ruft er Uns auf der Seite (liegend), im Sitzen oder Stehen an.  _(unter dem Wort: es trifft, es berührt)_
+- 7:95: Hierauf tauschten Wir anstelle des Schlechten Gutes ein, bis sie (sich und ihren Besitz) vermehrten und sagten: „Bereits unseren Vätern **ist** Leid und (auch) Freude **widerfahren**.“ Da ergriffen Wir sie plötzlich, ohne dass sie es merkten.  _(unter dem Wort: es hat getroffen)_
 
 ## 7. قَٰتِلُوا۟ — kämpft! (Befehl, Mehrzahl)
 
@@ -56,7 +56,7 @@ Etappe 19 · 3× im Qur’an · Verb قَاتَلَ, Befehlsform, 2. Person män
 
 - 9:29: **Kämpft** gegen diejenigen, die nicht an Allah und nicht an den Jüngsten Tag glauben
 - 9:123: O die ihr glaubt, **bekämpft** diejenigen unter den Ungläubigen, die in eurer Nähe sind,  _(unter dem Wort: kämpft (gegen)!)_
-- 3:167: Kommt her und **kämpft** auf dem Weg Allahs  _(unter dem Wort: kämpft!)_
+- 3:167: und damit Er diejenigen kennt (und sieht), die heucheln, zu denen gesagt wurde: „Kommt her und **kämpft** auf dem Weg Allahs oder wehrt ab.“  _(unter dem Wort: kämpft!)_
 
 ## 8. يُبْعَثُونَ — sie werden auferweckt
 
@@ -72,7 +72,7 @@ Etappe 19 · 9× im Qur’an · Nomen سُوٓء, Nominativ
 
 - 40:45: So bewahrte Allah ihn vor den Bosheiten dessen, was sie an Ränken geschmiedet hatten, und die Leute Fir'auns umschloß die **böse** Strafe,  _(unter dem Wort: das Böse (von …))_
 - 27:5: Jene sind es, für die es **böse** Strafe geben wird, und im Jenseits sind sie die größten Verlierer.  _(unter dem Wort: das Böse (von …))_
-- 13:25: für jene gibt es den Fluch und eine **schlimme** Wohnstätte.  _(unter dem Wort: das Schlimme (von …))_
+- 13:25: Und diejenigen, die den Bund Allahs nach seiner Abmachung brechen, und (das) trennen, was Allah angeordnet hat, dass es verbunden werden soll, und auf der Erde Unheil stiften, für jene gibt es den Fluch und eine **schlimme** Wohnstätte.  _(unter dem Wort: das Schlimme (von …))_
 
 ## 10. نِعْمَتَ — die Gunst (von …), die Gunstgabe
 
@@ -104,7 +104,7 @@ Etappe 20 · 8× im Qur’an · Nomen دَار, weiblich, Genitiv, mit Artikel a
 
 - 40:52: und es für sie die schlimme **Wohnstätte** geben wird.
 - 13:24: „Friede sei auf euch dafür, dass ihr geduldig wart!“ Wie trefflich ist doch die endgültige **Wohnstätte**!
-- 6:135: wem die letztendliche **Wohnstätte** gehören wird.
+- 6:135: Sag: „O mein Volk, handelt nach eurer Stellung! Ich werde ebenfalls (so) handeln. Dann werdet ihr (noch) erfahren, wem die letztendliche **Wohnstätte** gehören wird.“ Wahrlich, den Ungerechten wird es nicht wohl ergehen.
 
 ## 14. ظَنُّوٓا۟ — sie meinten, sie glaubten
 
@@ -134,31 +134,31 @@ Etappe 20 · 4× im Qur’an · Verb حَسِبَ, Gegenwart/Zukunft, 3. Person 
 
 Etappe 20 · 4× im Qur’an · Verb شَهِدَ, Vergangenheit, 3. Person männlich Einzahl
 
-- 43:86: außer wer der Wahrheit entsprechend **bezeugt**, und sie wissen (es).  _(unter dem Wort: er bezeugt(e))_
+- 43:86: Und diejenigen, die sie anstatt Seiner anrufen, verfügen nicht über die Fürsprache, außer wer der Wahrheit entsprechend **bezeugt**, und sie wissen (es).  _(unter dem Wort: er bezeugt(e))_
 - 3:18: Allah **bezeugt**, dass es keinen Anbetungswürdigen gibt außer Ihm;  _(unter dem Wort: er bezeugt(e))_
-- 2:185: Wer von euch nun während dieses Monats **anwesend ist**,  _(unter dem Wort: er ist anwesend)_
+- 2:185: Wer von euch nun während dieses Monats **anwesend ist**, der soll ihn fasten,  _(unter dem Wort: er ist anwesend)_
 
 ## 18. لِتُنذِرَ — damit du warnst
 
 Etappe 20 · 4× im Qur’an · Verb أَنْذَرَ, Gegenwart/Zukunft, 2. Person männlich Einzahl
 
 - 36:6: **damit du** ein Volk **warnst**, dessen Väter nicht gewarnt wurden, sodass sie (gegenüber allem) unachtsam sind.
-- 32:3: **damit du** ein Volk **warnst**, zu dem noch kein Warner vor dir gekommen ist,
-- 7:2: **damit du** mit ihm **warnst**,
+- 32:3: Oder sagen sie: „Er hat es ersonnen?“ Vielmehr ist es die Wahrheit von deinem Herrn, **damit du** ein Volk **warnst**, zu dem noch kein Warner vor dir gekommen ist, auf dass sie rechtgeleitet werden mögen.
+- 7:2: (Das ist) ein Buch, das zu dir (als Offenbarung) hinabgesandt worden ist - so soll seinetwegen in deiner Brust keine Bedrängnis sein -, **damit du** mit ihm **warnst**, und als Ermahnung für die Gläubigen.
 
 ## 19. يُدْخِلْهُ — er lässt ihn eintreten
 
 Etappe 20 · 4× im Qur’an · Verb أَدْخَلَ, Gegenwart/Zukunft, 3. Person männlich Einzahl
 
 - 48:17: Wer Allah und Seinem Gesandten gehorcht, **den wird Er** in Gärten **eingehen lassen**, unter denen Bäche fließen.  _(unter dem Wort: er lässt ihn eintreten)_
-- 4:13: Wer nun Allah und Seinem Gesandten gehorcht, **den wird Er** in Gärten **eingehen lassen**,  _(unter dem Wort: er lässt ihn eintreten)_
-- 4:14: **den lässt Er** in ein Feuer **eingehen**, ewig wird er darin verweilen;  _(unter dem Wort: er lässt ihn eintreten)_
+- 4:13: Dies sind die Grenzen Allahs. Wer nun Allah und Seinem Gesandten gehorcht, **den wird Er** in Gärten **eingehen lassen**, durcheilt von Bächen, ewig verweilen sie darin; und dies ist der gewaltige Erfolg.  _(unter dem Wort: er lässt ihn eintreten)_
+- 4:14: Und wer sich aber Allah und Seinem Gesandten widersetzt und Seine Grenzen überschreitet, **den lässt Er** in ein Feuer **eingehen**, ewig wird er darin verweilen; und für ihn gibt es schmachvolle Strafe.  _(unter dem Wort: er lässt ihn eintreten)_
 
 ## 20. فَوْقَ — über, oberhalb
 
 Etappe 20 · 13× im Qur’an · Ortsangabe فَوْق, Akkusativ
 
-- 49:2: erhebt nicht eure Stimmen **über** die Stimme des Propheten,
+- 49:2: O die ihr glaubt, erhebt nicht eure Stimmen **über** die Stimme des Propheten,
 - 44:48: Hierauf gießt **über** seinen Kopf von der Strafe des heißen Wassers.“
 - 6:18: Und Er ist der Bezwinger **über** (und oberhalb) Seine(r) Diener, und Er ist der Allweise und Allkundige.
 
@@ -224,7 +224,7 @@ Etappe 20 · 9× im Qur’an · Nomen اِسْم, Akkusativ
 
 - 87:1: Preise den **Namen** deines Herrn, dem Höchsten,  _(unter dem Wort: den Namen (von …))_
 - 87:15: und des **Namens** seines Herrn gedenkt; so betet er.  _(unter dem Wort: den Namen (von …))_
-- 22:34: damit sie den **Namen** Allahs über dem erwähnen, womit Er sie an den Vierfüßlern unter dem Vieh versorgt hat.  _(unter dem Wort: den Namen (von …))_
+- 22:34: Und für jede Gemeinschaft haben Wir einen (Schlacht-)Ritus festgelegt, damit sie den **Namen** Allahs über dem erwähnen, womit Er sie an den Vierfüßlern unter dem Vieh versorgt hat.  _(unter dem Wort: den Namen (von …))_
 
 ## 29. مَاتُوا۟ — sie starben
 
@@ -263,14 +263,14 @@ Etappe 20 · 8× im Qur’an · Verb حَشَرَ, Gegenwart/Zukunft, 2. Person 
 Etappe 20 · 5× im Qur’an · Verb صَدَّ, Gegenwart/Zukunft, 3. Person männlich Mehrzahl
 
 - 63:5: und du siehst sie **sich** hochmütig **abwenden**.  _(unter dem Wort: sie wenden sich ab)_
-- 8:34: wo sie (euch) von der geschützten (Haram-)Gebetsstätte **abhalten**?  _(unter dem Wort: sie halten ab)_
+- 8:34: Und warum sollte Allah sie nicht strafen, wo sie (euch) von der geschützten (Haram-)Gebetsstätte **abhalten**?  _(unter dem Wort: sie halten ab)_
 - 7:45: die vom Weg Allahs **abhalten** und danach trachten, ihn krumm zu machen, und die das Jenseits verleugnen.“  _(unter dem Wort: sie halten ab)_
 
 ## 34. يُرَدُّ — er wird zurückgebracht; wird abgewandt
 
 Etappe 20 · 6× im Qur’an · Verb رَدَّ, Gegenwart/Zukunft, 3. Person männlich Einzahl, Passiv
 
-- 18:87: hierauf **wird** er zu seinem Herrn **zurückgebracht**,  _(unter dem Wort: er wird zurückgebracht)_
+- 18:87: Er sagte: „Was nun denjenigen angeht, der Unrecht tut, so werden wir ihn strafen; hierauf **wird** er zu seinem Herrn **zurückgebracht**, und Er straft ihn dann mit entsetzlicher Strafe.  _(unter dem Wort: er wird zurückgebracht)_
 - 16:70: Und manch einer von euch **wird** in das niedrigste (Greisen)alter **zurückgebracht**,  _(unter dem Wort: er wird zurückgebracht)_
 - 6:147: aber vom verbrecherischen Volk **wird** Seine Gewalt nicht **abgewandt**.  _(unter dem Wort: sie wird abgewandt)_
 
@@ -286,7 +286,7 @@ Etappe 20 · 4× im Qur’an · Verb ذَهَبَ, Befehlsform, 2. Person männl
 
 Etappe 20 · 6× im Qur’an · Verb سَجَدَ, Befehlsform, 2. Person männlich Mehrzahl
 
-- 25:60: Und wenn zu ihnen gesagt wird: „**Werft euch** vor dem Allerbarmer **nieder**“,  _(unter dem Wort: werft euch nieder!)_
+- 25:60: Und wenn zu ihnen gesagt wird: „**Werft euch** vor dem Allerbarmer **nieder**“, sagen sie: „Was ist denn der Allerbarmer? Sollen wir uns (einfach) vor dem niederwerfen, was du uns anordnest?“ Und das mehrt ihnen (nur noch mehr) Abneigung.  _(unter dem Wort: werft euch nieder!)_
 - 20:116: Und (gedenke) als Wir zu den Engeln sagten: „**Werft euch** vor Adam **nieder**.“  _(unter dem Wort: werft euch nieder!)_
 - 2:34: Und als Wir zu den Engeln sagten: „**Werft euch** vor Adam **nieder**!“  _(unter dem Wort: werft euch nieder!)_
 
@@ -296,7 +296,7 @@ Etappe 20 · 7× im Qur’an · Verb نَسِىَ, Vergangenheit, 3. Person män
 
 - 59:19: Und seid nicht wie diejenigen, die Allah **vergessen haben** und die Er dann sich selbst hat vergessen lassen.  _(unter dem Wort: sie vergaßen)_
 - 9:67: Sie **haben** Allah **vergessen**, und so hat Er sie vergessen.  _(unter dem Wort: sie vergaßen)_
-- 6:44: Als sie dann **vergaßen**, womit sie ermahnt worden waren,  _(unter dem Wort: sie vergaßen)_
+- 6:44: Als sie dann **vergaßen**, womit sie ermahnt worden waren, öffneten Wir ihnen die Tore zu allen Dingen. Als sie sich dann freuten über das, was ihnen gegeben worden war, ergriffen Wir sie plötzlich. Da waren sie sogleich verzweifelt.  _(unter dem Wort: sie vergaßen)_
 
 ## 38. تَقُومُ — du stehst (auf); sie erhebt sich
 
@@ -318,7 +318,7 @@ Etappe 20 · 8× im Qur’an · Verb نَفَعَ, Gegenwart/Zukunft, 3. Person 
 
 Etappe 20 · 6× im Qur’an · Nomen شَرّ, männlich, Nominativ, ohne Artikel
 
-- 25:34: jene sind in der **schlechtesten** Lage und sind am weitesten vom (rechten) Weg abgeirrt.  _(unter dem Wort: am schlechtesten)_
+- 25:34: Diejenigen, die auf ihren Gesichtern zur Hölle versammelt werden, jene sind in der **schlechtesten** Lage und sind am weitesten vom (rechten) Weg abgeirrt.  _(unter dem Wort: am schlechtesten)_
 - 3:180: Nein! Vielmehr ist es **schlecht** für sie.
 - 2:216: und vielleicht ist euch etwas lieb, während es **schlecht** für euch ist.
 
@@ -360,7 +360,7 @@ Etappe 20 · 6× im Qur’an · Nomen كَلِمَة, Nominativ, ohne Artikel
 
 - 23:100: Keineswegs! Es ist nur **ein Wort**, das er (so) sagt;
 - 20:129: Und gäbe es nicht schon ein vorausgegangenes **Wort** von deinem Herrn und eine festgesetzte Frist, wäre (die sofortige Strafe) gewiss unabwendbar.  _(unter dem Wort: ein Wort)_
-- 10:19: Und wenn es nicht ein früher ergangenes **Wort** von deinem Herrn gäbe,  _(unter dem Wort: ein Wort)_
+- 10:19: Und die Menschen waren nur eine einzige Gemeinschaft. Dann wurden sie uneinig. Und wenn es nicht ein früher ergangenes **Wort** von deinem Herrn gäbe, so wäre fürwahr zwischen ihnen entschieden worden über das, worüber sie uneinig sind.  _(unter dem Wort: ein Wort)_
 
 ## 46. حَسَنَةً — Gutes, eine gute Tat
 
@@ -376,13 +376,13 @@ Etappe 20 · 6× im Qur’an · Nomen حَدِيث, Genitiv, mit Artikel al-
 
 - 56:81: Wollt ihr denn diese **Aussage** der Lüge bezichtigen  _(unter dem Wort: die Aussage)_
 - 53:59: Wundert ihr euch denn über diese **Aussage**  _(unter dem Wort: die Aussage)_
-- 18:6: wenn sie nicht an diese **Botschaft** glauben, und dies aus Bedauern.  _(unter dem Wort: die Botschaft)_
+- 18:6: So magst du vielleicht nach ihrer Abwendung noch dich selbst umbringen, wenn sie nicht an diese **Botschaft** glauben, und dies aus Bedauern.  _(unter dem Wort: die Botschaft)_
 
 ## 48. ذُرِّيَّةً — (eine) Nachkommenschaft
 
 Etappe 20 · 3× im Qur’an · Nomen ذُرِّيَّة, Akkusativ, ohne Artikel
 
-- 7:173: und wir waren ja (nur) **eine Nachkommenschaft** nach ihnen.
+- 7:173: oder (auch) nicht sagt: „Wahrlich, unsere Väter haben ja zuvor (Allah) Teilhaber beigesellt, und wir waren ja (nur) **eine Nachkommenschaft** nach ihnen. Vernichtest Du uns denn für das, was diejenigen getan haben, die Nichtiges tun?“
 - 4:9: Und diejenigen sollen sich fürchten, die, wenn sie schwache **Nachkommenschaft** hinterließen, um sie bangen würden;
 - 3:38: „(Mein) Herr, schenke mir von Dir aus gute **Nachkommenschaft**!
 
@@ -398,9 +398,9 @@ Etappe 20 · 8× im Qur’an · Verb رَحِمَ, Gegenwart/Zukunft, 2. Person 
 
 Etappe 20 · 0× im Qur’an · Verb أَصْلَحَ, Vergangenheit, 3. Person männlich Einzahl
 
-- 42:40: Wer aber verzeiht und **Besserung bringt**,  _(unter dem Wort: er bringt Besserung)_
-- 5:39: Wer aber nach seinem Unrecht bereut und **Besserung zeigt**,  _(unter dem Wort: er bessert sich)_
-- 2:182: Wer aber von Seiten eines Erblassers (eine) Abweichung oder Sünde befürchtet und dann zwischen ihnen **schlichtet**,  _(unter dem Wort: er schlichtet)_
+- 42:40: Die Vergeltung für eine schlechte Tat ist etwas gleich Schlechtes. Wer aber verzeiht und **Besserung bringt**, dessen Lohn obliegt Allah. Wahrlich, Er liebt nicht die Ungerechten.  _(unter dem Wort: er bringt Besserung)_
+- 5:39: Wer aber nach seinem Unrecht bereut und **Besserung zeigt**, dessen Reue nimmt Allah gewiss an. Wahrlich, Allah ist allvergebend und barmherzig.  _(unter dem Wort: er bessert sich)_
+- 2:182: Wer aber von Seiten eines Erblassers (eine) Abweichung oder Sünde befürchtet und dann zwischen ihnen **schlichtet**, den trifft keine Sünde. Wahrlich, Allah ist allvergebend und barmherzig.  _(unter dem Wort: er schlichtet)_
 
 ## 51. يَسْتَجِيبُوا۟ — (dass) sie antworten, sie erhören
 
@@ -422,7 +422,7 @@ Etappe 20 · 5× im Qur’an · Nomen بَاب, Akkusativ, mit Artikel al-
 
 Etappe 20 · 6× im Qur’an · Verb عَفَا, Vergangenheit, 3. Person männlich Einzahl
 
-- 42:40: Wer aber **verzeiht** und Besserung bringt,  _(unter dem Wort: er verzeiht)_
+- 42:40: Die Vergeltung für eine schlechte Tat ist etwas gleich Schlechtes. Wer aber **verzeiht** und Besserung bringt, dessen Lohn obliegt Allah. Wahrlich, Er liebt nicht die Ungerechten.  _(unter dem Wort: er verzeiht)_
 - 9:43: Allah **verzeihe** dir!  _(unter dem Wort: möge er verzeihen)_
 - 3:155: Aber nun **hat** Allah ihnen **verziehen**.  _(unter dem Wort: er hat verziehen)_
 
@@ -438,7 +438,7 @@ Etappe 20 · 9× im Qur’an · Adjektiv قَرِيب, männlich, Akkusativ, ohn
 
 Etappe 20 · 9× im Qur’an · Verhältniswort bi- + Nomen بَٰطِل, Genitiv, mit Artikel al-
 
-- 3:71: warum verdeckt ihr die Wahrheit **mit der Falschheit**
+- 3:71: O Leute der Schrift, warum verdeckt ihr die Wahrheit **mit der Falschheit** und verbergt die Wahrheit, wo ihr (es) wisst?
 - 2:42: Und vertuscht nicht das Wahre **mit dem Falschen**,
 - 2:188: Und zehrt nicht euren Besitz untereinander **auf nichtige Weise** auf
 
@@ -462,7 +462,7 @@ Etappe 20 · 5× im Qur’an · Nomen بَأْس, Nominativ + angehängtes Fürw
 
 Etappe 20 · 1× im Qur’an · Nomen لِسَان, männlich Mehrzahl, Akkusativ + angehängtes Fürwort (3. Person männlich Mehrzahl)
 
-- 60:2: strecken gegen euch ihre Hände und **ihre Zungen** zum Bösen aus.
+- 60:2: Wenn sie die Oberhand über euch gewinnen, sind sie euch gegenüber Feinde und strecken gegen euch ihre Hände und **ihre Zungen** zum Bösen aus. Und sie wünschen inständig, ihr würdet ungläubig.
 - 3:78: Und unter ihnen gibt es fürwahr eine Gruppe, die **ihre Zungen** (beim Lesen) der Schrift verdrehen,
 
 ## 59. يُجَٰدِلُ — er streitet, er debattiert
@@ -471,7 +471,7 @@ Etappe 20 · 5× im Qur’an · Verb جَادَلَ, Gegenwart/Zukunft, 3. Perso
 
 - 40:4: Über die Zeichen Allahs **streiten** nur diejenigen, die ungläubig sind.  _(unter dem Wort: er streitet)_
 - 22:3: Und unter den Menschen gibt es manch einen, der über Allah ohne Wissen **streitet**  _(unter dem Wort: er streitet)_
-- 4:109: Wer **wird** aber am Tag der Auferstehung mit Allah für sie (und ihre Verteidigung) **streiten**,  _(unter dem Wort: er wird streiten)_
+- 4:109: Ihr da seid es doch, die ihr im diesseitigen Leben zu ihrer Verteidigung gestritten habt. Wer **wird** aber am Tag der Auferstehung mit Allah für sie (und ihre Verteidigung) **streiten**, oder wer wird (dann) ihr Sachwalter sein?  _(unter dem Wort: er wird streiten)_
 
 ## 60. وَرَآءَ — hinter; darüber hinaus
 
@@ -485,7 +485,7 @@ Etappe 20 · 7× im Qur’an · Ortsangabe وَرَآء, Akkusativ
 
 Etappe 20 · 8× im Qur’an · Fürwort إِيَّا, männlich
 
-- 41:37: sondern werft euch vor Allah nieder, Der sie erschaffen hat, wenn ihr (wirklich) **Ihm allein** dient.
+- 41:37: Und zu Seinen Zeichen gehören die Nacht und der Tag, die Sonne und der Mond. Werft euch weder vor der Sonne noch vor dem Mond nieder, sondern werft euch vor Allah nieder, Der sie erschaffen hat, wenn ihr (wirklich) **Ihm allein** dient.
 - 16:114: und seid dankbar für die Gunstgabe Allahs, wenn ihr **Ihm** wirklich **allein** dient.
 - 6:41: Vielmehr werdet ihr **Ihn** anrufen. So wird Er das hinwegnehmen, weswegen ihr (Ihn) anruft,  _(unter dem Wort: Ihn (allein))_
 
@@ -493,7 +493,7 @@ Etappe 20 · 8× im Qur’an · Fürwort إِيَّا, männlich
 
 Etappe 20 · 6× im Qur’an · Verb كَادَ, Gegenwart/Zukunft, 3. Person männlich Einzahl
 
-- 24:35: dessen Öl **beinahe** schon Helligkeit verbreitet, auch wenn das Feuer es nicht berührt.  _(unter dem Wort: er ist nahe daran)_
+- 24:35: Sie (also diese Lampe) wird angezündet durch einen gesegneten Baum, einen Ölbaum, weder östlich noch westlich, dessen Öl **beinahe** schon Helligkeit verbreitet, auch wenn das Feuer es nicht berührt.  _(unter dem Wort: er ist nahe daran)_
 - 24:43: Das Aufleuchten Seines Blitzes nimmt **beinahe** das Augenlicht.  _(unter dem Wort: er ist nahe daran)_
 - 2:20: Der Blitz raubt ihnen **beinahe** das Augenlicht.  _(unter dem Wort: er ist nahe daran)_
 
@@ -502,7 +502,7 @@ Etappe 20 · 6× im Qur’an · Verb كَادَ, Gegenwart/Zukunft, 3. Person m�
 Etappe 21 · 2× im Qur’an · Verb حَىَّ, Gegenwart/Zukunft, 3. Person männlich Einzahl
 
 - 87:13: hierauf wird er darin weder sterben noch **leben**.  _(unter dem Wort: er lebt)_
-- 20:74: darin wird er weder sterben noch **leben**.  _(unter dem Wort: er lebt)_
+- 20:74: Wahrlich, wer zu seinem Herrn als Übeltäter kommt, so steht ihm die Hölle zu; darin wird er weder sterben noch **leben**.  _(unter dem Wort: er lebt)_
 - 8:42: und wer **am Leben bliebe**, aufgrund eines klaren Beweises am Leben bliebe.  _(unter dem Wort: er bleibt am Leben)_
 
 ## 64. لَعَنَهُمُ — er hat sie verflucht
@@ -517,7 +517,7 @@ Etappe 21 · 3× im Qur’an · Verb لَعَنَ, Vergangenheit, 3. Person män
 
 Etappe 21 · 1× im Qur’an · Verb بَدَّلَ, Vergangenheit, 3. Person männlich Einzahl
 
-- 27:11: Wer aber Unrecht getan und hierauf nach Schlechtem Gutes **eingetauscht hat**,  _(unter dem Wort: er tauschte ein)_
+- 27:11: Wer aber Unrecht getan und hierauf nach Schlechtem Gutes **eingetauscht hat**, so bin Ich gewiss allvergebend und barmherzig.  _(unter dem Wort: er tauschte ein)_
 - 7:162: Doch da **t**aus**chten** diejenigen, die Unrecht taten, das Wort gegen ein anderes aus, das ihnen nicht gesagt worden war.  _(unter dem Wort: er tauschte aus)_
 - 2:59: Doch da **t**aus**chten** diejenigen, die Unrecht taten, das Wort gegen ein anderes aus, das ihnen nicht gesagt worden war.  _(unter dem Wort: er tauschte aus)_
 
@@ -534,8 +534,8 @@ Etappe 21 · 6× im Qur’an · Ortsangabe خَلْف, Akkusativ + angehängtes 
 Etappe 21 · 5× im Qur’an · Verhältniswort bi- + Nomen سَيِّئَة, Genitiv, mit Artikel al-
 
 - 27:46: Er sagte: „O mein Volk, warum wünscht ihr, **das Schlechte** vor dem Guten zu beschleunigen?
-- 27:90: Wer aber **mit einer schlechten Tat** kommt,
-- 6:160: Und wer **mit einer schlechten Tat** kommt, dem wird nur gleichviel vergolten,
+- 27:90: Wer aber **mit einer schlechten Tat** kommt, - diese werden mit ihren Gesichtern (voran) ins (Höllen)feuer gestürzt (und es wird zu ihnen gesagt): „Wird euch denn etwas anderes vergolten als das, was ihr zu tun pflegtet?“
+- 6:160: Wer mit (etwas) Gutem kommt, erhält zehnmal soviel. Und wer **mit einer schlechten Tat** kommt, dem wird nur gleichviel vergolten, und es wird ihnen kein Unrecht zugefügt.
 
 ## 68. يَجْمَعُونَ — sie sammeln, sie tragen zusammen
 
@@ -558,7 +558,7 @@ Etappe 21 · 0× im Qur’an · Verb رَفَعَ, Vergangenheit, 1. Person Mehr
 Etappe 21 · 6× im Qur’an · Verb مَكَرَ, Gegenwart/Zukunft, 3. Person männlich Mehrzahl
 
 - 27:70: Und sei nicht traurig über sie, und sei nicht in Beklommenheit wegen der **Ränke**, die sie **schmieden**.  _(unter dem Wort: sie schmieden Ränke)_
-- 12:102: als sie ihre Sachen planten und **Ränke schmiedeten**.  _(unter dem Wort: sie schmieden Ränke)_
+- 12:102: Dies gehört zu den Kunden vom Verborgenen, das Wir dir (als Offenbarung) eingeben. Und du warst nicht bei ihnen, als sie ihre Sachen planten und **Ränke schmiedeten**.  _(unter dem Wort: sie schmieden Ränke)_
 - 6:123: Sie **schmieden** aber **Ränke** nur gegen sich selbst, ohne (es) zu merken.  _(unter dem Wort: sie schmieden Ränke)_
 
 ## 71. وَهَبْنَا — Wir schenkten
@@ -566,7 +566,7 @@ Etappe 21 · 6× im Qur’an · Verb مَكَرَ, Gegenwart/Zukunft, 3. Person 
 Etappe 21 · 1× im Qur’an · Verb وَهَبَ, Vergangenheit, 1. Person Mehrzahl
 
 - 38:30: Und **Wir schenkten** Dawud Sulayman. Welch ein trefflicher Diener! Er war immer wieder umkehrbereit.
-- 19:49: **schenkten Wir** ihm Ishaq und Ya'qub;
+- 19:49: Als er sich nun von ihnen und von dem, dem sie anstatt Allahs dienten, absonderte, **schenkten Wir** ihm Ishaq und Ya'qub; und alle (beide) machten Wir zu Propheten.
 - 19:53: Und **Wir schenkten** ihm aus Unserer Barmherzigkeit seinen Bruder Harun als Propheten.
 
 ## 72. أَسْلَمَ — er ergab sich, er nahm den Islam an
@@ -575,7 +575,7 @@ Etappe 21 · 5× im Qur’an · Verb أَسْلَمَ, Vergangenheit, 3. Person 
 
 - 72:14: Was nun jemanden angeht, der (sich Allah ergeben und) **den Islam angenommen hat**, so bemühen sich jene um (mehr) Besonnenheit.  _(unter dem Wort: er nahm den Islam an)_
 - 6:14: „Mir ist befohlen worden, der Erste zu sein, der **sich** (Allah) **ergibt**,  _(unter dem Wort: er ergab sich)_
-- 3:83: wo sich Ihm doch (jeder) **ergeben hat**, der in den Himmeln und auf der Erde ist, freiwillig oder widerwillig?  _(unter dem Wort: er ergab sich)_
+- 3:83: Begehren sie etwa eine andere als Allahs Religion, wo sich Ihm doch (jeder) **ergeben hat**, der in den Himmeln und auf der Erde ist, freiwillig oder widerwillig? Und zu Ihm werden sie zurückgebracht.  _(unter dem Wort: er ergab sich)_
 
 ## 73. أَذَقْنَا — Wir ließen kosten
 
@@ -583,14 +583,14 @@ Etappe 21 · 4× im Qur’an · Verb أَذَاقَ, Vergangenheit, 1. Person Me
 
 - 30:36: Und wenn **Wir** die Menschen Barmherzigkeit **kosten lassen**, freuen sie sich darüber.  _(unter dem Wort: Wir ließen kosten)_
 - 11:9: Und wenn **Wir** dem Menschen von Uns (aus) Barmherzigkeit **kosten lassen**  _(unter dem Wort: Wir ließen kosten)_
-- 10:21: Und wenn **Wir** die Menschen Barmherzigkeit **kosten lassen** nach Leid, das ihnen widerfuhr,  _(unter dem Wort: Wir ließen kosten)_
+- 10:21: Und wenn **Wir** die Menschen Barmherzigkeit **kosten lassen** nach Leid, das ihnen widerfuhr, schmieden sie gleich Ränke gegen Unsere Zeichen.  _(unter dem Wort: Wir ließen kosten)_
 
 ## 74. نَصِيبٌ — ein Anteil
 
 Etappe 21 · 8× im Qur’an · Nomen نَصِيب, Nominativ, ohne Artikel
 
 - 4:53: Oder haben sie (etwa) **einen Anteil** an der Herrschaft? So würden sie (dann) den Menschen nicht einmal ein Dattelkerngrübchen (ab)geben.  _(unter dem Wort: ein Anteil)_
-- 4:85: Wer (in) eine(r) gute(n Sache) Fürsprache einlegt, für den wird es **einen Anteil** daran geben,  _(unter dem Wort: ein Anteil)_
+- 4:85: Wer (in) eine(r) gute(n Sache) Fürsprache einlegt, für den wird es **einen Anteil** daran geben, und wer (in) eine(r) schlechte(n Sache) Fürsprache einlegt, für den wird es ein Gleiches davon geben.  _(unter dem Wort: ein Anteil)_
 - 2:202: Für jene gibt es **einen Anteil** an dem, was sie verdient haben. Und Allah ist schnell im Abrechnen.  _(unter dem Wort: ein Anteil)_
 
 ## 75. ٱلطَّيِّبَٰتِ — die guten Dinge
@@ -647,23 +647,23 @@ Etappe 21 · 7× im Qur’an · Verb سَبَقَ, Vergangenheit, 3. Person weib
 
 - 37:171: Es **erging** ja bereits **früher** Unser Wort an Unsere gesandten Diener:  _(unter dem Wort: es ging voraus)_
 - 20:129: Und gäbe es nicht schon ein **vorausgegangenes** Wort von deinem Herrn  _(unter dem Wort: es ging voraus)_
-- 10:19: Und wenn es nicht ein **früher ergangenes** Wort von deinem Herrn gäbe,  _(unter dem Wort: es ging voraus)_
+- 10:19: Und die Menschen waren nur eine einzige Gemeinschaft. Dann wurden sie uneinig. Und wenn es nicht ein **früher ergangenes** Wort von deinem Herrn gäbe, so wäre fürwahr zwischen ihnen entschieden worden über das, worüber sie uneinig sind.  _(unter dem Wort: es ging voraus)_
 
 ## 82. يَعْرِفُونَ — sie kennen, sie erkennen
 
 Etappe 21 · 4× im Qur’an · Verb عَرَفَ, Gegenwart/Zukunft, 3. Person männlich Mehrzahl
 
 - 16:83: **Sie (er)kennen** die Gunstgabe Allahs, hierauf verleugnen sie diese, und die meisten von ihnen sind ja Ungläubige.
-- 7:46: sind Männer, die jeden an seinem Merkmal **erkennen**.  _(unter dem Wort: sie erkennen)_
-- 6:20: **kennen** ihn (also den Propheten), wie **sie** ihre Söhne kennen.  _(unter dem Wort: sie kennen)_
+- 7:46: Und zwischen ihnen ist ein Vorhang. Und auf den Höhen („A'raf genannt“) sind Männer, die jeden an seinem Merkmal **erkennen**. Sie rufen den Insassen des (Paradies)gartens zu: „Friede sei auf euch!“ Sie sind aber in ihn nicht eingetreten, aber sie begehren (es).  _(unter dem Wort: sie erkennen)_
+- 6:20: Diejenigen, denen Wir die Schrift gegeben haben, **kennen** ihn (also den Propheten), wie **sie** ihre Söhne kennen. (Es sind) diejenigen, die sich selbst verloren haben, denn sie glauben nicht.  _(unter dem Wort: sie kennen)_
 
 ## 83. أَمِنتُمْ — ihr seid sicher, ihr fühlt euch sicher
 
 Etappe 21 · 3× im Qur’an · Verb أَمِنَ, Vergangenheit, 2. Person männlich Mehrzahl
 
 - 17:69: Oder **wähnt ihr euch in Sicherheit** davor, dass Er euch ein anderes Mal dahin (also aufs Meer) zurückbringt  _(unter dem Wort: ihr fühlt euch sicher)_
-- 2:196: Wenn **ihr** nun **in Sicherheit seid**, dann soll derjenige, der die Besuchsfahrt mit der Pilgerfahrt (in Form von Tamattu') durchführen möchte,  _(unter dem Wort: ihr seid in Sicherheit)_
-- 2:239: Wenn **ihr** dann (wieder) **in Sicherheit seid**, so gedenkt Allahs,  _(unter dem Wort: ihr seid in Sicherheit)_
+- 2:196: Wenn **ihr** nun **in Sicherheit seid**, dann soll derjenige, der die Besuchsfahrt mit der Pilgerfahrt (in Form von Tamattu') durchführen möchte, an Opfertieren (darbringen), was ihm leichtfällt.  _(unter dem Wort: ihr seid in Sicherheit)_
+- 2:239: Wenn **ihr** euch (aber) fürchtet, dann (verrichtet das Gebet) zu Fuß oder im Reiten. Wenn ihr dann (wieder) **in Sicherheit seid**, so gedenkt Allahs, wie Er euch gelehrt hat, was ihr nicht wusstet.  _(unter dem Wort: ihr seid in Sicherheit)_
 
 ## 84. يُكَلِّمُهُمُ — er spricht zu ihnen
 
@@ -709,8 +709,8 @@ Etappe 21 · 9× im Qur’an · Nomen أَقْرَب, männlich, Nominativ
 Etappe 21 · 3× im Qur’an · Nomen شَجَرَة, Akkusativ, mit Artikel al-
 
 - 7:19: Aber nähert euch nicht diesem **Baum**, denn sonst gehört ihr zu den Ungerechten!  _(unter dem Wort: der Baum)_
-- 7:22: Als beide dann von dem **Baum** kosteten, zeigte sich ihnen ihre Blöße offenkundig,  _(unter dem Wort: der Baum)_
-- 2:35: Aber naht euch nicht diesem **Baum**, (denn) sonst gehört ihr zu den Ungerechten!  _(unter dem Wort: der Baum)_
+- 7:22: Als beide dann von dem **Baum** kosteten, zeigte sich ihnen ihre Blöße offenkundig, und sie begannen, Blätter des (Paradies)gartens auf sich zusammenzuheften.  _(unter dem Wort: der Baum)_
+- 2:35: Und Wir sagten: „O Adam, bewohne du und deine Gattin den (Paradies)garten, und esst von ihm reichlich, wo immer ihr wollt! Aber naht euch nicht diesem **Baum**, (denn) sonst gehört ihr zu den Ungerechten!“  _(unter dem Wort: der Baum)_
 
 ## 90. نُفِخَ — es wurde geblasen (Passiv)
 
@@ -718,21 +718,21 @@ Etappe 21 · 3× im Qur’an · Verb نَفَخَ, Vergangenheit, 3. Person män
 
 - 69:13: Wenn dann ins Horn ein (einziges) Mal **geblasen wird**  _(unter dem Wort: es wird geblasen)_
 - 39:68: Hierauf **wird** ein weiteres Mal **hineingeblasen**,  _(unter dem Wort: es wird geblasen)_
-- 23:101: Wenn nun ins Horn **geblasen wird**,  _(unter dem Wort: es wird geblasen)_
+- 23:101: Wenn nun ins Horn **geblasen wird**, dann wird es zwischen ihnen keine Verwandtschaft mehr geben an jenem Tag, und sie fragen sich nicht mehr gegenseitig.  _(unter dem Wort: es wird geblasen)_
 
 ## 91. ٱلضُّرُّ — der Schaden, die Not
 
 Etappe 21 · 5× im Qur’an · Nomen ضُرّ, Nominativ, mit Artikel al-
 
-- 21:83: Mich hat ja **Schaden** getroffen, doch Du bist der Barmherzigste der Barmherzigen.  _(unter dem Wort: der Schaden)_
-- 17:67: Und wenn euch auf dem Meer ein **Schaden** trifft,  _(unter dem Wort: der Schaden)_
-- 10:12: Und wenn dem Menschen **Schaden** zustößt,  _(unter dem Wort: der Schaden)_
+- 21:83: Und (gedenke auch) Ayyubs, als er zu seinem Herrn rief: „Mich hat ja **Schaden** getroffen, doch Du bist der Barmherzigste der Barmherzigen.“  _(unter dem Wort: der Schaden)_
+- 17:67: Und wenn euch auf dem Meer ein **Schaden** trifft, entschwinden (euch) diejenigen, die ihr außer Ihm anruft. Aber nachdem Er euch ans Festland errettet hat, wendet ihr euch (von Ihm) ab. Und der Mensch ist eben sehr undankbar.  _(unter dem Wort: der Schaden)_
+- 10:12: Und wenn dem Menschen **Schaden** zustößt, ruft er Uns auf der Seite (liegend), im Sitzen oder Stehen an.  _(unter dem Wort: der Schaden)_
 
 ## 92. تَسْتَعْجِلُونَ — ihr wünscht zu beschleunigen
 
 Etappe 21 · 6× im Qur’an · Verb اِسْتَعْجَلَ, Gegenwart/Zukunft, 2. Person männlich Mehrzahl
 
-- 27:46: warum **wünscht ihr**, das Schlechte vor dem Guten **zu beschleunigen**?  _(unter dem Wort: ihr wollt beschleunigen)_
+- 27:46: Er sagte: „O mein Volk, warum **wünscht ihr**, das Schlechte vor dem Guten **zu beschleunigen**? Würdet ihr doch Allah um Vergebung bitten, auf dass ihr Erbarmen (vor)finden möget!“  _(unter dem Wort: ihr wollt beschleunigen)_
 - 27:72: Sag: „Vielleicht ist dicht hinter euch einiges von dem, was ihr **zu beschleunigen wünscht**.“  _(unter dem Wort: ihr wollt beschleunigen)_
 - 6:58: Sag: „Wenn ich über das verfügen würde, was ihr **zu beschleunigen wünscht**,  _(unter dem Wort: ihr wollt beschleunigen)_
 
@@ -749,7 +749,7 @@ Etappe 21 · 3× im Qur’an · Verb مَتَّعَ, Vergangenheit, 1. Person Me
 Etappe 21 · 0× im Qur’an · Verb أَمْسَكَ, Befehlsform, 2. Person männlich Mehrzahl + angehängtes Fürwort (3. Person weiblich Mehrzahl)
 
 - 65:2: Wenn sie dann ihre (Warte)frist erreichen, so **behaltet sie** in rechtlicher Weise  _(unter dem Wort: behaltet sie (Mehrzahl))_
-- 4:15: Wenn sie (es) bezeugen sollten, dann **haltet sie** (also die Frauen) in den Häusern **fest**,  _(unter dem Wort: haltet sie fest)_
+- 4:15: Wenn sie (es) bezeugen sollten, dann **haltet sie** (also die Frauen) in den Häusern **fest**, bis der Tod sie abberuft oder Allah ihnen einen (Aus)weg schafft.  _(unter dem Wort: haltet sie fest)_
 - 2:231: Und wenn ihr euch von den Frauen scheidet und sie hierauf ihre festgesetzte Zeit erreichen, dann **behaltet sie** (entweder) in rechtlicher Weise oder gebt sie in rechtlicher Weise frei.  _(unter dem Wort: behaltet sie (Mehrzahl))_
 
 ## 95. تُخْفُوهُ — ihr verbergt es
@@ -773,7 +773,7 @@ Etappe 21 · 1× im Qur’an · Verb أَسَرَّ, Vergangenheit, 3. Person m�
 Etappe 21 · 3× im Qur’an · Ortsangabe حَوْل, Akkusativ + angehängtes Fürwort (3. Person männlich Einzahl)
 
 - 40:7: Diejenigen, die den Thron tragen, und diejenigen, die **in seiner Umgebung** sind, preisen den Lob ihres Herrn  _(unter dem Wort: um ihn herum)_
-- 17:1: zur fernsten (Aqsa-)Gebetsstätte, **deren Umgebung** Wir gesegnet haben,  _(unter dem Wort: um ihn herum)_
+- 17:1: Gepriesen sei Der, Der Seinen Diener bei Nacht von der geschützten (Haram-)Gebetsstätte zur fernsten (Aqsa-)Gebetsstätte, **deren Umgebung** Wir gesegnet haben, reisen ließ, damit Wir ihm (etwas) von Unseren Zeichen zeigen.  _(unter dem Wort: um ihn herum)_
 - 2:17: Als es dann erleuchtete, was **um ihn herum** war, nahm Allah ihnen das Licht weg
 
 ## 98. ٱلْحَمِيدُ — der Lobenswürdige
@@ -804,7 +804,7 @@ Etappe 21 · 4× im Qur’an · Nomen بَطْن, männlich Mehrzahl, Genitiv
 
 Etappe 21 · 0× im Qur’an · Nomen بَنَات, weiblich Mehrzahl, Genitiv
 
-- 33:50: die **Töchter** deiner Onkel väterlicherseits  _(unter dem Wort: die Töchter (von …))_
+- 33:50: O Prophet, Wir haben dir (zu heiraten) erlaubt: deine Gattinnen, denen du ihren Lohn (also die Brautgabe) gegeben hast, das, was deine rechte Hand (an Sklavinnen) besitzt von dem, was Allah dir als Beute zugeteilt hat, die **Töchter** deiner Onkel väterlicherseits und die Töchter deiner Tanten väterlicherseits, die Töchter deiner Onkel mütterlicherseits und die Töchter deiner Tanten mütterlicherseits, die mit dir ausgewandert sind;  _(unter dem Wort: die Töchter (von …))_
 
 ## 102. تَأْوِيلِ — die Deutung (von …)
 
@@ -812,7 +812,7 @@ Etappe 21 · 3× im Qur’an · Nomen تَأْوِيل, Genitiv
 
 - 12:6: und dich etwas von der **Deutung** der Geschichten lehren  _(unter dem Wort: die Deutung (von …))_
 - 12:21: und damit Wir ihn etwas von der **Deutung** der Träume lehren.  _(unter dem Wort: die Deutung (von …))_
-- 12:101: und mich etwas von der **Deutung** der Geschichten gelehrt.  _(unter dem Wort: die Deutung (von …))_
+- 12:101: (Dann sagte Yusuf:) „Mein Herr, Du hast mir ja etwas von der Herrschaft gegeben und mich etwas von der **Deutung** der Geschichten gelehrt.  _(unter dem Wort: die Deutung (von …))_
 
 ## 103. تُرَابٍ — Erde, Staub
 
@@ -860,15 +860,15 @@ Etappe 21 · 4× im Qur’an · Verb أَحَاطَ, Vergangenheit, 3. Person m�
 
 - 65:12: und dass Allah ja alles mit Seinem Wissen **umfasst**.  _(unter dem Wort: er umfasst)_
 - 18:29: Wahrlich, Wir haben den Ungerechten ein Feuer bereitet, dessen Zeltdecke sie **umschließt**.  _(unter dem Wort: es umgab, es umschloss)_
-- 17:60: Wahrlich, dein Herr **umfasst** die Menschen.  _(unter dem Wort: er umfasst)_
+- 17:60: Und (gedenke,) als Wir zu dir sagten: „Wahrlich, dein Herr **umfasst** die Menschen.“  _(unter dem Wort: er umfasst)_
 
 ## 109. أَنْعَمْتَ — du hast Gunst erwiesen
 
 Etappe 21 · 4× im Qur’an · Verb أَنْعَمَ, Vergangenheit, 2. Person männlich Einzahl
 
-- 1:7: den Weg derjenigen, denen **Du Gunst erwiesen hast**,  _(unter dem Wort: du hast Gunst erwiesen)_
+- 1:7: den Weg derjenigen, denen **Du Gunst erwiesen hast**, nicht (den Weg) derjenigen, die (Deinen) Zorn erregt haben, und nicht (den Weg) der Irregehenden!  _(unter dem Wort: du hast Gunst erwiesen)_
 - 28:17: Er sagte: „Mein Herr, darum, dass **Du** mir **Gunst erwiesen hast**,  _(unter dem Wort: du hast Gunst erwiesen)_
-- 27:19: für Deine Gunstgabe zu danken, die **Du** mir und meinen Eltern **erwiesen hast**,  _(unter dem Wort: du hast Gunst erwiesen)_
+- 27:19: Da lächelte er (also Sulayman) erheitert über ihre Worte und sagte: „Mein Herr, veranlasse mich, für Deine Gunstgabe zu danken, die **Du** mir und meinen Eltern **erwiesen hast**, und rechtschaffen zu handeln, womit Du zufrieden bist.  _(unter dem Wort: du hast Gunst erwiesen)_
 
 ## 110. ٱنقَلَبُوا۟ — sie kehrten zurück
 
