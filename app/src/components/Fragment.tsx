@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import type { Fragment, Word } from '@/content';
 import { MAX_FONT_MULT, breakable, longestWord, shown } from '@/lib/fit';
@@ -113,7 +113,8 @@ export function Translation({ fragment, scale = 1, hideTarget, fullVerse = false
 
 const s = StyleSheet.create({
   arRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', columnGap: 6, rowGap: 0 },
-  word: { borderRadius: 14, paddingHorizontal: 8, borderWidth: 2, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  // Android: ArabicText već ima nevidljivi razmak s obje strane (znakovi na kraju riječi), pa manje unutrašnjeg razmaka
+  word: { borderRadius: 14, paddingHorizontal: Platform.OS === 'android' ? 3 : 8, borderWidth: 2, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
   active: { backgroundColor: C.priHi, borderColor: C.pri },
   focus: { borderColor: C.pri, borderStyle: 'dashed', backgroundColor: C.priSoft },
   correct: { backgroundColor: C.okHi, borderColor: C.ok },

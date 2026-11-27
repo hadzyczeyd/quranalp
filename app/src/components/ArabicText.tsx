@@ -21,6 +21,10 @@ export function ArabicText({ size, children, style, center = true, tight }: {
 }) {
   const android = Platform.OS === 'android';
   const lh = tight ? 1.85 : 2.15;
+  // Android siječe crtež bočno tačno na širini teksta; znakovi na kraju riječi izlaze do 0,23 em lijevo
+  // (ۢ u أَلِيمٌۢ, nula ۠ u أَنَا۠, medda u إِذَآ) i 0,08 em desno. Nevidljivi razmak (NBSP, ne skraćuje se na kraju reda)
+  // s obje strane proširi tekst, pa znak ostane vidljiv.
+  const body = android && typeof children === 'string' ? ` ${children} ` : children;
   return (
     <Text
       style={[
@@ -33,7 +37,7 @@ export function ArabicText({ size, children, style, center = true, tight }: {
       ]}
       maxFontSizeMultiplier={1}
       {...(android ? { includeFontPadding: true, textBreakStrategy: 'simple' as const } : null)}>
-      {children}
+      {body}
     </Text>
   );
 }
