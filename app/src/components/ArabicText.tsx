@@ -7,7 +7,12 @@ import { C, F } from '@/theme';
  * Arapski tekst s dovoljno prostora iznad i ispod reda.
  * Amiri Quran ima visoke harakate i znakove ispod reda. Na Androidu fiksni `lineHeight` (manji od prirodne visine fonta)
  * odsiječe kasru, tačke i znakove iznad — zato se tamo visina reda NE zadaje: Android uzme prirodnu visinu fonta
- * (s includeFontPadding), a dodaje se samo mali razmak. Na webu/iOS-u lineHeight ostaje (tamo ne siječe).
+ * (s includeFontPadding: ~1,86 em iznad i ~0,91 em ispod osnovne linije). Na webu/iOS-u lineHeight ostaje.
+ *
+ * Mjereno za svih 5112 arapskih riječi u aplikaciji (27.11.2026): harakati idu najviše 1,42 em iznad i 0,89 em ispod
+ * osnovne linije. Gornjih ~0,44 em Android rezerve je uvijek prazno (zato je prored bio velik) — uklanja se negativnom
+ * marginom od 0,34 em; donji dio ostaje cijeli (tanwīn ispod مُّسْتَقِيمٍ). Sistemsko povećanje slova ne djeluje na arapski
+ * (pločice imaju fiksnu visinu; veličinu bira „Textgröße“ u aplikaciji), inače se kasra odsiječe.
  */
 export function ArabicText({ size, children, style, center = true, tight }: {
   size: number; children: ReactNode; style?: StyleProp<TextStyle>; center?: boolean;
@@ -21,11 +26,12 @@ export function ArabicText({ size, children, style, center = true, tight }: {
       style={[
         s.ar,
         android
-          ? { fontSize: size, paddingTop: Math.round(size * 0.06), paddingBottom: Math.round(size * 0.12) }
+          ? { fontSize: size, marginTop: -Math.round(size * 0.34), paddingBottom: Math.round(size * 0.03) }
           : { fontSize: size, lineHeight: Math.round(size * lh), paddingTop: Math.round(size * (tight ? 0.04 : 0.08)), paddingBottom: Math.round(size * (tight ? 0.16 : 0.22)) },
         center && { textAlign: 'center' },
         style,
       ]}
+      maxFontSizeMultiplier={1}
       {...(android ? { includeFontPadding: true, textBreakStrategy: 'simple' as const } : null)}>
       {children}
     </Text>
