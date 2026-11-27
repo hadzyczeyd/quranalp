@@ -17,6 +17,7 @@ import { BrandName, Logo } from '@/components/Logo';
 import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
 import { Btn, Chip, ProgressBar } from '@/components/ui';
 import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
+import { MAX_FONT_MULT, fitLine, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
@@ -162,6 +163,11 @@ function CurrentLevelCard({ level }: { level: Level }) {
   const started = p.completed.length > 0 || !!p.current;
   const nextCamp = next ? campById(next) : undefined;
   const nextRest = nextCamp ? restOfCamp(nextCamp) : undefined;
+  // širina naziva: ekran − 2×16 (Screen) − 2×18 (kartica) − 54 (znak) − 12 (razmak)
+  const { width, fontScale } = useWindowDimensions();
+  const nameW = Math.min(width, 620) - 32 - 36 - 54 - 12;
+  const mult = shown(1, fontScale);
+  const titleSize = Math.min(...LEVELS.map((lv) => fitLine(lv.name, nameW, 26 * mult, true))) / mult;
   return (
     <View style={s.levelCard}>
       <LinearGradient colors={[color.main, color.dark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
@@ -173,18 +179,19 @@ function CurrentLevelCard({ level }: { level: Level }) {
       <Text style={s.levelKicker} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2}>{tr('YOU ARE HERE · LEVEL {n}', { n: level.n })}</Text>
       <View style={s.levelCardHead}>
         <EtappeIcon n={level.n} size={54} ring />
-        <View style={{ flex: 1 }}>
-          {/* naziv etape uvijek u jednom redu (veliki sistemski font ga ne lomi usred riječi) */}
-          <Text style={s.levelTitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.2}>{level.name}</Text>
-        </View>
+        {/* naziv etape: ista veličina u svih 20 etapa (koliko stane najduži naziv), uvijek cijela riječ u jednom redu */}
+        <Text style={[s.levelTitle, { fontSize: titleSize, flex: 1 }]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_MULT}>{level.name}</Text>
+      </View>
+      <ProgressBar value={lemmas.length ? learned / lemmas.length : 0} color="#fff" track="rgba(255,255,255,0.28)" />
+      {/* broj riječi lijevo, visina (pređeni put) desno ispod naziva — ne gura naziv */}
+      <View style={s.levelMetaRow}>
+        <Text style={[s.levelMeta, { flex: 1 }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('{a} of {b} words in this level', { a: learned, b: lemmas.length })}</Text>
         <View style={s.altitude}>
           <Ionicons name="trending-up" size={14} color="#fff" />
           {/* trenutna visina = pređeni put (naučene riječi); etapa završava na altitudeLabel(level.n) */}
-          <Text style={s.altitudeText} numberOfLines={1} maxFontSizeMultiplier={1.2}>{altitudeWordsLabel(p.completed.filter((id) => !isCamp(id)).length)}</Text>
+          <Text style={s.altitudeText} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_MULT}>{altitudeWordsLabel(p.completed.filter((id) => !isCamp(id)).length)}</Text>
         </View>
       </View>
-      <ProgressBar value={lemmas.length ? learned / lemmas.length : 0} color="#fff" track="rgba(255,255,255,0.28)" />
-      <Text style={s.levelMeta}>{tr('{a} of {b} words in this level', { a: learned, b: lemmas.length })}</Text>
       {next && (
         <Btn big title={nextRest ? tr(nextRest.next) : started ? tr('Continue learning') : tr('Start learning')} icon="play" symbol={nextRest?.symbol}
           color={{ main: '#FFFFFF', dark: 'rgba(255,255,255,0.35)', fg: color.dark }} style={{ marginTop: 4 }}
@@ -331,6 +338,7 @@ const s = StyleSheet.create({
   levelKicker: { fontFamily: F.bold, fontSize: 12, color: 'rgba(255,255,255,0.85)', letterSpacing: 1.2, marginBottom: -4 },
   levelTitle: { fontFamily: F.bold, fontSize: 26, color: '#fff', marginTop: 2 },
   levelMeta: { fontFamily: F.medium, fontSize: 14, color: 'rgba(255,255,255,0.92)' },
+  levelMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   altitude: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0,0,0,0.18)', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 5 },
   altitudeText: { fontFamily: F.bold, color: '#fff', fontSize: 13 },
   nodeSlot: { position: 'absolute', width: 100, height: ROW },
