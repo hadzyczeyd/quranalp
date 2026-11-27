@@ -14,7 +14,7 @@ import { Platform } from 'react-native';
 /** iznosi na ekranu „Spenden“ (odluka autorice: 3, 5, 10, 20 €); „Kaffee“ na kraju etape = spende_3 */
 export const DONATION_SKUS = ['spende_3', 'spende_5', 'spende_10', 'spende_20'] as const;
 /** etape na čijem kraju se pokaže podsjetnik na donaciju (odluka autorice: 4 puta kroz cijeli put) */
-export const REMINDER_STAGES = new Set([3, 7, 14, 20]);
+export const REMINDER_STAGES = new Set([3, 7, 14, 21]); // 21 = zadnja etapa (vrh, od 27.11.2026)
 /** prikaz dok se cijene iz Google Play ne učitaju (Play pokaže pravu cijenu u lokalnoj valuti) */
 export const DONATION_LABELS: Record<string, string> = { spende_3: '3 €', spende_5: '5 €', spende_10: '10 €', spende_20: '20 €' };
 

@@ -81,7 +81,7 @@ export const DE: Record<string, string> = {
   'YOU ARE HERE · LEVEL {n}': 'DU BIST HIER · ETAPPE {n}', '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
   'Continue learning': 'Weiterlernen', 'Start learning': 'Beginne deine Wanderung', 'START': 'START', 'Summit': 'Gipfel',
   '50 % REACHED': '50 % ERREICHT', 'GOAL': 'ZIEL', 'GOAL REACHED': 'ZIEL ERREICHT',
-  'The {n} most frequent words of the Qur’an': 'Die {n} häufigsten Wörter des Qur’an', 'Level {n}': 'Etappe {n}',
+  'The {n} most frequent words of the Qur’an': '{n} wichtige Wörter des Qur’an', 'Level {n}': 'Etappe {n}',
   'completed': 'abgeschlossen', 'next': 'als Nächstes', 'locked': 'gesperrt',
   // profil
   'Profile': 'Profil', 'Climbing since {d}': 'Unterwegs seit {d}', 'Rank {n}': 'Rang {n}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
@@ -153,9 +153,9 @@ export const DE: Record<string, string> = {
   // doslovni izvod iz Rowwada za 58:11 (ne prepričavati)
   '“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)':
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',
-  'Learn the most frequent words of the Qur’an, one word per lesson.': 'Lerne die häufigsten Wörter des Qur’an – ein Wort pro Lektion.',
+  'Learn the most frequent words of the Qur’an, one word per lesson.': 'Lerne die wichtigsten Wörter des Qur’an – ein Wort pro Lektion.',
   'See each word in real verses and discover its meaning from context.': 'Sieh jedes Wort in echten Versen und entdecke seine Bedeutung aus dem Zusammenhang.',
-  'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 20 Etappen mit Hütten unterwegs.',
+  'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 21 Etappen mit Hütten unterwegs.',
   'Create your climber': 'Erstelle dein Wanderprofil', 'Start climbing': 'Wanderung beginnen',
   'Your profile and progress are saved on this phone. Several people can each have their own profile.': 'Alles bleibt auf diesem Telefon. Jeder kann ein eigenes Profil haben.',
   'Text size': 'Textgröße', 'Text size {s}': 'Textgröße {s}', 'Medium': 'Mittel', 'Large': 'Groß', 'Largest': 'Sehr groß',
@@ -198,7 +198,7 @@ export const DE: Record<string, string> = {
   // Wanderschuhe (boje)
   'Red': 'Rot', 'Blue': 'Blau', 'Green': 'Grün', 'Purple': 'Lila', 'Gold': 'Gold',
   // So funktioniert’s
-  'Learn words': 'Wörter lernen', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.': 'Jedes Wort = ein Schritt. 20 Etappen vom Tal zum Gipfel.',
+  'Learn words': 'Wörter lernen', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.': 'Jedes Wort = ein Schritt. 21 Etappen vom Tal zum Gipfel.',
   'Flags': 'Fähnchen', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.': '1–3 pro Lektion – 3 = ohne Fehler.',
   'Crystals': 'Bergkristalle', 'Every flag gives you 1 crystal. Reviewing words gives +2.': '1 Fähnchen = 1 Bergkristall. Wiederholen: +2.',
   'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.': 'Alle 10 Wörter: Paare finden, dann Hüttenkiosk.',

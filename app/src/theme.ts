@@ -66,7 +66,7 @@ export const REST: Record<'rastplatz' | 'waldhuette' | 'schutzhuette' | 'forsthu
 };
 
 /**
- * 20 etapa „Quran-Wortwanderung“ (lista NAZIVI): predio, simbol, odmorište i boja.
+ * 21 etapa „Quran-Wortwanderung“ (do 27.11.2026: 20; vrh je sada etapa 21 „Gipfelstürmer“) (lista NAZIVI): predio, simbol, odmorište i boja.
  * Boja prati pejzaž: zelena dolina i livade → tamna šuma → žućkasta alm → zeleni obronak →
  * sivo-plavo stijenje → ledeno plavi vrh.
  */
@@ -91,7 +91,8 @@ const ETAPPEN: { land: Land; symbol: EtappeSymbol; rest: RestKind; h: number; s:
   { land: 'hoch', symbol: 'path', rest: 'berghuette', h: 204, s: 0.3 }, // Höhensteig
   { land: 'gipfel', symbol: 'path', rest: 'berghuette', h: 212, s: 0.4 },
   { land: 'gipfel', symbol: 'hiker', rest: 'berghuette', h: 220, s: 0.42 },
-  { land: 'gipfel', symbol: 'flag', rest: 'berghuette', h: 228, s: 0.45 },
+  { land: 'gipfel', symbol: 'peaks', rest: 'berghuette', h: 224, s: 0.43 }, // Zum Gipfel
+  { land: 'gipfel', symbol: 'flag', rest: 'berghuette', h: 230, s: 0.46 }, // 21 Gipfelstürmer (vrh, 27.11.2026)
 ];
 
 export const etappeOf = (n: number) => ETAPPEN[Math.min(ETAPPEN.length, Math.max(1, n)) - 1];

@@ -530,7 +530,26 @@ export function artOf(n: number): Art {
           </G>
         ),
       };
-    default: // 20 Gipfel: najviša tačka puta, more oblaka, zora
+    case 20: // Zum Gipfel: snježni greben, vrh tik iznad, staza u cik-cak (zastava je tek na etapi 21)
+      return {
+        sky: SKY_HIGH,
+        far: <G>{clouds(25, 120)}<Ridge pts={[[0, 118], [70, 104], [150, 118], [360, 112]]} fill={P.farHigh} capBelow={108} capFrac={0.4} /></G>,
+        mid: (
+          <G>
+            <Path d="M40,170 L200,40 L360,150 L360,170 Z" fill={P.midRock} />
+            <Path d="M200,40 L360,150 L300,170 L214,74 Z" fill="#97A9B2" />
+            <Path d="M172,63 L200,40 L232,64 L218,60 L204,72 L188,58 Z" fill={P.snow} />
+          </G>
+        ),
+        front: (
+          <G>
+            <Trailway d="M110,172 L170,156 L130,140 L196,122 L160,104 L214,88" c="#EDE5D3" />
+            {rocks(201, 220, 360, 140, 170, 5, 0.7, 1.2)}
+            <Ellipse cx={60} cy={166} rx={120} ry={10} fill="#FFFFFF" opacity={0.8} />
+          </G>
+        ),
+      };
+    default: // 21 Gipfelstürmer: najviša tačka puta, more oblaka, zora
       return {
         sky: SKY_DAWN,
         far: (

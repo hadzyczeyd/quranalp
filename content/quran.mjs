@@ -71,12 +71,12 @@ export const sectionsOf = (ids) => Array.from({ length: Math.ceil(ids.length / S
 export const LEVEL_NAMES = {
   en: ['Foothills', 'Forest Trail', 'First Climb', 'Lookout', 'Stone Bridge', 'Mountain Hut', 'Ridge Path', 'Alpine Meadow',
     'Eagle’s Nest', 'Base Camp', 'Snow Line', 'Frozen Lake', 'Ice Wall', 'High Camp', 'Windy Pass', 'Cloud Line',
-    'Glacier', 'Thin Air', 'Last Pitch', 'Great Summit'],
+    'Glacier', 'Thin Air', 'Last Pitch', 'Summit Ridge', 'Great Summit'],
   // „20 Etappen – Quran-Wortwanderung“ (lista NAZIVI); simboli i boje su u app/src/theme.ts
   // bez ponavljanja; etapa se nikad ne zove kao odmorište (Rastplatz, Waldhütte, Almhütte, Berghütte) — nazivi puteva
   de: ['Tal', 'Wiese', 'Waldanfang', 'Tiefer Wald', 'Waldweg', 'Lichtung', 'Waldsteig', 'Forstweg',
     'Alm', 'Berghang', 'Aussichtspunkt', 'Pfad', 'Hangweg', 'Felsweg', 'Bergsteig', 'Hochgebirge',
-    'Höhensteig', 'Gipfelpfad', 'Letzter Aufstieg', 'Zum Gipfel'],
+    'Höhensteig', 'Gipfelpfad', 'Letzter Aufstieg', 'Zum Gipfel', 'Gipfelstürmer'], // 21. etapa = vrh (27.11.2026)
 };
 
 // Kraj etape (ALP_korr.docx): naslov „Die erste Etappe durch das Tal ist geschafft!“ i rečenica za motivaciju na
@@ -103,6 +103,7 @@ export const LEVEL_DONE = {
     'Siebzehnte Etappe geschafft! Hole dir neue Wanderschuhe!',
     'Achtzehnte Etappe geschafft! Hole dir neue Wanderschuhe!',
     'Neunzehnte Etappe geschafft! Hole dir neue Wanderschuhe!',
+    'Zwanzigste Etappe geschafft! Hole dir neue Wanderschuhe!',
     'Letzte Etappe geschafft – du bist am Gipfel!',
   ],
 };
@@ -116,7 +117,7 @@ export const LEVEL_CHEER = {
     'Halbzeit im Grünen – und du bist voll im Rhythmus! Bravo … die Hälfte deines Wanderwegs liegt hinter dir.',
     '', '', '', '', '', '',
     'Der Gipfel rückt in Sichtweite!',
-    '', '',
+    '', '', '',
     'Starke Leistung – der Berg gehört jetzt dir!',
   ],
 };

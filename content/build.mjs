@@ -31,6 +31,12 @@ function loadPackage(dir) {
 }
 const DE = loadPackage('de');
 if (DE.length !== 20) fail(`očekivano 20 grupa, ima ${DE.length}`);
+// Nove riječi za etape 19–21 (27.11.2026, iz „85% of Qur'anic Words“): isti format kao paket, pravi ga content/extra/package.mjs
+const EXTRA_FILE = path.join(ROOT, 'content', 'extra', 'QAC_Formen_EXTRA.json');
+if (fs.existsSync(EXTRA_FILE)) {
+  const j = JSON.parse(fs.readFileSync(EXTRA_FILE, 'utf8'));
+  DE.push({ group: j.report.group, forms: j.FORMS, examples: j.EXAMPLES });
+}
 
 const ARBEITS = 'nach Rowwad formuliert (Arbeitsübersetzung)';
 const BASES = new Set(['Rowwad – ganzer Vers (wörtlich)', 'Rowwad – wörtlicher Auszug', ARBEITS]);
@@ -186,7 +192,7 @@ SIZES.forEach((size, gi) => {
         start_word: e0.start_word + (ox?.start ?? 0), end_word: e0.end_word + (ox?.end ?? 0) };
       if (!BASES.has(e.de_basis)) fail(`${e.example_id}: nepoznat de_basis "${e.de_basis}"`);
       // (ako primjer ima ispravku u target-fixes.json, provjerava se ispravljeni target niže)
-      if (!FIXES[e.example_id.replace('QAC-', '')] && (!e.target_de || !e.context_de.includes(e.target_de))) fail(`${e.example_id}: target_de nije dio context_de`);
+      if (!FIXES[e.example_id.replace('QAC-', '')] && (!e.target_de || e.target_de.split(' … ').some((x) => !e.context_de.includes(x)))) fail(`${e.example_id}: target_de nije dio context_de`);
       if (!e.ayah_de_rwwad) fail(`${e.example_id}: nema ayah_de_rwwad`);
       if (text.verses[ref] !== undefined && text.verses[ref] !== e.ayah_de_rwwad) fail(`${ref}: različit Rowwad tekst u dva primjera`);
       let aw = ayahWords(e.surah, e.ayah, e.start_word, e.end_word, noGloss);
@@ -211,7 +217,8 @@ SIZES.forEach((size, gi) => {
       examples.push({ id, ref, surah: e.surah, ayah: e.ayah, partial: !e.whole_ayah, words, focus });
       const fx = FIXES[id];
       const target = fx ? fx.target : e.target_de;
-      const gloss = fx ? schoolTerms(fx.gloss) : e.target_de;
+      // nove riječi (content/extra) mogu imati vlastito značenje ispod riječi (gloss_de)
+      const gloss = fx ? schoolTerms(fx.gloss) : schoolTerms(e0.gloss_de ?? e.target_de);
       const occ = fx?.occ ?? 1;
       if (fx) fixed++;
       if (!gloss) fail(`${id}: nema značenja`);
@@ -268,7 +275,7 @@ const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);
 // ispravke za izostavljena vlastita imena se tiho preskaču (ostaju u fajlovima ako se imena opet uključe)
 const isNameFix = (id) => NAME_SKIP.has(id.slice(0, 5));
 for (const id of Object.keys(FIXES)) if (!(id in text.ex) && !isNameFix(id)) fail(`target-fixes.json: nepoznat primjer ${id}`);
-if (LEVEL_DONE.de.length !== levels.length || LEVEL_CHEER.de.length !== levels.length) fail('LEVEL_DONE/LEVEL_CHEER: treba 20 redova');
+if (LEVEL_DONE.de.length !== levels.length || LEVEL_CHEER.de.length !== levels.length) fail(`LEVEL_DONE/LEVEL_CHEER: treba ${levels.length} redova`);
 for (const k of Object.keys(MEANING_FIXES)) if (k !== '_' && !(k in text.forms) && !isNameFix(k)) fail(`meaning-fixes.json: nepoznat oblik ${k}`);
 for (const [x, n] of textFixUsed) if (!n) fail(`text-fixes.json: „${x.from}“ (${x.ref}) nigdje nije nađeno`);
 for (const id of [...Object.keys(TEXT_FIXES.excerpts), ...Object.keys(TEXT_FIXES.examples ?? {})]) if (!(id in text.ex) && !isNameFix(id)) fail(`text-fixes.json: nepoznat primjer ${id}`);
