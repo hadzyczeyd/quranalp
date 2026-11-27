@@ -198,8 +198,16 @@ export const DE: Record<string, string> = {
   // Wanderschuhe (boje)
   'Red': 'Rot', 'Blue': 'Blau', 'Green': 'Grün', 'Purple': 'Lila', 'Gold': 'Gold',
   // So funktioniert’s
+  'Goal': 'Ziel', 'How you learn': 'So lernst du', 'Rewards': 'Belohnungen',
+  'You learn {n} important words of the Qur’an – each one in real verses. Together they make up about {p}% of the Qur’an text.':
+    'Du lernst {n} wichtige Wörter des Qur’an – jedes in echten Versen. Zusammen machen sie etwa {p} % des Qur’an-Textes aus.',
+  'Listen to it, then tap it in each verse – there you see what it means in that verse.': 'Anhören, dann in jedem Vers antippen – so siehst du, was es dort bedeutet.',
+  'Short exercises after each word: choose the meaning, find the word in a new verse, complete the verse, find the pairs.': 'Kurze Übungen: Bedeutung wählen, Wort im neuen Vers finden, Vers ergänzen, Paare finden.',
+  'Reviewing': 'Wiederholen', 'Learned words come back for review – first more often, then less and less. On the start page: “Review words”.': 'Gelernte Wörter kommen wieder – zuerst öfter, dann seltener. Startseite: „Wörter wiederholen“.',
+  'Listen to all your words one after another – also without practising (Profile → My words).': 'Alle Wörter nacheinander anhören – auch ohne Üben (Profil → Meine Wörter).',
+  'Learn by heart': 'Auswendig lernen', 'Save verse parts with 📌 and learn them by heart at the rest stops.': 'Versteile mit 📌 speichern und am Rastplatz auswendig lernen (+1 Bergkristall).',
   'Learn words': 'Wörter lernen', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.': 'Jedes Wort = ein Schritt. 21 Etappen vom Tal zum Gipfel.',
-  'Flags': 'Fähnchen', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.': '1–3 pro Lektion – 3 = ohne Fehler.',
+  'Flags': 'Fähnchen', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.': '1–3 pro Lektion – 3 = (fast) ohne Fehler. Lektion wiederholen bringt mehr.',
   'Crystals': 'Bergkristalle', 'Every flag gives you 1 crystal. Reviewing words gives +2.': '1 Fähnchen = 1 Bergkristall. Wiederholen: +2.',
   'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.': 'Alle 10 Wörter: Paare finden, dann Hüttenkiosk.',
   'Equipment': 'Ausrüstung', 'Buy new hiking boots with crystals – you wear them from the next stage.': 'Neue Wanderschuhe – ab der nächsten Etappe.',
