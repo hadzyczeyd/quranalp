@@ -7,6 +7,7 @@ import { EtappeIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Btn, Card, Label, type IconName } from '@/components/ui';
 import { LEMMA_CONTEXT, LESSONS, LEVELS } from '@/content';
+import { MAX_FONT_MULT, fitLine, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { goBack, go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
@@ -19,7 +20,7 @@ const dayOfWeek = (d: string) => { const [y, m, dd] = d.split('-').map(Number); 
 /** Profil: jednostavne brojke, Wandertage, Mein Rucksack (kiosk) i Wanderabzeichen (etape). */
 export default function ProfileScreen() {
   const p = useProgress();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const profile = p.profile;
   const t = today();
   const words = Object.keys(p.lemmas).filter((k) => LEMMA_CONTEXT[k]).length;
@@ -32,6 +33,16 @@ export default function ProfileScreen() {
   const learned = new Set([...p.days, ...p.shieldDays]);
   const pack = KIOSK.filter((k) => p.rucksack[k.id]);
   const narrow = width < 380;
+  const menu = [
+    ['list', tr('My words'), '/napredak'],
+    ['bag-handle', tr('Buy new hiking boots'), '/trgovina'],
+    ['bookmark', `${tr('Saved verses')} (${p.saved.length})`, '/gespeichert'],
+    ['information-circle', tr('How it works'), '/regeln'],
+    ['settings', tr('Settings'), '/postavke'],
+  ] as const;
+  // svi redovi menija iste veličine slova, koliko stane najduži naziv (ekran − 2×16 − kartica 2×20 − ikone i razmaci 62)
+  const mult = shown(1, fontScale);
+  const menuSize = Math.min(...menu.map(([, title]) => fitLine(title, Math.min(width, 620) - 32 - 40 - 62, 16 * mult, true))) / mult;
 
   if (!profile) return null;
   return (
@@ -60,17 +71,11 @@ export default function ProfileScreen() {
 
       {/* meni odmah ispod brojki: jedan red po stavci (ništa se ne skraćuje, manje mjesta nego dugmad) */}
       <Card style={{ paddingVertical: 2, gap: 0 }}>
-        {([
-          ['list', tr('My words'), '/napredak'],
-          ['bag-handle', tr('Buy new hiking boots'), '/trgovina'],
-          ['bookmark', `${tr('Saved verses')} (${p.saved.length})`, '/gespeichert'],
-          ['help-circle', tr('How it works'), '/regeln'],
-          ['settings', tr('Settings'), '/postavke'],
-        ] as const).map(([icon, title, href], i, all) => (
+        {menu.map(([icon, title, href], i, all) => (
           <Pressable key={href} onPress={() => go(href)} accessibilityRole="button"
             style={({ pressed }) => [s.menuRow, i < all.length - 1 && s.menuLine, pressed && { opacity: 0.6 }]}>
             <Ionicons name={icon} size={20} color={C.pri} />
-            <Text style={s.menuText} numberOfLines={1}>{title}</Text>
+            <Text style={[s.menuText, { fontSize: menuSize }]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_MULT}>{title}</Text>
             <Ionicons name="chevron-forward" size={18} color={C.inkSoft} />
           </Pressable>
         ))}

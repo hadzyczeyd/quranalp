@@ -17,7 +17,8 @@ immer im echten Vers. Diese Wörter machen zusammen fast zwei Drittel des gesamt
 
 🏔️ EINE WANDERUNG IN 20 ETAPPEN
 Dein Lernweg führt vom Tal über Wiese, Wald und Alm bis hinauf zum Gipfel. Jede Etappe hat ihre eigene Landschaft.
-Nach jeweils 10 Wörtern erreichst du einen Rastplatz oder eine Hütte, wo du die Wörter der letzten Strecke wiederholst.
+Nach jeweils 10 Wörtern erreichst du einen Rastplatz oder eine Hütte: Dort findest du Paare aus neuen und früheren
+Wörtern und gönnst dir etwas im Hüttenkiosk.
 
 📖 JEDES WORT IM VERS
 • Neues Wort: arabische Form, Aussprache und wie oft es im Qur’an vorkommt
@@ -27,9 +28,10 @@ Nach jeweils 10 Wörtern erreichst du einen Rastplatz oder eine Hütte, wo du di
 
 🔊 HÖREN
 Jedes Wort und jeder Vers ist vertont. Tippe auf ein Wort, um es zu hören, oder lass dir den Vers Wort für Wort vortragen.
+Unter „Meine Wörter“ kannst du dir alle gelernten Wörter nacheinander anhören – auch unterwegs, ohne zu üben.
 
 🔁 WIEDERHOLEN, DAMIT ES BLEIBT
-Die App erinnert dich zum richtigen Zeitpunkt an deine Wörter (wachsende Abstände wie bei Karteikarten).
+Deine Wörter kommen zum richtigen Zeitpunkt zur Wiederholung zurück – zuerst öfter, dann immer seltener (wie bei Karteikarten).
 Schwache Wörter kommen öfter dran. Nach einer längeren Pause kannst du jederzeit „Von vorne beginnen“ –
 deine Bergkristalle, dein Rucksack und deine Wanderschuhe bleiben.
 
@@ -110,7 +112,10 @@ Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Kon
 Keine Gewalt, keine sexuellen Inhalte, keine Schimpfwörter, kein Glücksspiel, nur freiwillige Spenden als digitale Käufe, keine Interaktion zwischen
 Nutzern, kein Standort. Religiöser Bildungsinhalt.
 
-### Grafiken (noch zu erstellen)
+### Grafiken
+
+Hinweis (27.11.2026): Die Screenshots in `docs/store/grafike` stammen aus einer älteren Version (weißes Etappen-Feld,
+Quiz am Rastplatz) — vor dem Hochladen mit der finalen Version neu erstellen.
 
 - App-Symbol 512 × 512 px (aus `app/assets/images/logo-app.png`)
 - Feature-Grafik 1024 × 500 px
