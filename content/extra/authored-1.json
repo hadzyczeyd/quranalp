@@ -6,10 +6,10 @@
     "examples": [
       {
         "ref": "5:70",
-        "start_word": 16,
+        "start_word": 1,
         "end_word": 19,
         "target": 19,
-        "context_de": "bezichtigten sie einen Teil (der Gesandten) der Lüge und töteten einen (anderen) Teil.",
+        "context_de": "Wir haben bereits mit den Kindern Israils ein Abkommen getroffen und sandten zu ihnen Gesandte. Jedes Mal, wenn ein Gesandter zu ihnen kam mit etwas, wozu sie selbst nicht neigten, bezichtigten sie einen Teil (der Gesandten) der Lüge und töteten einen (anderen) Teil.",
         "target_de": "töteten",
         "gloss_de": "sie töten(ten)"
       },
@@ -24,10 +24,10 @@
       },
       {
         "ref": "3:21",
-        "start_word": 6,
-        "end_word": 9,
+        "start_word": 1,
+        "end_word": 18,
         "target": 6,
-        "context_de": "die Propheten zu Unrecht töten",
+        "context_de": "Wahrlich, diejenigen, die die Zeichen Allahs verleugnen, die Propheten zu Unrecht töten und diejenigen unter den Menschen töten, die Gerechtigkeit befehlen, so verkünde ihnen schmerzhafte Strafe.",
         "target_de": "töten",
         "gloss_de": "und sie töten"
       }
@@ -88,10 +88,10 @@
       },
       {
         "ref": "22:33",
-        "start_word": 7,
+        "start_word": 1,
         "end_word": 11,
         "target": 10,
-        "context_de": "hierauf liegt ihr Schlachtort beim alt(ehrwürdig)en Haus.",
+        "context_de": "Ihr habt an ihnen (also an diesen Opfergaben) allerlei Nutzen auf eine festgesetzte Frist, hierauf liegt ihr Schlachtort beim alt(ehrwürdig)en Haus.",
         "target_de": "Haus"
       }
     ]
@@ -103,10 +103,10 @@
     "examples": [
       {
         "ref": "22:35",
-        "start_word": 7,
-        "end_word": 10,
+        "start_word": 1,
+        "end_word": 15,
         "target": 10,
-        "context_de": "die das geduldig ertragen, was sie trifft,",
+        "context_de": "denjenigen, deren Herzen sich vor Ehrfurcht regen, wenn Allahs gedacht wird, die das geduldig ertragen, was sie trifft, das Gebet verrichten und von dem, womit Wir sie versorgt haben, ausgeben.",
         "target_de": "sie trifft",
         "gloss_de": "es hat sie getroffen"
       },
@@ -121,10 +121,10 @@
       },
       {
         "ref": "11:81",
-        "start_word": 20,
+        "start_word": 1,
         "end_word": 23,
         "target": 23,
-        "context_de": "Wahrlich, es wird sie das treffen, was jene trifft.",
+        "context_de": "Sie sagten: „O Lut, wir sind die Gesandten deines Herrn. Sie werden nicht zu dir gelangen. So zieh mit deinen Angehörigen in einem Teil der Nacht fort, und niemand von euch soll sich umdrehen - außer deiner Frau! Wahrlich, es wird sie das treffen, was jene trifft.",
         "target_de": "jene trifft",
         "gloss_de": "es trifft sie"
       }
@@ -172,28 +172,28 @@
     "examples": [
       {
         "ref": "7:95",
-        "start_word": 9,
-        "end_word": 13,
+        "start_word": 1,
+        "end_word": 18,
         "target": 10,
-        "context_de": "Bereits unseren Vätern ist Leid und (auch) Freude widerfahren.",
+        "context_de": "Hierauf tauschten Wir anstelle des Schlechten Gutes ein, bis sie (sich und ihren Besitz) vermehrten und sagten: „Bereits unseren Vätern ist Leid und (auch) Freude widerfahren.“ Da ergriffen Wir sie plötzlich, ohne dass sie es merkten.",
         "target_de": "ist … widerfahren",
         "gloss_de": "es hat getroffen"
       },
       {
         "ref": "30:33",
         "start_word": 1,
-        "end_word": 4,
+        "end_word": 18,
         "target": 2,
-        "context_de": "Und wenn die Menschen ein Schaden trifft,",
+        "context_de": "Und wenn die Menschen ein Schaden trifft, rufen sie ihren Herrn an, indem sie sich Ihm reumütig zuwenden. Wenn Er sie hierauf Barmherzigkeit von Sich kosten lässt, gesellt sogleich eine Gruppe von ihnen ihrem Herrn (andere) bei,",
         "target_de": "trifft",
         "gloss_de": "es trifft, es berührt"
       },
       {
         "ref": "10:12",
         "start_word": 1,
-        "end_word": 4,
+        "end_word": 10,
         "target": 2,
-        "context_de": "Und wenn dem Menschen Schaden zustößt,",
+        "context_de": "Und wenn dem Menschen Schaden zustößt, ruft er Uns auf der Seite (liegend), im Sitzen oder Stehen an.",
         "target_de": "zustößt",
         "gloss_de": "es trifft, es berührt"
       }
@@ -223,10 +223,10 @@
       },
       {
         "ref": "3:167",
-        "start_word": 6,
-        "end_word": 10,
+        "start_word": 1,
+        "end_word": 12,
         "target": 7,
-        "context_de": "Kommt her und kämpft auf dem Weg Allahs",
+        "context_de": "und damit Er diejenigen kennt (und sieht), die heucheln, zu denen gesagt wurde: „Kommt her und kämpft auf dem Weg Allahs oder wehrt ab.“",
         "target_de": "kämpft",
         "gloss_de": "kämpft!"
       }
@@ -288,10 +288,10 @@
       },
       {
         "ref": "13:25",
-        "start_word": 18,
+        "start_word": 1,
         "end_word": 23,
         "target": 22,
-        "context_de": "für jene gibt es den Fluch und eine schlimme Wohnstätte.",
+        "context_de": "Und diejenigen, die den Bund Allahs nach seiner Abmachung brechen, und (das) trennen, was Allah angeordnet hat, dass es verbunden werden soll, und auf der Erde Unheil stiften, für jene gibt es den Fluch und eine schlimme Wohnstätte.",
         "target_de": "schlimme",
         "gloss_de": "das Schlimme (von …)"
       }
@@ -419,10 +419,10 @@
       },
       {
         "ref": "6:135",
-        "start_word": 10,
-        "end_word": 14,
+        "start_word": 1,
+        "end_word": 18,
         "target": 14,
-        "context_de": "wem die letztendliche Wohnstätte gehören wird.",
+        "context_de": "Sag: „O mein Volk, handelt nach eurer Stellung! Ich werde ebenfalls (so) handeln. Dann werdet ihr (noch) erfahren, wem die letztendliche Wohnstätte gehören wird.“ Wahrlich, den Ungerechten wird es nicht wohl ergehen.",
         "target_de": "Wohnstätte"
       }
     ]
@@ -543,19 +543,19 @@
       },
       {
         "ref": "43:86",
-        "start_word": 9,
+        "start_word": 1,
         "end_word": 13,
         "target": 10,
-        "context_de": "außer wer der Wahrheit entsprechend bezeugt, und sie wissen (es).",
+        "context_de": "Und diejenigen, die sie anstatt Seiner anrufen, verfügen nicht über die Fürsprache, außer wer der Wahrheit entsprechend bezeugt, und sie wissen (es).",
         "target_de": "bezeugt",
         "gloss_de": "er bezeugt(e)"
       },
       {
         "ref": "2:185",
         "start_word": 13,
-        "end_word": 16,
+        "end_word": 17,
         "target": 14,
-        "context_de": "Wer von euch nun während dieses Monats anwesend ist,",
+        "context_de": "Wer von euch nun während dieses Monats anwesend ist, der soll ihn fasten,",
         "target_de": "anwesend ist",
         "gloss_de": "er ist anwesend"
       }
@@ -576,18 +576,18 @@
       },
       {
         "ref": "7:2",
-        "start_word": 10,
-        "end_word": 11,
+        "start_word": 1,
+        "end_word": 13,
         "target": 10,
-        "context_de": "damit du mit ihm warnst,",
+        "context_de": "(Das ist) ein Buch, das zu dir (als Offenbarung) hinabgesandt worden ist - so soll seinetwegen in deiner Brust keine Bedrängnis sein -, damit du mit ihm warnst, und als Ermahnung für die Gläubigen.",
         "target_de": "damit du … warnst"
       },
       {
         "ref": "32:3",
-        "start_word": 9,
-        "end_word": 16,
+        "start_word": 1,
+        "end_word": 18,
         "target": 9,
-        "context_de": "damit du ein Volk warnst, zu dem noch kein Warner vor dir gekommen ist,",
+        "context_de": "Oder sagen sie: „Er hat es ersonnen?“ Vielmehr ist es die Wahrheit von deinem Herrn, damit du ein Volk warnst, zu dem noch kein Warner vor dir gekommen ist, auf dass sie rechtgeleitet werden mögen.",
         "target_de": "damit du … warnst"
       }
     ]
@@ -599,19 +599,19 @@
     "examples": [
       {
         "ref": "4:14",
-        "start_word": 7,
-        "end_word": 10,
+        "start_word": 1,
+        "end_word": 13,
         "target": 7,
-        "context_de": "den lässt Er in ein Feuer eingehen, ewig wird er darin verweilen;",
+        "context_de": "Und wer sich aber Allah und Seinem Gesandten widersetzt und Seine Grenzen überschreitet, den lässt Er in ein Feuer eingehen, ewig wird er darin verweilen; und für ihn gibt es schmachvolle Strafe.",
         "target_de": "den lässt Er … eingehen",
         "gloss_de": "er lässt ihn eintreten"
       },
       {
         "ref": "4:13",
-        "start_word": 4,
-        "end_word": 9,
+        "start_word": 1,
+        "end_word": 18,
         "target": 8,
-        "context_de": "Wer nun Allah und Seinem Gesandten gehorcht, den wird Er in Gärten eingehen lassen,",
+        "context_de": "Dies sind die Grenzen Allahs. Wer nun Allah und Seinem Gesandten gehorcht, den wird Er in Gärten eingehen lassen, durcheilt von Bächen, ewig verweilen sie darin; und dies ist der gewaltige Erfolg.",
         "target_de": "den wird Er … eingehen lassen",
         "gloss_de": "er lässt ihn eintreten"
       },
@@ -649,10 +649,10 @@
       },
       {
         "ref": "49:2",
-        "start_word": 4,
+        "start_word": 1,
         "end_word": 9,
         "target": 7,
-        "context_de": "erhebt nicht eure Stimmen über die Stimme des Propheten,",
+        "context_de": "O die ihr glaubt, erhebt nicht eure Stimmen über die Stimme des Propheten,",
         "target_de": "über"
       }
     ]
@@ -914,10 +914,10 @@
       },
       {
         "ref": "22:34",
-        "start_word": 5,
+        "start_word": 1,
         "end_word": 13,
         "target": 6,
-        "context_de": "damit sie den Namen Allahs über dem erwähnen, womit Er sie an den Vierfüßlern unter dem Vieh versorgt hat.",
+        "context_de": "Und für jede Gemeinschaft haben Wir einen (Schlacht-)Ritus festgelegt, damit sie den Namen Allahs über dem erwähnen, womit Er sie an den Vierfüßlern unter dem Vieh versorgt hat.",
         "target_de": "Namen",
         "gloss_de": "den Namen (von …)"
       }
