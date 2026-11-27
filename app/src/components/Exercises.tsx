@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 
 import type { Word } from '@/content';
 import { buzz } from '@/lib/feedback';
+import { MAX_FONT_MULT, breakable, fitFont, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { isFindCorrect, isSpotCorrect, shuffle, type Exercise, type Pair } from '@/lib/quiz';
 import { C, F, type EtappeSymbol } from '@/theme';
@@ -141,6 +142,14 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
   // Amiri Quran je visok font (na Androidu ~2,8 × veličina slova s razmakom) — pločice su zato iste visine u obje kolone
   // i dovoljno visoke da arapska riječ s harakatima stane cijela.
   const tileH = { height: Math.round(78 * scale) };
+  // širina teksta u pločici (Screen: 16 px sa strane, 10 px između kolona, pločica 6 px + okvir 2 px)
+  const { width, fontScale } = useWindowDimensions();
+  const textW = (Math.min(width, 620) - 32 - 10) / 2 - 16;
+  // cijela najduža riječ u jednom redu: slova se smanje koliko treba (stvarna veličina uključuje sistemsko povećanje)
+  const glossSize = (g: string) => {
+    const base = 16 * scale; const mult = shown(base, fontScale) / base;
+    return fitFont(g, textW, base * mult, true) / mult;
+  };
   return (
     <View style={{ gap: 10 }}>
       <Text style={[s.prompt, { fontSize: 17 * scale, lineHeight: 22 * scale }]}>{tr('Match each word with its meaning')}</Text>
@@ -152,7 +161,8 @@ function MatchPairs({ pairs, scale, onDone }: { pairs: Pair[]; scale: number; on
               <Pressable key={p.id} disabled={isDone} accessibilityRole="button"
                 onPress={() => { buzz.tap(); setSelR(p.id); attempt(selL, p.id); }}
                 style={[s.tile, tileH, sel && s.tileSel, bad && s.tileBad, isDone && s.tileDone]}>
-                <Text style={[s.tileText, { fontSize: 16 * scale }, isDone && { color: C.okDark }]} numberOfLines={2} adjustsFontSizeToFit>{p.gloss}</Text>
+                <Text style={[s.tileText, { fontSize: glossSize(p.gloss) }, isDone && { color: C.okDark }]} numberOfLines={2} adjustsFontSizeToFit
+                  maxFontSizeMultiplier={MAX_FONT_MULT}>{breakable(p.gloss)}</Text>
               </Pressable>
             );
           })}

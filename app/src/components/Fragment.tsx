@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import type { Fragment, Word } from '@/content';
+import { MAX_FONT_MULT, breakable, longestWord, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { C, F } from '@/theme';
 
@@ -20,6 +21,7 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
   glossOf?: (w: Word) => string;
 }) {
   const size = 26 * scale;
+  const { width, fontScale } = useWindowDimensions();
   return (
     <View style={s.arRow}>
       {words.map((w) => {
@@ -44,7 +46,9 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
             <ArabicText size={size} tight>{w.ar}</ArabicText>
             {/* njemački paket ima značenje samo za ciljnu riječ; ostale riječi se samo čuju */}
             {glosses?.has(w.loc) && glossOf(w) ? (
-              <Text style={[s.gloss, { fontSize: 13 * scale, maxWidth: Math.max(90, size * 3.2) }]}>{glossOf(w)}</Text>
+              // pločica se proširi da najduža njemačka riječ stane cijela (bez sječenja usred riječi)
+              <Text maxFontSizeMultiplier={MAX_FONT_MULT}
+                style={[s.gloss, { fontSize: 13 * scale, maxWidth: Math.min(width - 80, Math.max(90, size * 3.2, longestWord(glossOf(w), shown(13 * scale, fontScale), true) + 8)) }]}>{breakable(glossOf(w))}</Text>
             ) : null}
           </Pressable>
         );
