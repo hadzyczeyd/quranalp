@@ -148,13 +148,31 @@ const text = { levels: [], forms: {}, ex: {}, verses: {} };
 let skipped = 0, targetMismatch = 0, arbeits = 0;
 
 let learnedSoFar = 0;
-DE.forEach((g, gi) => {
+// Riječi redom (kao u paketu G01–G20), bez oblika riječi Allah i vlastitih imena.
+const KEPT = [];
+for (const g of DE) for (const f of g.forms) {
+  if (f.lemma_bw === SKIP_LEMMA) { skippedForms++; allahFreq += f.frequency; continue; }
+  if (NAME_SKIP.has(f.form_id.replace('QAC-', ''))) { skippedNames++; continue; }
+  KEPT.push({ g, f });
+}
+// Svaka etapa ima 50 riječi (odluka autorice 27.11.2026); ostatak se ravnomjerno dijeli na zadnje etape
+// (one se kasnije dopunjuju). Etapa dobija 50 samo ako iza nje za svaku preostalu etapu ostane bar 10 riječi.
+const PER_LEVEL = 50;
+const SIZES = [];
+for (let i = 0, rem = KEPT.length; i < LEVEL_NAMES.de.length; i++) {
+  const left = LEVEL_NAMES.de.length - i;
+  const size = rem - PER_LEVEL >= (left - 1) * 10 ? PER_LEVEL : Math.ceil(rem / left);
+  SIZES.push(size); rem -= size;
+}
+if (SIZES.reduce((a, b) => a + b, 0) !== KEPT.length || SIZES.some((x) => x < 1)) fail(`raspodjela po etapama: ${SIZES}`);
+let keptPos = 0;
+SIZES.forEach((size, gi) => {
   const n = gi + 1;
   const ids = [];
-  for (const f of g.forms) {
-    if (f.lemma_bw === SKIP_LEMMA) { skippedForms++; allahFreq += f.frequency; continue; }
+  const slice = KEPT.slice(keptPos, keptPos + size);
+  keptPos += size;
+  for (const { g, f } of slice) {
     const key = f.form_id.replace('QAC-', ''); // "F0001"
-    if (NAME_SKIP.has(key)) { skippedNames++; continue; }
     const exs = g.examples.filter((e) => e.form_id === f.form_id)
       .sort((x, y) => surahRank(x.surah) - surahRank(y.surah) || x.ayah - y.ayah || x.target_word_position - y.target_word_position);
     const examples = [];
@@ -223,7 +241,7 @@ DE.forEach((g, gi) => {
   // redni brojevi naučenih riječi u aplikaciji (1–938), isti kao „Bisher gelernte Wörter“ — ne rang u QAC listi
   const first = learnedSoFar + 1, last = learnedSoFar + ids.length;
   learnedSoFar = last;
-  levels.push({ n, group: g.group, lessons: ids, sections: sectionsOf(ids) });
+  levels.push({ n, group: slice[0].g.group, lessons: ids, sections: sectionsOf(ids) });
   text.levels.push({ name: LEVEL_NAMES.de[gi], subtitle: `${ids.length} neue Wörter (${first}–${last})`, done: LEVEL_DONE.de[gi], cheer: LEVEL_CHEER.de[gi] }); // (oblici riječi Allah ne broje se)
 });
 
