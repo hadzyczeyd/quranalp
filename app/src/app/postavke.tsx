@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import Constants from 'expo-constants';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -74,7 +75,9 @@ export default function Settings() {
       </Card>
       {/* dugi pravni tekstovi: zatvoreni, jedan dodir otvara (manje skrolanja; Impressum ostaje direktno dostupan) */}
       <Card style={{ gap: 0, paddingVertical: 4 }}>
-        <Text style={[s.author, { paddingVertical: 10 }]}>{tr('Idea, content and development: {name}', { name: AUTHOR })}</Text>
+        <Text style={[s.author, { paddingTop: 10 }]}>{tr('Idea, content and development: {name}', { name: AUTHOR })}</Text>
+        {/* broj verzije: da se vidi koji APK je instaliran (raste sa svakim APK-om) */}
+        <Text style={[s.src, { fontSize: 13, paddingBottom: 10 }]}>Version {Constants.expoConfig?.version ?? '–'}</Text>
         <Section title={tr('Sources')}>
           {SOURCES.map((t) => <Text key={t} style={s.src}>• {t}</Text>)}
           <Body style={{ fontSize: 15, color: C.inkSoft, lineHeight: 22 }}>
