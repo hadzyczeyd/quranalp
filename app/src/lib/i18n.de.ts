@@ -90,7 +90,7 @@ export const DE: Record<string, string> = {
   'This week': 'Diese Woche', '{n} XP · goal {g}/day': '{n} Hm · Ziel {g} Hm/Tag', 'S M T W T F S': 'S M D M D F S', 'M T W T F S S': 'M D M D F S S',
   'Streak calendar': 'Wanderkalender', '{n} shield ready': '{n} Regenjacke bereit', '{n} shields ready': '{n} Regenjacken bereit', 'No shields': 'Keine Regenjacke',
   'One missed day never breaks your streak. Shields protect more.': 'Ein verpasster Tag schadet nicht. Regenjacken schützen noch länger.',
-  'Badges': 'Wandernadeln', 'earned': 'erhalten', 'not yet': 'noch nicht', 'My words': 'Meine Wörter', 'Shop': 'Ausrüstung', 'Settings': 'Einstellungen',
+  'Badges': 'Wandernadeln', 'earned': 'erhalten', 'not yet': 'noch nicht', 'My words': 'Meine Wörter', 'Shop': 'Ausrüstung', 'Buy new hiking boots': 'Neue Wanderschuhe kaufen', 'Settings': 'Einstellungen',
   'Trailhead': 'Am Einstieg', 'Hiker': 'Wanderer', 'Scrambler': 'Kraxler', 'Climber': 'Kletterer', 'Mountaineer': 'Bergsteiger',
   'Alpinist': 'Alpinist', 'Summiteer': 'Gipfelstürmer', 'Guide of the Peaks': 'Bergführer',
   // značke

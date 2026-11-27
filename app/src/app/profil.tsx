@@ -62,7 +62,7 @@ export default function ProfileScreen() {
       <Card style={{ paddingVertical: 2, gap: 0 }}>
         {([
           ['list', tr('My words'), '/napredak'],
-          ['bag-handle', tr('Shop'), '/trgovina'],
+          ['bag-handle', tr('Buy new hiking boots'), '/trgovina'],
           ['bookmark', `${tr('Saved verses')} (${p.saved.length})`, '/gespeichert'],
           ['help-circle', tr('How it works'), '/regeln'],
           ['settings', tr('Settings'), '/postavke'],
