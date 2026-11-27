@@ -24,7 +24,7 @@ const REWARDS: Row[] = [
   ['📍', 'Stage', 'The small sign at the top shows which stage you are on (1–20).'],
   ['🚩', 'Flags', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.'],
   ['💎', 'Crystals', 'Every flag gives you 1 crystal. Reviewing words gives +2.'],
-  ['🏠', 'Rest stop', 'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.'],
+  ['🏠', 'Rest stop & hut','After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.'],
   ['👟', 'Equipment', 'Buy new hiking boots with crystals – you wear them from the next stage.'],
   ['📅', 'Hiking days', 'How many days in a row you learn (in your profile). One missed day does not break it.'],
   ['🏅', 'Hiking badge', 'At the end of each stage you receive its badge.'],
