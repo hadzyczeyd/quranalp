@@ -197,7 +197,15 @@ DE.forEach((g, gi) => {
       const occ = fx?.occ ?? 1;
       if (fx) fixed++;
       if (!gloss) fail(`${id}: nema značenja`);
-      if (target && findWhole(e.context_de, target, occ) < 0) fail(`${id}: „${target}“ (${occ}.) nije cijela riječ u rečenici`);
+      // značenje u više dijelova („erklärten … für Lüge“): svaki dio cijele riječi, redom iza prethodnog (isto kao u aplikaciji)
+      if (target) {
+        let pos = 0;
+        target.split(' … ').forEach((part, k) => {
+          const i = findWhole(e.context_de.slice(pos), part, k === 0 ? occ : 1);
+          if (i < 0) fail(`${id}: „${part}“ (${k === 0 ? occ : 1}.) nije cijela riječ u rečenici`);
+          pos += i + part.length;
+        });
+      }
       const row = [e.context_de, target, isArbeits ? 1 : 0];
       if (gloss !== target || occ > 1) row.push(gloss === target ? '' : gloss);
       if (occ > 1) row.push(occ);

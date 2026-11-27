@@ -1,4 +1,29 @@
 {
+  "F0175-E01": {
+    "target": "erklärten … für Lüge",
+    "gloss": "sie erklärten für Lüge",
+    "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck markiert (zwei Teile im Satz)"
+  },
+  "F0175-E02": {
+    "target": "für Lüge erklär(t)en",
+    "gloss": "für Lüge erklär(t)en",
+    "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck"
+  },
+  "F0175-E03": {
+    "target": "erklären (es) für Lüge",
+    "gloss": "sie erklären für Lüge",
+    "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck"
+  },
+  "F0669-E01": {
+    "target": "bezichtigte … der Lüge",
+    "gloss": "bezichtigte der Lüge",
+    "why": "كذّبت = der Lüge bezichtigen — ganzer Ausdruck (zwei Teile im Satz)"
+  },
+  "F0669-E02": {
+    "target": "bezichtigten … der Lüge",
+    "gloss": "bezichtigten der Lüge",
+    "why": "كذّبت = der Lüge bezichtigen — ganzer Ausdruck (zwei Teile im Satz)"
+  },
   "F0034-E01": {
     "target": "pflegten",
     "gloss": "sie pflegten (zu tun)",

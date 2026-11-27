@@ -10,8 +10,11 @@ const WIDE = new Set([...'mwMWÄÖÜ']);
 const charW = (ch: string) =>
   NARROW.has(ch) ? 0.34 : WIDE.has(ch) ? 0.9 : ch >= 'A' && ch <= 'Z' ? 0.74 : ch === ' ' ? 0.28 : 0.62;
 
-/** Dozvoli prelom ispred zagrade u „Welten(bewohner)“ (nevidljivi razmak) — inače je to jedna duga riječ. */
-export const breakable = (s: string) => s.replace(/(\p{L})\(/gu, '$1​(').replace(/\)(\p{L})/gu, ')​$1');
+/**
+ * Dozvoli prelom ispred zagrade u „Welten(bewohner)“ (nevidljivi razmak) — inače je to jedna duga riječ.
+ * Ne u „erklär(t)en“: tu zagrada stoji usred riječi (iza nje opet slovo).
+ */
+export const breakable = (s: string) => s.replace(/(\p{L})(\([^()\s]+\))(?!\p{L})/gu, '$1​$2');
 
 /** Širina najduže riječi u px za font veličine `size` (bold = Montserrat Bold je malo širi). */
 export function longestWord(s: string, size: number, bold = false) {

@@ -73,16 +73,38 @@ export function findWhole(ctx: string, target: string, occ = 1): number {
   }
 }
 
+/**
+ * Rečenica podijeljena na dijelove: `on` = dio značenja ciljne riječi. Značenje može imati više dijelova odvojenih
+ * s „ … “ (npr. „erklärten … für Lüge“ u „Und sie erklärten Unsere Zeichen gänzlich für Lüge.“): prvi dio je
+ * `occ`-to pojavljivanje, svaki sljedeći prvo pojavljivanje iza prethodnog. null ako se neki dio ne nađe.
+ */
+export function targetSegments(ctx: string, target: string | undefined, occ = 1): { t: string; on: boolean }[] | null {
+  if (!target) return null;
+  const parts = target.split(' … ');
+  const out: { t: string; on: boolean }[] = [];
+  let pos = 0;
+  for (let k = 0; k < parts.length; k++) {
+    const rest = ctx.slice(pos);
+    const i = findWhole(rest, parts[k], k === 0 ? occ : 1);
+    if (i < 0) return null;
+    if (i > 0) out.push({ t: rest.slice(0, i), on: false });
+    out.push({ t: parts[k], on: true });
+    pos += i + parts[k].length;
+  }
+  if (pos < ctx.length) out.push({ t: ctx.slice(pos), on: false });
+  return out;
+}
+
 /** Rečenica primjera s istaknutim značenjem ciljne riječi (`hideTarget`: ne otkrivati ga još). */
 function Context({ ctx, target, occ, size, hideTarget }: { ctx: string; target?: string; occ?: number; size: number; hideTarget?: boolean }) {
-  const i = target ? findWhole(ctx, target, occ) : -1;
+  const seg = targetSegments(ctx, target, occ);
   const style = [s.en, { fontSize: size, lineHeight: size * 1.3 }];
-  if (i < 0 || !target) return <Text style={style}>{ctx}</Text>;
+  if (!seg) return <Text style={style}>{ctx}</Text>;
   return (
     <Text style={style}>
-      {ctx.slice(0, i)}
-      <Text style={hideTarget ? s.hidden : s.target}>{hideTarget ? '•'.repeat(Math.min(8, target.length)) : target}</Text>
-      {ctx.slice(i + target.length)}
+      {seg.map((x, i) => x.on
+        ? <Text key={i} style={hideTarget ? s.hidden : s.target}>{hideTarget ? '•'.repeat(Math.min(8, x.t.length)) : x.t}</Text>
+        : x.t)}
     </Text>
   );
 }

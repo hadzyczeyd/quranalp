@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ArabicText } from '@/components/ArabicText';
-import { findWhole } from '@/components/Fragment';
+import { targetSegments } from '@/components/Fragment';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card } from '@/components/ui';
 import { EXAMPLE_BY_ID, refLabel, type Example } from '@/content';
@@ -25,18 +25,18 @@ const arabicOf = (e: Example) => e.words.map((w) => w.ar).join(' ');
 
 /** Rečenica primjera, značenje riječi podebljano. */
 function Sentence({ e, size }: { e: Example; size: number }) {
-  const ctx = e.ctx ?? ''; const target = e.target ?? '';
-  const i = findWhole(ctx, target, e.occ);
+  const ctx = e.ctx ?? '';
+  const seg = targetSegments(ctx, e.target, e.occ);
   const st = [s.de, { fontSize: size, lineHeight: size * 1.3 }];
-  if (i < 0) return <Text style={st}>{ctx}</Text>;
-  return <Text style={st}>{ctx.slice(0, i)}<Text style={s.deBold}>{target}</Text>{ctx.slice(i + target.length)}</Text>;
+  if (!seg) return <Text style={st}>{ctx}</Text>;
+  return <Text style={st}>{seg.map((x, i) => (x.on ? <Text key={i} style={s.deBold}>{x.t}</Text> : x.t))}</Text>;
 }
 
 function pdfHtml(items: Example[], title: string, source: string) {
   const rows = items.map((e) => {
-    const ctx = e.ctx ?? ''; const target = e.target ?? '';
-    const i = findWhole(ctx, target, e.occ);
-    const de = i < 0 ? esc(ctx) : `${esc(ctx.slice(0, i))}<b>${esc(target)}</b>${esc(ctx.slice(i + target.length))}`;
+    const ctx = e.ctx ?? '';
+    const seg = targetSegments(ctx, e.target, e.occ);
+    const de = seg ? seg.map((x) => (x.on ? `<b>${esc(x.t)}</b>` : esc(x.t))).join('') : esc(ctx);
     return `<div class="item"><div class="ref">${esc(refLabel(e))}</div><div class="ar" dir="rtl" lang="ar">${esc(arabicOf(e))}</div><div class="de">${de}</div></div>`;
   }).join('');
   return `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
