@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LESSONS } from '@/content';
 import { tr } from '@/lib/i18n';
 import { useProgress } from '@/lib/progress';
 import { C, F } from '@/theme';
@@ -30,6 +31,8 @@ export function Welcome() {
             <BrandLockup size={170} />
             <Text style={s.tagline}>{tr('Discover the most frequent words of the Qur’an in the context of the verses')}</Text>
             <Text style={s.h1}>{tr('Welcome!')}</Text>
+            {/* najvažnije odmah: šta se uči */}
+            <Text style={s.goal}>{tr('You learn {n} of the most frequent words of the Qur’an.', { n: LESSONS.length.toLocaleString('de') })}</Text>
             <Text style={s.sub}>{tr('“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)')}</Text>
           </View>
           <Card style={{ gap: 12 }}>
@@ -55,6 +58,7 @@ const s = StyleSheet.create({
   inner: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 20, gap: 20 },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink, textAlign: 'center', marginTop: 8 },
   tagline: { fontFamily: F.bold, fontSize: 17, lineHeight: 24, color: BRAND.green, textAlign: 'center', marginTop: -2 },
+  goal: { fontFamily: F.bold, fontSize: 17, lineHeight: 23, color: C.ink, textAlign: 'center' },
   h2: { fontFamily: F.bold, fontSize: 21, color: C.ink },
   sub: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center', fontStyle: 'italic', lineHeight: 20 },
   step: { flexDirection: 'row', alignItems: 'center', gap: 12 },

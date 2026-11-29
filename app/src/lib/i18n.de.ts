@@ -77,7 +77,7 @@ export const DE: Record<string, string> = {
 '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
   'Continue learning': 'Weiterlernen', 'Start learning': 'Beginne deine Wanderung', 'START': 'START', 'Summit': 'Gipfel',
   '50 % REACHED': '50 % ERREICHT', 'GOAL': 'ZIEL', 'GOAL REACHED': 'ZIEL ERREICHT',
-  'The {n} most frequent words of the Qur’an': '{n} wichtige Wörter des Qur’an', 'Level {n}': 'Etappe {n}',
+  'The {n} most frequent words of the Qur’an': '{n} der häufigsten Wörter des Qur’an', 'Level {n}': 'Etappe {n}',
   'completed': 'abgeschlossen', 'next': 'als Nächstes', 'locked': 'gesperrt',
   // profil
   'Profile': 'Profil', 'Climbing since {d}': 'Unterwegs seit {d}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
@@ -121,7 +121,7 @@ export const DE: Record<string, string> = {
   // doslovni izvod iz Rowwada za 58:11 (ne prepričavati)
   '“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)':
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',
-  'Learn the most frequent words of the Qur’an, one word per lesson.': 'Lerne die wichtigsten Wörter des Qur’an – ein Wort pro Lektion.',
+  'Learn the most frequent words of the Qur’an, one word per lesson.': 'Ein neues Wort pro Lektion.',
   'See each word in real verses and discover its meaning from context.': 'Sieh jedes Wort in echten Versen und entdecke seine Bedeutung aus dem Zusammenhang.',
   'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 21 Etappen mit Hütten unterwegs.',
   'Create your climber': 'Erstelle dein Wanderprofil', 'Start climbing': 'Wanderung beginnen',
@@ -162,9 +162,10 @@ export const DE: Record<string, string> = {
   // Wanderschuhe (boje)
   'Red': 'Rot', 'Blue': 'Blau', 'Green': 'Grün', 'Purple': 'Lila', 'Gold': 'Gold',
   // So funktioniert’s
+  'You learn {n} of the most frequent words of the Qur’an.': 'Du lernst {n} der häufigsten Wörter des Qur’an.',
   'Goal': 'Ziel', 'How you learn': 'So lernst du', 'Rewards': 'Belohnungen',
   'You learn {n} important words of the Qur’an – each one in real verses. Together they make up about {p}% of the Qur’an text.':
-    'Du lernst {n} wichtige Wörter des Qur’an – jedes in echten Versen. Zusammen machen sie etwa {p} % des Qur’an-Textes aus.',
+    'Du lernst {n} der häufigsten Wörter des Qur’an – jedes in echten Versen. Zusammen machen sie etwa {p} % des Qur’an-Textes aus.',
   'Listen to it, then tap it in each verse – there you see what it means in that verse.': 'Anhören, dann in jedem Vers antippen – so siehst du, was es dort bedeutet.',
   'Short exercises after each word: choose the meaning, find the word in a new verse, complete the verse, find the pairs.': 'Kurze Übungen: Bedeutung wählen, Wort im neuen Vers finden, Vers ergänzen, Paare finden.',
   'Reviewing': 'Wiederholen', 'Learned words come back for review – first more often, then less and less. On the start page: “Review words”.': 'Gelernte Wörter kommen wieder – zuerst öfter, dann seltener. Startseite: „Wörter wiederholen“.',
