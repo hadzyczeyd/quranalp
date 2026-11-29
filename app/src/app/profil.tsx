@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-na
 import { Avatar } from '@/components/Avatar';
 import { EtappeIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
+import { TextSizePicker } from '@/components/TextSizePicker';
 import { Btn, Card, Label, type IconName } from '@/components/ui';
 import { LEMMA_CONTEXT, LESSONS, LEVELS } from '@/content';
 import { MAX_FONT_MULT, fitLine, shown } from '@/lib/fit';
@@ -68,6 +69,9 @@ export default function ProfileScreen() {
         <Stat narrow={narrow} icon="footsteps" color="#D9631E" n={p.streak} label={tr('hiking days in a row')} />
         <Stat narrow={narrow} icon="ribbon" color={C.goldDark} n={stagesDone.length} of={LEVELS.length} label={tr('stages')} />
       </View>
+
+      {/* veličina teksta odmah iznad „Meine Wörter“ — vidljivo bez traženja u Einstellungen */}
+      <TextSizePicker compact />
 
       {/* meni odmah ispod brojki: jedan red po stavci (ništa se ne skraćuje, manje mjesta nego dugmad) */}
       <Card style={{ paddingVertical: 2, gap: 0 }}>

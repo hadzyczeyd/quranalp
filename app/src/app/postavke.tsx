@@ -3,13 +3,12 @@ import Constants from 'expo-constants';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { ArabicText } from '@/components/ArabicText';
 import { Screen } from '@/components/Screen';
+import { TextSizePicker } from '@/components/TextSizePicker';
 import { Body, Btn, Card, Label } from '@/components/ui';
 import { tr } from '@/lib/i18n';
 import { go, goBack } from '@/lib/nav';
-import { useProgress } from '@/lib/progress';
-import { C, F, FONT_SCALES } from '@/theme';
+import { C, F } from '@/theme';
 
 // Izvori (već na njemačkom, ne prolaze kroz tr)
 const SOURCES = [
@@ -48,25 +47,10 @@ const PRIVACY = [
 ];
 
 export default function Settings() {
-  const p = useProgress();
   return (
     <Screen footer={<Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
       <Text style={s.h1}>{tr('Settings')}</Text>
-      <Card style={{ gap: 12 }}>
-        <Label>{tr('Text size')}</Label>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          {FONT_SCALES.map((f) => {
-            const on = p.settings.fontScale === f.key;
-            return (
-              <Pressable key={f.key} onPress={() => p.setSettings({ fontScale: f.key })} accessibilityRole="button" accessibilityState={{ selected: on }}
-                accessibilityLabel={tr('Text size {s}', { s: tr(f.label) })} style={[s.choice, on && s.choiceOn]}>
-                <ArabicText size={22 * f.scale} style={[{ marginTop: -10 * f.scale, marginBottom: -2 }, on && { color: '#fff' }]}>كَلِمَة</ArabicText>
-                <Text style={[s.choiceText, on && { color: '#fff' }]}>{tr(f.label)}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </Card>
+      <TextSizePicker />
       {/* jedini način doniranja: ekran „Spenden“ (Google Play) */}
       <Card style={{ gap: 8 }}>
         <Label>{tr('Donate')}</Label>
@@ -119,9 +103,6 @@ const s = StyleSheet.create({
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14 },
   sectionTitle: { fontFamily: F.bold, fontSize: 16, color: C.ink },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
-  choice: { flex: 1, minHeight: 104, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, overflow: 'hidden' },
-  choiceOn: { backgroundColor: C.pri, borderColor: C.pri },
-  choiceText: { fontFamily: F.medium, color: C.inkSoft, fontSize: 13 },
   goalN: { fontFamily: F.bold, fontSize: 20, color: C.ink },
   src: { fontFamily: F.text, fontSize: 15, color: C.inkSoft, lineHeight: 22 },
   author: { fontFamily: F.bold, fontSize: 16, color: C.ink, lineHeight: 23 },
