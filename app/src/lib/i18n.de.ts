@@ -125,7 +125,7 @@ export const DE: Record<string, string> = {
   '“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)':
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',
   'Learn the most frequent words of the Qur’an, one word per lesson.': 'Ein neues Wort pro Lektion.',
-  'See each word in real verses and discover its meaning from context.': 'Sieh jedes Wort in echten Versen und entdecke seine Bedeutung aus dem Zusammenhang.',
+  'See each word in real verses and discover its meaning from context.': 'Entdecke die Bedeutung jedes Wortes aus dem Zusammenhang.',
   'Climb the mountain: 20 levels with camps along the way, up to the summit.': 'Wandere vom Tal bis zum Gipfel: 21 Etappen mit Hütten unterwegs.',
   'Create your climber': 'Erstelle dein Wanderprofil', 'Start climbing': 'Wanderung beginnen',
   'Your profile and progress are saved on this phone. Several people can each have their own profile.': 'Alles bleibt auf diesem Telefon. Jeder kann ein eigenes Profil haben.',

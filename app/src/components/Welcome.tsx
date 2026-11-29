@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { LESSONS } from '@/content';
+import { LESSONS, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
 import { useProgress } from '@/lib/progress';
 import { C, F } from '@/theme';
@@ -32,7 +32,8 @@ export function Welcome() {
             <Text style={s.tagline}>{tr('Discover the most frequent words of the Qur’an in the context of the verses')}</Text>
             <Text style={s.h1}>{tr('Welcome!')}</Text>
             {/* najvažnije odmah: šta se uči */}
-            <Text style={s.goal}>{tr('You learn {n} of the most frequent words of the Qur’an.', { n: LESSONS.length.toLocaleString('de') })}</Text>
+            {/* isti tekst kao „Ziel“ u Info: broj riječi i udio u Qur'anu */}
+            <Text style={s.goal}>{tr('You learn {n} important words of the Qur’an – each one in real verses. Together they make up about {p}% of the Qur’an text.', { n: LESSONS.length.toLocaleString('de'), p: quranCoverage(LESSONS.map((l) => l.id)) })}</Text>
             <Text style={s.sub}>{tr('“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)')}</Text>
           </View>
           <Card style={{ gap: 12 }}>
