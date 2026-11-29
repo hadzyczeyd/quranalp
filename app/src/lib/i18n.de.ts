@@ -136,7 +136,7 @@ export const DE: Record<string, string> = {
   // sistem nagrada: Fähnchen → Bergkristalle → Hüttenkiosk / Wanderschuhe
   'You know {ok} of {total} by heart (+{gems} crystals). “Keep practising” comes back at the next rest stop.': '{ok} von {total} auswendig (+{gems} Bergkristalle). „Weiter üben“ kommt am nächsten Rastplatz.',
   'How it works': 'So funktioniert’s',
-  '1 flag = 1 crystal · spend them at the hut kiosk': '1 Fähnchen = 1 Bergkristall · einlösen im Hüttenkiosk',
+  '1 flag = 1 crystal · spend them at the hut kiosk': '1 Fähnchen = 1 Bergkristall · einlösen im Hüttenkiosk oder für neue Wanderschuhe',
   'flags': 'Fähnchen', 'crystals': 'Bergkristalle', 'stages': 'Etappen',
   'My rucksack': 'Meine Erfrischungen',
   'Still empty – treat yourself to something at the hut kiosk at the next rest stop.': 'Noch leer – am nächsten Rastplatz wartet der Hüttenkiosk.',
