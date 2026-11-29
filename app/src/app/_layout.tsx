@@ -37,7 +37,9 @@ function Root() {
   return (
     <>
       <StatusBar style="dark" />
-      {profile
+      {/* ispod ekrana za učitavanje ništa se ne prikazuje (na Androidu se logo s Welcome ekrana vidio iznad njega — dva logoa);
+          sadržaj se pojavi tek kad ekran za učitavanje počne nestajati */}
+      {loading === 'show' ? null : profile
         ? <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg }, animation: 'fade', animationDuration: 180 }} />
         : <Welcome />}
       {loading !== 'gone' && <Loading hide={loading === 'hide'} onDone={() => setLoading('gone')} />}
