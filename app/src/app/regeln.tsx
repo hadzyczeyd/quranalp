@@ -26,7 +26,6 @@ const REWARDS: Row[] = [
   ['💎', 'Crystals', 'Every flag gives you 1 crystal. Reviewing words gives +2.'],
   ['🏠', 'Rest stop & hut','After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.'],
   ['👟', 'Equipment', 'Buy new hiking boots with crystals – you wear them from the next stage.'],
-  ['📅', 'Hiking days', 'How many days in a row you learn (in your profile). One missed day does not break it.'],
   ['🏅', 'Hiking badge', 'At the end of each stage you receive its badge.'],
 ];
 
