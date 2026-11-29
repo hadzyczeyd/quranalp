@@ -132,16 +132,24 @@ function LessonScreen({ id }: { id: string }) {
           <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{LESSONS.indexOf(lesson) + 1}</Text>
         </View>
         {/* kompaktno: zvuk i riječ u istom redu (manje skrolanja) */}
+        {/* učestalost i vrsta riječi: sitno, u kartici ispod riječi (jedan red manje za skrolanje) */}
         <View style={[s.wordCard, { borderColor: color.main, borderBottomColor: color.dark }]}>
-          <Pressable onPress={() => sound.word(first.loc, locsOf(lesson.examples[0]))} accessibilityRole="button" accessibilityLabel={tr('Listen to the word')}
-            hitSlop={8} style={({ pressed }) => [s.speaker, { backgroundColor: color.main, transform: [{ scale: pressed ? 0.92 : 1 }] }]}>
-            <Ionicons name="volume-high" size={22} color="#fff" />
-          </Pressable>
-          <ArabicText size={46 * scale} style={{ flexShrink: 1 }}>{info?.ar ?? lesson.title}</ArabicText>
-        </View>
-        <View style={s.factRow}>
-          <Fact icon="stats-chart" color={C.goldDark} bg={C.goldSoft} text={tr('{n}× in the Qur’an', { n: info?.freq ?? '?' })} />
-          {info?.pos ? <Fact icon="pricetag" color={color.dark} bg={color.soft} text={info.pos} /> : null}
+          <View style={s.wordRow}>
+            <Pressable onPress={() => sound.word(first.loc, locsOf(lesson.examples[0]))} accessibilityRole="button" accessibilityLabel={tr('Listen to the word')}
+              hitSlop={8} style={({ pressed }) => [s.speaker, { backgroundColor: color.main, transform: [{ scale: pressed ? 0.92 : 1 }] }]}>
+              <Ionicons name="volume-high" size={22} color="#fff" />
+            </Pressable>
+            <ArabicText size={46 * scale} style={{ flexShrink: 1 }}>{info?.ar ?? lesson.title}</ArabicText>
+          </View>
+          <View style={s.miniFacts}>
+            <Ionicons name="stats-chart" size={12} color={C.goldDark} />
+            <Text style={[s.miniFact, { color: C.goldDark }]} maxFontSizeMultiplier={1.15}>{tr('{n}× in the Qur’an', { n: info?.freq ?? '?' })}</Text>
+            {info?.pos ? <>
+              <Text style={[s.miniFact, { color: C.inkSoft }]} maxFontSizeMultiplier={1.15}>·</Text>
+              <Ionicons name="pricetag" size={12} color={color.dark} />
+              <Text style={[s.miniFact, { color: color.dark }]} maxFontSizeMultiplier={1.15}>{info.pos}</Text>
+            </> : null}
+          </View>
         </View>
         {/* riječ i ajeti na jednom ekranu — nalog „Tippe das Wort …“ stoji samo na zelenom dugmetu dolje */}
         {/* 📌: na početku puta objašnjenje, poslije samo kratak podsjetnik */}
@@ -342,25 +350,16 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
   );
 }
 
-function Fact({ icon, color, bg, text }: { icon: 'stats-chart' | 'pricetag' | 'book' | 'trending-up'; color: string; bg: string; text: string }) {
-  return (
-    <View style={[s.fact, { backgroundColor: bg }]}>
-      <Ionicons name={icon} size={16} color={color} />
-      <Text style={[s.factText, { color }]}>{text}</Text>
-    </View>
-  );
-}
-
 const s = StyleSheet.create({
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
   kicker: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6 },
   kickerText: { fontFamily: F.bold, fontSize: 14 },
-  wordCard: { backgroundColor: C.card, borderRadius: 24, borderWidth: 3, borderBottomWidth: 6, paddingVertical: 8, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18 },
+  wordCard: { backgroundColor: C.card, borderRadius: 24, borderWidth: 3, borderBottomWidth: 6, paddingTop: 8, paddingBottom: 8, paddingHorizontal: 16, alignItems: 'center', gap: 2 },
+  wordRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18 },
+  miniFacts: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 5 },
+  miniFact: { fontFamily: F.bold, fontSize: 12 },
   speaker: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
-  factRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-  fact: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7 },
-  factText: { fontFamily: F.bold, fontSize: 14 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   num: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   numText: { fontFamily: F.bold, color: '#fff', fontSize: 13 },
