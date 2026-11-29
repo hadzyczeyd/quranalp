@@ -72,6 +72,9 @@ export const DE: Record<string, string> = {
   'Shelter hut': 'Schutzhütte', 'Forester’s hut': 'Forsthütte', 'Shelter hut reached!': 'Schutzhütte erreicht!', 'Forester’s hut reached!': 'Forsthütte erreicht!',
   'Lookout': 'Aussichtspunkt', 'Forest path': 'Waldweg', 'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
   'Continue the hike': 'Wanderung fortsetzen',
+  // odmorište: odmori se (Erfrischung po izboru), pa ponovi (obavezno)
+  'Review words': 'Wörter wiederholen', 'Get a refreshment': 'Erfrischung holen', 'if you like': 'freiwillig',
+  'then the hike goes on': 'danach geht die Wanderung weiter', 'Words reviewed!': 'Wörter wiederholt!', 'Take a break': 'Pause machen',
   'Rest stop reached!': 'Rastplatz erreicht!', 'Forest hut reached!': 'Waldhütte erreicht!',
   'Alpine hut reached!': 'Almhütte erreicht!', 'Mountain hut reached!': 'Berghütte erreicht!',
   'Goal reached!': 'Ziel erreicht!',
@@ -210,7 +213,7 @@ export const DE: Record<string, string> = {
   'Learn words': 'Wörter lernen', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.': 'Jedes Wort = ein Schritt. 21 Etappen vom Tal zum Gipfel.',
   'Flags': 'Fähnchen', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.': '1–3 pro Lektion – 3 = (fast) ohne Fehler. Lektion wiederholen bringt mehr.',
   'Crystals': 'Bergkristalle', 'Every flag gives you 1 crystal. Reviewing words gives +2.': '1 Fähnchen = 1 Bergkristall. Wiederholen: +2. Die Bergkristalle kommen in deinen Rucksack – wird er schwer, tausche sie gegen neue Wanderschuhe oder eine Erfrischung, dann wandert es sich leichter.',
-  'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.': 'Alle 10 Wörter ein Rastplatz oder eine Hütte: Paare finden, dann im Hüttenkiosk eine Erfrischung holen (mit Bergkristallen).',
+  'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.': 'Alle 10 Wörter eine Pause am Rastplatz oder in der Hütte: Erfrischung holen (freiwillig, mit Bergkristallen), dann Wörter wiederholen – erst danach geht die Wanderung weiter.',
   'Rest stop & hut': 'Rastplatz & Hütte',
   'Equipment': 'Ausrüstung', 'Buy new hiking boots with crystals – you wear them from the next stage.': 'Vor einer neuen Etappe Bergkristalle gegen neue Wanderschuhe tauschen – im Profil („Neue Wanderschuhe kaufen“). Sie gelten ab der nächsten Etappe.',
   'After each lesson': 'Nach jeder Lektion',

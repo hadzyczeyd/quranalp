@@ -195,7 +195,7 @@ function CurrentLevelCard({ level }: { level: Level }) {
         </View>
       </View>
       {next && (
-        <Btn big title={nextRest ? tr(nextRest.next) : started ? tr('Continue learning') : tr('Start learning')} icon="play" symbol={nextRest?.symbol}
+        <Btn big title={nextRest ? tr('Take a break') : started ? tr('Continue learning') : tr('Start learning')} icon="play" symbol={nextRest?.symbol}
           color={{ main: '#FFFFFF', dark: 'rgba(255,255,255,0.35)', fg: color.dark }} style={{ marginTop: 4 }}
           onPress={() => go(isCamp(next) ? { pathname: '/kamp/[id]', params: { id: next } } : { pathname: '/lekcija/[id]', params: { id: next } })} />
       )}

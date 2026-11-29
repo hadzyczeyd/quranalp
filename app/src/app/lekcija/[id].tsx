@@ -282,7 +282,7 @@ function LessonScreen({ id }: { id: string }) {
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'stretch' }}>
         <Btn kind="secondary" title={tr('Path')} icon="map" onPress={() => goReplace('/')} style={nextItem ? { flexGrow: 0, flexBasis: '34%' } : { flex: 1 }} />
         {nextItem ? (
-          <Btn title={nextRest ? tr(nextRest.next) : tr('Next word')} icon="arrow-forward" symbol={nextRest?.symbol}
+          <Btn title={nextRest ? tr('Take a break') : tr('Next word')} icon="arrow-forward" symbol={nextRest?.symbol}
             color={levelColor(levelOfItem(nextItem)?.n ?? lesson.level)} style={{ flex: 1 }}
             onPress={() => goReplace(isCamp(nextItem) ? { pathname: '/kamp/[id]', params: { id: nextItem } } : { pathname: '/lekcija/[id]', params: { id: nextItem } })} />
         ) : null}
