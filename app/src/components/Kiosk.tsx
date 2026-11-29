@@ -11,7 +11,7 @@ import { C, F } from '@/theme';
 /**
  * Hüttenkiosk na odmorištu: uvijek jedno voće, jedno piće i jedno jelo (svaki put drugo).
  * Učenik može kupiti svaku stvar posebno — jednu, dvije ili sve tri — za Bergkristalle.
- * Samo za zabavu i odmor — ništa se ne otključava. Kupljeno ide u „Mein Rucksack“ (profil).
+ * Samo za zabavu i odmor — ništa se ne otključava. Kupljeno ide u „Meine Erfrischungen“ (profil).
  */
 export function Kiosk() {
   const p = useProgress();

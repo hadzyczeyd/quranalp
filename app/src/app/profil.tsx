@@ -15,7 +15,7 @@ import { useProgress } from '@/lib/progress';
 import { KIOSK } from '@/lib/rewards';
 import { C, F, monthYear } from '@/theme';
 
-/** Profil: jednostavne brojke, Textgröße, meni, Mein Rucksack (kiosk) i Wanderabzeichen (etape). */
+/** Profil: jednostavne brojke, Textgröße, meni, Meine Erfrischungen (kiosk) i Wanderabzeichen (etape). */
 export default function ProfileScreen() {
   const p = useProgress();
   const { width, fontScale } = useWindowDimensions();
@@ -76,7 +76,7 @@ export default function ProfileScreen() {
         ))}
       </Card>
 
-      {/* Mein Rucksack: šta je učenik sebi priuštio u Hüttenkiosku */}
+      {/* Meine Erfrischungen: šta je učenik kupio i pojeo na odmoru u Hüttenkiosku (Bergkristalle su „u rucksacku“) */}
       <Card style={{ gap: 8, padding: 12 }}>
         <Label>{tr('My rucksack')}</Label>
         {pack.length ? (
