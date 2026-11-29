@@ -9,7 +9,7 @@ import { ReviewSession } from '@/components/ReviewSession';
 import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
 import { MAX_FONT_MULT } from '@/lib/fit';
-import { PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
+import { LEVELS, PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
 import { memoItems } from '@/lib/memo';
 import { go, goBack, goReplace } from '@/lib/nav';
@@ -32,8 +32,12 @@ function CampScreen({ id }: { id: string }) {
   const camp = campById(id);
   const p = useProgress();
   const keys = (camp?.lessons ?? []).map((l) => lessonById(l)?.lemma).filter((k): k is string => !!k);
+  // zadnje odmorište etape: ponavljanje riječi CIJELE etape (15 riječi na 3 ekrana) i ponuda novih Wanderschuhe
+  const level = camp ? LEVELS[camp.level - 1] : undefined;
+  const stageEnd = !!camp && !!level && camp.k === level.sections.length;
+  const stageKeys = (level?.lessons ?? []).map((l) => lessonById(l)?.lemma).filter((k): k is string => !!k);
   // ponavljanje: „Finde die Paare“ — 10 riječi (ova dionica + ranije naučene) na 2 ekrana
-  const [items] = useState(() => campPairs(keys, Object.keys(p.lemmas)));
+  const [items] = useState(() => (stageEnd ? campPairs(stageKeys, [], 15) : campPairs(keys, Object.keys(p.lemmas))));
   const [phase, setPhase] = useState<'rest' | 'review'>('rest');
   if (!camp) {
     return <Screen><Body>{tr('Lesson not found.')}</Body><Btn title={tr('Back to the path')} onPress={() => goReplace('/')} /></Screen>;
@@ -56,14 +60,31 @@ function CampScreen({ id }: { id: string }) {
         )}
         footer={<Btn title={`🔁 ${tr('Review words')}`} color={color} onPress={() => setPhase('review')} />}>
         <Burst symbol={rest.symbol} color={color.main} size={72} />
-        <Text style={[s.h1, { color: color.main }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr(rest.done)}</Text>
+        <Text style={[s.h1, { color: color.main }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{stageEnd ? tr('Stage {n} done!', { n: camp.level }) : tr(rest.done)}</Text>
         {/* brojke sitno — ističu se dva koraka odmora */}
         <Text style={s.note} maxFontSizeMultiplier={MAX_FONT_MULT}>
           {tr('Words learned so far: {n}', { n: learned })} · {tr('That is {p}% of the Qur’an text.', { p: quranCoverage(p.completed) })}
         </Text>
-        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')} <Text style={s.optional}>({tr('if you like')})</Text></Text>
-        <Kiosk />
-        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr('Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr('then the hike goes on')}</Text></Text>
+        {stageEnd && camp.level < LEVELS.length ? (
+          // kraj etape: nove cipele po izboru (vrijede od sljedeće etape)
+          <>
+            <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Buy new hiking boots (if you like)')} <Text style={s.optional}>({tr('if you like')})</Text></Text>
+            <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" style={({ pressed }) => [s.boots, pressed && { opacity: 0.8 }]}>
+              <Text style={{ fontSize: 26 }}>🥾</Text>
+              <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>
+                {tr('New hiking boots for stage {n}?', { n: camp.level + 1 })}{'\n'}
+                <Text style={s.optional}>{tr('You have {g} crystals. Choose new boots in the equipment shop.', { g: p.gems })}</Text>
+              </Text>
+              <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
+            </Pressable>
+          </>
+        ) : (
+          <>
+            <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')} <Text style={s.optional}>({tr('if you like')})</Text></Text>
+            <Kiosk />
+          </>
+        )}
+        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr(stageEnd ? 'Review the words of the whole stage' : 'Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr('then the hike goes on')}</Text></Text>
       </Screen>
     );
   }
@@ -92,4 +113,6 @@ const s = StyleSheet.create({
   note: { fontFamily: F.medium, fontSize: 13, color: C.inkSoft, textAlign: 'center', lineHeight: 18 },
   step: { fontFamily: F.bold, fontSize: 18, color: C.ink, marginTop: 4 },
   optional: { fontFamily: F.medium, fontSize: 14, color: C.inkSoft },
+  boots: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12, backgroundColor: C.card, borderWidth: 2, borderColor: C.gold },
+  bootsText: { flex: 1, fontFamily: F.bold, fontSize: 15, color: C.ink, lineHeight: 21 },
 });

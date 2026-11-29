@@ -74,7 +74,9 @@ export const DE: Record<string, string> = {
   'Continue the hike': 'Wanderung fortsetzen',
   // odmorište: odmori se (Erfrischung po izboru), pa ponovi (obavezno)
   'Review words': 'Wörter wiederholen', 'Get a refreshment': 'Erfrischung holen', 'if you like': 'freiwillig',
-  'then the hike goes on': 'danach geht die Wanderung weiter', 'Words reviewed!': 'Wörter wiederholt!', 'Take a break': 'Pause machen',
+  'then the hike goes on': 'danach geht die Wanderung weiter', 'Words reviewed!': 'Wörter wiederholt!', 'Take a break': 'Pause machen', '{g} crystals won': '{g} Bergkristalle gewonnen',
+  'Buy new hiking boots (if you like)': 'Neue Wanderschuhe kaufen', 'Review the words of the whole stage': 'Wörter der ganzen Etappe wiederholen',
+  'Stage {n} done!': 'Etappe {n} geschafft!',
   'Rest stop reached!': 'Rastplatz erreicht!', 'Forest hut reached!': 'Waldhütte erreicht!',
   'Alpine hut reached!': 'Almhütte erreicht!', 'Mountain hut reached!': 'Berghütte erreicht!',
   'Goal reached!': 'Ziel erreicht!',

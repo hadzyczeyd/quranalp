@@ -14,7 +14,7 @@ import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar } from '@/components/ui';
 import { stopSound, useSound, warmUpSound } from '@/components/usePlayer';
-import { LEMMAS, LESSONS, LEVELS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, quranCoverage, refLabel, type Example, type Word } from '@/content';
+import { LEMMAS, LESSONS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, quranCoverage, refLabel, type Example, type Word } from '@/content';
 import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
 import { MAX_FONT_MULT } from '@/lib/fit';
@@ -189,7 +189,10 @@ function LessonScreen({ id }: { id: string }) {
           : null}
         {reward?.levelDone && lv ? (
           <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark, fontSize: 23 }]}>
-            {lv.done || tr('Level {n} conquered!', { n: lv.n })}
+            {/* „Die erste Etappe geschafft – 52 Bergkristalle gewonnen“ (kristali = Fähnchen iz lekcija ove etape) */}
+            {lv.done || tr('Level {n} conquered!', { n: lv.n })} – {tr('{g} crystals won', {
+              g: lv.lessons.reduce((n, x) => n + (x === lesson.id ? reward.stars : p.stars[x] ?? 0), 0),
+            })}
           </Animated.Text>
         ) : (
           // naučena riječ: arapska pohvala + koliko riječi Kur'ana sada prepoznaješ i visina (pređeni put)
@@ -261,19 +264,7 @@ function LessonScreen({ id }: { id: string }) {
             </Pressable>
           </Animated.View>
         ) : null}
-        {/* prije nove etape: ponuda za nove Wanderschuhe (vrijede od sljedeće etape, stare etape zadržavaju svoju boju) */}
-        {reward?.levelDone && lv && lv.n < LEVELS.length ? (
-          <Animated.View entering={FadeInDown.delay(560)}>
-            <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" style={({ pressed }) => [s.tip, pressed && { opacity: 0.8 }]}>
-              <Text style={s.tipIcon}>🥾</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={s.tipTitle}>{tr('New hiking boots for stage {n}?', { n: lv.n + 1 })}</Text>
-                <Text style={s.tipText}>{tr('You have {g} crystals. Choose new boots in the equipment shop.', { g: p.gems })}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
-            </Pressable>
-          </Animated.View>
-        ) : null}
+        {/* nove Wanderschuhe: ponuda je na odmorištu kraja etape (poslije obaveznog ponavljanja cijele etape) */}
         {completedBefore.size < 5 ? <Text style={s.reviewHint} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('This word comes back for review – less and less often.')}</Text> : null}
       </View>
     );

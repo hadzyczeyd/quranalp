@@ -12,13 +12,14 @@ QuranALP – Quran-Wörter lernen
 
 QUR’AN APP – Qur’an Traum im Alpen-Raum
 
-Verstehe, was du liest: Mit QuranALP lernst du 1.050 der wichtigsten Wortformen des Qur’an – Schritt für Schritt,
+Verstehe, was du liest: Mit QuranALP lernst du 1.050 der wichtigsten Wortformen des Qur’an –
 immer im echten Vers. Diese Wörter machen zusammen fast zwei Drittel des gesamten Qur’an-Textes aus.
 
 🏔️ EINE WANDERUNG IN 21 ETAPPEN
 Dein Lernweg führt vom Tal über Wiese, Wald und Alm bis hinauf zum Gipfel. Jede Etappe hat ihre eigene Landschaft.
-Nach jeweils 10 Wörtern erreichst du einen Rastplatz oder eine Hütte: Dort findest du Paare aus neuen und früheren
-Wörtern und gönnst dir etwas im Hüttenkiosk.
+Nach jeweils 10 Wörtern machst du Pause an einem Rastplatz oder in einer Hütte: Erfrischung im Hüttenkiosk holen
+(freiwillig), dann Wörter wiederholen – erst danach geht die Wanderung weiter. Am Ende jeder Etappe wiederholst du
+die Wörter der ganzen Etappe und kannst neue Wanderschuhe kaufen.
 
 📖 JEDES WORT IM VERS
 • Neues Wort: arabische Form, Aussprache und wie oft es im Qur’an vorkommt
@@ -33,10 +34,10 @@ Unter „Meine Wörter“ kannst du dir alle gelernten Wörter nacheinander anh�
 🔁 WIEDERHOLEN, DAMIT ES BLEIBT
 Deine Wörter kommen zum richtigen Zeitpunkt zur Wiederholung zurück – zuerst öfter, dann immer seltener (wie bei Karteikarten).
 Schwache Wörter kommen öfter dran. Nach einer längeren Pause kannst du jederzeit „Von vorne beginnen“ –
-deine Bergkristalle, dein Rucksack und deine Wanderschuhe bleiben.
+deine Bergkristalle, Erfrischungen und Wanderschuhe bleiben.
 
 📌 AUSWENDIG LERNEN
-Speichere Versteile mit 📌 und lerne sie an den Rastplätzen Schritt für Schritt auswendig: erst hören und lesen,
+Speichere Versteile mit 📌 und lerne sie an den Rastplätzen auswendig: erst hören und lesen,
 dann werden immer mehr Wörter ausgeblendet, bis du den Teil aus dem Gedächtnis kannst. Deine gespeicherten Verse
 kannst du auch als PDF teilen.
 
