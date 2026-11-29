@@ -32,7 +32,9 @@ export function ArabicText({ size, children, style, center = true, tight }: {
         android
           // dolje: Android postavi kasru ispod hamze (وَإِن، إِنَّ) niže nego mjerenje u pregledniku → široka donja rezerva za
           // crtanje (padding 0,30 em), a negativna margina vrati raspored, pa razmak do sljedećeg reda ostaje isti (29.11.2026)
-          ? { fontSize: size, marginTop: -Math.round(size * 0.34), paddingBottom: Math.round(size * 0.3), marginBottom: -Math.round(size * 0.27) }
+          // `tight` (ajeti u redovima, pločice): raspored taman oko harakata (1,46 em iznad i 0,88 em ispod osnovne linije),
+          // crtanje i dalje ima punu rezervu (padding), pa se ništa ne siječe — samo je prazan prored između redova manji
+          ? { fontSize: size, marginTop: -Math.round(size * (tight ? 0.4 : 0.34)), paddingBottom: Math.round(size * 0.3), marginBottom: -Math.round(size * (tight ? 0.33 : 0.27)) }
           : { fontSize: size, lineHeight: Math.round(size * lh), paddingTop: Math.round(size * (tight ? 0.04 : 0.08)), paddingBottom: Math.round(size * (tight ? 0.16 : 0.22)) },
         center && { textAlign: 'center' },
         style,
