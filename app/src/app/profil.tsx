@@ -13,25 +13,17 @@ import { tr } from '@/lib/i18n';
 import { goBack, go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { KIOSK } from '@/lib/rewards';
-import { addDays, today } from '@/lib/srs';
 import { C, F, monthYear } from '@/theme';
 
-const dayOfWeek = (d: string) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd).getDay(); };
-
-/** Profil: jednostavne brojke, Wandertage, Mein Rucksack (kiosk) i Wanderabzeichen (etape). */
+/** Profil: jednostavne brojke (i Wandertage in Folge), Textgröße, meni, Mein Rucksack (kiosk) i Wanderabzeichen (etape). */
 export default function ProfileScreen() {
   const p = useProgress();
   const { width, fontScale } = useWindowDimensions();
   const profile = p.profile;
-  const t = today();
   const words = Object.keys(p.lemmas).filter((k) => LEMMA_CONTEXT[k]).length;
   const flags = Object.values(p.stars).reduce((a, b) => a + b, 0);
   const done = new Set(p.completed);
   const stagesDone = LEVELS.filter((lv) => lv.lessons.every((id) => done.has(id)));
-  // kalendar: zadnje 3 sedmice (manje skrolanja), sedmica počinje ponedjeljkom
-  const startCal = addDays(t, -((dayOfWeek(t) + 6) % 7) - 14);
-  const cal = Array.from({ length: 21 }, (_, i) => addDays(startCal, i));
-  const learned = new Set([...p.days, ...p.shieldDays]);
   const pack = KIOSK.filter((k) => p.rucksack[k.id]);
   const narrow = width < 380;
   const menu = [
@@ -83,22 +75,6 @@ export default function ProfileScreen() {
             <Ionicons name="chevron-forward" size={18} color={C.inkSoft} />
           </Pressable>
         ))}
-      </Card>
-
-      {/* Wandertage: zadnje 3 sedmice */}
-      <Card style={{ gap: 8, padding: 12 }}>
-        <Label>{tr('Hiking days')}</Label>
-        <View style={s.calHead}>{tr('M T W T F S S').split(' ').map((d, i) => <Text key={i} style={s.calDay}>{d}</Text>)}</View>
-        <View style={s.cal}>
-          {cal.map((d) => {
-            const on = learned.has(d);
-            return (
-              <View key={d} style={[s.calCell, on && s.calOn, d > t && { opacity: 0.35 }, d === t && s.calToday]}>
-                {on ? <Ionicons name="footsteps" size={12} color="#fff" /> : <Text style={s.calNum}>{Number(d.slice(8))}</Text>}
-              </View>
-            );
-          })}
-        </View>
       </Card>
 
       {/* Mein Rucksack: šta je učenik sebi priuštio u Hüttenkiosku */}
@@ -163,13 +139,6 @@ const s = StyleSheet.create({
   statN: { fontFamily: F.bold, fontSize: 20 },
   statOf: { fontFamily: F.medium, fontSize: 12, color: C.inkSoft },
   statL: { fontFamily: F.text, fontSize: 12, color: C.inkSoft },
-  calHead: { flexDirection: 'row' },
-  calDay: { flex: 1, textAlign: 'center', fontFamily: F.bold, fontSize: 11, color: C.inkSoft },
-  cal: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4 },
-  calCell: { width: `${100 / 7}%`, aspectRatio: 1, maxHeight: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: C.card, backgroundColor: C.bg },
-  calOn: { backgroundColor: '#E8752E' },
-  calToday: { borderColor: C.pri },
-  calNum: { fontFamily: F.medium, fontSize: 11, color: C.inkSoft },
   note: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
   pack: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   packItem: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#FFF7EA', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4 },
