@@ -17,6 +17,7 @@ import { stopSound, useSound, warmUpSound } from '@/components/usePlayer';
 import { LEMMAS, LESSONS, LEVELS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, quranCoverage, refLabel, type Example, type Word } from '@/content';
 import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
+import { MAX_FONT_MULT } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { go, goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
@@ -182,18 +183,23 @@ function LessonScreen({ id }: { id: string }) {
         {/* naučena riječ: runolist (Edelweiss); kraj etape: Wanderabzeichen sa znakom etape */}
         {reward?.levelDone && lv
           ? <Animated.View entering={ZoomIn.springify().damping(9)} style={{ alignSelf: 'center' }}><HikeBadge symbol={etappeOf(lv.n).symbol} size={100} /></Animated.View>
-          : <Burst symbol="edelweiss" color={color.main} size={72} />}
+          : null}
         {reward?.levelDone && lv ? (
           <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark, fontSize: 23 }]}>
             {lv.done || tr('Level {n} conquered!', { n: lv.n })}
           </Animated.Text>
         ) : (
           // naučena riječ: arapska pohvala + koliko riječi Kur'ana sada prepoznaješ i visina (pređeni put)
-          <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 6, alignItems: 'center' }}>
-            <ArabicText size={30} style={{ color: color.dark }}>{praise}</ArabicText>
-            <Text style={s.known}>{tr('Words learned so far: {n}', { n: learnedNow })}</Text>
-            <View style={s.factRow}>
-              <Fact icon="book" color={color.dark} bg={color.soft} text={tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })} />            </View>
+          // kompaktno (runolist + pohvala u jednom redu, brojke u jednom redu), da se lista značenja ispod vidi bez skrolanja
+          <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 4, alignItems: 'center' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Burst symbol="edelweiss" color={color.main} size={48} />
+              <ArabicText size={26} style={{ color: color.dark, flexShrink: 1 }}>{praise}</ArabicText>
+            </View>
+            <Text style={s.known} maxFontSizeMultiplier={MAX_FONT_MULT}>
+              {tr('Words learned so far: {n}', { n: learnedNow })}
+              <Text style={{ color: color.dark, fontSize: 14 }}>{'\n'}{tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })}</Text>
+            </Text>
           </Animated.View>
         )}
         {reward?.levelDone && lv && (
@@ -206,8 +212,8 @@ function LessonScreen({ id }: { id: string }) {
         {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <DonateReminder /> : null}
         {/* naučena riječ i njena značenja u ajetima — odmah ispod naslova, da se vidi bez skrolanja */}
         <Animated.View entering={FadeInDown.delay(300)}>
-          <Card style={{ gap: 8, alignItems: 'center' }}>
-            <ArabicText size={40 * scale}>{info?.ar ?? lesson.title}</ArabicText>
+          <Card style={{ gap: 6, alignItems: 'center', paddingVertical: 12 }}>
+            <ArabicText size={34 * scale}>{info?.ar ?? lesson.title}</ArabicText>
             {info?.meaning ? <Text style={[s.meaningAll, { fontSize: 18 * scale }]}>{info.meaning}</Text> : null}
             {info?.grammar ? <Text style={s.grammar}>{info.grammar}</Text> : null}
             <Label>{tr('Meaning in these verses')}</Label>
@@ -269,14 +275,15 @@ function LessonScreen({ id }: { id: string }) {
       </View>
     );
     footer = (
-      <>
+      // oba dugmeta u jednom redu (manje mjesta u podnožju → lista značenja ostaje vidljiva)
+      <View style={{ flexDirection: 'row', gap: 8, alignItems: 'stretch' }}>
+        <Btn kind="secondary" title={tr('Path')} icon="map" onPress={() => goReplace('/')} style={nextItem ? { flexGrow: 0, flexBasis: '34%' } : { flex: 1 }} />
         {nextItem ? (
           <Btn title={nextRest ? tr(nextRest.next) : tr('Next word')} icon="arrow-forward" symbol={nextRest?.symbol}
-            color={levelColor(levelOfItem(nextItem)?.n ?? lesson.level)}
+            color={levelColor(levelOfItem(nextItem)?.n ?? lesson.level)} style={{ flex: 1 }}
             onPress={() => goReplace(isCamp(nextItem) ? { pathname: '/kamp/[id]', params: { id: nextItem } } : { pathname: '/lekcija/[id]', params: { id: nextItem } })} />
         ) : null}
-        <Btn kind="secondary" title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} />
-      </>
+      </View>
     );
   }
 

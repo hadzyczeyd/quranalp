@@ -50,7 +50,7 @@ export const DE: Record<string, string> = {
   'GEMS': 'BERG\nKRISTALLE', 'ALTITUDE': 'HÖHEN\nMETER', 'ALTITUDE ×2': 'HÖHEN\nMETER ×2', 'STARS': 'FÄHNCHEN', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
   'New badge: {name}': 'Neue Wandernadel: {name}', '+{n} gems': '+{n} Bergkristalle', 'Meaning in these verses': 'Bedeutung im Kontext',
   'This word comes back for review – less and less often.': 'Das Wort kommt zur Wiederholung – zuerst öfter, dann immer seltener.',
-  'Next word': 'Nächstes Wort', 'Back to the path': 'Zurück zum Pfad',
+  'Next word': 'Nächstes Wort', 'Back to the path': 'Zurück zum Pfad', 'Path': 'Pfad',
   // prijevod ajeta (izvor Rowwad stoji samo u Quellen)
   'Full verse': 'Ganzer Vers',
   // vježbe
