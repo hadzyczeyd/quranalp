@@ -273,7 +273,8 @@ function LessonScreen({ id }: { id: string }) {
     footer = (
       // oba dugmeta u jednom redu (manje mjesta u podnožju → lista značenja ostaje vidljiva)
       <View style={{ flexDirection: 'row', gap: 8, alignItems: 'stretch' }}>
-        <Btn kind="secondary" title={tr('Path')} icon="map" onPress={() => goReplace('/')} style={nextItem ? { flexGrow: 0, flexBasis: '34%' } : { flex: 1 }} />
+        {/* „Pfad“ uvijek u jednom redu (small: manja slova, smanje se ako ne stanu) */}
+        <Btn kind="secondary" small title={tr('Path')} icon="map" onPress={() => goReplace('/')} style={nextItem ? { flexGrow: 0, flexBasis: '34%' } : { flex: 1 }} />
         {nextItem ? (
           <Btn title={nextRest ? tr('Take a break') : tr('Next word')} icon="arrow-forward" symbol={nextRest?.symbol}
             color={levelColor(levelOfItem(nextItem)?.n ?? lesson.level)} style={{ flex: 1 }}
