@@ -24,11 +24,6 @@ export const addDays = (day: string, n: number) => {
   const [y, m, d] = day.split('-').map(Number);
   return today(new Date(y, m - 1, d + n));
 };
-export const daysBetween = (a: string, b: string) => {
-  const [y1, m1, d1] = a.split('-').map(Number);
-  const [y2, m2, d2] = b.split('-').map(Number);
-  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
-};
 
 export function introduce(prev: LemmaState | undefined): LemmaState {
   const t = today();

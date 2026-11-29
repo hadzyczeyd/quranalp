@@ -128,7 +128,6 @@ export const altitudeAtWords = (words: number) => Math.round((SUMMIT_M * Math.mi
 export const altitudeOf = (n: number) => altitudeAtWords(LEVELS.slice(0, n).reduce((k, lv) => k + lv.lessons.length, 0));
 // Intl formateri se prave jednom (skupo ih je praviti pri svakom iscrtavanju)
 const NUM = new Intl.NumberFormat('de');
-export const fmtNum = (n: number) => NUM.format(n);
 export const altitudeLabel = (n: number) => `${NUM.format(altitudeOf(n))} m`;
 /** visina za broj naučenih riječi (pređeni put), npr. „1.240 m“ */
 export const altitudeWordsLabel = (words: number) => `${NUM.format(altitudeAtWords(words))} m`;

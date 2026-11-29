@@ -1,25 +1,21 @@
 /**
  * Njemački tekst sučelja. Ključ = engleski tekst iz koda (tr('…')), vrijednost = njemački prijevod.
  * `{n}`, `{name}` … se popunjavaju u tr(). Provjera da nijedan ključ ne nedostaje: `node scripts/check-i18n.mjs`.
+ * (29.11.2026: nekorišteni tekstovi starih funkcija — Höhenmeter, Regenjacken, Rückenwind, Wandernadeln, Ränge,
+ * Tagesziel, Wandertage — uklonjeni.)
  */
 export const DE: Record<string, string> = {
   // lekcija
   'New word': 'Neues Wort', 'The word in verses': 'Das Wort in Versen', 'Practice': 'Üben', 'Done': 'Fertig',
   '{n}× in the Qur’an': '{n}× im Qur’an',
-  'Discover its meaning in a verse.': 'Entdecke seine Bedeutung im Vers.',
-  'Discover its meaning in {n} verses.': 'Entdecke seine Bedeutung in {n} Versen.',
-  'See it in verses': 'In Versen ansehen', 'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
+  'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
   // slabe riječi (Anki)
   'Practise weak words ({n})': 'Schwache Wörter üben ({n})', 'Weak words': 'Schwache Wörter',
-  'Tap the word in each verse. Marked words you already know.': 'Tippe das Wort in jedem Vers an. Markierte Wörter kennst du schon.',
-  'Tap the word in the verse. Marked words you already know.': 'Tippe das Wort im Vers an. Markierte Wörter kennst du schon.',
-  'With 📌 you save part of a verse to learn by heart – you practise it at the next stop (also under Profile → Saved verses).': '📌 = Versteil speichern – zum Auswendiglernen am Rastplatz.',
-  '📌 = save part of a verse': '📌 = Versteil speichern',
   'Tap the word in each verse': 'Tippe das Wort in jedem Vers an', 'Here: “{g}”': 'Hier: „{g}“',
   'part of the verse': 'Teil des Verses', 'Listen word by word': 'Wort für Wort anhören', 'Stop': 'Stopp',
   'Listen to all words ({n})': 'Alle Wörter anhören ({n})', 'listen': 'anhören',
   'Close lesson': 'Lektion schließen', 'Close': 'Schließen', 'Lesson not found.': 'Lektion nicht gefunden.',
-  'Level {n} conquered!': 'Etappe {n} geschafft!', 'New word learned!': 'Neues Wort gelernt!',
+  'Level {n} conquered!': 'Etappe {n} geschafft!',
   'Bravo! Words learned so far: {w} of {t}.': 'Bravo! Bisher gelernte Wörter: {w} von {t}.',
   'Bravo! You now know all {n} words in this app.': 'Bravo! Du kennst jetzt alle {n} Wörter dieser App.',
   'Words learned so far: {n}': 'Bisher gelernte Wörter: {n}',
@@ -28,14 +24,12 @@ export const DE: Record<string, string> = {
   'Tip: your saved verses as a PDF': 'Tipp: Deine gespeicherten Verse als PDF',
   'You have saved {n} parts of verses. Save them as a PDF and learn them by heart – also without the app.': '{n} Versteile gespeichert – als PDF zum Auswendiglernen.',
   'Save parts of verses with 📌 – then you can keep them as a PDF and learn them by heart.': 'Mit 📌 Versteile speichern – später als PDF.',
-  'Imprint': 'Impressum', 'Copyright': 'Urheberrecht', 'About the app': 'Über die App',
+  'Imprint': 'Impressum', 'Copyright': 'Urheberrecht',
   'Idea, content and development: {name}': 'Idee, Inhalte und Entwicklung: {name}', 'Open-source licences': 'Open-Source-Lizenzen',
   'QuranALP uses the following content and open-source software. Tap an entry to see its licence text.': 'Inhalte und Open-Source-Software in QuranALP. Tippe auf einen Eintrag für den Lizenztext.',
   // Spenden (freiwillig, über Google Play)
   'Donate': 'Spenden',
   'QuranALP is free. You can support the project voluntarily via Google Play (3, 5, 10 or 20 €). A donation unlocks nothing.': 'QuranALP ist kostenlos. Freiwillig unterstützen über Google Play – schaltet nichts frei.',
-  'Do you enjoy QuranALP?': 'Gefällt dir QuranALP?',
-  'You can support the project voluntarily – via Google Play. It unlocks nothing.': 'Du kannst das Projekt freiwillig unterstützen – über Google Play. Es wird nichts freigeschaltet.',
   'Support QuranALP': 'Unterstütze QuranALP', 'Donate {p}': '{p} spenden',
   'QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.':
     'QuranALP ist kostenlos, offline und ohne Werbung. Wenn du möchtest, unterstütze das Projekt mit einer Spende.',
@@ -47,8 +41,7 @@ export const DE: Record<string, string> = {
   'A donation does not unlock any extra features – all content is free for everyone.': 'Schaltet nichts frei – alles bleibt für alle kostenlos.',
   'The payment is a gift to the developer team. It is not a Zakat or Sadaqa payment, and no receipt is issued for it.': 'Ein Geschenk an das Entwicklerteam – keine Zakat oder Sadaqa, keine Quittung.',
   'Payment is processed securely by Google Play (e.g. Google Pay, card, PayPal or Play balance – depending on what Google offers in your country). We do not see your payment details.': 'Bezahlt wird sicher über Google Play. Deine Zahlungsdaten sehen wir nicht.',
-  'GEMS': 'BERG\nKRISTALLE', 'ALTITUDE': 'HÖHEN\nMETER', 'ALTITUDE ×2': 'HÖHEN\nMETER ×2', 'STARS': 'FÄHNCHEN', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
-  'New badge: {name}': 'Neue Wandernadel: {name}', '+{n} gems': '+{n} Bergkristalle', 'Meaning in these verses': 'Bedeutung im Kontext',
+  'Meaning in these verses': 'Bedeutung im Kontext',
   'This word comes back for review – less and less often.': '🔁 Das Wort wird wiederholt.',
   'Next word': 'Nächstes Wort', 'Back to the path': 'Zurück zum Pfad', 'Path': 'Pfad',
   // prijevod ajeta (izvor Rowwad stoji samo u Quellen)
@@ -64,13 +57,11 @@ export const DE: Record<string, string> = {
   'Which word is missing?': 'Welches Wort fehlt?', 'Missing word:': 'Fehlendes Wort:', 'The correct word is {w}.': 'Das richtige Wort ist {w}.',
   // ponavljanje i kamp
   'Review': 'Wiederholung', 'Review complete!': 'Wiederholung geschafft!', 'All caught up': 'Alles erledigt',
-  'Correct: {ok} of {total}. You earned +{xp} XP and +{gems} gems.': 'Richtig: {ok} von {total}. Du hast +{xp} Höhenmeter und +{gems} Bergkristalle verdient.',
   'No words to review right now. Come back tomorrow.': 'Heute nichts zu wiederholen. Komm morgen wieder.',
-  'A word you know — in another verse.': 'Bekanntes Wort – neuer Vers.',
   // odmorišta prema pejzažu (Wiese → Rastplatz, Wald → Waldhütte, Alm → Almhütte, od Berghang → Berghütte)
   'Rest stop': 'Rastplatz', 'Forest hut': 'Waldhütte', 'Alpine hut': 'Almhütte',
   'Shelter hut': 'Schutzhütte', 'Forester’s hut': 'Forsthütte', 'Shelter hut reached!': 'Schutzhütte erreicht!', 'Forester’s hut reached!': 'Forsthütte erreicht!',
-  'Lookout': 'Aussichtspunkt', 'Forest path': 'Waldweg', 'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
+  'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
   'Continue the hike': 'Wanderung fortsetzen',
   // odmorište: odmori se (Erfrischung po izboru), pa ponovi (obavezno)
   'Review words': 'Wörter wiederholen', 'Get a refreshment': 'Erfrischung holen', 'if you like': 'freiwillig',
@@ -81,44 +72,17 @@ export const DE: Record<string, string> = {
   'Alpine hut reached!': 'Almhütte erreicht!', 'Mountain hut reached!': 'Berghütte erreicht!',
   'Goal reached!': 'Ziel erreicht!',
   // početna
-  'Open profile': 'Profil öffnen', '{n} day streak': '{n} Wandertage in Folge', '{n} gems, open shop': '{n} Bergkristalle, Ausrüstung öffnen',
-  '{n} streak shields': '{n} Regenjacken', 'Today {a} of {b} XP': 'Heute {a} von {b} Höhenmetern', 'Review words ({n})': 'Wörter wiederholen ({n})',
+  'Open profile': 'Profil öffnen', '{n} gems, open shop': '{n} Bergkristalle, Ausrüstung öffnen',
+  'Review words ({n})': 'Wörter wiederholen ({n})',
   'YOU ARE HERE · LEVEL {n}': 'DU BIST HIER · ETAPPE {n}', '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
   'Continue learning': 'Weiterlernen', 'Start learning': 'Beginne deine Wanderung', 'START': 'START', 'Summit': 'Gipfel',
   '50 % REACHED': '50 % ERREICHT', 'GOAL': 'ZIEL', 'GOAL REACHED': 'ZIEL ERREICHT',
   'The {n} most frequent words of the Qur’an': '{n} wichtige Wörter des Qur’an', 'Level {n}': 'Etappe {n}',
   'completed': 'abgeschlossen', 'next': 'als Nächstes', 'locked': 'gesperrt',
   // profil
-  'Profile': 'Profil', 'Climbing since {d}': 'Unterwegs seit {d}', 'Rank {n}': 'Rang {n}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
-  '{n} XP to {r}': 'noch {n} Höhenmeter bis {r}', 'Highest rank reached — masha’Allah!': 'Höchster Rang erreicht – mā schā’ Allāh!',
-  'words learned': 'gelernte Wörter', 'lessons': 'Lektionen', 'day streak': 'Wandertage in Folge', 'total XP': 'Höhenmeter gesamt', 'gems': 'Bergkristalle', 'stars': 'Fähnchen',
-  'This week': 'Diese Woche', '{n} XP · goal {g}/day': '{n} Hm · Ziel {g} Hm/Tag', 'S M T W T F S': 'S M D M D F S', 'M T W T F S S': 'M D M D F S S',
-  'Streak calendar': 'Wanderkalender', '{n} shield ready': '{n} Regenjacke bereit', '{n} shields ready': '{n} Regenjacken bereit', 'No shields': 'Keine Regenjacke',
-  'One missed day never breaks your streak. Shields protect more.': 'Ein verpasster Tag schadet nicht. Regenjacken schützen noch länger.',
-  'Badges': 'Wandernadeln', 'earned': 'erhalten', 'not yet': 'noch nicht', 'My words': 'Meine Wörter', 'Shop': 'Ausrüstung', 'Buy new hiking boots': 'Neue Wanderschuhe kaufen', 'Settings': 'Einstellungen',
-  'Trailhead': 'Am Einstieg', 'Hiker': 'Wanderer', 'Scrambler': 'Kraxler', 'Climber': 'Kletterer', 'Mountaineer': 'Bergsteiger',
-  'Alpinist': 'Alpinist', 'Summiteer': 'Gipfelstürmer', 'Guide of the Peaks': 'Bergführer',
-  // značke
-  'First step': 'Erster Schritt', 'Finish your first lesson': 'Schließe deine erste Lektion ab',
-  '10 words': '10 Wörter', 'Learn 10 words': 'Lerne 10 Wörter', '50 words': '50 Wörter', 'Learn 50 words': 'Lerne 50 Wörter',
-  '100 words': '100 Wörter', 'Learn 100 words': 'Lerne 100 Wörter', '250 words': '250 Wörter', 'Learn 250 words': 'Lerne 250 Wörter',
-  '500 words': '500 Wörter', 'Learn 500 words': 'Lerne 500 Wörter', 'Every word': 'Jedes Wort', 'Learn all {n} words': 'Lerne alle {n} Wörter',
-  'Warming up': 'Warmlaufen', '3-day streak': '3 Wandertage in Folge', 'One week': 'Eine Woche', '7-day streak': '7 Wandertage in Folge',
-  'One month': 'Ein Monat', '30-day streak': '30 Wandertage in Folge', '100 days': '100 Tage', '100-day streak': '100 Wandertage in Folge',
-  'Sharp eye': 'Scharfes Auge', '3 stars in 10 lessons': '3 Fähnchen in 10 Lektionen',
-  'Context reader': 'Kontextleser', 'Recognize 25 words in a new verse': 'Erkenne 25 Wörter in einem neuen Vers',
-  'Steady climber': 'Beständiger Wanderer', 'Finish 10 reviews': 'Schließe 10 Wiederholungen ab',
-  'First stage': 'Erste Etappe', 'Complete level 1': 'Schließe Etappe 1 ab', 'Complete 5 levels': 'Schließe 5 Etappen ab',
-  'Complete 10 levels': 'Schließe 10 Etappen ab', 'Seasoned hiker': 'Wanderprofi', 'Finish 10 camps': 'Erreiche 10 Rastplätze und Hütten',
-  'Complete all {n} levels': 'Schließe alle {n} Etappen ab', // ('Summit', 'Forest hut', 'Lookout' su već gore)
-  // prodavnica
-  'Gems are earned by learning — never bought. Spend them on perks that help you keep climbing.': 'Bergkristalle bekommst du nur durchs Lernen. Tausche sie gegen Ausrüstung.',
-  'Streak shield': 'Regenjacke', 'Keeps your streak safe on days you can’t study. Used automatically. You can hold 2.': 'Schützt deine Wanderserie an Tagen ohne Lernen. Automatisch, höchstens 2.',
-  'Double XP': 'Rückenwind', 'Your next 3 lessons give double XP.': 'Deine nächsten 3 Lektionen bringen doppelte Höhenmeter.',
-  'You have {a} / {b}': 'Du hast {a} / {b}', '{n} boosted lesson left': 'noch {n} Lektion mit Rückenwind', '{n} boosted lessons left': 'noch {n} Lektionen mit Rückenwind',
-  'Not active': 'Nicht aktiv', 'Full': 'Voll', '{p} added!': '{p} hinzugefügt!', 'Not enough gems yet.': 'Noch nicht genug Bergkristalle.',
-  'How to earn gems': 'So verdienst du Bergkristalle', 'Finish a lesson': 'Lektion abschließen', '3 stars in a lesson': '3 Fähnchen in einer Lektion',
-  'Finish a camp': 'Rastplatz oder Hütte erreichen', 'Reach your daily goal': 'Tagesziel erreichen', 'Finish a review': 'Wiederholung abschließen', 'Earn a badge': 'Wandernadel erhalten',
+  'Profile': 'Profil', 'Climbing since {d}': 'Unterwegs seit {d}', 'Edit or switch profile': 'Profil bearbeiten oder wechseln',
+  'words learned': 'gelernte Wörter',
+  'not yet': 'noch nicht', 'My words': 'Meine Wörter', 'Shop': 'Ausrüstung', 'Buy new hiking boots': 'Neue Wanderschuhe kaufen', 'Settings': 'Einstellungen',
   // profili, dobrodošlica, postavke
   'Profiles': 'Profile', 'Profiles are saved on this phone. Everyone in the family can climb with their own.': 'Jeder in der Familie wandert mit eigenem Profil – alles bleibt auf diesem Telefon.',
   'On this phone': 'Auf diesem Telefon', '{name}, current profile': '{name}, aktuelles Profil', 'Switch to {name}': 'Zu {name} wechseln', 'You': 'Du',
@@ -141,8 +105,6 @@ export const DE: Record<string, string> = {
   'Did you know it?': 'Konntest du es?',
   'Last time: I know it ✓': 'Letztes Mal: Kann ich ✓', 'Last time: keep practising': 'Letztes Mal: Weiter üben',
   'Well memorised!': 'Gut gelernt!', 'Nothing to memorise here': 'Hier gibt es nichts auswendig zu lernen',
-  'You know {ok} of {total} by heart (+{xp} Hm). “Keep practising” comes back at the next rest stop.':
-    'Du kannst {ok} von {total} auswendig (+{xp} Hm). „Weiter üben“ kommt beim nächsten Halt wieder.',
   'Save parts of verses with 📌 in the lessons — they come back here to memorise.': 'Speichere Versteile mit 📌 – hier lernst du sie auswendig.',
   'Translation of the meanings: Rowwad Translation Center, QuranEnc.com': 'Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com',
   'Start from the beginning': 'Von vorne beginnen', 'Start again': 'Neu beginnen',
@@ -165,20 +127,17 @@ export const DE: Record<string, string> = {
   'Create your climber': 'Erstelle dein Wanderprofil', 'Start climbing': 'Wanderung beginnen',
   'Your profile and progress are saved on this phone. Several people can each have their own profile.': 'Alles bleibt auf diesem Telefon. Jeder kann ein eigenes Profil haben.',
   'Text size': 'Textgröße', 'Text size {s}': 'Textgröße {s}', 'Medium': 'Mittel', 'Large': 'Groß', 'Largest': 'Sehr groß',
-  'Daily goal': 'Tagesziel', 'Daily goal {n} XP': 'Tagesziel {n} Höhenmeter', 'XP / day': 'Hm / Tag',
-  'About {n} lessons a day. No penalty if you miss it.': 'Etwa {n} Lektionen am Tag. Keine Strafe, wenn du es nicht schaffst.',
   'Sources': 'Quellen', 'Privacy': 'Datenschutz',
   'This app does not offer interpretation (tafsir). It shows the original text, a published translation and the meaning of each word in its verse.': 'Diese App bietet keine Auslegung (Tafsir). Sie zeigt den Originaltext, eine veröffentlichte Übersetzung der Bedeutungen und die Bedeutung des gelernten Wortes in seinem Vers.',
   // „Meine Wörter“
   'recognized in a new verse': 'in neuem Vers erkannt', 'words': 'Wörter', 'Levels': 'Etappen',
   'Finish your first lesson and your words will appear here.': 'Nach deiner ersten Lektion stehen hier deine Wörter.',
   'Needs review': 'Wiederholen', 'Still learning': 'Noch am Lernen', 'Know well': 'Gut bekannt',
-  // novi sistem nagrada: Fähnchen → Bergkristalle → Hüttenkiosk / Wanderschuhe
+  // sistem nagrada: Fähnchen → Bergkristalle → Hüttenkiosk / Wanderschuhe
   'You know {ok} of {total} by heart (+{gems} crystals). “Keep practising” comes back at the next rest stop.': '{ok} von {total} auswendig (+{gems} Bergkristalle). „Weiter üben“ kommt am nächsten Rastplatz.',
   'How it works': 'So funktioniert’s',
   '1 flag = 1 crystal · spend them at the hut kiosk': '1 Fähnchen = 1 Bergkristall · einlösen im Hüttenkiosk',
-  'flags': 'Fähnchen', 'crystals': 'Bergkristalle', 'hiking days in a row': 'Wandertage', 'stages': 'Etappen',
-  'Hiking days': 'Wandertage', 'One missed day does not break your hiking days.': 'Ein verpasster Tag unterbricht deine Wandertage nicht.',
+  'flags': 'Fähnchen', 'crystals': 'Bergkristalle', 'stages': 'Etappen',
   'My rucksack': 'Meine Erfrischungen',
   'Still empty – treat yourself to something at the hut kiosk at the next rest stop.': 'Noch leer – am nächsten Rastplatz wartet der Hüttenkiosk.',
   'Hiking badges': 'Wanderabzeichen',
@@ -193,7 +152,6 @@ export const DE: Record<string, string> = {
   'A part of a verse learned by heart = +1 crystal': 'Versteil auswendig = +1 Bergkristall',
   'Spend them at the hut kiosk at every rest stop – or here on new boots.': 'Einlösen: Hüttenkiosk oder neue Schuhe.',
   'Voluntary, from 3 € via Google Play. Unlocks nothing; not Zakat or Sadaqa.': 'Freiwillig, ab 3 € über Google Play. Schaltet nichts frei; keine Zakat oder Sadaqa.',
-  'You are now at {m}.': 'Du bist jetzt auf {m} Höhe.',
   'Hut kiosk': 'Hüttenkiosk', 'Treat yourself to something – or save your crystals for new hiking boots in your profile.': 'Gönn dir etwas – oder spare deine Bergkristalle für neue Wanderschuhe im Profil.',
   'Yum!': 'Lecker!',
   'Correct: {ok} of {total} · +{gems} crystals': 'Richtig: {ok} von {total} · +{gems} Bergkristalle', 'Correct: {ok} of {total}': 'Richtig: {ok} von {total}',
@@ -218,8 +176,6 @@ export const DE: Record<string, string> = {
   'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.': 'Alle 10 Wörter eine Pause am Rastplatz oder in der Hütte: Erfrischung holen (freiwillig, mit Bergkristallen), dann Wörter wiederholen (+2) – erst danach geht die Wanderung weiter. Am Ende jeder Etappe: Wörter der ganzen Etappe wiederholen (+5).',
   'Rest stop & hut': 'Rastplatz & Hütte',
   'Equipment': 'Ausrüstung', 'Buy new hiking boots with crystals – you wear them from the next stage.': 'Am Ende jeder Etappe (oder im Profil) Bergkristalle gegen neue Wanderschuhe tauschen – sie gelten ab der nächsten Etappe.',
-  'After each lesson': 'Nach jeder Lektion',
-  'How many days in a row you learn (in your profile). One missed day does not break it.': 'Deine Lerntage. Ein Tag Pause schadet nicht.',
   'Stage': 'Etappe', 'The small sign at the top shows which stage you are on (1–20).': 'Die kleine Tafel oben zeigt deine Etappe.',
   'Hiking badge': 'Wanderabzeichen', 'At the end of each stage you receive its badge.': 'Für jede geschaffte Etappe.',
 };

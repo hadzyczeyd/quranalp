@@ -37,9 +37,9 @@ Damit du weiterlernen kannst, speichert die App folgende Angaben **nur lokal auf
 | Daten | Zweck |
 |---|---|
 | Profilname, gewähltes Profilsymbol und Farbe | mehrere Personen können auf einem Gerät lernen |
-| Lernfortschritt (gelernte Wörter, Etappen, Fähnchen, Höhenmeter, Bergkristalle, Wandertage, Wandernadeln) | Fortsetzen und Wiederholen |
+| Lernfortschritt (gelernte Wörter, Etappen, Fähnchen, Bergkristalle, Erfrischungen, Wanderschuhe) | Fortsetzen und Wiederholen |
 | gespeicherte Versteile (📌) und Ergebnisse beim Auswendiglernen | Wiederholen und Auswendiglernen |
-| Einstellungen (Textgröße, Tagesziel) | Anzeige nach deinen Wünschen |
+| Einstellungen (Textgröße) | Anzeige nach deinen Wünschen |
 
 Der Profilname kann frei gewählt werden; ein Spitzname genügt. Diese Daten verlassen das Gerät nicht. Die automatische
 Android-Datensicherung (Cloud-Backup) ist für die App **deaktiviert**.

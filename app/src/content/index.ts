@@ -151,10 +151,7 @@ export function setLanguage(next: Lang) {
     LEMMAS[l.lemma] = { ar: l.title, rank: l.rank, freq: l.freq, pos: f?.pos ?? '', meaning: f?.meaning ?? '', short: f?.short ?? '', grammar: f?.grammar ?? '', root: f?.root ?? '', example: l.examples[0].focus };
   }
   LEVELS.forEach((lv, i) => { lv.name = T.levels[i]?.name ?? `Etappe ${lv.n}`; lv.subtitle = T.levels[i]?.subtitle ?? ''; lv.done = T.levels[i]?.done ?? ''; lv.cheer = T.levels[i]?.cheer ?? ''; });
-  for (const fn of listeners) fn();
 }
-const listeners = new Set<() => void>();
-export const onLanguageChange = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 setLanguage('de');
 
 export const refLabel = (f: Fragment) => `${SURAHS[String(f.surah)]?.name ?? `Sure ${f.surah}`} ${f.surah}:${f.ayah}`;

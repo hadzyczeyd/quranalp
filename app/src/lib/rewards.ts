@@ -29,7 +29,6 @@ export const KIOSK: KioskItem[] = [
   { id: 'pizza', emoji: '🍕', name: 'Pizza', price: 10, kind: 'food' },
   { id: 'kebab', emoji: '🥙', name: 'Kebab', price: 12, kind: 'food' },
 ];
-export const kioskItem = (id: string) => KIOSK.find((k) => k.id === id);
 const pick = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 /** ponuda za jedno odmorište: uvijek jedno voće, jedno piće i jedno jelo */
 export function kioskOffer(): KioskItem[] {

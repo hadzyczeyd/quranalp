@@ -3,7 +3,6 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, isStageEndCamp, lessonById } from '@/content';
 import type { FontScaleKey } from '@/theme';
 
-import { streakOf } from './perks';
 import { BOOTS, GEMS, type KioskItem } from './rewards';
 import { answer, introduce, today, type AnswerKind, type LemmaState } from './srs';
 import { loadItem, removeItem, saveItem } from './storage';
@@ -13,31 +12,23 @@ import { loadItem, removeItem, saveItem } from './storage';
  * Tokom lekcije se ništa ne upisuje (staza ispod se ne iscrtava ponovo) — sve se upiše odjednom na kraju.
  *
  * Nagrade (jednostavno, vidi lib/rewards.ts): Fähnchen (1–3) po lekciji = isto toliko Bergkristalle;
- * kristali se troše u Hüttenkiosku na odmorištu i na Wanderschuhe. Polja xp/shields/boost/badges su
- * iz ranije verzije — ostaju u zapisu radi kompatibilnosti, ali se više ne koriste.
+ * kristali se troše u Hüttenkiosku na odmorištu i na Wanderschuhe.
+ * (Stara polja xp/xpByDay/shields/shieldDays/boost/badges/reviews/days i postavke showTranslation/dailyGoal
+ * se pri učitavanju brišu iz zapisa — 29.11.2026.)
  */
-interface Settings { fontScale: FontScaleKey; showTranslation: boolean; dailyGoal: number }
+interface Settings { fontScale: FontScaleKey }
 interface Saved {
   version: 1;
   completed: string[];
   /** zadnja lekcija na kojoj je učenik stao (za "Nastavi učiti") */
   current: string | null;
   lemmas: Record<string, LemmaState>;
-  days: string[];
   settings: Settings;
-  /** (stara verzija) bodovi iskustva — ne koristi se */
-  xp: number;
   /** najbolji rezultat po lekciji: 1–3 Fähnchen */
   stars: Record<string, number>;
   /** verzija redoslijeda lekcija; kad se promijeni, napredak se prevodi preko lema */
   contentVersion?: number;
   gems: number;
-  xpByDay: Record<string, number>;
-  shields: number;
-  shieldDays: string[];
-  boost: number;
-  badges: Record<string, string>;
-  reviews: number;
   /** 📌 gespeicherte Versteile (ID-jevi primjera), najnoviji prvi — za učenje napamet i PDF */
   saved: string[];
   /** učenje napamet (odmorište): 'ok' = „Kann ich“, 'again' = „Noch üben“ (ID primjera) */
@@ -59,8 +50,8 @@ const PROFILES_KEY = 'hd/profiles';
 const ACTIVE_KEY = 'hd/active';
 const progressKey = (id: string) => `hd/progress/${id}`;
 const EMPTY: Saved = {
-  version: 1, completed: [], current: null, lemmas: {}, days: [], settings: { fontScale: 'm', showTranslation: true, dailyGoal: 30 },
-  xp: 0, stars: {}, contentVersion: CONTENT_VERSION, gems: 0, xpByDay: {}, shields: 0, shieldDays: [], boost: 0, badges: {}, reviews: 0, saved: [], memo: {},
+  version: 1, completed: [], current: null, lemmas: {}, settings: { fontScale: 'm' },
+  stars: {}, contentVersion: CONTENT_VERSION, gems: 0, saved: [], memo: {},
   rucksack: {}, boots: 'orange', ownedBoots: ['orange'], stageBoots: {},
 };
 
@@ -77,7 +68,6 @@ interface Ctx extends Saved {
   dueLemmas: string[];
   /** slabe riječi (nisu na redu, ali su često pogrešne ili tek pogrešno odgovorene) — najslabije prve */
   weakLemmas: string[];
-  streak: number;
   startLesson: (id: string) => void;
   /** kraj lekcije: Fähnchen (1–3) = isto toliko Bergkristalle */
   finishLesson: (id: string, lemmaKey: string, r: { stars: number }, answers: Answer[]) => Reward;
@@ -101,7 +91,7 @@ interface Ctx extends Saved {
   updateProfile: (p: Partial<Omit<Profile, 'id' | 'createdAt'>>) => void;
   switchProfile: (id: string) => Promise<void>;
   deleteProfile: (id: string) => Promise<void>;
-  /** put ispočetka (npr. poslije pauze): riječi, etape i Fähnchen se brišu; kristali, niz dana, rucksack, cipele, 📌 i postavke ostaju */
+  /** put ispočetka (npr. poslije pauze): riječi, etape i Fähnchen se brišu; kristali, Erfrischungen, cipele, 📌 i postavke ostaju */
   restartPath: () => void;
 }
 const ProgressContext = createContext<Ctx | null>(null);
@@ -116,9 +106,12 @@ function parse(raw: string | null): Saved {
   if (!raw) return EMPTY;
   try {
     const saved = { ...EMPTY, ...(JSON.parse(raw) as Partial<Saved>) };
-    saved.settings = { ...EMPTY.settings, ...saved.settings };
+    // stara polja (XP, Regenjacken, Rückenwind, Wandernadeln, niz dana) se više ne čuvaju
+    for (const k of ['xp', 'xpByDay', 'shields', 'shieldDays', 'boost', 'badges', 'reviews', 'days']) delete (saved as Record<string, unknown>)[k];
+    const fs = saved.settings?.fontScale;
+    saved.settings = { fontScale: fs === 'm' || fs === 'l' || fs === 'xl' ? fs : 'm' };
     if (saved.contentVersion !== CONTENT_VERSION) {
-      // Sadržaj je prešao s lema na oblike riječi: put kreće ispočetka, a kristali i niz dana ostaju.
+      // Sadržaj je prešao s lema na oblike riječi: put kreće ispočetka, a kristali ostaju.
       saved.completed = [];
       saved.lemmas = {};
       saved.stars = {};
@@ -151,11 +144,9 @@ function parse(raw: string | null): Saved {
   } catch { return EMPTY; }
 }
 
-/** Zajednički kraj lekcije, ponavljanja, odmorišta i učenja napamet: današnji dan (niz) i Bergkristalle. */
+/** Zajednički kraj lekcije, ponavljanja, odmorišta i učenja napamet: Bergkristalle. */
 function award(s: Saved, gems: number): { next: Saved; reward: Reward } {
-  const t = today();
-  const next: Saved = { ...s, days: s.days.includes(t) ? s.days : [...s.days, t], gems: s.gems + gems };
-  return { next, reward: { gems } };
+  return { next: { ...s, gems: s.gems + gems }, reward: { gems } };
 }
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
@@ -226,7 +217,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const finishReview: Ctx['finishReview'] = (answers) => {
     const s = state;
-    const { next, reward } = award({ ...s, lemmas: apply(s, answers), reviews: s.reviews + 1 }, GEMS.review);
+    const { next, reward } = award({ ...s, lemmas: apply(s, answers) }, GEMS.review);
     setState(next);
     return reward;
   };
@@ -335,7 +326,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     .sort((a, b) => acc(a[1]) - acc(b[1])).map(([k]) => k);
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
-    nextLesson, dueLemmas, weakLemmas, streak: streakOf(state.days, state.shieldDays),
+    nextLesson, dueLemmas, weakLemmas,
     startLesson, finishLesson, finishReview, finishCamp, buyKiosk, bootsOf, buyBoots, setSettings, toggleSaved, isSaved, finishMemo,
     createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
   };
