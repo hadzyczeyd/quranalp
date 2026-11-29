@@ -119,6 +119,8 @@ let linked = 0, wordsTotal = 0;
 // etwas zuwider“): { id: { target, gloss, occ? } }. `target` = istaknuti dio rečenice (cijele riječi; "" = ništa),
 // `gloss` = značenje ispod arapske riječi. Rečenica (context_de) i Rowwad tekst se ne mijenjaju.
 const FIXES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'target-fixes.json'), 'utf8'));
+// { "F0034-E03": { id: "F0034-S03", …novi primjer } | null } — napravi ga content/swap/package.mjs
+const SWAPS = fs.existsSync(path.join(ROOT, 'content', 'example-swaps.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'example-swaps.json'), 'utf8')) : {};
 const isL = (ch) => !!ch && /\p{L}|\p{N}/u.test(ch);
 function findWhole(ctx, target, occ = 1) {
   let from = 0, n = 0;
@@ -179,7 +181,10 @@ SIZES.forEach((size, gi) => {
   keptPos += size;
   for (const { g, f } of slice) {
     const key = f.form_id.replace('QAC-', ''); // "F0001"
+    // zamjene primjera bez vidljive njemačke riječi (content/swap, 29.11.2026): novi ajet s novim id-om (…-S0n), null = uklonjen
     const exs = g.examples.filter((e) => e.form_id === f.form_id)
+      .map((e) => { const sw = SWAPS[e.example_id.replace('QAC-', '')]; return sw === undefined ? e : sw && { ...e, ...sw, example_id: `QAC-${sw.id}` }; })
+      .filter(Boolean)
       .sort((x, y) => surahRank(x.surah) - surahRank(y.surah) || x.ayah - y.ayah || x.target_word_position - y.target_word_position);
     const examples = [];
     for (const e0 of exs) {
@@ -274,11 +279,11 @@ for (const old of ['lemmas.json', 'text/en.json']) fs.rmSync(path.join(OUT, old)
 const exCount = lessons.reduce((s, l) => s + l.examples.length, 0);
 // ispravke za izostavljena vlastita imena se tiho preskaču (ostaju u fajlovima ako se imena opet uključe)
 const isNameFix = (id) => NAME_SKIP.has(id.slice(0, 5));
-for (const id of Object.keys(FIXES)) if (!(id in text.ex) && !isNameFix(id)) fail(`target-fixes.json: nepoznat primjer ${id}`);
+for (const id of Object.keys(FIXES)) if (!(id in text.ex) && !isNameFix(id) && !(id in SWAPS)) fail(`target-fixes.json: nepoznat primjer ${id}`);
 if (LEVEL_DONE.de.length !== levels.length || LEVEL_CHEER.de.length !== levels.length) fail(`LEVEL_DONE/LEVEL_CHEER: treba ${levels.length} redova`);
 for (const k of Object.keys(MEANING_FIXES)) if (k !== '_' && !(k in text.forms) && !isNameFix(k)) fail(`meaning-fixes.json: nepoznat oblik ${k}`);
 for (const [x, n] of textFixUsed) if (!n) fail(`text-fixes.json: „${x.from}“ (${x.ref}) nigdje nije nađeno`);
-for (const id of [...Object.keys(TEXT_FIXES.excerpts), ...Object.keys(TEXT_FIXES.examples ?? {})]) if (!(id in text.ex) && !isNameFix(id)) fail(`text-fixes.json: nepoznat primjer ${id}`);
+for (const id of [...Object.keys(TEXT_FIXES.excerpts), ...Object.keys(TEXT_FIXES.examples ?? {})]) if (!(id in text.ex) && !isNameFix(id) && !(id in SWAPS)) fail(`text-fixes.json: nepoznat primjer ${id}`);
 for (const k of Object.keys(GRAMMAR_FIXES)) if (k !== '_' && !(k in text.forms) && !isNameFix(k)) fail(`grammar-fixes.json: nepoznat oblik ${k}`);
 // u značenju nema padeža ni transliteracija (stoje samo u redu „Grammatik“)
 for (const [k, f] of Object.entries(text.forms)) if (/\b(Nominativ|Akkusativ|Genitiv|unbestimmt)\b|[āīūʿʾḥṣḍṭẓ]/.test(f.meaning)) console.warn(`  napomena ${k}: „${f.meaning}“`);

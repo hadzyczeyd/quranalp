@@ -1,6 +1,6 @@
 # Prüfung der Versteile und Daten
 
-_2026-11-27 · 1050 Wörter, 3223 Beispiele, 21 Etappen._
+_2026-11-29 · 1050 Wörter, 3220 Beispiele, 21 Etappen._
 
 **Datenfehler:** keine
 
@@ -128,7 +128,7 @@ _2026-11-27 · 1050 Wörter, 3223 Beispiele, 21 Etappen._
 
 - **ٱلْعِلْمَ** 28:80 [F0974-E02] (Wörter 1–8 von 16): „Aber diejenigen, denen das Wissen gegeben worden war, sagten: „Wehe euch! Die Belohnung Allahs ist besser.““
 
-## E – beginnt mitten im Satz (47)
+## E – beginnt mitten im Satz (45)
 
 - **ٱلَّذِينَ** 2:3 [F0005-E01] (Wörter 1–3 von 8): „die an das Verborgene glauben“
 - **لَهُمْ** 17:9 [F0020-E03] (Wörter 13–16 von 16): „dass es für sie großen Lohn geben wird“
@@ -136,7 +136,6 @@ _2026-11-27 · 1050 Wörter, 3223 Beispiele, 21 Etappen._
 - **يُؤْمِنُونَ** 2:3 [F0088-E01] (Wörter 1–3 von 8): „die an das Verborgene glauben“
 - **ٱلسَّمَآءِ** 57:4 [F0089-E02] (Wörter 21–24 von 36): „was vom Himmel herabkommt und was dorthin aufsteigt“
 - **لَكَ** 2:30 [F0121-E03] (Wörter 18–22 von 28): „wo wir Dich doch lobpreisen und Deine Heiligkeit rühmen“
-- **هِىَ** 9:40 [F0137-E02] (Wörter 37–40 von 43): „während Allahs Wort (doch) das hohe ist“
 - **يَقُولُ** 9:40 [F0149-E03] (Wörter 16–23 von 43): „als sie beide in der Höhle waren und er dann zu seinem Gefährten sagte: „Sei nicht traurig! Wahrlich, Allah ist mit uns!““
 - **ٱلصَّلَوٰةَ** 2:3 [F0180-E01] (Wörter 1–5 von 8): „die an das Verborgene glauben, (und) das Gebet verrichten“
 - **رَسُولِهِۦ** 48:9 [F0280-E01] (Wörter 1–3 von 8): „damit ihr an Allah und Seinen Gesandten glaubt“
@@ -153,7 +152,6 @@ _2026-11-27 · 1050 Wörter, 3223 Beispiele, 21 Etappen._
 - **كُتِبَ** 9:121 [F0698-E02] (Wörter 7–14 von 18): „noch durchqueren sie ein Tal, ohne dass es ihnen (als gute Tat) aufgeschrieben würde“
 - **أَمْرُ** 9:48 [F0713-E03] (Wörter 9–16 von 16): „bis die Wahrheit kam und die Anordnung Allahs erschien, obwohl es ihnen zuwider war“
 - **يَرْجُونَ** 2:218 [F0764-E02] (Wörter 10–13 von 16): „jene hoffen auf Allahs Barmherzigkeit“
-- **عَلَيْهِنَّ** 24:60 [F0765-E03] (Wörter 8–13 von 23): „ist es kein Vergehen, wenn sie ihre (Ober-)Gewänder ablegen“
 - **ٱلظُّلُمَٰتِ** 33:43 [F0766-E03] (Wörter 6–10 von 13): „damit Er euch aus den Finsternissen ins Licht hinausbringt“
 - **رَبُّهُمْ** 51:16 [F0780-E01] (Wörter 1–4 von 9): „sie nehmen, was ihr Herr ihnen gegeben hat“
 - **ٱلْبَرِّ** 6:97 [F0790-E02] (Wörter 6–11 von 16): „damit ihr euch durch sie rechtleiten lasst in den Finsternissen des Festlandes und des Meeres“
@@ -178,7 +176,8 @@ _2026-11-27 · 1050 Wörter, 3223 Beispiele, 21 Etappen._
 - **حَرَجٌ** 33:37 [F0957-E03] (Wörter 32–40 von 48): „damit für die Gläubigen kein Grund zur Bedrängnis bestehe“
 - **ٱلسَّاعَةِ** 21:49 [F0959-E02] (Wörter 5–8 von 8): „die ihren Herrn im Verborgenen fürchten und die wegen der Stunde besorgt sind“
 
-## Nur ein Beispiel (1)
+## Nur ein Beispiel (2)
 
+- مَا ((verstärkend, wird nicht übersetzt); z. B. „wo auch immer“)
 - بَنَاتِ (die Töchter (von …))
 
