@@ -15,7 +15,7 @@ import { useProgress } from '@/lib/progress';
 import { KIOSK } from '@/lib/rewards';
 import { C, F, monthYear } from '@/theme';
 
-/** Profil: jednostavne brojke (i Wandertage in Folge), Textgröße, meni, Mein Rucksack (kiosk) i Wanderabzeichen (etape). */
+/** Profil: jednostavne brojke, Textgröße, meni, Mein Rucksack (kiosk) i Wanderabzeichen (etape). */
 export default function ProfileScreen() {
   const p = useProgress();
   const { width, fontScale } = useWindowDimensions();
@@ -58,7 +58,6 @@ export default function ProfileScreen() {
         <Stat narrow={narrow} icon="book" color={C.pri} n={words} of={LESSONS.length} label={tr('words learned')} />
         <Stat narrow={narrow} icon="flag" color={C.gold} n={flags} label={tr('flags')} />
         <Stat narrow={narrow} icon="diamond" color="#7B4FC9" n={p.gems} label={tr('crystals')} onPress={() => go('/trgovina')} />
-        <Stat narrow={narrow} icon="footsteps" color="#D9631E" n={p.streak} label={tr('hiking days in a row')} />
         <Stat narrow={narrow} icon="ribbon" color={C.goldDark} n={stagesDone.length} of={LEVELS.length} label={tr('stages')} />
       </View>
 
@@ -134,7 +133,7 @@ const s = StyleSheet.create({
   since: { fontFamily: F.text, fontSize: 13, color: 'rgba(255,255,255,0.8)' },
   editBtn: { width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
   stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  stat: { flexGrow: 1, flexBasis: '30%', backgroundColor: C.card, borderRadius: 16, padding: 10, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, gap: 2 },
+  stat: { flexGrow: 1, flexBasis: '45%', backgroundColor: C.card, borderRadius: 16, padding: 10, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, gap: 2 },
   statTop: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   statN: { fontFamily: F.bold, fontSize: 20 },
   statOf: { fontFamily: F.medium, fontSize: 12, color: C.inkSoft },

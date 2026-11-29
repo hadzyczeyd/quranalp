@@ -57,7 +57,7 @@ export default function Progress() {
     ) : <Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
       <Text style={s.h1}>{tr('My words')}</Text>
       <View style={s.stats}>
-        {/* samo riječi (Wandertage i Fähnchen su u profilu; Lektionen = Wörter, pa jedna kartica) */}
+        {/* samo riječi (Fähnchen su u profilu; Lektionen = Wörter, pa jedna kartica) */}
         <Stat icon="book" color={C.pri} n={entries.length} of={LESSONS.length} label={tr('words learned')} />
         <Stat icon="eye" color={C.gold} n={recognized} label={tr('recognized in a new verse')} />
       </View>

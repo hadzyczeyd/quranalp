@@ -140,7 +140,7 @@ export const DE: Record<string, string> = {
   'Save parts of verses with 📌 in the lessons — they come back here to memorise.': 'Speichere Versteile mit 📌 – hier lernst du sie auswendig.',
   'Translation of the meanings: Rowwad Translation Center, QuranEnc.com': 'Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com',
   'Start from the beginning': 'Von vorne beginnen', 'Start again': 'Neu beginnen',
-  'Start again from stage 1? Your words, stages and flags are reset so you can repeat everything. XP, jewels, streak, badges and saved verses stay.': 'Wieder bei Etappe 1 beginnen? Wörter, Etappen und Fähnchen werden zurückgesetzt, damit du alles wiederholen kannst. Bergkristalle, Rucksack, Wanderschuhe, Wandertage und gespeicherte Verse bleiben.',
+  'Start again from stage 1? Your words, stages and flags are reset so you can repeat everything. XP, jewels, streak, badges and saved verses stay.': 'Wieder bei Etappe 1 beginnen? Wörter, Etappen und Fähnchen werden zurückgesetzt, damit du alles wiederholen kannst. Bergkristalle, Rucksack, Wanderschuhe und gespeicherte Verse bleiben.',
   'Delete profile': 'Profil löschen', 'Delete': 'Löschen', 'Cancel': 'Abbrechen', 'Save': 'Speichern', 'Back': 'Zurück',
   'Delete “{name}” and all of its progress on this phone? This cannot be undone.': '„{name}“ und den gesamten Fortschritt auf diesem Telefon löschen? Das kann nicht rückgängig gemacht werden.',
   'Edit profile': 'Profil bearbeiten', 'New profile': 'Neues Profil', 'Each profile has its own words, crystals, boots and badges.': 'Jedes Profil hat eigene Wörter, Bergkristalle, Wanderschuhe und Wanderabzeichen.',
