@@ -21,6 +21,7 @@ import { MAX_FONT_MULT, fitLine, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
+import { BOOTS } from '@/lib/rewards';
 import { C, F, altitudeLabel, altitudeWordsLabel, etappeOf, groundOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
 
 // Staza: svaki čvor ima red fiksne visine; pomak lijevo-desno daje vijugavu stazu.
@@ -116,6 +117,7 @@ export default function Home() {
         ListHeaderComponent={
           <View style={[s.inner, { paddingBottom: SEP }]} onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}>
             <CurrentLevelCard level={currentLevel} />
+            <BootsReminder level={currentLevel} />
             {p.dueLemmas.length > 0 ? (
               <Btn kind="secondary" icon="refresh" title={tr('Review words ({n})', { n: p.dueLemmas.length })} onPress={() => go('/ponavljanje')} />
             ) : p.weakLemmas.length > 0 ? (
@@ -198,6 +200,39 @@ function CurrentLevelCard({ level }: { level: Level }) {
           onPress={() => go(isCamp(next) ? { pathname: '/kamp/[id]', params: { id: next } } : { pathname: '/lekcija/[id]', params: { id: next } })} />
       )}
     </View>
+  );
+}
+
+/**
+ * Prije početka nove etape (2–21, još nijedna riječ etape naučena, cipele za nju još nisu određene): treptava kartica
+ * „Neue Wanderschuhe für Etappe N? Du hast X Bergkristalle.“ → Ausrüstung. Nestane čim etapa počne.
+ */
+function BootsReminder({ level }: { level: Level }) {
+  const p = useProgress();
+  const pulse = useSharedValue(1);
+  const startedStage = level.lessons.some((id) => p.completed.includes(id));
+  const cheapest = Math.min(...BOOTS.filter((b) => !p.ownedBoots.includes(b.id)).map((b) => b.price));
+  // već izabrane nove cipele za ovu etapu = drugačije od cipela prethodne etape → podsjetnik nestane
+  const newPicked = p.boots !== p.bootsOf(level.n - 1);
+  const show = level.n > 1 && !!p.nextLesson && !startedStage && !(String(level.n) in p.stageBoots) && !newPicked
+    && (p.gems >= cheapest || p.ownedBoots.length > 1);
+  useEffect(() => {
+    if (!show) return;
+    pulse.value = withRepeat(withSequence(withTiming(0.55, { duration: 700 }), withTiming(1, { duration: 700 })), -1);
+    return () => cancelAnimation(pulse);
+  }, [show, pulse]);
+  const glow = useAnimatedStyle(() => ({ opacity: pulse.value }));
+  if (!show) return null;
+  return (
+    <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" style={({ pressed }) => [s.bootsTip, pressed && { opacity: 0.8 }]}>
+      <Animated.View style={[StyleSheet.absoluteFill, s.bootsGlow, glow]} pointerEvents="none" />
+      <Text style={s.bootsIcon}>🥾</Text>
+      <View style={{ flex: 1 }}>
+        <Text style={s.bootsTitle} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('New hiking boots for stage {n}?', { n: level.n })}</Text>
+        <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('You have {g} crystals. Choose new boots in the equipment shop.', { g: p.gems })}</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
+    </Pressable>
   );
 }
 
@@ -313,6 +348,11 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
 }
 
 const s = StyleSheet.create({
+  bootsTip: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12, backgroundColor: C.card, borderWidth: 2, borderColor: C.gold, overflow: 'hidden' },
+  bootsGlow: { backgroundColor: C.goldSoft },
+  bootsIcon: { fontSize: 26 },
+  bootsTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink },
+  bootsText: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, lineHeight: 18, marginTop: 2 },
   safe: { flex: 1, backgroundColor: C.bg },
   topBar: {
     paddingHorizontal: 16, paddingTop: 6, paddingBottom: 10, gap: 12, flexDirection: 'row', alignItems: 'center',
