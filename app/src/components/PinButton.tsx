@@ -20,7 +20,7 @@ export function PinButton({ fragment, color, compact }: { fragment: Fragment; co
   const c = color ?? { main: C.pri, dark: C.priDark, soft: C.priSoft };
   return (
     <Pressable onPress={() => { buzz.tap(); p.toggleSaved(id); }} accessibilityRole="button" accessibilityState={{ selected: on }}
-      accessibilityLabel={on ? tr('Saved') : tr('Save')} hitSlop={8}
+      accessibilityLabel={on ? tr('Saved') : tr('Put on the list to learn by heart')} hitSlop={8}
       style={[compact ? s.pinSmall : s.pin, on && { backgroundColor: c.soft, borderColor: c.main }]}>
       <Text style={[compact ? s.pinIcon : s.pinText, on && { color: c.dark }]}>{compact ? '📌' : `📌 ${on ? tr('Saved') : tr('Save')}`}</Text>
     </Pressable>

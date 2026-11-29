@@ -152,12 +152,7 @@ function LessonScreen({ id }: { id: string }) {
           </View>
         </View>
         {/* riječ i ajeti na jednom ekranu — nalog „Tippe das Wort …“ stoji samo na zelenom dugmetu dolje */}
-        {/* 📌: na početku puta objašnjenje, poslije samo kratak podsjetnik */}
-        <Body style={{ fontSize: 14, lineHeight: 20, color: C.inkSoft }}>
-          {completedBefore.size < 3
-            ? tr('With 📌 you save part of a verse to learn by heart – you practise it at the next stop (also under Profile → Saved verses).')
-            : tr('📌 = save part of a verse')}
-        </Body>
+        {/* 📌 se ne objašnjava u svakoj lekciji: dovoljan je znak kod ajeta (objašnjenje: Info i „Gespeicherte Verse“) */}
         {contextExamples.map((e, i) => (
           <ContextCard key={e.ref} example={e} index={i} color={color} scale={scale} known={knownBefore} lemma={lesson.lemma}
             onOpen={() => setOpened((o) => new Set(o).add(e.ref))} play={(loc) => sound.word(loc, locsOf(e))}

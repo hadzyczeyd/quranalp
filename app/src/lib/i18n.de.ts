@@ -122,8 +122,9 @@ export const DE: Record<string, string> = {
   'Saved': 'Gespeichert', 'Saved verses': 'Gespeicherte Verse', 'Remove': 'Entfernen',
   'Share as PDF': 'Als PDF teilen', 'Creating PDF…': 'PDF wird erstellt …', 'Share PDF': 'PDF teilen',
   'The PDF could not be created.': 'Das PDF konnte nicht erstellt werden.',
-  'Learn these parts of verses by heart. As a PDF you can send them to yourself, e.g. by e-mail.': 'Zum Auswendiglernen – auch als PDF.',
-  'Nothing saved yet. In a lesson, tap “📌 Save” under a verse.': 'Noch nichts gespeichert. Tippe in einer Lektion auf „📌 Speichern“.',
+  'Learn these parts of verses by heart. As a PDF you can send them to yourself, e.g. by e-mail.': 'Mit 📌 beim Vers gespeichert – zum Auswendiglernen am Rastplatz, auch als PDF.',
+  'Nothing saved yet. In a lesson, tap “📌 Save” under a verse.': 'Noch leer. Mit 📌 beim Vers setzt du einen Versteil auf die Liste zum Auswendiglernen.',
+  'Put on the list to learn by heart': 'Auf die Liste zum Auswendiglernen setzen',
   // 📌 auswendig lernen (Rastplatz / Hütte, nach Wahl)
   'Memorise verses': 'Verse auswendig lernen', 'Memorise': 'Auswendig lernen', 'known by heart': 'auswendig',
   'Listen & read': 'Hören & lesen', 'Some words hidden': 'Einige Wörter ausgeblendet', 'More words hidden': 'Mehr Wörter ausgeblendet',
