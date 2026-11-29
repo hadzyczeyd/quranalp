@@ -93,13 +93,7 @@ function SingleQuestion({ q, scale, onDone }: {
           })}
         </View>
       )}
-      {/* prvo „Weiter“ (vidljivo bez skrolanja), ispod prijevod ajeta */}
-      {done && (
-        <FeedbackBar correct={!!correct}
-          text={correct ? undefined : q.kind === 'meaning' ? tr('Here it means: “{a}”.', { a: q.answer })
-            : q.word.gloss ? tr('The correct word is marked in green (“{g}”).', { g: q.word.gloss }) : tr('The correct word is marked in green.')}
-          onNext={() => onDone([{ lemmas: q.kind === 'spot' ? [q.lemma] : q.word.lemmas, correct: !!correct }])} />
-      )}
+      {/* prvo prijevod ajeta (da se pročita), a „Richtig! / Weiter“ na dnu */}
       {done && (
         <Card style={{ gap: 4, padding: 12 }}>
           <View style={s.refRow}>
@@ -108,6 +102,12 @@ function SingleQuestion({ q, scale, onDone }: {
           </View>
           <Translation fragment={fragment} scale={scale * 0.9} />
         </Card>
+      )}
+      {done && (
+        <FeedbackBar correct={!!correct}
+          text={correct ? undefined : q.kind === 'meaning' ? tr('Here it means: “{a}”.', { a: q.answer })
+            : q.word.gloss ? tr('The correct word is marked in green (“{g}”).', { g: q.word.gloss }) : tr('The correct word is marked in green.')}
+          onNext={() => onDone([{ lemmas: q.kind === 'spot' ? [q.lemma] : q.word.lemmas, correct: !!correct }])} />
       )}
     </View>
   );
