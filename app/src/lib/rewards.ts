@@ -6,7 +6,8 @@
  */
 
 /** Bergkristalle: 1 Fähnchen = 1 💎; ponavljanje +2; versteil novo naučen napamet +1 */
-export const GEMS = { review: 2, memo: 1 } as const;
+// ponavljanje: na početnoj stranici i na odmorištu +2, na kraju etape (riječi cijele etape) +5
+export const GEMS = { review: 2, memo: 1, camp: 2, stageReview: 5 } as const;
 
 export type KioskKind = 'fruit' | 'drink' | 'food';
 export interface KioskItem { id: string; emoji: string; name: string; price: number; kind: KioskKind }

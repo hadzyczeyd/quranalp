@@ -9,11 +9,12 @@ import { ReviewSession } from '@/components/ReviewSession';
 import { Screen } from '@/components/Screen';
 import { Body, Btn } from '@/components/ui';
 import { MAX_FONT_MULT } from '@/lib/fit';
-import { LEVELS, PATH, campById, isCamp, lessonById, quranCoverage } from '@/content';
+import { LEVELS, PATH, campById, isCamp, isStageEndCamp, lessonById, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
 import { memoItems } from '@/lib/memo';
 import { go, goBack, goReplace } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
+import { GEMS } from '@/lib/rewards';
 import { campPairs } from '@/lib/quiz';
 import { C, F, levelColor, restOfCamp } from '@/theme';
 
@@ -34,7 +35,7 @@ function CampScreen({ id }: { id: string }) {
   const keys = (camp?.lessons ?? []).map((l) => lessonById(l)?.lemma).filter((k): k is string => !!k);
   // zadnje odmorište etape: ponavljanje riječi CIJELE etape (15 riječi na 3 ekrana) i ponuda novih Wanderschuhe
   const level = camp ? LEVELS[camp.level - 1] : undefined;
-  const stageEnd = !!camp && !!level && camp.k === level.sections.length;
+  const stageEnd = !!camp && isStageEndCamp(camp.id);
   const stageKeys = (level?.lessons ?? []).map((l) => lessonById(l)?.lemma).filter((k): k is string => !!k);
   // ponavljanje: „Finde die Paare“ — 10 riječi (ova dionica + ranije naučene) na 2 ekrana
   const [items] = useState(() => (stageEnd ? campPairs(stageKeys, [], 15) : campPairs(keys, Object.keys(p.lemmas))));
@@ -84,7 +85,11 @@ function CampScreen({ id }: { id: string }) {
             <Kiosk />
           </>
         )}
-        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr(stageEnd ? 'Review the words of the whole stage' : 'Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr('then the hike goes on')}</Text></Text>
+        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr(stageEnd ? 'Review the words of the whole stage' : 'Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr('then the hike goes on')} (+{stageEnd ? GEMS.stageReview : GEMS.camp} 💎)</Text></Text>
+        {/* 📌 spremljeni dijelovi ajeta: dugme se pojavi poslije ponavljanja — ovdje se najavi */}
+        {memoCount > 0 ? (
+          <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>3. 📌 {tr('Memorise verses')} ({memoCount}) <Text style={s.optional}>({tr('if you like')})</Text></Text>
+        ) : null}
       </Screen>
     );
   }

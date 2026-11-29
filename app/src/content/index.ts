@@ -113,6 +113,8 @@ export const CAMPS: Camp[] = LEVELS.flatMap((lv) => lv.sections.map((ls, k) => (
 const CAMP_BY_ID = new Map(CAMPS.map((c) => [c.id, c]));
 export const campById = (id: string) => CAMP_BY_ID.get(id);
 export const isCamp = (id: string) => id.startsWith('camp-');
+/** zadnje odmorište etape (ponavljanje cijele etape, ponuda novih Wanderschuhe) */
+export const isStageEndCamp = (id: string) => { const c = CAMP_BY_ID.get(id); return !!c && c.k === LEVELS[c.level - 1]?.sections.length; };
 /** Cijeli put redom: oblici dionice, pa njen kamp, pa sljedeća dionica… */
 export const PATH: string[] = LEVELS.flatMap((lv) => lv.sections.flatMap((ls, k) => [...ls, `camp-${lv.n}-${k + 1}`]));
 export const levelOfItem = (id: string) => (isCamp(id) ? LEVELS[(campById(id)?.level ?? 1) - 1] : levelOfLesson(id));

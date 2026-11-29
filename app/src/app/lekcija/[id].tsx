@@ -21,6 +21,7 @@ import { MAX_FONT_MULT } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { go, goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
+import { GEMS } from '@/lib/rewards';
 import { lessonExercises } from '@/lib/quiz';
 import { nextPraise } from '@/lib/praise';
 import { C, F, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
@@ -189,9 +190,10 @@ function LessonScreen({ id }: { id: string }) {
           : null}
         {reward?.levelDone && lv ? (
           <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark, fontSize: 23 }]}>
-            {/* „Die erste Etappe geschafft – 52 Bergkristalle gewonnen“ (kristali = Fähnchen iz lekcija ove etape) */}
+            {/* „Die erste Etappe geschafft – 60 Bergkristalle gewonnen“: Fähnchen iz lekcija + ponavljanja na odmorištima ove etape */}
             {lv.done || tr('Level {n} conquered!', { n: lv.n })} – {tr('{g} crystals won', {
-              g: lv.lessons.reduce((n, x) => n + (x === lesson.id ? reward.stars : p.stars[x] ?? 0), 0),
+              g: lv.lessons.reduce((n, x) => n + (x === lesson.id ? reward.stars : p.stars[x] ?? 0), 0)
+                + GEMS.camp * p.completed.filter((x) => x.startsWith(`camp-${lv.n}-`)).length,
             })}
           </Animated.Text>
         ) : (

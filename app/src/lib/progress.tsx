@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, lessonById } from '@/content';
+import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, isStageEndCamp, lessonById } from '@/content';
 import type { FontScaleKey } from '@/theme';
 
 import { streakOf } from './perks';
@@ -238,7 +238,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
       current: null,
     };
-    const { next, reward } = award(base, 0);
+    const { next, reward } = award(base, isStageEndCamp(id) ? GEMS.stageReview : GEMS.camp);
     setState(next);
     return reward;
   };
