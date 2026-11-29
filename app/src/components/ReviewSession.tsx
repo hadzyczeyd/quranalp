@@ -17,7 +17,7 @@ import { Body, Btn, Label, ProgressBar } from './ui';
  * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
  * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
  */
-export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneExtra, doneIcon = 'ribbon', doneSymbol, empty, extraFooter, doneOverlay }: {
+export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneExtra, doneIcon = 'ribbon', doneSymbol, empty, extraFooter, doneOverlay, doneHero }: {
   /** kratka rečenica za motivaciju ispod naslova (odmorište) */
   doneText?: string;
   /** dodatni red ispod nje (odmorište: udio riječi Kur'ana) */
@@ -31,6 +31,8 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
   empty?: ReactNode; extraFooter?: ReactNode;
   /** preko cijelog završnog ekrana, ne prima dodire (Gipfel: kiša kristala) */
   doneOverlay?: ReactNode;
+  /** umjesto znaka odmorišta na završnom ekranu (kraj etape: Wanderabzeichen) */
+  doneHero?: ReactNode;
 }) {
   const p = useProgress();
   const scale = scaleOf(p.settings.fontScale);
@@ -60,7 +62,7 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
       <>
       <Screen header={header} tint={tint} etappe={etappe} footer={<>{extraFooter}<Btn kind={extraFooter ? 'secondary' : 'primary'} title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} /></>}>
         <View style={{ height: 4 }} />
-        {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} size={88} /> : empty}
+        {items.length > 0 ? doneHero ? <View style={{ alignSelf: 'center' }}>{doneHero}</View> : <Burst icon={doneIcon} symbol={doneSymbol} color={color} size={88} /> : empty}
         <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
         {items.length && doneText ? <Text style={[s.cheer, { color }]}>{doneText}</Text> : null}
         {items.length && doneNote ? <Body style={{ textAlign: 'center', fontFamily: F.medium, fontSize: 16, lineHeight: 22 }}>{doneNote}</Body> : null}

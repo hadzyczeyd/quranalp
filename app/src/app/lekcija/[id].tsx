@@ -2,29 +2,25 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { ArabicText } from '@/components/ArabicText';
-import { DonateReminder } from '@/components/Donate';
-import { REMINDER_STAGES } from '@/lib/donate';
-import { HikeBadge } from '@/components/EtappeIcon';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
 import { PinButton } from '@/components/PinButton';
 import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar } from '@/components/ui';
 import { stopSound, useSound, warmUpSound } from '@/components/usePlayer';
-import { LEMMAS, LESSONS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, levelOfLesson, quranCoverage, refLabel, type Example, type Word } from '@/content';
+import { LEMMAS, LESSONS, PATH, campById, focusWord, isCamp, lessonById, levelOfItem, quranCoverage, refLabel, type Example, type Word } from '@/content';
 import { preloadAudio, wordClip } from '@/lib/audio';
 import { buzz } from '@/lib/feedback';
 import { MAX_FONT_MULT } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
-import { go, goBack, goReplace } from '@/lib/nav';
+import { goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
-import { GEMS } from '@/lib/rewards';
 import { lessonExercises } from '@/lib/quiz';
 import { nextPraise } from '@/lib/praise';
-import { C, F, etappeOf, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
+import { C, F, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
 
 /**
  * Lesson = one word form in QAC frequency order:
@@ -73,7 +69,7 @@ function LessonScreen({ id }: { id: string }) {
   const [results, setResults] = useState<ExerciseResult>([]);
   // odgovori se upisuju tek na kraju lekcije (jedno snimanje umjesto jednog po odgovoru)
   const answers = useRef<Answer[]>([]);
-  const [reward, setReward] = useState<(Reward & { stars: number; levelDone: boolean }) | null>(null);
+  const [reward, setReward] = useState<(Reward & { stars: number }) | null>(null);
   // step 1: which verses the learner has "opened" by tapping the word
   const [opened, setOpened] = useState<Set<string>>(new Set());
 
@@ -95,10 +91,8 @@ function LessonScreen({ id }: { id: string }) {
     const ok = all.filter((r) => r.correct).length;
     const acc = all.length ? ok / all.length : 1;
     const stars = acc >= 0.9 ? 3 : acc >= 0.6 ? 2 : 1;
-    const lv = levelOfLesson(lesson.id);
-    const levelDone = !!lv && lv.lessons.every((x) => x === lesson.id || completedBefore.has(x)) && !completedBefore.has(lesson.id);
     const r = p.finishLesson(lesson.id, lesson.lemma, { stars }, answers.current);
-    setReward({ ...r, stars, levelDone });
+    setReward({ ...r, stars });
     buzz.ok();
   };
   const goto = (n: number, all: ExerciseResult = results) => {
@@ -182,24 +176,11 @@ function LessonScreen({ id }: { id: string }) {
   }
 
   if (step === 3) {
-    const lv = levelOfLesson(lesson.id);
     body = (
       <View style={{ gap: 12 }}>
-        {/* naučena riječ: runolist (Edelweiss); kraj etape: Wanderabzeichen sa znakom etape */}
-        {reward?.levelDone && lv
-          ? <Animated.View entering={ZoomIn.springify().damping(9)} style={{ alignSelf: 'center' }}><HikeBadge symbol={etappeOf(lv.n).symbol} size={100} /></Animated.View>
-          : null}
-        {reward?.levelDone && lv ? (
-          <Animated.Text entering={FadeInDown.delay(200)} style={[s.h1, { textAlign: 'center', color: color.dark, fontSize: 23 }]}>
-            {/* „Die erste Etappe geschafft – 60 Bergkristalle gewonnen“: Fähnchen iz lekcija + ponavljanja na odmorištima ove etape */}
-            {lv.done || tr('Level {n} conquered!', { n: lv.n })} – {tr('{g} crystals won', {
-              g: lv.lessons.reduce((n, x) => n + (x === lesson.id ? reward.stars : p.stars[x] ?? 0), 0)
-                + GEMS.camp * p.completed.filter((x) => x.startsWith(`camp-${lv.n}-`)).length,
-            })}
-          </Animated.Text>
-        ) : (
-          // naučena riječ: arapska pohvala + koliko riječi Kur'ana sada prepoznaješ i visina (pređeni put)
-          // kompaktno (runolist + pohvala u jednom redu, brojke u jednom redu), da se lista značenja ispod vidi bez skrolanja
+        {/* naučena riječ: runolist (Edelweiss) + arapska pohvala + koliko riječi Kur'ana sada prepoznaješ.
+            I zadnja riječ etape završava ovako: „Etappe geschafft“ dolazi tek na odmorištu, POSLIJE ponavljanja cijele etape. */}
+        {(
           <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 4, alignItems: 'center' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <Burst symbol="edelweiss" color={color.main} size={48} />
@@ -211,14 +192,6 @@ function LessonScreen({ id }: { id: string }) {
             </Text>
           </Animated.View>
         )}
-        {reward?.levelDone && lv && (
-          <Animated.View entering={FadeInDown.delay(300)} style={{ gap: 6 }}>
-            {lv.cheer ? <Text style={[s.levelDone, { fontFamily: F.bold, color: color.dark }]}>{lv.cheer}</Text> : null}
-            <Text style={s.levelDone}>{stageStats(completedBefore, lesson.id)}</Text>
-          </Animated.View>
-        )}
-        {/* etape 3, 7, 14, 20: podsjetnik na donaciju — odmah vidljiv (bez animacije i skrolanja), ostaje dok se ekran ne napusti */}
-        {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <DonateReminder /> : null}
         {/* naučena riječ i njena značenja u ajetima — odmah ispod naslova, da se vidi bez skrolanja */}
         <Animated.View entering={FadeInDown.delay(300)}>
           {/* kompaktno: značenje sitnije, manji razmaci (manje skrolanja) */}
@@ -253,23 +226,6 @@ function LessonScreen({ id }: { id: string }) {
         </Animated.View>
         {/* objašnjenja samo na početku puta (prvih 5 riječi), poslije ih učenik zna */}
         {completedBefore.size < 5 ? <Text style={s.rewardHint} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('1 flag = 1 crystal · spend them at the hut kiosk')}</Text> : null}
-        {/* kraj etape 3, 7, 14 i 20: samo podsjetnik — vodi na ekran „Spenden“ (Google Play) */}
-        {/* prelaz u novu etapu: savjet za 📌 spremljene versteile kao PDF */}
-        {reward?.levelDone && lv ? (
-          <Animated.View entering={FadeInDown.delay(520)}>
-            <Pressable onPress={() => go('/gespeichert')} accessibilityRole="button" style={({ pressed }) => [s.tip, pressed && { opacity: 0.8 }]}>
-              <Text style={s.tipIcon}>📌</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={s.tipTitle}>{tr('Tip: your saved verses as a PDF')}</Text>
-                <Text style={s.tipText}>{p.saved.length
-                  ? tr('You have saved {n} parts of verses. Save them as a PDF and learn them by heart – also without the app.', { n: p.saved.length })
-                  : tr('Save parts of verses with 📌 – then you can keep them as a PDF and learn them by heart.')}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
-            </Pressable>
-          </Animated.View>
-        ) : null}
-        {/* nove Wanderschuhe: ponuda je na odmorištu kraja etape (poslije obaveznog ponavljanja cijele etape) */}
         {completedBefore.size < 5 ? <Text style={s.reviewHint} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('This word comes back for review – less and less often.')}</Text> : null}
       </View>
     );
@@ -289,15 +245,6 @@ function LessonScreen({ id }: { id: string }) {
 
   // svaki novi korak i svaka nova vježba počinje od vrha ekrana
   return <Screen header={header} footer={footer} tint={color.soft} etappe={lesson.level} scrollKey={`${step}-${exIdx}`}>{body}</Screen>;
-}
-
-/** „Bravo! 3 Etappen hast du schon geschafft – das sind 15 % des Wortschatzes dieser App.“ (stanje poslije ove lekcije) */
-/** kraj etape: koliko je riječi naučeno (metri su samo u pozadini staze) */
-function stageStats(before: Set<string>, now: string) {
-  const done = (id: string) => id === now || before.has(id);
-  const words = LESSONS.filter((l) => done(l.id)).length;
-  if (words >= LESSONS.length) return tr('Bravo! You now know all {n} words in this app.', { n: LESSONS.length });
-  return tr('Bravo! Words learned so far: {w} of {t}.', { w: words, t: LESSONS.length });
 }
 
 
@@ -362,7 +309,6 @@ const s = StyleSheet.create({
   rowRef: { fontFamily: F.text, fontSize: 13, color: C.inkSoft },
   meaningAll: { fontFamily: F.bold, color: C.ink, textAlign: 'center' },
   grammar: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
-  levelDone: { fontFamily: F.medium, fontSize: 17, color: C.ink, textAlign: 'center', lineHeight: 25 },
   known: { fontFamily: F.bold, fontSize: 16, color: C.ink, textAlign: 'center', lineHeight: 22 },
   rewardLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, alignSelf: 'center', backgroundColor: C.card, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, paddingVertical: 8, paddingHorizontal: 18 },
   rewardEq: { fontFamily: F.bold, fontSize: 20, color: C.inkSoft },
@@ -376,9 +322,5 @@ const s = StyleSheet.create({
   note: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12 },
   noteText: { fontFamily: F.bold, fontSize: 15, flexShrink: 1 },
   noteSub: { fontFamily: F.text, fontSize: 13, color: C.inkSoft },
-  tip: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12, backgroundColor: C.priSoft },
-  tipIcon: { fontSize: 22 },
-  tipTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink },
-  tipText: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, lineHeight: 18, marginTop: 2 },
   badgeIcon: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
 });
