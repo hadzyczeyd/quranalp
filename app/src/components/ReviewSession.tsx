@@ -17,7 +17,7 @@ import { Body, Btn, Label, ProgressBar } from './ui';
  * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
  * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
  */
-export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneExtra, doneIcon = 'ribbon', doneSymbol, empty, extraFooter }: {
+export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneExtra, doneIcon = 'ribbon', doneSymbol, empty, extraFooter, doneOverlay }: {
   /** kratka rečenica za motivaciju ispod naslova (odmorište) */
   doneText?: string;
   /** dodatni red ispod nje (odmorište: udio riječi Kur'ana) */
@@ -29,6 +29,8 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
   etappe?: number;
   onFinish: (answers: Answer[]) => Reward; doneTitle: string; doneIcon?: 'ribbon' | 'trophy'; doneSymbol?: EtappeSymbol;
   empty?: ReactNode; extraFooter?: ReactNode;
+  /** preko cijelog završnog ekrana, ne prima dodire (Gipfel: kiša kristala) */
+  doneOverlay?: ReactNode;
 }) {
   const p = useProgress();
   const scale = scaleOf(p.settings.fontScale);
@@ -55,6 +57,7 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
 
   if (items.length === 0 || i >= items.length) {
     return (
+      <>
       <Screen header={header} tint={tint} etappe={etappe} footer={<>{extraFooter}<Btn kind={extraFooter ? 'secondary' : 'primary'} title={tr('Back to the path')} icon="map" onPress={() => goReplace('/')} /></>}>
         <View style={{ height: 4 }} />
         {items.length > 0 ? <Burst icon={doneIcon} symbol={doneSymbol} color={color} size={88} /> : empty}
@@ -68,6 +71,8 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
         </Body>
         {items.length ? doneExtra : null}
       </Screen>
+      {items.length ? doneOverlay : null}
+      </>
     );
   }
   const it = items[i];

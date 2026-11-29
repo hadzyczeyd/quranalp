@@ -57,7 +57,7 @@ export default function ProfileScreen() {
         {/* Lektionen = gelernte Wörter, zato samo jedna kartica */}
         <Stat narrow={narrow} icon="book" color={C.pri} n={words} of={LESSONS.length} label={tr('words learned')} />
         <Stat narrow={narrow} icon="flag" color={C.gold} n={flags} label={tr('flags')} />
-        <Stat narrow={narrow} icon="diamond" color="#7B4FC9" n={p.gems} label={tr('crystals')} onPress={() => go('/trgovina')} />
+        <Stat narrow={narrow} icon="diamond" color="#7B4FC9" n={p.gems} label={tr('crystals')} onPress={() => go('/regeln')} />
         <Stat narrow={narrow} icon="ribbon" color={C.goldDark} n={stagesDone.length} of={LEVELS.length} label={tr('stages')} />
       </View>
 

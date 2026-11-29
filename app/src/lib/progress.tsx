@@ -1,9 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, isStageEndCamp, lessonById } from '@/content';
+import { EXAMPLE_BY_ID, LEMMA_CONTEXT, LEVELS, PATH, campById, isStageEndCamp, lessonById } from '@/content';
 import type { FontScaleKey } from '@/theme';
 
-import { BOOTS, GEMS, type KioskItem } from './rewards';
+import { BOOTS, GEMS, STARTER_BOOTS, prizeBoots, type KioskItem } from './rewards';
 import { answer, introduce, today, type AnswerKind, type LemmaState } from './srs';
 import { loadItem, removeItem, saveItem } from './storage';
 
@@ -12,7 +12,7 @@ import { loadItem, removeItem, saveItem } from './storage';
  * Tokom lekcije se ništa ne upisuje (staza ispod se ne iscrtava ponovo) — sve se upiše odjednom na kraju.
  *
  * Nagrade (jednostavno, vidi lib/rewards.ts): Fähnchen (1–3) po lekciji = isto toliko Bergkristalle;
- * kristali se troše u Hüttenkiosku na odmorištu i na Wanderschuhe.
+ * kristali se troše u Hüttenkiosku na odmorištu; Wanderschuhe se osvajaju (vidi BOOTS).
  * (Stara polja xp/xpByDay/shields/shieldDays/boost/badges/reviews/days i postavke showTranslation/dailyGoal
  * se pri učitavanju brišu iz zapisa — 29.11.2026.)
  */
@@ -35,9 +35,11 @@ interface Saved {
   memo: Record<string, 'ok' | 'again'>;
   /** Hüttenkiosk: šta je učenik sebi „priuštio“ na odmorištu (id -> broj) — „Mein Rucksack“ */
   rucksack: Record<string, number>;
-  /** obučene Wanderschuhe (boja na stazi) i kupljene boje */
+  /** obučene Wanderschuhe (boja na stazi) i dostupne boje (početne + osvojene na kraju etapa 5/10/15/20) */
   boots: string;
   ownedBoots: string[];
+  /** početne cipele (Orange ili Grün) izabrane prije 1. etape */
+  bootsChosen: boolean;
   /** boja cipela po etapi (broj etape -> boja): određuje se na prvoj lekciji etape; nove cipele vrijede od sljedeće etape */
   stageBoots: Record<string, string>;
 }
@@ -52,12 +54,12 @@ const progressKey = (id: string) => `hd/progress/${id}`;
 const EMPTY: Saved = {
   version: 1, completed: [], current: null, lemmas: {}, settings: { fontScale: 'm' },
   stars: {}, contentVersion: CONTENT_VERSION, gems: 0, saved: [], memo: {},
-  rucksack: {}, boots: 'orange', ownedBoots: ['orange'], stageBoots: {},
+  rucksack: {}, boots: 'orange', ownedBoots: [...STARTER_BOOTS], bootsChosen: false, stageBoots: {},
 };
 
 export interface Answer { lemma: string; kind: AnswerKind; correct: boolean }
 /** nagrada na kraju lekcije, ponavljanja, odmorišta ili učenja napamet: samo Bergkristalle */
-export interface Reward { gems: number }
+export interface Reward { gems: number; /** nove Wanderschuhe osvojene na kraju etape */ boots?: string }
 
 interface Ctx extends Saved {
   ready: boolean;
@@ -78,8 +80,8 @@ interface Ctx extends Saved {
   buyKiosk: (items: KioskItem[]) => boolean;
   /** boja cipela na stazi za etapu n (završene etape zadržavaju svoju boju) */
   bootsOf: (level: number) => string;
-  /** Wanderschuhe: kupi (ako još nisu kupljene) i obuj */
-  buyBoots: (id: string) => boolean;
+  /** Wanderschuhe obuti (samo dostupne boje); prvi izbor prije 1. etape označi `bootsChosen` */
+  wearBoots: (id: string) => boolean;
   setSettings: (s: Partial<Settings>) => void;
   /** 📌 spremi / ukloni dio ajeta (ID primjera) */
   toggleSaved: (exampleId: string) => void;
@@ -105,7 +107,8 @@ const spanOf = (id: string) => {
 function parse(raw: string | null): Saved {
   if (!raw) return EMPTY;
   try {
-    const saved = { ...EMPTY, ...(JSON.parse(raw) as Partial<Saved>) };
+    const rawSaved = JSON.parse(raw) as Partial<Saved>;
+    const saved = { ...EMPTY, ...rawSaved };
     // stara polja (XP, Regenjacken, Rückenwind, Wandernadeln, niz dana) se više ne čuvaju
     for (const k of ['xp', 'xpByDay', 'shields', 'shieldDays', 'boost', 'badges', 'reviews', 'days']) delete (saved as Record<string, unknown>)[k];
     const fs = saved.settings?.fontScale;
@@ -134,11 +137,21 @@ function parse(raw: string | null): Saved {
     // kiosk i cipele (oštećeni podaci ne smiju srušiti aplikaciju)
     const rs = saved.rucksack && typeof saved.rucksack === 'object' ? saved.rucksack : {};
     saved.rucksack = Object.fromEntries(Object.entries(rs).filter(([, n]) => typeof n === 'number' && n > 0));
-    const owned = Array.isArray(saved.ownedBoots) ? saved.ownedBoots.filter((b) => BOOTS.some((x) => x.id === b)) : [];
-    saved.ownedBoots = owned.includes('orange') ? owned : ['orange', ...owned];
+    // cipele: početne su uvijek dostupne, nagradne samo ako su osvojene.
+    // Stari zapis (prije 29.11.2026, kad su se cipele kupovale) nema `bootsChosen`: kupljene boje se ne prenose,
+    // nego se dodijele nagrade za već završene etape 5/10/15/20.
+    let owned: string[];
+    if (typeof rawSaved?.bootsChosen !== 'boolean') {
+      const doneStages = new Set(saved.completed.filter(isStageEndCamp).map((id) => campById(id)?.level));
+      owned = BOOTS.filter((b) => b.prize && doneStages.has(b.prize)).map((b) => b.id);
+      saved.bootsChosen = saved.completed.length > 0;
+    } else {
+      owned = Array.isArray(saved.ownedBoots) ? saved.ownedBoots.filter((b) => BOOTS.some((x) => x.id === b && x.prize)) : [];
+    }
+    saved.ownedBoots = [...STARTER_BOOTS, ...owned];
     if (!saved.ownedBoots.includes(saved.boots)) saved.boots = 'orange';
     const sb = saved.stageBoots && typeof saved.stageBoots === 'object' ? saved.stageBoots : {};
-    saved.stageBoots = Object.fromEntries(Object.entries(sb).filter(([, b]) => typeof b === 'string' && BOOTS.some((x) => x.id === b)));
+    saved.stageBoots = Object.fromEntries(Object.entries(sb).filter(([, b]) => typeof b === 'string' && saved.ownedBoots.includes(b)));
     if (typeof saved.gems !== 'number' || !(saved.gems >= 0)) saved.gems = 0;
     return saved;
   } catch { return EMPTY; }
@@ -229,7 +242,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       completed: s.completed.includes(id) ? s.completed : [...s.completed, id],
       current: null,
     };
-    const { next, reward } = award(base, isStageEndCamp(id) ? GEMS.stageReview : GEMS.camp);
+    const stageEnd = isStageEndCamp(id);
+    const { next, reward } = award(base, stageEnd ? GEMS.stageReview : GEMS.camp);
+    // kraj etape 5/10/15/20: nove Wanderschuhe kao nagrada
+    const prize = stageEnd ? prizeBoots(campById(id)?.level ?? 0) : undefined;
+    if (prize && !next.ownedBoots.includes(prize.id)) {
+      setState({ ...next, ownedBoots: [...next.ownedBoots, prize.id] });
+      return { ...reward, boots: prize.id };
+    }
     setState(next);
     return reward;
   };
@@ -254,12 +274,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     for (const lv of LEVELS) if (!sb[lv.n] && lv.lessons.some((x) => s.completed.includes(x))) sb[lv.n] = s.boots;
     return sb;
   };
-  const buyBoots = (id: string) => {
-    const b = BOOTS.find((x) => x.id === id);
-    if (!b) return false;
-    if (state.ownedBoots.includes(id)) { setState((s) => ({ ...s, stageBoots: freezeStarted(s), boots: id })); return true; }
-    if (state.gems < b.price) return false;
-    setState((s) => (s.gems < b.price ? s : { ...s, stageBoots: freezeStarted(s), gems: s.gems - b.price, ownedBoots: [...s.ownedBoots, id], boots: id }));
+  const wearBoots = (id: string) => {
+    if (!state.ownedBoots.includes(id)) return false;
+    setState((s) => ({ ...s, stageBoots: freezeStarted(s), boots: id, bootsChosen: true }));
     return true;
   };
 
@@ -327,7 +344,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
     nextLesson, dueLemmas, weakLemmas,
-    startLesson, finishLesson, finishReview, finishCamp, buyKiosk, bootsOf, buyBoots, setSettings, toggleSaved, isSaved, finishMemo,
+    startLesson, finishLesson, finishReview, finishCamp, buyKiosk, bootsOf, wearBoots, setSettings, toggleSaved, isSaved, finishMemo,
     createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
   };
 

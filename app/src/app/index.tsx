@@ -21,7 +21,7 @@ import { MAX_FONT_MULT, fitLine, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
-import { BOOTS } from '@/lib/rewards';
+import { prizeBoots } from '@/lib/rewards';
 import { C, F, altitudeLabel, altitudeWordsLabel, etappeOf, groundOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
 
 // Staza: svaki čvor ima red fiksne visine; pomak lijevo-desno daje vijugavu stazu.
@@ -56,7 +56,7 @@ export default function Home() {
   const [headerH, setHeaderH] = useState(0);
 
   // Lekcija se otvara odmah; "trenutnu lekciju" upisuje sam ekran lekcije (bez osvježavanja staze prije prelaza).
-  const open = (id: string) => go(isCamp(id) ? { pathname: '/kamp/[id]', params: { id } } : { pathname: '/lekcija/[id]', params: { id } });
+  const open = (id: string) => goItem(id, p.bootsChosen || p.completed.length > 0);
   const currentLevel = LEVELS.find((lv) => ITEMS[lv.n - 1].includes(p.nextLesson ?? '')) ?? LEVELS[LEVELS.length - 1];
   const sky = levelColor(currentLevel.n);
   const contentW = Math.min(vw, 560) - 32;
@@ -91,7 +91,7 @@ export default function Home() {
           <View style={s.chips}>
             {/* mala tabla etape = trenutna etapa (1–20) */}
             <EtappeMiniSign n={currentLevel.n} label={tr('Level {n}', { n: currentLevel.n })} />
-            <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" accessibilityLabel={tr('{n} gems, open shop', { n: p.gems })}>
+            <Pressable onPress={() => go('/regeln')} accessibilityRole="button" accessibilityLabel={tr('{n} gems, open shop', { n: p.gems })}>
               <Chip icon="diamond" text={p.gems} color="#7B4FC9" bg="#EEE6FA" />
             </Pressable>
           </View>
@@ -155,6 +155,12 @@ export default function Home() {
   );
 }
 
+/** Otvori lekciju ili odmorište; prije 1. etape prvo izbor Wanderschuhe (Orange ili Grün). */
+function goItem(id: string, bootsChosen: boolean) {
+  if (!bootsChosen) go({ pathname: '/trgovina', params: { start: '1' } });
+  else go(isCamp(id) ? { pathname: '/kamp/[id]', params: { id } } : { pathname: '/lekcija/[id]', params: { id } });
+}
+
 /** Kartica "gdje sam sada": nivo, napredak u nivou i veliko dugme. */
 function CurrentLevelCard({ level }: { level: Level }) {
   const p = useProgress();
@@ -199,39 +205,37 @@ function CurrentLevelCard({ level }: { level: Level }) {
       {next && (
         <Btn big title={nextRest ? tr('Take a break') : started ? tr('Continue learning') : tr('Start learning')} icon="play" symbol={nextRest?.symbol}
           color={{ main: '#FFFFFF', dark: 'rgba(255,255,255,0.35)', fg: color.dark }} style={{ marginTop: 4 }}
-          onPress={() => go(isCamp(next) ? { pathname: '/kamp/[id]', params: { id: next } } : { pathname: '/lekcija/[id]', params: { id: next } })} />
+          onPress={() => goItem(next, p.bootsChosen || p.completed.length > 0)} />
       )}
     </View>
   );
 }
 
 /**
- * Prije početka nove etape (2–21, još nijedna riječ etape naučena, cipele za nju još nisu određene): treptava kartica
- * „Neue Wanderschuhe für Etappe N? Du hast X Bergkristalle.“ → Ausrüstung. Nestane čim etapa počne.
+ * Poslije etape 5/10/15/20 (nova etapa još nije počela): treptava kartica „Neue Wanderschuhe gewonnen: Lila!“
+ * → Ausrüstung. Nestane kad se obuku ili čim etapa počne.
  */
 function BootsReminder({ level }: { level: Level }) {
   const p = useProgress();
   const pulse = useSharedValue(1);
   const startedStage = level.lessons.some((id) => p.completed.includes(id));
-  const cheapest = Math.min(...BOOTS.filter((b) => !p.ownedBoots.includes(b.id)).map((b) => b.price));
-  // već izabrane nove cipele za ovu etapu = drugačije od cipela prethodne etape → podsjetnik nestane
-  const newPicked = p.boots !== p.bootsOf(level.n - 1);
-  const show = level.n > 1 && !!p.nextLesson && !startedStage && !(String(level.n) in p.stageBoots) && !newPicked
-    && (p.gems >= cheapest || p.ownedBoots.length > 1);
+  const prize = prizeBoots(level.n - 1);
+  const show = !!prize && p.ownedBoots.includes(prize.id) && p.boots !== prize.id
+    && !!p.nextLesson && !startedStage && !(String(level.n) in p.stageBoots);
   useEffect(() => {
     if (!show) return;
     pulse.value = withRepeat(withSequence(withTiming(0.55, { duration: 700 }), withTiming(1, { duration: 700 })), -1);
     return () => cancelAnimation(pulse);
   }, [show, pulse]);
   const glow = useAnimatedStyle(() => ({ opacity: pulse.value }));
-  if (!show) return null;
+  if (!show || !prize) return null;
   return (
     <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" style={({ pressed }) => [s.bootsTip, pressed && { opacity: 0.8 }]}>
       <Animated.View style={[StyleSheet.absoluteFill, s.bootsGlow, glow]} pointerEvents="none" />
-      <Text style={s.bootsIcon}>🥾</Text>
+      <BootIcon size={40} color={prize.id} />
       <View style={{ flex: 1 }}>
-        <Text style={s.bootsTitle} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('New hiking boots for stage {n}?', { n: level.n })}</Text>
-        <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('You have {g} crystals. Choose new boots in the equipment shop.', { g: p.gems })}</Text>
+        <Text style={s.bootsTitle} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('New hiking boots won: {x}!', { x: tr(prize.name) })}</Text>
+        <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('Put them on for stage {n}.', { n: level.n })}</Text>
       </View>
       <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
     </Pressable>

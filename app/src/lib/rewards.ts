@@ -1,7 +1,8 @@
 /**
  * Jednostavan i povezan sistem nagrada (odluka autorice, 22.11.2026):
  *   Lektion → Fähnchen (1–3, ocjena) → isto toliko Bergkristalle
- *   Bergkristalle → Hüttenkiosk na odmorištu (hrana i piće, za zabavu) i nove Wanderschuhe (boja na stazi)
+ *   Bergkristalle → Hüttenkiosk na odmorištu (hrana i piće, za zabavu); na Gipfelu ostatak pada kao kiša kristala
+ *   Wanderschuhe se ne kupuju: početne po izboru, nove kao nagrada na kraju etapa 5, 10, 15 i 20
  * Höhenmeter su samo visina na stazi; nema ranga, XP-bodova, Rückenwinda ni Regenjacke.
  */
 
@@ -35,14 +36,25 @@ export function kioskOffer(): KioskItem[] {
   return (['fruit', 'drink', 'food'] as const).map((k) => pick(KIOSK.filter((it) => it.kind === k)));
 }
 
-export interface BootColor { id: string; name: string; price: number; upper: string; shade: string; heel: string }
-/** Wanderschuhe: boja cipela na stazi. Narandžaste su od početka. */
+export interface BootColor {
+  id: string; name: string;
+  /** nagrada na kraju etape `prize`; bez `prize` = početne cipele (Orange ili Grün, bira se prije 1. etape) */
+  prize?: number;
+  upper: string; shade: string; heel: string;
+}
+/**
+ * Wanderschuhe: boja cipela na stazi (odluka autorice, 29.11.2026) — ne kupuju se.
+ * Prije 1. etape bira se Orange ili Grün; Lila nakon 5. etape, Blau nakon 10., Rot nakon 15., Gold nakon 20.
+ */
 export const BOOTS: BootColor[] = [
-  { id: 'orange', name: 'Orange', price: 0, upper: '#F7A21B', shade: '#F59A1A', heel: '#F37E1F' },
-  { id: 'rot', name: 'Red', price: 30, upper: '#E5484D', shade: '#D93D43', heel: '#B8323A' },
-  { id: 'blau', name: 'Blue', price: 30, upper: '#3B82D6', shade: '#3274C2', heel: '#2860A6' },
-  { id: 'gruen', name: 'Green', price: 40, upper: '#3FA659', shade: '#37964F', heel: '#2D7E42' },
-  { id: 'lila', name: 'Purple', price: 50, upper: '#8E5CD9', shade: '#7F50C6', heel: '#6A41AA' },
-  { id: 'gold', name: 'Gold', price: 80, upper: '#E8C24A', shade: '#DDB43C', heel: '#C69A2A' },
+  { id: 'orange', name: 'Orange', upper: '#F7A21B', shade: '#F59A1A', heel: '#F37E1F' },
+  { id: 'gruen', name: 'Green', upper: '#3FA659', shade: '#37964F', heel: '#2D7E42' },
+  { id: 'lila', name: 'Purple', prize: 5, upper: '#8E5CD9', shade: '#7F50C6', heel: '#6A41AA' },
+  { id: 'blau', name: 'Blue', prize: 10, upper: '#3B82D6', shade: '#3274C2', heel: '#2860A6' },
+  { id: 'rot', name: 'Red', prize: 15, upper: '#E5484D', shade: '#D93D43', heel: '#B8323A' },
+  { id: 'gold', name: 'Gold', prize: 20, upper: '#E8C24A', shade: '#DDB43C', heel: '#C69A2A' },
 ];
+export const STARTER_BOOTS = BOOTS.filter((b) => !b.prize).map((b) => b.id);
 export const bootColor = (id: string | undefined) => BOOTS.find((b) => b.id === id) ?? BOOTS[0];
+/** cipele koje se dobiju na kraju etape n (ili undefined) */
+export const prizeBoots = (level: number) => BOOTS.find((b) => b.prize === level);
