@@ -17,8 +17,8 @@ immer im echten Vers. Diese Wörter machen zusammen fast zwei Drittel des gesamt
 
 🏔️ EINE WANDERUNG IN 21 ETAPPEN
 Dein Lernweg führt vom Tal über Wiese, Wald und Alm bis hinauf zum Gipfel. Jede Etappe hat ihre eigene Landschaft.
-Nach jeweils 10 Wörtern machst du Pause an einem Rastplatz oder in einer Hütte: Erfrischung im Hüttenkiosk holen
-(freiwillig), dann Wörter wiederholen – erst danach geht die Wanderung weiter. Am Ende jeder Etappe wiederholst du
+Nach jeweils 10 Wörtern machst du Pause an einem Rastplatz oder in einer Hütte: Erfrischung im Hüttenkiosk holen,
+dann Wörter wiederholen – erst danach geht die Wanderung weiter. Am Ende jeder Etappe wiederholst du
 die Wörter der ganzen Etappe und kannst neue Wanderschuhe kaufen.
 
 📖 JEDES WORT IM VERS

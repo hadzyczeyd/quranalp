@@ -69,7 +69,7 @@ function CampScreen({ id }: { id: string }) {
         {stageEnd && camp.level < LEVELS.length ? (
           // kraj etape: nove cipele po izboru (vrijede od sljedeće etape)
           <>
-            <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Buy new hiking boots (if you like)')} <Text style={s.optional}>({tr('if you like')})</Text></Text>
+            <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Buy new hiking boots (if you like)')}</Text>
             <Pressable onPress={() => go('/trgovina')} accessibilityRole="button" style={({ pressed }) => [s.boots, pressed && { opacity: 0.8 }]}>
               <Text style={{ fontSize: 26 }}>🥾</Text>
               <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>
@@ -81,14 +81,14 @@ function CampScreen({ id }: { id: string }) {
           </>
         ) : (
           <>
-            <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')} <Text style={s.optional}>({tr('if you like')})</Text></Text>
+            <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')}</Text>
             <Kiosk />
           </>
         )}
         <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr(stageEnd ? 'Review the words of the whole stage' : 'Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr('then the hike goes on')} (+{stageEnd ? GEMS.stageReview : GEMS.camp} 💎)</Text></Text>
         {/* 📌 spremljeni dijelovi ajeta: dugme se pojavi poslije ponavljanja — ovdje se najavi */}
         {memoCount > 0 ? (
-          <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>3. 📌 {tr('Memorise verses')} ({memoCount}) <Text style={s.optional}>({tr('if you like')})</Text></Text>
+          <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>3. 📌 {tr('Memorise verses')} ({memoCount})</Text>
         ) : null}
       </Screen>
     );
