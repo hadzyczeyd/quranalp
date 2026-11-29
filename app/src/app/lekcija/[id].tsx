@@ -241,7 +241,7 @@ function LessonScreen({ id }: { id: string }) {
           </View>
         </Animated.View>
         {/* objašnjenja samo na početku puta (prvih 5 riječi), poslije ih učenik zna */}
-        {completedBefore.size < 5 ? <Text style={s.rewardHint}>{tr('1 flag = 1 crystal · spend them at the hut kiosk')}</Text> : null}
+        {completedBefore.size < 5 ? <Text style={s.rewardHint} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('1 flag = 1 crystal · spend them at the hut kiosk')}</Text> : null}
         {/* kraj etape 3, 7, 14 i 20: samo podsjetnik — vodi na ekran „Spenden“ (Google Play) */}
         {/* prelaz u novu etapu: savjet za 📌 spremljene versteile kao PDF */}
         {reward?.levelDone && lv ? (
@@ -271,7 +271,7 @@ function LessonScreen({ id }: { id: string }) {
             </Pressable>
           </Animated.View>
         ) : null}
-        {completedBefore.size < 5 ? <Text style={s.reviewHint}>{tr('This word comes back for review – less and less often.')}</Text> : null}
+        {completedBefore.size < 5 ? <Text style={s.reviewHint} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('This word comes back for review – less and less often.')}</Text> : null}
       </View>
     );
     footer = (

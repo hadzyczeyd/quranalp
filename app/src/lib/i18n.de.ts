@@ -49,7 +49,7 @@ export const DE: Record<string, string> = {
   'Payment is processed securely by Google Play (e.g. Google Pay, card, PayPal or Play balance – depending on what Google offers in your country). We do not see your payment details.': 'Bezahlt wird sicher über Google Play. Deine Zahlungsdaten sehen wir nicht.',
   'GEMS': 'BERG\nKRISTALLE', 'ALTITUDE': 'HÖHEN\nMETER', 'ALTITUDE ×2': 'HÖHEN\nMETER ×2', 'STARS': 'FÄHNCHEN', 'Daily goal reached — beautiful consistency!': 'Tagesziel erreicht – schön beständig!',
   'New badge: {name}': 'Neue Wandernadel: {name}', '+{n} gems': '+{n} Bergkristalle', 'Meaning in these verses': 'Bedeutung im Kontext',
-  'This word comes back for review – less and less often.': 'Das Wort kommt zur Wiederholung – zuerst öfter, dann immer seltener.',
+  'This word comes back for review – less and less often.': '🔁 Das Wort kommt wieder – immer seltener.',
   'Next word': 'Nächstes Wort', 'Back to the path': 'Zurück zum Pfad', 'Path': 'Pfad',
   // prijevod ajeta (izvor Rowwad stoji samo u Quellen)
   'Full verse': 'Ganzer Vers',
