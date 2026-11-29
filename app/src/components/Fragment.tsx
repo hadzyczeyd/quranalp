@@ -1,7 +1,7 @@
 import { Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import type { Fragment, Word } from '@/content';
-import { MAX_FONT_MULT, breakable, longestWord, shown } from '@/lib/fit';
+import { MAX_FONT_MULT, breakable, fitFont, longestWord, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { C, F } from '@/theme';
 
@@ -45,11 +45,18 @@ export function ArabicLine({ words, marks = {}, onPress, scale = 1, blank, blank
             style={({ pressed }) => [s.word, m && s[m], pressed && { opacity: 0.7, transform: [{ scale: 0.97 }] }]}>
             <ArabicText size={size} tight>{w.ar}</ArabicText>
             {/* njemački paket ima značenje samo za ciljnu riječ; ostale riječi se samo čuju */}
-            {glosses?.has(w.loc) && glossOf(w) ? (
-              // pločica se proširi da najduža njemačka riječ stane cijela (bez sječenja usred riječi)
-              <Text maxFontSizeMultiplier={MAX_FONT_MULT}
-                style={[s.gloss, { fontSize: 13 * scale, maxWidth: Math.min(width - 80, Math.max(90, size * 3.2, longestWord(glossOf(w), shown(13 * scale, fontScale), true) + 8)) }]}>{breakable(glossOf(w))}</Text>
-            ) : null}
+            {glosses?.has(w.loc) && glossOf(w) ? (() => {
+              // nikad usred riječi („Diejen|igen“): pločica najviše ~3 arapske riječi široka; ako najduža njemačka riječ
+              // ni tada ne stane, slova se smanje (riječ je ionako i dolje u prijevodu ajeta). +14 px rezerve za Android.
+              const g = glossOf(w);
+              const mult = shown(1, fontScale);
+              const room = Math.min(width - 80, Math.max(90, size * 3.2));
+              const fs = fitFont(g, room - 14, 13 * scale * mult, true, 0.55) / mult;
+              return (
+                <Text maxFontSizeMultiplier={MAX_FONT_MULT}
+                  style={[s.gloss, { fontSize: fs, maxWidth: Math.min(width - 80, Math.max(room, longestWord(g, fs * mult, true) + 14)) }]}>{breakable(g)}</Text>
+              );
+            })() : null}
           </Pressable>
         );
       })}
