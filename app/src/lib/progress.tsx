@@ -95,6 +95,10 @@ interface Ctx extends Saved {
   deleteProfile: (id: string) => Promise<void>;
   /** put ispočetka (npr. poslije pauze): riječi, etape i Fähnchen se brišu; kristali, Erfrischungen, cipele, 📌 i postavke ostaju */
   restartPath: () => void;
+  /** Testmodus: skok na mjesto puta (sve prije je urađeno) */
+  testJump: (target: string) => void;
+  /** Testmodus: dodaj Bergkristalle */
+  testGems: (n: number) => void;
 }
 const ProgressContext = createContext<Ctx | null>(null);
 
@@ -325,6 +329,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  // TESTMODUS (skriven u Einstellungen): skok na bilo koje mjesto puta — sve prije njega se označi kao naučeno
+  // (3 Fähnchen), riječi idu u ponavljanje, nagradne cipele za već prođene etape 5/10/15/20, kristali kao da je sve urađeno.
+  const testJump = (target: string) => setState((s) => {
+    const idx = PATH.indexOf(target);
+    if (idx < 0) return s;
+    const before = PATH.slice(0, idx);
+    const lemmas = { ...s.lemmas }; const stars = { ...s.stars };
+    let gems = 0;
+    for (const id of before) {
+      const l = lessonById(id);
+      if (l) { lemmas[l.lemma] = lemmas[l.lemma] ?? introduce(undefined); stars[id] = stars[id] ?? 3; gems += 3; }
+      else gems += isStageEndCamp(id) ? GEMS.stageReview : GEMS.camp;
+    }
+    const doneStages = new Set(before.filter(isStageEndCamp).map((id) => campById(id)?.level));
+    const ownedBoots = [...STARTER_BOOTS, ...BOOTS.filter((b) => b.prize && doneStages.has(b.prize)).map((b) => b.id)];
+    return { ...s, completed: before, current: null, lemmas, stars, gems: Math.max(s.gems, gems), bootsChosen: true, ownedBoots,
+      boots: ownedBoots.includes(s.boots) ? s.boots : 'orange', stageBoots: {} };
+  });
+  const testGems = (n: number) => setState((s) => ({ ...s, gems: s.gems + n }));
+
   const restartPath = () => setState((s) => ({ ...s, completed: [], lemmas: {}, stars: {}, current: null, memo: {}, stageBoots: {} }));
 
   const done = new Set(state.completed);
@@ -345,7 +369,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     ...state, ready, profiles, profile: profiles.find((p) => p.id === active) ?? null,
     nextLesson, dueLemmas, weakLemmas,
     startLesson, finishLesson, finishReview, finishCamp, buyKiosk, bootsOf, wearBoots, setSettings, toggleSaved, isSaved, finishMemo,
-    createProfile, updateProfile, switchProfile, deleteProfile, restartPath,
+    createProfile, updateProfile, switchProfile, deleteProfile, restartPath, testJump, testGems,
   };
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
