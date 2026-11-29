@@ -24,7 +24,8 @@ export default function Licenses() {
         initialNumToRender={20}
         ListHeaderComponent={
           <View style={{ gap: 8, marginBottom: 8 }}>
-            <Text style={s.h1}>{tr('Open-source licences')}</Text>
+            {/* naslov uvijek u jednom redu (smanji se ako ne stane) */}
+            <Text style={s.h1} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.2}>{tr('Open-source licences')}</Text>
             <Text style={s.small}>{tr('QuranALP uses the following content and open-source software. Tap an entry to see its licence text.')}</Text>
           </View>
         }
@@ -53,7 +54,7 @@ export default function Licenses() {
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.bg },
   list: { padding: 16, gap: 8 },
-  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
+  h1: { fontFamily: F.bold, fontSize: 22, color: C.ink },
   item: { backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: C.line, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12 },
   name: { fontFamily: F.bold, fontSize: 15, color: C.ink },

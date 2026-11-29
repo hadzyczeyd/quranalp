@@ -76,7 +76,7 @@ export default function Settings() {
         </Section>
         <Section title={tr('Copyright')} last>
           <Text style={s.src}>{COPYRIGHT}</Text>
-          <Btn kind="secondary" icon="document-text" title={tr('Open-source licences')} onPress={() => go('/lizenzen')} />
+          <Btn kind="secondary" small icon="document-text" title={tr('Open-source licences')} onPress={() => go('/lizenzen')} />
         </Section>
       </Card>
     </Screen>
