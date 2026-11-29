@@ -74,7 +74,7 @@ function SingleQuestion({ q, scale, onDone }: {
         {q.kind === 'listen' && tr('Listen and tap the word you hear.')}
         {q.kind === 'spot' && tr('Find this word in a new verse:')}
       </Text>
-      {q.kind === 'spot' && <ArabicText size={32 * scale} style={{ color: C.pri }}>{q.lemmaAr}</ArabicText>}
+      {q.kind === 'spot' && <ArabicText size={32 * scale} tight style={{ color: C.pri }}>{q.lemmaAr}</ArabicText>}
       <Card style={{ padding: 12 }}>
         <ArabicLine words={fragment.words} marks={marks} scale={scale} glosses={done ? new Set([q.word.loc]) : undefined}
           onPress={q.kind !== 'meaning' && !done ? (w) => { setTapped(w); sound.word(w.loc, fl); } : undefined} />
@@ -211,7 +211,7 @@ function Cloze({ q, scale, onDone }: {
           <Pressable key={o.loc} disabled={!!pick} accessibilityRole="button" accessibilityLabel={o.ar}
             onPress={() => { const ok = o.loc === q.word.loc; (ok ? buzz.ok : buzz.wrong)(); setPick(o); sound.word(q.word.loc, fl); }}
             style={({ pressed }) => [s.clozeTile, pick?.loc === o.loc && (correct ? s.optRight : s.optWrong), pressed && s.pressed]}>
-            <ArabicText size={26 * scale}>{o.ar}</ArabicText>
+            <ArabicText size={26 * scale} tight>{o.ar}</ArabicText>
           </Pressable>
         ))}
       </View>

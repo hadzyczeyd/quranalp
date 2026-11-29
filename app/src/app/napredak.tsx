@@ -8,6 +8,7 @@ import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar, type IconName } from '@/components/ui';
 import { playWord, playWordThen, stopSound } from '@/components/usePlayer';
 import { LEMMAS, LEMMA_CONTEXT, LESSONS, LEVELS, levelLemmas } from '@/content';
+import { MAX_FONT_MULT } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { goBack } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
@@ -51,7 +52,7 @@ export default function Progress() {
       // traka „sada svira“: riječ i značenje uvijek vidljivi, i kad je red u listi daleko
       <View style={s.now}>
         <Text style={s.nowText} numberOfLines={2}>{LEMMAS[cur]?.short || curCtx.word.gloss}</Text>
-        <ArabicText size={26 * scale}>{LEMMAS[cur]?.ar ?? curCtx.word.ar}</ArabicText>
+        <ArabicText size={26 * scale} tight>{LEMMAS[cur]?.ar ?? curCtx.word.ar}</ArabicText>
         <Btn kind="secondary" icon="stop" title={tr('Stop')} onPress={stopAll} small />
       </View>
     ) : <Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
@@ -94,10 +95,10 @@ export default function Progress() {
             return (
               <Pressable key={k} onPress={() => sayOne(k)} accessibilityRole="button" accessibilityLabel={`${LEMMAS[k]?.short || ctx.word.gloss}, ${tr('listen')}`}
                 style={({ pressed }) => [s.row, on && s.rowOn, pressed && { opacity: 0.6 }]}>
-                <ArabicText size={24 * scale} center={false}>{LEMMAS[k]?.ar ?? ctx.word.ar}</ArabicText>
+                <ArabicText size={24 * scale} center={false} tight>{LEMMAS[k]?.ar ?? ctx.word.ar}</ArabicText>
                 <View style={s.rowLeft}>
                   <Ionicons name="volume-medium" size={18} color={on ? C.pri : C.inkSoft} />
-                  <Text style={[s.bs, { fontSize: 16 * scale }]}>{LEMMAS[k]?.short || ctx.word.gloss || '—'}</Text>
+                  <Text style={[s.bs, { fontSize: 15 * scale }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{LEMMAS[k]?.short || ctx.word.gloss || '—'}</Text>
                 </View>
               </Pressable>
             );

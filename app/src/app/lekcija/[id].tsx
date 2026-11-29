@@ -140,7 +140,7 @@ function LessonScreen({ id }: { id: string }) {
               hitSlop={8} style={({ pressed }) => [s.speaker, { backgroundColor: color.main, transform: [{ scale: pressed ? 0.92 : 1 }] }]}>
               <Ionicons name="volume-high" size={22} color="#fff" />
             </Pressable>
-            <ArabicText size={46 * scale} style={{ flexShrink: 1 }}>{info?.ar ?? lesson.title}</ArabicText>
+            <ArabicText size={46 * scale} tight style={{ flexShrink: 1 }}>{info?.ar ?? lesson.title}</ArabicText>
           </View>
           <View style={s.miniFacts}>
             <Ionicons name="stats-chart" size={12} color={C.goldDark} />
@@ -202,7 +202,7 @@ function LessonScreen({ id }: { id: string }) {
           <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 4, alignItems: 'center' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <Burst symbol="edelweiss" color={color.main} size={48} />
-              <ArabicText size={26} style={{ color: color.dark, flexShrink: 1 }}>{praise}</ArabicText>
+              <ArabicText size={26} tight style={{ color: color.dark, flexShrink: 1 }}>{praise}</ArabicText>
             </View>
             <Text style={s.known} maxFontSizeMultiplier={MAX_FONT_MULT}>
               {tr('Words learned so far: {n}', { n: learnedNow })}
@@ -220,17 +220,18 @@ function LessonScreen({ id }: { id: string }) {
         {reward?.levelDone && lv && REMINDER_STAGES.has(lv.n) ? <DonateReminder /> : null}
         {/* naučena riječ i njena značenja u ajetima — odmah ispod naslova, da se vidi bez skrolanja */}
         <Animated.View entering={FadeInDown.delay(300)}>
-          <Card style={{ gap: 6, alignItems: 'center', paddingVertical: 12 }}>
-            <ArabicText size={34 * scale}>{info?.ar ?? lesson.title}</ArabicText>
-            {info?.meaning ? <Text style={[s.meaningAll, { fontSize: 18 * scale }]}>{info.meaning}</Text> : null}
-            {info?.grammar ? <Text style={s.grammar}>{info.grammar}</Text> : null}
-            <Label>{tr('Meaning in these verses')}</Label>
+          {/* kompaktno: značenje sitnije, manji razmaci (manje skrolanja) */}
+          <Card style={{ gap: 2, alignItems: 'center', paddingVertical: 10 }}>
+            <ArabicText size={34 * scale} tight>{info?.ar ?? lesson.title}</ArabicText>
+            {info?.meaning ? <Text style={[s.meaningAll, { fontSize: 15 * scale, lineHeight: 20 * scale }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{info.meaning}</Text> : null}
+            {info?.grammar ? <Text style={s.grammar} maxFontSizeMultiplier={MAX_FONT_MULT}>{info.grammar}</Text> : null}
+            <Label style={{ marginTop: 4 }}>{tr('Meaning in these verses')}</Label>
             {lesson.examples.map((e) => {
               const w = focusWord(e);
               return (
                 <Pressable key={e.ref} onPress={() => sound.word(w.loc, locsOf(e))} style={s.row} accessibilityRole="button" accessibilityLabel={tr('Listen to {w}', { w: w.ar })}>
-                  <ArabicText size={24 * scale} center={false}>{w.ar}</ArabicText>
-                  <Text style={[s.rowEn, { fontSize: 17 * scale }]}>„{w.gloss}“</Text>
+                  <ArabicText size={24 * scale} center={false} tight>{w.ar}</ArabicText>
+                  <Text style={[s.rowEn, { fontSize: 15 * scale }]} maxFontSizeMultiplier={MAX_FONT_MULT}>„{w.gloss}“</Text>
                   <Text style={s.rowRef}>{e.ref}</Text>
                 </Pressable>
               );
@@ -331,7 +332,7 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
       </View>
       <ArabicLine words={example.words} marks={marks} scale={scale} onPress={tap} glosses={shown} glossOf={glossOf} />
       {shown.has(target.loc) && (
-        <Text style={[s.meaning, { fontSize: 18 * scale, color: color.dark }]}>{tr('Here: “{g}”', { g: target.gloss })}</Text>
+        <Text style={[s.meaning, { fontSize: 15 * scale, lineHeight: 20 * scale, color: color.dark }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('Here: “{g}”', { g: target.gloss })}</Text>
       )}
       {/* značenje ciljne riječi u prijevodu se otkriva tek kad se riječ tapne */}
       <Translation fragment={example} scale={scale * 0.9} hideTarget={!shown.has(target.loc)} fullVerse={false} />
