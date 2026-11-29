@@ -17,6 +17,9 @@ export const shuffle = <T,>(a: T[]) => {
   return b;
 };
 const norm = (s: string) => s.toLowerCase().replace(/[()]/g, '').trim();
+/** ista riječ (s harakatima; znakovi zastajanja i razmaci se ne gledaju) — npr. ثُمَّ dva puta u istom ajetu */
+const stopMarks = /[ۖ-ۭ\s ]/g;
+export const sameForm = (a: string, b: string) => !!a && a.replace(stopMarks, '') === b.replace(stopMarks, '');
 const skel = (s: string) => s.replace(/[ً-ٰٟۖ-ۭ࣓-ࣿـ]/g, '').replace(/[ٱأإآ]/g, 'ا');
 
 /**
@@ -59,7 +62,7 @@ export function meaningQuestion(word: Word, fragment: Fragment): Exercise {
 
 /** Da li je dodirnuta riječ tačna za pitanje "find" (riječ s istim značenjem također vrijedi). */
 export const isFindCorrect = (q: Extract<Exercise, { kind: 'find' }>, tapped: Word) =>
-  tapped.loc === q.word.loc || (!!tapped.gloss && norm(tapped.gloss) === norm(q.gloss));
+  tapped.loc === q.word.loc || sameForm(tapped.ar, q.word.ar) || (!!tapped.gloss && norm(tapped.gloss) === norm(q.gloss));
 
 /** "Spoji parove": nova riječ + ranije naučene riječi (do 4 para). */
 export function matchPairs(first: Word[], known: string[], fill: Word[] = []): Pair[] {
@@ -148,7 +151,8 @@ export function campPairs(sectionKeys: string[], learnedKeys: string[], total = 
 }
 
 /** Da li je dodirnuta riječ oblik tražene leme. */
-export const isSpotCorrect = (q: Extract<Exercise, { kind: 'spot' }>, tapped: Word) => tapped.lemmas.includes(q.lemma);
+export const isSpotCorrect = (q: Extract<Exercise, { kind: 'spot' }>, tapped: Word) =>
+  tapped.lemmas.includes(q.lemma) || tapped.form === q.lemma || sameForm(tapped.ar, q.word.ar);
 
 /**
  * Vježbe lekcije (najviše 4):

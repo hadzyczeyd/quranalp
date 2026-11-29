@@ -74,7 +74,7 @@ export const DE: Record<string, string> = {
   // početna
   'Open profile': 'Profil öffnen', '{n} gems, open shop': '{n} Bergkristalle, Ausrüstung öffnen',
   'Review words ({n})': 'Wörter wiederholen ({n})',
-  'YOU ARE HERE · LEVEL {n}': 'DU BIST HIER · ETAPPE {n}', '{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
+'{a} of {b} words in this level': '{a} von {b} Wörtern in dieser Etappe',
   'Continue learning': 'Weiterlernen', 'Start learning': 'Beginne deine Wanderung', 'START': 'START', 'Summit': 'Gipfel',
   '50 % REACHED': '50 % ERREICHT', 'GOAL': 'ZIEL', 'GOAL REACHED': 'ZIEL ERREICHT',
   'The {n} most frequent words of the Qur’an': '{n} wichtige Wörter des Qur’an', 'Level {n}': 'Etappe {n}',

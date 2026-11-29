@@ -7,7 +7,7 @@ import type { Word } from '@/content';
 import { buzz } from '@/lib/feedback';
 import { MAX_FONT_MULT, breakable, fitFont, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
-import { isFindCorrect, isSpotCorrect, shuffle, type Exercise, type Pair } from '@/lib/quiz';
+import { isFindCorrect, isSpotCorrect, sameForm, shuffle, type Exercise, type Pair } from '@/lib/quiz';
 import { C, F, type EtappeSymbol } from '@/theme';
 
 import { ArabicText } from './ArabicText';
@@ -54,15 +54,17 @@ function SingleQuestion({ q, scale, onDone }: {
   let correct: boolean | null = null;
   if (q.kind === 'meaning' && picked) correct = picked === q.answer;
   if (q.kind === 'find' && tapped) correct = isFindCorrect(q, tapped);
-  if (q.kind === 'listen' && tapped) correct = tapped.loc === q.word.loc;
+  if (q.kind === 'listen' && tapped) correct = tapped.loc === q.word.loc || sameForm(tapped.ar, q.word.ar);
   if (q.kind === 'spot' && tapped) correct = isSpotCorrect(q, tapped);
   const done = correct !== null;
   useEffect(() => { if (done) (correct ? buzz.ok : buzz.wrong)(); }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const marks: Record<string, WordMark> = {};
   if (q.kind === 'meaning') marks[q.word.loc] = 'active';
+  // ista riječ više puta u ajetu: svaka je tačna; zeleno je ona koja je dodirnuta (ili tražena, ako je pogrešno)
+  const shownLoc = correct && tapped ? tapped.loc : q.word.loc;
   if (done && q.kind !== 'meaning') {
-    marks[q.word.loc] = 'correct';
+    marks[shownLoc] = 'correct';
     if (!correct && tapped) marks[tapped.loc] = 'wrong';
   }
 
@@ -76,7 +78,7 @@ function SingleQuestion({ q, scale, onDone }: {
       </Text>
       {q.kind === 'spot' && <ArabicText size={32 * scale} tight style={{ color: C.pri }}>{q.lemmaAr}</ArabicText>}
       <Card style={{ padding: 12 }}>
-        <ArabicLine words={fragment.words} marks={marks} scale={scale} glosses={done ? new Set([q.word.loc]) : undefined}
+        <ArabicLine words={fragment.words} marks={marks} scale={scale} glosses={done ? new Set([shownLoc]) : undefined}
           onPress={q.kind !== 'meaning' && !done ? (w) => { setTapped(w); sound.word(w.loc, fl); } : undefined} />
       </Card>
       {q.kind === 'listen' && !done && <Btn kind="secondary" icon="volume-high" title={tr('Listen again')} onPress={() => sound.word(q.word.loc, fl)} />}
