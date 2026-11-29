@@ -81,6 +81,7 @@ function LessonScreen({ id }: { id: string }) {
     return <Screen><Body>{tr('Lesson not found.')}</Body><Btn title={tr('Back to the path')} onPress={() => goReplace('/')} /></Screen>;
   }
   const info = LEMMAS[lesson.lemma];
+  const grammarShown = (info?.grammar ?? '').split(/,\s*/).filter((x) => x && !(info?.meaning ?? '').includes(x)).join(', ');
   const color = levelColor(lesson.level);
   // Context: every example except the last, which is kept for "spot it in a new verse".
   const contextExamples = lesson.examples.length > 1 ? lesson.examples.slice(0, -1) : lesson.examples;
@@ -224,7 +225,8 @@ function LessonScreen({ id }: { id: string }) {
           <Card style={{ gap: 2, alignItems: 'center', paddingVertical: 10 }}>
             <ArabicText size={34 * scale} tight>{info?.ar ?? lesson.title}</ArabicText>
             {info?.meaning ? <Text style={[s.meaningAll, { fontSize: 15 * scale, lineHeight: 20 * scale }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{info.meaning}</Text> : null}
-            {info?.grammar ? <Text style={s.grammar} maxFontSizeMultiplier={MAX_FONT_MULT}>{info.grammar}</Text> : null}
+            {/* bez duplih podataka: dijelovi gramatike koji već stoje u značenju („männlich Mehrzahl“) se ne ponavljaju */}
+            {grammarShown ? <Text style={s.grammar} maxFontSizeMultiplier={MAX_FONT_MULT}>{grammarShown}</Text> : null}
             <Label style={{ marginTop: 4 }}>{tr('Meaning in these verses')}</Label>
             {lesson.examples.map((e) => {
               const w = focusWord(e);
@@ -277,7 +279,7 @@ function LessonScreen({ id }: { id: string }) {
         {/* „Pfad“ uvijek u jednom redu (small: manja slova, smanje se ako ne stanu) */}
         <Btn kind="secondary" small title={tr('Path')} icon="map" onPress={() => goReplace('/')} style={nextItem ? { flexGrow: 0, flexBasis: '34%' } : { flex: 1 }} />
         {nextItem ? (
-          <Btn title={nextRest ? tr('Take a break') : tr('Next word')} icon="arrow-forward" symbol={nextRest?.symbol}
+          <Btn small title={nextRest ? tr('Take a break') : tr('Next word')} icon="arrow-forward" symbol={nextRest?.symbol}
             color={levelColor(levelOfItem(nextItem)?.n ?? lesson.level)} style={{ flex: 1 }}
             onPress={() => goReplace(isCamp(nextItem) ? { pathname: '/kamp/[id]', params: { id: nextItem } } : { pathname: '/lekcija/[id]', params: { id: nextItem } })} />
         ) : null}
