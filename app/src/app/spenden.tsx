@@ -13,7 +13,7 @@ import { C, F } from '@/theme';
 
 /**
  * „Wertschätzung zeigen“: freiwilliges Trinkgeld über Google Play, jeder Betrag mit einem kleinen, lustigen Satz
- * (1, 11, 21 € · „Anderer Betrag“: 25, 50, 210 €). Schaltet nichts frei, keine Zakat/Sadaqa.
+ * (1, 10, 25 € · „Anderer Betrag“: 50, 100 €). Schaltet nichts frei, keine Zakat/Sadaqa.
  * Google Play erlaubt keinen frei eingegebenen Betrag.
  */
 export default function Donate() {

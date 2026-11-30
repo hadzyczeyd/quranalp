@@ -59,7 +59,7 @@ Die App wird über Google Play vertrieben. Beim Herunterladen verarbeitet Google
 der Datenschutzerklärung von Google (https://policies.google.com/privacy). Darauf haben wir keinen Einfluss, und wir
 erhalten daraus keine personenbezogenen Daten über dich.
 
-**Freiwilliges Trinkgeld:** Unter Einstellungen → „Wertschätzung zeigen“ kannst du dem Entwickler freiwillig ein Trinkgeld geben (1, 11 oder 21 €, andere Beträge 25, 50 oder 210 €). Die
+**Freiwilliges Trinkgeld:** Unter Einstellungen → „Wertschätzung zeigen“ kannst du dem Entwickler freiwillig ein Trinkgeld geben (1, 10 oder 25 €, andere Beträge 50 oder 100 €). Die
 Zahlung wird vollständig von Google Play abgewickelt (Google Ireland Limited); die App selbst stellt dafür keine
 Internetverbindung her, sondern übergibt den Kauf an die Google-Play-App. Deine Zahlungsdaten (z. B. Karte, PayPal)
 sehen wir nicht. Google stellt uns zu jedem Trinkgeld Bestelldaten zur Verfügung (z. B. Bestellnummer, Betrag, Datum und

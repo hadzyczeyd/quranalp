@@ -31,13 +31,12 @@ export const DE: Record<string, string> = {
   'Donate': 'Wertschätzung zeigen',
   'QuranALP is free. You can support the project voluntarily via Google Play (3, 5, 10 or 20 €). A donation unlocks nothing.': 'Dir gefällt die App? Unterstütze meine Arbeit mit einem freiwilligen Trinkgeld über Google Play – es schaltet nichts frei.',
   'Support QuranALP': 'Wertschätzung zeigen', 'Donate {p}': '{p} Trinkgeld geben', 'Other amount': 'Anderer Betrag',
-  // lustige Sätze zu den Beträgen (alles wahr: keine Server, die Google-Play-Gebühr gibt es wirklich)
-  'tip_1': 'Ein symbolisches Danke 🍎',
-  'tip_11': 'Ein Tee in der Hütte ☕ – Trinkgeld für den Entwickler',
-  'tip_21': '1 € pro Etappe 🥾 – einmal bis zum Gipfel',
-  'tip_25': 'Die Google-Play-Gebühr für die App 📲',
-  'tip_50': '1 € für jedes Wort einer Etappe 📖',
-  'tip_210': '10 € pro Etappe 🏔️ – das große Gipfel-Danke',
+  // lustige Sätze zu den Beträgen (Texte der Autorin, 30.11.2026)
+  'tip_1': 'Ein symbolischer Daumen hoch',
+  'tip_10': 'Kaffee-Flatrate für lange Coding-Nächte',
+  'tip_25': 'Damit die App im Store bleibt',
+  'tip_50': 'Ein großes digitales High-Five',
+  'tip_100': 'Offizieller VIP-Sponsor',
   'QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.':
     'Dir gefällt die App? QuranALP ist kostenlos, offline und ohne Werbung. Unterstütze meine Arbeit mit einem freiwilligen Trinkgeld für den Entwickler.',
   'Thank you for your support! May Allah reward you with good.': 'Danke für deine Unterstützung! Möge Allah dich dafür mit Gutem belohnen.',
@@ -161,7 +160,7 @@ export const DE: Record<string, string> = {
   'New hiking boots won: {x}!': 'Neue Wanderschuhe gewonnen: {x}!', 'Put them on for stage {n}.': 'Für Etappe {n} anziehen.',
   'Hiking boots': 'Wanderschuhe', 'wearing': 'an', 'put on': 'anziehen',
   'You are now wearing: {x}': 'Du trägst jetzt: {x}',
-  'Voluntary, from 3 € via Google Play. Unlocks nothing; not Zakat or Sadaqa.': 'Dir gefällt die App? Ein Tee in der Hütte für den Entwickler – freiwillig, ab 1 € über Google Play. Schaltet nichts frei; keine Zakat oder Sadaqa.',
+  'Voluntary, from 3 € via Google Play. Unlocks nothing; not Zakat or Sadaqa.': 'Dir gefällt die App? Ein symbolischer Daumen hoch für den Entwickler – freiwillig, ab 1 € über Google Play. Schaltet nichts frei; keine Zakat oder Sadaqa.',
   'Hut kiosk': 'Halal-Kiosk', 'Treat yourself to something – or save your crystals for new hiking boots in your profile.': 'Gönn dir etwas mit deinen Bergkristallen.',
   'Yum!': 'Lecker!',
   'Correct: {ok} of {total} · +{gems} crystals': 'Richtig: {ok} von {total} · +{gems} Bergkristalle', 'Correct: {ok} of {total}': 'Richtig: {ok} von {total}',
