@@ -6,7 +6,8 @@ import { ArabicText } from '@/components/ArabicText';
 import { EtappeIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card, Label, ProgressBar, type IconName } from '@/components/ui';
-import { playWord, playWordThen, stopSound } from '@/components/usePlayer';
+import { playWordThen, stopSound } from '@/components/usePlayer';
+import { sayGerman, stopGerman } from '@/lib/speakDe';
 import { LEMMAS, LEMMA_CONTEXT, LESSONS, LEVELS, levelLemmas } from '@/content';
 import { MAX_FONT_MULT } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
@@ -26,11 +27,17 @@ export default function Progress() {
   const started = LEVELS.filter((lv) => lv.lessons.some((id) => p.completed.includes(id)));
   const listed = ORDER.flatMap((lv) => by(lv).map(([k]) => k));
 
-  // Slušanje: dodir na riječ je pušta; „Alle anhören“ pušta sve riječi redom (s pauzom za čitanje značenja)
+  // Slušanje: dodir na riječ pušta arapski snimak, pa njemačko značenje (glas telefona);
+  // „Alle anhören“ pušta sve riječi redom: arapski → njemački → kratka pauza → sljedeća
   const [cur, setCur] = useState<string | null>(null);
   const run = useRef(0);
-  const sayOne = (k: string) => { run.current++; setCur(null); const c = LEMMA_CONTEXT[k]; playWord(c.word.loc, c.fragment.words.map((w) => w.loc)); };
-  const stopAll = () => { run.current++; setCur(null); stopSound(); };
+  const gloss = (k: string) => LEMMAS[k]?.short || LEMMA_CONTEXT[k]?.word.gloss;
+  const sayOne = (k: string) => {
+    const my = ++run.current; setCur(null); stopGerman();
+    const c = LEMMA_CONTEXT[k];
+    playWordThen(c.word.loc, c.fragment.words.map((w) => w.loc), () => { if (run.current === my) sayGerman(gloss(k)); });
+  };
+  const stopAll = () => { run.current++; setCur(null); stopSound(); stopGerman(); };
   const playAll = (from = 0) => {
     const my = ++run.current;
     let i = from;
@@ -40,11 +47,14 @@ export default function Progress() {
       const k = listed[i++];
       setCur(k);
       const c = LEMMA_CONTEXT[k];
-      playWordThen(c.word.loc, c.fragment.words.map((w) => w.loc), () => setTimeout(next, 1500));
+      playWordThen(c.word.loc, c.fragment.words.map((w) => w.loc), () => {
+        if (run.current !== my) return;
+        setTimeout(() => { if (run.current === my) sayGerman(gloss(k), () => setTimeout(next, 1200)); }, 300);
+      });
     };
     next();
   };
-  useEffect(() => () => { run.current++; stopSound(); }, []);
+  useEffect(() => () => { run.current++; stopSound(); stopGerman(); }, []);
   const curCtx = cur ? LEMMA_CONTEXT[cur] : null;
 
   return (
