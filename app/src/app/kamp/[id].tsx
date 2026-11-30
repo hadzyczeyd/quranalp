@@ -58,12 +58,14 @@ function CampScreen({ id }: { id: string }) {
   const learned = p.completed.filter((x) => !isCamp(x)).length;
   const summit = stageEnd && camp.level === LEVELS.length;
   const prize = stageEnd ? prizeBoots(camp.level) : undefined;
-  const coverage = tr('That is {p}% of the Qur’an text.', { p: quranCoverage(p.completed) });
+  // kraj etape: riječi do UKLJUČUJUĆI ovu etapu (i kad se ranije odmorište ponavlja, broj odgovara toj etapi)
+  const upTo = new Set(LEVELS.slice(0, camp.level).flatMap((lv) => lv.lessons).filter((id) => p.completed.includes(id)));
+  const words = upTo.size;
+  const coverage = tr('That is {p}% of the Qur’an text.', { p: quranCoverage(stageEnd ? upTo : p.completed) });
   // kraj etape (poslije ponavljanja): „Die erste Etappe geschafft – 89 Bergkristalle gewonnen“
   // = Fähnchen iz lekcija etape + ponavljanja na njenim odmorištima (+2, a na kraju etape +5)
   const stageGems = level ? level.lessons.reduce((n, x) => n + (p.stars[x] ?? 0), 0)
     + p.completed.filter((x) => x.startsWith(`camp-${level.n}-`)).reduce((n, x) => n + (isStageEndCamp(x) ? GEMS.stageReview : GEMS.camp), 0) : 0;
-  const words = LESSONS.filter((l) => p.completed.includes(l.id)).length;
 
   if (phase === 'rest' && items.length > 0) {
     return (
@@ -141,7 +143,7 @@ function CampScreen({ id }: { id: string }) {
               onPress={() => go({ pathname: '/auswendig', params: { camp: camp.id } })} />
           ) : null}
           {nextLesson ? (
-            <Btn title={tr(rest.next)} icon="arrow-forward" color={levelColor(nextLesson.level)}
+            <Btn title={stageEnd ? tr('To the next stage') : tr(rest.next)} icon="arrow-forward" color={levelColor(nextLesson.level)}
               onPress={() => goReplace({ pathname: '/lekcija/[id]', params: { id: nextLesson.id } })} />
           ) : null}
         </>

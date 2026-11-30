@@ -335,7 +335,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const idx = PATH.indexOf(target);
     if (idx < 0) return s;
     const before = PATH.slice(0, idx);
-    const lemmas = { ...s.lemmas }; const stars = { ...s.stars };
+    // samo riječi PRIJE cilja (i pri skoku unazad — kasnije riječi i Fähnchen se brišu)
+    const lemmas: Saved['lemmas'] = {}; const stars: Saved['stars'] = {};
+    for (const id of before) {
+      const l = lessonById(id);
+      if (l && s.lemmas[l.lemma]) lemmas[l.lemma] = s.lemmas[l.lemma];
+      if (s.stars[id]) stars[id] = s.stars[id];
+    }
     let gems = 0;
     for (const id of before) {
       const l = lessonById(id);

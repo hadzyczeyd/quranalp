@@ -178,22 +178,10 @@ function LessonScreen({ id }: { id: string }) {
   if (step === 3) {
     body = (
       <View style={{ gap: 12 }}>
-        {/* naučena riječ: runolist (Edelweiss) + arapska pohvala + koliko riječi Kur'ana sada prepoznaješ.
+        {/* redoslijed (želja autorice): 1. naučena riječ i njena značenja u ajetima (gore),
+            2. pohvala i sažetak (koliko riječi naučeno, % Qur'ana), 3. Fähnchen = Bergkristalle.
             I zadnja riječ etape završava ovako: „Etappe geschafft“ dolazi tek na odmorištu, POSLIJE ponavljanja cijele etape. */}
-        {(
-          <Animated.View entering={FadeInDown.delay(200)} style={{ gap: 4, alignItems: 'center' }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Burst symbol="edelweiss" color={color.main} size={48} />
-              <ArabicText size={26} tight style={{ color: color.dark, flexShrink: 1 }}>{praise}</ArabicText>
-            </View>
-            <Text style={s.known} maxFontSizeMultiplier={MAX_FONT_MULT}>
-              {tr('Words learned so far: {n}', { n: learnedNow })}
-              <Text style={{ color: color.dark, fontSize: 14 }}>{'\n'}{tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })}</Text>
-            </Text>
-          </Animated.View>
-        )}
-        {/* naučena riječ i njena značenja u ajetima — odmah ispod naslova, da se vidi bez skrolanja */}
-        <Animated.View entering={FadeInDown.delay(300)}>
+        <Animated.View entering={FadeInDown.delay(150)}>
           {/* kompaktno: značenje sitnije, manji razmaci (manje skrolanja) */}
           <Card style={{ gap: 2, alignItems: 'center', paddingVertical: 10 }}>
             <ArabicText size={34 * scale} tight>{info?.ar ?? lesson.title}</ArabicText>
@@ -213,8 +201,19 @@ function LessonScreen({ id }: { id: string }) {
             })}
           </Card>
         </Animated.View>
+        {/* sažetak: runolist (Edelweiss) + arapska pohvala + koliko riječi Kur'ana sada prepoznaješ */}
+        <Animated.View entering={FadeInDown.delay(250)} style={{ gap: 4, alignItems: 'center' }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Burst symbol="edelweiss" color={color.main} size={48} />
+            <ArabicText size={26} tight style={{ color: color.dark, flexShrink: 1 }}>{praise}</ArabicText>
+          </View>
+          <Text style={s.known} maxFontSizeMultiplier={MAX_FONT_MULT}>
+            {tr('Words learned so far: {n}', { n: learnedNow })}
+            <Text style={{ color: color.dark, fontSize: 14 }}>{'\n'}{tr('{p}% of the Qur’an text', { p: quranCoverage([...completedBefore, lesson.id]) })}</Text>
+          </Text>
+        </Animated.View>
         {/* nagrada: Fähnchen (ocjena) = isto toliko Bergkristalle — vidljiva veza */}
-        <Animated.View entering={FadeInDown.delay(350)} style={s.rewardLine}>
+        <Animated.View entering={FadeInDown.delay(300)} style={s.rewardLine}>
           <View style={s.rewardVal}>
             {[1, 2, 3].map((i) => <Ionicons key={i} name="flag" size={22} color={i <= (reward?.stars ?? 0) ? C.gold : C.lockedDark} />)}
           </View>
