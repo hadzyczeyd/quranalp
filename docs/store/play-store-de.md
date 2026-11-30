@@ -56,9 +56,9 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 • Alle Daten bleiben auf deinem Gerät
 
 💚 KOSTENLOS – FÜR IMMER
-Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Wer das Projekt unterstützen möchte, kann unter
-Einstellungen → „Spenden“ freiwillig 3, 5, 10 oder 20 € geben (über Google Play). Eine Spende schaltet nichts frei
-und gilt als Geschenk an das Entwicklerteam – sie ist keine Zakat- oder Sadaqa-Zahlung.
+Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Dir gefällt die App? Unter Einstellungen →
+„Wertschätzung zeigen“ kannst du dem Entwickler ein freiwilliges Trinkgeld geben (1, 11 oder 21 €, andere Beträge
+5, 31 oder 51 €, über Google Play). Das Trinkgeld schaltet nichts frei und ist keine Zakat- oder Sadaqa-Zahlung.
 
 ✍️ ÜBER DEN AUTOR
 QuranALP ist ein Lern-Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
@@ -81,28 +81,31 @@ Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 | Kontakt-E-Mail | [E-Mail-Adresse] |
 | Datenschutzerklärung (URL) | [öffentliche Adresse von datenschutz.md, z. B. eigene Website oder GitHub Pages] |
 | Preis | kostenlos |
-| In-App-Käufe | Ja – nur freiwillige Spenden (verbrauchbare Produkte, siehe unten) |
+| In-App-Käufe | Ja – nur freiwilliges Trinkgeld (verbrauchbare Produkte, siehe unten) |
 | Werbung | Nein |
 | Zielgruppe | 13 Jahre und älter (bei „unter 13“ gilt die strengere Familienrichtlinie) |
 
-### In-App-Produkte für Spenden (Play Console → Monetarisieren → In-App-Produkte)
+### In-App-Produkte für Trinkgeld (Play Console → Monetarisieren → In-App-Produkte)
 
-Vier **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen (die App fragt sie so ab):
+Sechs **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen (die App fragt sie so ab).
+Google Play erlaubt keinen frei eingegebenen Betrag – „Anderer Betrag“ in der App zeigt die drei zusätzlichen Beträge.
 
 | Produkt-ID | Name | Preis |
 |---|---|---|
-| `spende_3` | Spende 3 € | 3,00 € |
-| `spende_5` | Spende 5 € | 5,00 € |
-| `spende_10` | Spende 10 € | 10,00 € |
-| `spende_20` | Spende 20 € | 20,00 € |
+| `trinkgeld_1` | Trinkgeld 1 € | 1,00 € |
+| `trinkgeld_11` | Trinkgeld 11 € | 11,00 € |
+| `trinkgeld_21` | Trinkgeld 21 € | 21,00 € |
+| `trinkgeld_5` | Trinkgeld 5 € (anderer Betrag) | 5,00 € |
+| `trinkgeld_31` | Trinkgeld 31 € (anderer Betrag) | 31,00 € |
+| `trinkgeld_51` | Trinkgeld 51 € (anderer Betrag) | 51,00 € |
 
-Beschreibung jeweils: „Freiwillige Spende an das Entwicklerteam. Schaltet nichts frei; keine Zakat/Sadaqa.“
+Beschreibung jeweils: „Freiwilliges Trinkgeld für den Entwickler. Schaltet nichts frei; keine Zakat/Sadaqa.“
 Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Konto als Lizenztester eintragen
 (Einstellungen → Lizenztests) – dann wird nichts abgebucht.
 
 ### Datensicherheit (Data safety)
 
-- Erhebt die App Nutzerdaten? **Nein** – die App selbst überträgt nichts. Spenden laufen über Google Play
+- Erhebt die App Nutzerdaten? **Nein** – die App selbst überträgt nichts. Trinkgeld läuft über Google Play
   (Kaufverlauf/Zahlungsdaten verarbeitet Google). Ob „Kaufverlauf“ trotzdem anzugeben ist, beim Ausfüllen anhand der
   Google-Hilfe zum Formular „Datensicherheit“ prüfen.
 - Teilt die App Daten mit Dritten? **Nein**
@@ -111,7 +114,7 @@ Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Kon
 
 ### Einstufung (IARC-Fragebogen)
 
-Keine Gewalt, keine sexuellen Inhalte, keine Schimpfwörter, kein Glücksspiel, nur freiwillige Spenden als digitale Käufe, keine Interaktion zwischen
+Keine Gewalt, keine sexuellen Inhalte, keine Schimpfwörter, kein Glücksspiel, nur freiwilliges Trinkgeld als digitale Käufe, keine Interaktion zwischen
 Nutzern, kein Standort. Religiöser Bildungsinhalt.
 
 ### Grafiken

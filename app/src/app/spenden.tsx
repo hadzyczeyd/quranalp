@@ -1,17 +1,32 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { DonateStatus } from '@/components/Donate';
 import { Screen } from '@/components/Screen';
 import { Body, Btn, Card } from '@/components/ui';
-import { DONATION_LABELS, DONATION_SKUS, useDonate } from '@/lib/donate';
+import { ALL_DONATION_SKUS, DONATION_LABELS, DONATION_MORE_SKUS, DONATION_SKUS, useDonate } from '@/lib/donate';
 import { tr } from '@/lib/i18n';
 import { goBack } from '@/lib/nav';
 import { C, F } from '@/theme';
 
-/** Spenden: freiwillige Unterstützung (3, 5, 10, 20 €) über Google Play. Schaltet nichts frei, keine Zakat/Sadaqa. */
+/**
+ * „Wertschätzung zeigen“: freiwilliges Trinkgeld (1, 11, 21 € · „Anderer Betrag“: 5, 31, 51 €) über Google Play.
+ * Schaltet nichts frei, keine Zakat/Sadaqa. Google Play erlaubt keinen frei eingegebenen Betrag.
+ */
 export default function Donate() {
-  const { state, prices, canGive, give } = useDonate(DONATION_SKUS);
+  const { state, prices, canGive, give } = useDonate(ALL_DONATION_SKUS);
+  const [more, setMore] = useState(false);
+  const amount = (sku: string) => {
+    const off = !canGive(sku);
+    return (
+      <Pressable key={sku} disabled={off} onPress={() => give(sku)} accessibilityRole="button" accessibilityState={{ disabled: off }}
+        accessibilityLabel={tr('Donate {p}', { p: prices[sku] ?? DONATION_LABELS[sku] })}
+        style={({ pressed }) => [s.amount, off && s.amountOff, pressed && !off && { transform: [{ translateY: 2 }] }]}>
+        <Text style={[s.amountText, off && { color: C.inkSoft }]}>{prices[sku] ?? DONATION_LABELS[sku]}</Text>
+      </Pressable>
+    );
+  };
   return (
     <Screen footer={<Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
       <View style={s.head}>
@@ -20,18 +35,10 @@ export default function Donate() {
       </View>
       <Body>{tr('QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.')}</Body>
 
-      <View style={s.grid}>
-        {DONATION_SKUS.map((sku) => {
-          const off = !canGive(sku);
-          return (
-            <Pressable key={sku} disabled={off} onPress={() => give(sku)} accessibilityRole="button" accessibilityState={{ disabled: off }}
-              accessibilityLabel={tr('Donate {p}', { p: prices[sku] ?? DONATION_LABELS[sku] })}
-              style={({ pressed }) => [s.amount, off && s.amountOff, pressed && !off && { transform: [{ translateY: 2 }] }]}>
-              <Text style={[s.amountText, off && { color: C.inkSoft }]}>{prices[sku] ?? DONATION_LABELS[sku]}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <View style={s.grid}>{DONATION_SKUS.map(amount)}</View>
+      {more ? <View style={s.grid}>{DONATION_MORE_SKUS.map(amount)}</View> : (
+        <Btn kind="secondary" small title={tr('Other amount')} onPress={() => setMore(true)} />
+      )}
 
       <DonateStatus state={state} />
 
@@ -49,7 +56,7 @@ const s = StyleSheet.create({
   head: { alignItems: 'center', gap: 6, marginTop: 8 },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink, textAlign: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
-  amount: { minWidth: 92, flexGrow: 1, minHeight: 64, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.pri, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  amount: { minWidth: 92, flexGrow: 1, flexBasis: 0, minHeight: 64, borderRadius: 16, borderWidth: 2, borderBottomWidth: 4, borderColor: C.pri, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   amountOff: { borderColor: C.line },
   amountText: { fontFamily: F.bold, fontSize: 22, color: C.pri },
   label: { fontFamily: F.bold, fontSize: 15, color: C.ink },

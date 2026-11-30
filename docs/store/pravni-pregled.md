@@ -68,7 +68,7 @@ Uslovi za ponovno objavljivanje na QuranEnc.com:
 
 - Nalog za developere (privatna osoba): provjera identiteta, zatvoreni test sa 12 testera tokom 14 dana.
 - Formulari: Datenschutz-URL, Data safety, starosna ocjena (IARC), ciljna grupa, „Enthält Werbung: Nein“, „In-App-Käufe: Ja“.
-- Proizvodi za donacije: `spende_3`, `spende_5`, `spende_10`, `spende_20`, svi kao verbrauchbar (vidi `play-store-de.md`).
+- Proizvodi za Trinkgeld: `trinkgeld_1`, `trinkgeld_11`, `trinkgeld_21`, `trinkgeld_5`, `trinkgeld_31`, `trinkgeld_51`, svi kao verbrauchbar (vidi `play-store-de.md`).
 
 ## Izvori
 

@@ -42,7 +42,7 @@ const COPYRIGHT = '© 2026 Zejd Hadzic. Alle Rechte vorbehalten. Gestaltung, Pro
 const PRIVACY = [
   'QuranALP funktioniert vollständig offline. Die App hat keinen Internetzugriff, keine Werbung, keine Analyse- oder Tracking-Dienste und kein Benutzerkonto.',
   'Profilname, Lernfortschritt, gespeicherte Verse und Einstellungen werden nur auf diesem Gerät gespeichert und nicht an uns oder Dritte übertragen. Es gibt keine automatische Datensicherung in eine Cloud.',
-  'Spenden (freiwillig): Wenn du unter „Spenden“ einen Betrag wählst, wickelt Google Play die Zahlung ab. Wir erhalten keine Zahlungsdaten; es gelten die Datenschutzbestimmungen von Google.',
+  'Trinkgeld (freiwillig): Wenn du unter „Wertschätzung zeigen“ einen Betrag wählst, wickelt Google Play die Zahlung ab. Wir erhalten keine Zahlungsdaten; es gelten die Datenschutzbestimmungen von Google.',
   'Nur wenn du selbst „Als PDF teilen“ wählst, wird eine PDF-Datei erstellt und an die App übergeben, die du auswählst.',
   'Beim Löschen eines Profils oder der App werden alle Daten auf dem Gerät gelöscht.',
 ];

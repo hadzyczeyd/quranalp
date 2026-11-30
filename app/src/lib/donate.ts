@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 /**
- * Freiwillige Spende über Google Play Billing (expo-iap). Keine Paywall: eine Spende schaltet nichts frei.
+ * Freiwilliges Trinkgeld über Google Play Billing (expo-iap). Keine Paywall: es schaltet nichts frei.
  * Iznosi su potrošni proizvodi („Verbrauchbar“) koje autorica kreira u Play Console s tačno ovim ID-jevima;
  * svaki se može kupiti više puta (finishTransaction s isConsumable).
  *
@@ -11,12 +11,19 @@ import { Platform } from 'react-native';
  * bez njega ekran pokaže napomenu umjesto da se aplikacija sruši.
  * Aplikacija i dalje nema dozvolu INTERNET: plaćanje obavlja aplikacija Google Play (dozvola com.android.vending.BILLING).
  */
-/** iznosi na ekranu „Spenden“ (odluka autorice: 3, 5, 10, 20 €); „Kaffee“ na kraju etape = spende_3 */
-export const DONATION_SKUS = ['spende_3', 'spende_5', 'spende_10', 'spende_20'] as const;
+/**
+ * „Trinkgeld“ (odluka autorice 30.11.2026): 1, 11, 21 € + „Anderer Betrag“ (5, 31, 51 €).
+ * Google Play ne dozvoljava slobodan unos iznosa — svaki iznos je poseban proizvod u Play Console.
+ */
+export const DONATION_SKUS = ['trinkgeld_1', 'trinkgeld_11', 'trinkgeld_21'] as const;
+export const DONATION_MORE_SKUS = ['trinkgeld_5', 'trinkgeld_31', 'trinkgeld_51'] as const;
+export const ALL_DONATION_SKUS = [...DONATION_SKUS, ...DONATION_MORE_SKUS];
 /** etape na čijem kraju se pokaže podsjetnik na donaciju (odluka autorice: 4 puta kroz cijeli put) */
 export const REMINDER_STAGES = new Set([3, 7, 14, 21]); // 21 = zadnja etapa (vrh, od 27.11.2026)
 /** prikaz dok se cijene iz Google Play ne učitaju (Play pokaže pravu cijenu u lokalnoj valuti) */
-export const DONATION_LABELS: Record<string, string> = { spende_3: '3 €', spende_5: '5 €', spende_10: '10 €', spende_20: '20 €' };
+export const DONATION_LABELS: Record<string, string> = {
+  trinkgeld_1: '1 €', trinkgeld_11: '11 €', trinkgeld_21: '21 €', trinkgeld_5: '5 €', trinkgeld_31: '31 €', trinkgeld_51: '51 €',
+};
 
 type Iap = typeof import('expo-iap');
 let cached: Iap | null | undefined;

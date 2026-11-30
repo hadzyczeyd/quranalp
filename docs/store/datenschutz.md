@@ -27,8 +27,8 @@ QuranALP funktioniert **vollständig offline**. Die App
 - verlangt **kein Benutzerkonto**, keine E-Mail-Adresse und keine Anmeldung,
 - greift **nicht** auf Kamera, Mikrofon, Standort, Kontakte, Fotos oder Dateien zu.
 
-Wir als Anbieter erhalten **keine** Daten von dir – einzige Ausnahme sind die Bestelldaten einer freiwilligen Spende
-(siehe Abschnitt 5), und auch die nur, wenn du selbst spendest.
+Wir als Anbieter erhalten **keine** Daten von dir – einzige Ausnahme sind die Bestelldaten eines freiwilligen Trinkgelds
+(siehe Abschnitt 5), und auch die nur, wenn du selbst eines gibst.
 
 ## 3. Welche Daten auf deinem Gerät gespeichert werden
 
@@ -59,13 +59,13 @@ Die App wird über Google Play vertrieben. Beim Herunterladen verarbeitet Google
 der Datenschutzerklärung von Google (https://policies.google.com/privacy). Darauf haben wir keinen Einfluss, und wir
 erhalten daraus keine personenbezogenen Daten über dich.
 
-**Freiwillige Spenden:** Unter Einstellungen → „Spenden“ kannst du das Projekt freiwillig mit 3, 5, 10 oder 20 € unterstützen. Die
+**Freiwilliges Trinkgeld:** Unter Einstellungen → „Wertschätzung zeigen“ kannst du dem Entwickler freiwillig ein Trinkgeld geben (1, 11 oder 21 €, andere Beträge 5, 31 oder 51 €). Die
 Zahlung wird vollständig von Google Play abgewickelt (Google Ireland Limited); die App selbst stellt dafür keine
 Internetverbindung her, sondern übergibt den Kauf an die Google-Play-App. Deine Zahlungsdaten (z. B. Karte, PayPal)
-sehen wir nicht. Google stellt uns zu jeder Spende Bestelldaten zur Verfügung (z. B. Bestellnummer, Betrag, Datum und
+sehen wir nicht. Google stellt uns zu jedem Trinkgeld Bestelldaten zur Verfügung (z. B. Bestellnummer, Betrag, Datum und
 Land), die wir für Buchhaltung und Steuer benötigen und nach den gesetzlichen Aufbewahrungsfristen aufbewahren.
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Abwicklung der Spende) und Art. 6 Abs. 1 lit. c DSGVO (gesetzliche
-Aufbewahrungspflichten). Eine Spende schaltet keine Funktionen frei und ist keine Zakat- oder Sadaqa-Zahlung.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Abwicklung des Trinkgelds) und Art. 6 Abs. 1 lit. c DSGVO (gesetzliche
+Aufbewahrungspflichten). Das Trinkgeld schaltet keine Funktionen frei und ist keine Zakat- oder Sadaqa-Zahlung.
 
 ## 6. Löschen
 
@@ -73,7 +73,7 @@ Aufbewahrungspflichten). Eine Spende schaltet keine Funktionen frei und ist kein
 - Mit **Von vorne beginnen** setzt du den Lernweg eines Profils zurück.
 - Wenn du die App deinstallierst oder in den Android-Einstellungen „Speicher leeren“ wählst, werden alle Daten gelöscht.
 
-Außer den Bestelldaten von Spenden besitzen wir keine Daten von dir. Für Fragen nach der DSGVO (Auskunft,
+Außer den Bestelldaten von Trinkgeldern besitzen wir keine Daten von dir. Für Fragen nach der DSGVO (Auskunft,
 Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit) stehen dir alle gesetzlichen Rechte zu;
 schreib uns gerne an die oben genannte Adresse. Du kannst dich außerdem bei der Datenschutz-Aufsichtsbehörde
 deines Landes beschweren; zuständig für die Anbieterin ist die österreichische Datenschutzbehörde (www.dsb.gv.at),
