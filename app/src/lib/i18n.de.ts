@@ -45,7 +45,7 @@ export const DE: Record<string, string> = {
   'Donating is only possible in the app installed from Google Play and needs a connection to Google Play at that moment.': 'Trinkgeld geht nur in der App aus Google Play – sie braucht dafür kurz eine Verbindung zu Google Play.',
   'Important note': 'Wichtiger Hinweis',
   'A donation does not unlock any extra features – all content is free for everyone.': 'Schaltet nichts frei – alles bleibt für alle kostenlos.',
-  'The payment is a gift to the developer team. It is not a Zakat or Sadaqa payment, and no receipt is issued for it.': 'Ein freiwilliges Trinkgeld für den Entwickler – keine Spende im steuerlichen Sinn, keine Zakat oder Sadaqa, keine Quittung.',
+  'The payment is a gift to the developer team. It is not a Zakat or Sadaqa payment, and no receipt is issued for it.': 'Ein freiwilliges Trinkgeld für den Entwickler – keine Zakat oder Sadaqa, keine Quittung.',
   'Payment is processed securely by Google Play (e.g. Google Pay, card, PayPal or Play balance – depending on what Google offers in your country). We do not see your payment details.': 'Bezahlt wird sicher über Google Play. Deine Zahlungsdaten sehen wir nicht.',
   'Meaning in these verses': 'Bedeutung im Kontext',
   'This word comes back for review – less and less often.': '🔁 Das Wort wird wiederholt.',
