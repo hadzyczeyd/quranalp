@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { BootIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { Btn, Card, Label } from '@/components/ui';
 import { LESSONS, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
 import { goBack } from '@/lib/nav';
+import { useProgress } from '@/lib/progress';
 import { C, F } from '@/theme';
 
 /**
@@ -20,12 +22,12 @@ const LEARN: Row[] = [
   ['📌', 'Learn by heart', 'Save verse parts with 📌 and learn them by heart at the rest stops.'],
 ];
 const REWARDS: Row[] = [
-  ['🥾', 'Learn words', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.'],
+  ['boot', 'Learn words', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.'],
   ['📍', 'Stage', 'The small sign at the top shows which stage you are on (1–20).'],
   ['🚩', 'Flags', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.'],
   ['💎', 'Crystals', 'Every flag gives you 1 crystal. Reviewing words gives +2.'],
   ['🏠', 'Rest stop & hut','After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.'],
-  ['👟', 'Equipment', 'Buy new hiking boots with crystals – you wear them from the next stage.'],
+  ['boot', 'Equipment', 'Buy new hiking boots with crystals – you wear them from the next stage.'],
   ['🏅', 'Hiking badge', 'At the end of each stage you receive its badge.'],
 ];
 
@@ -46,12 +48,16 @@ export default function Rules() {
 }
 
 function Section({ title, rows }: { title: string; rows: Row[] }) {
+  const p = useProgress();
   return (
     <Card style={{ gap: 12, padding: 14 }}>
       <Label>{title}</Label>
       {rows.map(([icon, name, text]) => (
         <View key={name} style={s.row}>
-          <Text style={s.icon}>{icon}</Text>
+          {/* „boot“ = Wanderschuhe iz aplikacije (u boji koju učenik nosi), ne emoji */}
+          {icon === 'boot'
+            ? <View style={s.iconBox}><BootIcon size={32} color={p.boots} /></View>
+            : <Text style={s.icon}>{icon}</Text>}
           <View style={{ flex: 1 }}>
             <Text style={s.title}>{tr(name)}</Text>
             <Text style={s.text}>{tr(text)}</Text>
@@ -67,6 +73,7 @@ const s = StyleSheet.create({
   goal: { fontFamily: F.medium, fontSize: 15, color: C.ink, lineHeight: 22 },
   row: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   icon: { fontSize: 26, width: 34, textAlign: 'center' },
+  iconBox: { width: 34, alignItems: 'center', paddingTop: 2 },
   title: { fontFamily: F.bold, fontSize: 16, color: C.ink },
   text: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, lineHeight: 20 },
 });

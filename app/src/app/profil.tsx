@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { Avatar } from '@/components/Avatar';
-import { EtappeIcon } from '@/components/EtappeIcon';
+import { BootIcon, EtappeIcon } from '@/components/EtappeIcon';
 import { Screen } from '@/components/Screen';
 import { TextSizePicker } from '@/components/TextSizePicker';
 import { Btn, Card, Label, type IconName } from '@/components/ui';
@@ -69,7 +69,8 @@ export default function ProfileScreen() {
         {menu.map(([icon, title, href], i, all) => (
           <Pressable key={href} onPress={() => go(href)} accessibilityRole="button"
             style={({ pressed }) => [s.menuRow, i < all.length - 1 && s.menuLine, pressed && { opacity: 0.6 }]}>
-            <Ionicons name={icon} size={20} color={C.pri} />
+            {/* Meine Wanderschuhe: cipela iz aplikacije u boji koju učenik nosi */}
+            {href === '/trgovina' ? <BootIcon size={22} color={p.boots} /> : <Ionicons name={icon} size={20} color={C.pri} />}
             <Text style={[s.menuText, { fontSize: menuSize }]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_MULT}>{title}</Text>
             <Ionicons name="chevron-forward" size={18} color={C.inkSoft} />
           </Pressable>

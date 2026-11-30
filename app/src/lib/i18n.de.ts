@@ -177,7 +177,7 @@ export const DE: Record<string, string> = {
   'Listen to it, then tap it in each verse – there you see what it means in that verse.': 'Anhören, dann in jedem Vers antippen – so siehst du, was es dort bedeutet.',
   'Short exercises after each word: choose the meaning, find the word in a new verse, complete the verse, find the pairs.': 'Kurze Übungen: Bedeutung wählen, Wort im neuen Vers finden, Vers ergänzen, Paare finden.',
   'Reviewing': 'Wiederholen', 'Learned words come back for review – first more often, then less and less. On the start page: “Review words”.': 'Gelernte Wörter kommen wieder – zuerst öfter, dann seltener. Startseite: „Wörter wiederholen“.',
-  'Listen to all your words one after another – also without practising (Profile → My words).': 'Alle Wörter nacheinander anhören – auch ohne Üben (Profil → Meine Wörter).',
+  'Listen to all your words one after another – also without practising (Profile → My words).': 'Alle Wörter nacheinander anhören – arabisch und mit deutscher Bedeutung, auch ohne Üben (Profil → Meine Wörter).',
   'Learn by heart': 'Auswendig lernen', 'Save verse parts with 📌 and learn them by heart at the rest stops.': 'Versteile mit 📌 speichern und am Rastplatz auswendig lernen (+1 Bergkristall).',
   'Learn words': 'Wörter lernen', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.': 'Jedes Wort = ein Schritt. 21 Etappen vom Tal zum Gipfel.',
   'Flags': 'Fähnchen', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.': '1–3 pro Lektion – 3 = (fast) ohne Fehler. Lektion wiederholen bringt mehr.',
