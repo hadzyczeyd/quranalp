@@ -139,10 +139,10 @@ export const DE: Record<string, string> = {
   // sistem nagrada: Fähnchen → Bergkristalle → Hüttenkiosk / Wanderschuhe
   'You know {ok} of {total} by heart (+{gems} crystals). “Keep practising” comes back at the next rest stop.': '{ok} von {total} auswendig (+{gems} Bergkristalle). „Weiter üben“ kommt am nächsten Rastplatz.',
   'How it works': 'So funktioniert’s',
-  '1 flag = 1 crystal · spend them at the hut kiosk': '1 Fähnchen = 1 Bergkristall · einlösen im Hüttenkiosk',
+  '1 flag = 1 crystal · spend them at the hut kiosk': '1 Fähnchen = 1 Bergkristall · einlösen im Halal-Kiosk',
   'flags': 'Fähnchen', 'crystals': 'Bergkristalle', 'stages': 'Etappen',
   'My rucksack': 'Meine Erfrischungen',
-  'Still empty – treat yourself to something at the hut kiosk at the next rest stop.': 'Noch leer – am nächsten Rastplatz wartet der Hüttenkiosk.',
+  'Still empty – treat yourself to something at the hut kiosk at the next rest stop.': 'Noch leer – am nächsten Rastplatz wartet der Halal-Kiosk.',
   'Hiking badges': 'Wanderabzeichen',
   // Wanderschuhe: Orange oder Grün zum Start, die anderen als Preis (Etappe 5/10/15/20)
   'Choose your hiking boots': 'Wähle deine Wanderschuhe',
@@ -154,7 +154,7 @@ export const DE: Record<string, string> = {
   'Hiking boots': 'Wanderschuhe', 'wearing': 'an', 'put on': 'anziehen',
   'You are now wearing: {x}': 'Du trägst jetzt: {x}',
   'Voluntary, from 3 € via Google Play. Unlocks nothing; not Zakat or Sadaqa.': 'Freiwillig, ab 3 € über Google Play. Schaltet nichts frei; keine Zakat oder Sadaqa.',
-  'Hut kiosk': 'Hüttenkiosk', 'Treat yourself to something – or save your crystals for new hiking boots in your profile.': 'Gönn dir etwas mit deinen Bergkristallen.',
+  'Hut kiosk': 'Halal-Kiosk', 'Treat yourself to something – or save your crystals for new hiking boots in your profile.': 'Gönn dir etwas mit deinen Bergkristallen.',
   'Yum!': 'Lecker!',
   'Correct: {ok} of {total} · +{gems} crystals': 'Richtig: {ok} von {total} · +{gems} Bergkristalle', 'Correct: {ok} of {total}': 'Richtig: {ok} von {total}',
   // Hüttenkiosk
@@ -175,7 +175,7 @@ export const DE: Record<string, string> = {
   'Learn by heart': 'Auswendig lernen', 'Save verse parts with 📌 and learn them by heart at the rest stops.': 'Versteile mit 📌 speichern und am Rastplatz auswendig lernen (+1 Bergkristall).',
   'Learn words': 'Wörter lernen', 'Each word is one step on your path. The path leads through 20 stages from the valley to the summit.': 'Jedes Wort = ein Schritt. 21 Etappen vom Tal zum Gipfel.',
   'Flags': 'Fähnchen', 'After each lesson you get 1–3 flags: 3 = no mistakes. You can repeat a lesson to get all 3.': '1–3 pro Lektion – 3 = (fast) ohne Fehler. Lektion wiederholen bringt mehr.',
-  'Crystals': 'Bergkristalle', 'Every flag gives you 1 crystal. Reviewing words gives +2.': '1 Fähnchen = 1 Bergkristall. Wörter wiederholen: +2 (Ende der Etappe: +5). Die Bergkristalle kommen in deinen Rucksack – wird er schwer, tausche sie im Hüttenkiosk gegen eine Erfrischung. Was am Gipfel übrig ist, regnet als Kristallregen herab.',
+  'Crystals': 'Bergkristalle', 'Every flag gives you 1 crystal. Reviewing words gives +2.': '1 Fähnchen = 1 Bergkristall. Wörter wiederholen: +2 (Ende der Etappe: +5). Die Bergkristalle kommen in deinen Rucksack – wird er schwer, tausche sie im Halal-Kiosk gegen eine Erfrischung. Was am Gipfel übrig ist, regnet als Kristallregen herab.',
   'After every 10 words you reach a rest stop: find the pairs, then get a refreshment at the hut kiosk.': 'Alle 10 Wörter eine Pause am Rastplatz oder in der Hütte: Erfrischung holen (mit Bergkristallen), dann Wörter wiederholen (+2) – erst danach geht die Wanderung weiter. Am Ende jeder Etappe: Wörter der ganzen Etappe wiederholen (+5).',
   'Rest stop & hut': 'Rastplatz & Hütte',
   'Equipment': 'Ausrüstung', 'Buy new hiking boots with crystals – you wear them from the next stage.': 'Vor der ersten Etappe wählst du Wanderschuhe: Orange oder Grün. Neue gewinnst du am Ende der Etappen 5 (Lila), 10 (Blau), 15 (Rot) und 20 (Gold) – sie gelten ab der nächsten Etappe.',

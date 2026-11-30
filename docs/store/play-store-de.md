@@ -17,7 +17,7 @@ immer im echten Vers. Diese Wörter machen zusammen fast zwei Drittel des gesamt
 
 🏔️ EINE WANDERUNG IN 21 ETAPPEN
 Dein Lernweg führt vom Tal über Wiese, Wald und Alm bis hinauf zum Gipfel. Jede Etappe hat ihre eigene Landschaft.
-Nach jeweils 10 Wörtern machst du Pause an einem Rastplatz oder in einer Hütte: Erfrischung im Hüttenkiosk holen,
+Nach jeweils 10 Wörtern machst du Pause an einem Rastplatz oder in einer Hütte: Erfrischung im Halal-Kiosk holen,
 dann Wörter wiederholen – erst danach geht die Wanderung weiter. Am Ende jeder Etappe wiederholst du
 die Wörter der ganzen Etappe.
 
@@ -43,7 +43,7 @@ kannst du auch als PDF teilen.
 
 🥾 MOTIVATION OHNE DRUCK
 Für jede Lektion gibt es 1–3 Fähnchen – jedes Fähnchen ist ein Bergkristall. Am Rastplatz gönnst du dir damit im
-Hüttenkiosk etwas (Tee, Kakao, Pizza …). Vor dem Start wählst du Wanderschuhe (Orange oder Grün); neue gewinnst du
+Halal-Kiosk etwas (Tee, Kakao, Pizza …). Vor dem Start wählst du Wanderschuhe (Orange oder Grün); neue gewinnst du
 nach den Etappen 5, 10, 15 und 20. Am Gipfel regnen deine übrigen Bergkristalle herab. Am Ende jeder Etappe wartet ein Wanderabzeichen.
 Ohne Strafen: Ein verpasster Tag wird verziehen.
 
