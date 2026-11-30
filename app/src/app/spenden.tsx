@@ -11,7 +11,7 @@ import { goBack } from '@/lib/nav';
 import { C, F } from '@/theme';
 
 /**
- * „Wertschätzung zeigen“: freiwilliges Trinkgeld (1, 11, 21 € · „Anderer Betrag“: 5, 31, 51 €) über Google Play.
+ * „Wertschätzung zeigen“: freiwilliges Trinkgeld (1, 11, 21 € · „Anderer Betrag“: 33, 50, 100 €) über Google Play.
  * Schaltet nichts frei, keine Zakat/Sadaqa. Google Play erlaubt keinen frei eingegebenen Betrag.
  */
 export default function Donate() {

@@ -58,7 +58,7 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 💚 KOSTENLOS – FÜR IMMER
 Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Dir gefällt die App? Unter Einstellungen →
 „Wertschätzung zeigen“ kannst du dem Entwickler ein freiwilliges Trinkgeld geben (1, 11 oder 21 €, andere Beträge
-5, 31 oder 51 €, über Google Play). Das Trinkgeld schaltet nichts frei und ist keine Zakat- oder Sadaqa-Zahlung.
+33, 50 oder 100 €, über Google Play). Das Trinkgeld schaltet nichts frei und ist keine Zakat- oder Sadaqa-Zahlung.
 
 ✍️ ÜBER DEN AUTOR
 QuranALP ist ein Lern-Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
@@ -95,9 +95,9 @@ Google Play erlaubt keinen frei eingegebenen Betrag – „Anderer Betrag“ in 
 | `trinkgeld_1` | Trinkgeld 1 € | 1,00 € |
 | `trinkgeld_11` | Trinkgeld 11 € | 11,00 € |
 | `trinkgeld_21` | Trinkgeld 21 € | 21,00 € |
-| `trinkgeld_5` | Trinkgeld 5 € (anderer Betrag) | 5,00 € |
-| `trinkgeld_31` | Trinkgeld 31 € (anderer Betrag) | 31,00 € |
-| `trinkgeld_51` | Trinkgeld 51 € (anderer Betrag) | 51,00 € |
+| `trinkgeld_33` | Trinkgeld 33 € (anderer Betrag) | 33,00 € |
+| `trinkgeld_50` | Trinkgeld 50 € (anderer Betrag) | 50,00 € |
+| `trinkgeld_100` | Trinkgeld 100 € (anderer Betrag) | 100,00 € |
 
 Beschreibung jeweils: „Freiwilliges Trinkgeld für den Entwickler. Schaltet nichts frei; keine Zakat/Sadaqa.“
 Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Konto als Lizenztester eintragen
