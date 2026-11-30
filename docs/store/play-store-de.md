@@ -58,7 +58,7 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 💚 KOSTENLOS – FÜR IMMER
 Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Dir gefällt die App? Unter Einstellungen →
 „Wertschätzung zeigen“ kannst du dem Entwickler ein freiwilliges Trinkgeld geben (1, 11 oder 21 €, andere Beträge
-33, 50 oder 100 €, über Google Play). Das Trinkgeld schaltet nichts frei und ist keine Zakat- oder Sadaqa-Zahlung.
+25, 50 oder 210 €, über Google Play). Das Trinkgeld schaltet nichts frei und ist keine Zakat- oder Sadaqa-Zahlung.
 
 ✍️ ÜBER DEN AUTOR
 QuranALP ist ein Lern-Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
@@ -92,12 +92,12 @@ Google Play erlaubt keinen frei eingegebenen Betrag – „Anderer Betrag“ in 
 
 | Produkt-ID | Name | Preis |
 |---|---|---|
-| `trinkgeld_1` | Trinkgeld 1 € | 1,00 € |
-| `trinkgeld_11` | Trinkgeld 11 € | 11,00 € |
-| `trinkgeld_21` | Trinkgeld 21 € | 21,00 € |
-| `trinkgeld_33` | Trinkgeld 33 € (anderer Betrag) | 33,00 € |
-| `trinkgeld_50` | Trinkgeld 50 € (anderer Betrag) | 50,00 € |
-| `trinkgeld_100` | Trinkgeld 100 € (anderer Betrag) | 100,00 € |
+| `trinkgeld_1` | Ein symbolisches Danke | 1,00 € |
+| `trinkgeld_11` | Ein Tee in der Hütte – Trinkgeld für den Entwickler | 11,00 € |
+| `trinkgeld_21` | 1 € pro Etappe – einmal bis zum Gipfel | 21,00 € |
+| `trinkgeld_25` | Die Google-Play-Gebühr für die App (anderer Betrag) | 25,00 € |
+| `trinkgeld_50` | 1 € für jedes Wort einer Etappe (anderer Betrag) | 50,00 € |
+| `trinkgeld_210` | 10 € pro Etappe – das große Gipfel-Danke (anderer Betrag) | 210,00 € |
 
 Beschreibung jeweils: „Freiwilliges Trinkgeld für den Entwickler. Schaltet nichts frei; keine Zakat/Sadaqa.“
 Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Konto als Lizenztester eintragen

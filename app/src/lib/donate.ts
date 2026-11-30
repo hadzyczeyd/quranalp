@@ -12,17 +12,22 @@ import { Platform } from 'react-native';
  * Aplikacija i dalje nema dozvolu INTERNET: plaćanje obavlja aplikacija Google Play (dozvola com.android.vending.BILLING).
  */
 /**
- * „Trinkgeld“ (odluka autorice 30.11.2026): 1, 11, 21 € + „Anderer Betrag“ (33, 50, 100 €).
+ * „Trinkgeld“ (odluka autorice 30.11.2026): 1, 11, 21 € + „Anderer Betrag“ (25, 50, 210 €), svaki s veselim opisom.
  * Google Play ne dozvoljava slobodan unos iznosa — svaki iznos je poseban proizvod u Play Console.
  */
 export const DONATION_SKUS = ['trinkgeld_1', 'trinkgeld_11', 'trinkgeld_21'] as const;
-export const DONATION_MORE_SKUS = ['trinkgeld_33', 'trinkgeld_50', 'trinkgeld_100'] as const;
+export const DONATION_MORE_SKUS = ['trinkgeld_25', 'trinkgeld_50', 'trinkgeld_210'] as const;
 export const ALL_DONATION_SKUS = [...DONATION_SKUS, ...DONATION_MORE_SKUS];
 /** etape na čijem kraju se pokaže podsjetnik na donaciju (odluka autorice: 4 puta kroz cijeli put) */
 export const REMINDER_STAGES = new Set([3, 7, 14, 21]); // 21 = zadnja etapa (vrh, od 27.11.2026)
 /** prikaz dok se cijene iz Google Play ne učitaju (Play pokaže pravu cijenu u lokalnoj valuti) */
 export const DONATION_LABELS: Record<string, string> = {
-  trinkgeld_1: '1 €', trinkgeld_11: '11 €', trinkgeld_21: '21 €', trinkgeld_33: '33 €', trinkgeld_50: '50 €', trinkgeld_100: '100 €',
+  trinkgeld_1: '1 €', trinkgeld_11: '11 €', trinkgeld_21: '21 €', trinkgeld_25: '25 €', trinkgeld_50: '50 €', trinkgeld_210: '210 €',
+};
+/** veseli opis uz svaki iznos (ključ za tr) — sve istinito: aplikacija nema servere, Google-Play-gebühr je stvarna */
+export const DONATION_CAPTIONS: Record<string, string> = {
+  trinkgeld_1: 'tip_1', trinkgeld_11: 'tip_11', trinkgeld_21: 'tip_21',
+  trinkgeld_25: 'tip_25', trinkgeld_50: 'tip_50', trinkgeld_210: 'tip_210',
 };
 
 type Iap = typeof import('expo-iap');

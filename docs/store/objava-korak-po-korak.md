@@ -65,7 +65,7 @@ _Nazivi u Play Consoleu su na njemačkom, kako ih vidi Emira._
 15. **[E] Interner Test** (brzo, samo za vas):
     - **Testen → Interner Test → Neuer Release**, i učitaj AAB iz koraka 4. App-Signatur durch Google Play je **uključena**.
     - Pod **Tester** upiši svoj i Zejdov Gmail.
-    - Nakon prvog učitavanja AAB-a otvori **Monetarisieren → In-App-Produkte** i napravi 6 proizvoda: `trinkgeld_1`, `trinkgeld_11`, `trinkgeld_21`, `trinkgeld_33`, `trinkgeld_50`, `trinkgeld_100`, svi kao **„Verbrauchbar“**, s cijenama 1, 11, 21, 33, 50 i 100 €. Proizvodi se mogu napraviti tek kad je učitan AAB s dozvolom za naplatu.
+    - Nakon prvog učitavanja AAB-a otvori **Monetarisieren → In-App-Produkte** i napravi 6 proizvoda: `trinkgeld_1`, `trinkgeld_11`, `trinkgeld_21`, `trinkgeld_25`, `trinkgeld_50`, `trinkgeld_210`, svi kao **„Verbrauchbar“**, s cijenama 1, 11, 21, 25, 50 i 210 €. Proizvodi se mogu napraviti tek kad je učitan AAB s dozvolom za naplatu.
     - Pod **Einstellungen → Lizenztests** upiši iste Gmail adrese, pa se pri testu donacija ništa ne naplaćuje.
     - **[Z]** Instaliraj aplikaciju preko linka za interni test i provjeri Einstellungen → Wertschätzung zeigen (Trinkgeld).
 16. **[E] Geschlossener Test** (ovo Google traži za objavu):
