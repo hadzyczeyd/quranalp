@@ -63,6 +63,7 @@ export const DE: Record<string, string> = {
   'Shelter hut': 'Schutzhütte', 'Forester’s hut': 'Forsthütte', 'Shelter hut reached!': 'Schutzhütte erreicht!', 'Forester’s hut reached!': 'Forsthütte erreicht!',
   'Mountain hut': 'Berghütte', 'Goal reached': 'Ziel erreicht',
   'Continue the hike': 'Wanderung fortsetzen', 'To the next stage': 'Zur nächsten Etappe',
+  '🔁 {n} words come back for review soon.': '🔁 {n} Wörter kommen bald noch einmal zum Üben.', 'All pairs correct!': 'Alle Paare richtig!',
   // odmorište: odmori se (Erfrischung po izboru), pa ponovi (obavezno)
   'Review words': 'Wörter wiederholen', 'Get a refreshment': 'Erfrischung holen',
   'then the hike goes on': 'danach geht die Wanderung weiter', 'Words reviewed!': 'Wörter wiederholt!', 'Take a break': 'Pause machen', '{g} crystals won': '{g} Bergkristalle gewonnen',
