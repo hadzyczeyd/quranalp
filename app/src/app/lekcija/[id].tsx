@@ -290,7 +290,6 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
 
 const s = StyleSheet.create({
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
   kicker: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6 },
   kickerText: { fontFamily: F.bold, fontSize: 14 },
   wordCard: { backgroundColor: C.card, borderRadius: 24, borderWidth: 3, borderBottomWidth: 6, paddingTop: 8, paddingBottom: 8, paddingHorizontal: 16, alignItems: 'center', gap: 2 },
@@ -313,13 +312,6 @@ const s = StyleSheet.create({
   rewardEq: { fontFamily: F.bold, fontSize: 20, color: C.inkSoft },
   rewardHint: { fontFamily: F.text, fontSize: 12, color: C.inkSoft, textAlign: 'center', marginTop: -6 },
   reviewHint: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, textAlign: 'center' },
-  // „BERG / KRISTALLE“ ide u dva reda; ostale oznake ostaju u jednom
-  // manji font: „KRISTALLE“ i „METER“ staju u jedan red
-  rewardLabel: { fontFamily: F.bold, fontSize: 9.5, lineHeight: 12, letterSpacing: 0.3, color: C.inkSoft, textAlign: 'center' },
   rewardVal: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   rewardNum: { fontFamily: F.bold, fontSize: 18 },
-  note: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12 },
-  noteText: { fontFamily: F.bold, fontSize: 15, flexShrink: 1 },
-  noteSub: { fontFamily: F.text, fontSize: 13, color: C.inkSoft },
-  badgeIcon: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' },
 });

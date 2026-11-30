@@ -27,7 +27,7 @@ export default function Profiles() {
 
   const confirmRestart = () => {
     const run = () => { p.restartPath(); goReplace('/'); };
-    const text = tr('Start again from stage 1? Your words, stages and flags are reset so you can repeat everything. XP, jewels, streak, badges and saved verses stay.');
+    const text = tr('Start again from stage 1? Your words, stages and flags are reset so you can repeat everything. Crystals, refreshments, boots and saved verses stay.');
     if (Platform.OS === 'web') { if (globalThis.confirm?.(text)) run(); return; }
     Alert.alert(tr('Start from the beginning'), text, [{ text: tr('Cancel'), style: 'cancel' }, { text: tr('Start again'), onPress: run }]);
   };

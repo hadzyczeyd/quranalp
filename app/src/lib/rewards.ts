@@ -1,7 +1,7 @@
 /**
  * Jednostavan i povezan sistem nagrada (odluka autorice, 22.11.2026):
  *   Lektion → Fähnchen (1–3, ocjena) → isto toliko Bergkristalle
- *   Bergkristalle → Hüttenkiosk na odmorištu (hrana i piće, za zabavu); na Gipfelu ostatak pada kao kiša kristala
+ *   Bergkristalle → Halal-Kiosk na odmorištu (hrana i piće, za zabavu); na Gipfelu ostatak pada kao kiša kristala
  *   Wanderschuhe se ne kupuju: početne po izboru, nove kao nagrada na kraju etapa 5, 10, 15 i 20
  * Höhenmeter su samo visina na stazi; nema ranga, XP-bodova, Rückenwinda ni Regenjacke.
  */
@@ -12,7 +12,7 @@ export const GEMS = { review: 2, memo: 1, camp: 2, stageReview: 5 } as const;
 
 export type KioskKind = 'fruit' | 'drink' | 'food';
 export interface KioskItem { id: string; emoji: string; name: string; price: number; kind: KioskKind }
-/** Hüttenkiosk: 15 stvari; na svakom odmorištu ponuda je uvijek 1 voće + 1 piće + 1 jelo (nasumično). */
+/** Halal-Kiosk: 15 stvari; na svakom odmorištu ponuda je uvijek 1 voće + 1 piće + 1 jelo (nasumično). */
 export const KIOSK: KioskItem[] = [
   { id: 'apfel', emoji: '🍎', name: 'Apple', price: 2, kind: 'fruit' },
   { id: 'banane', emoji: '🍌', name: 'Banana', price: 2, kind: 'fruit' },

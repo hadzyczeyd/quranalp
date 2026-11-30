@@ -76,7 +76,7 @@ export default function ProfileScreen() {
         ))}
       </Card>
 
-      {/* Meine Erfrischungen: šta je učenik kupio i pojeo na odmoru u Hüttenkiosku (Bergkristalle su „u rucksacku“) */}
+      {/* Meine Erfrischungen: šta je učenik kupio i pojeo na odmoru u Halal-Kiosku */}
       <Card style={{ gap: 8, padding: 12 }}>
         <Label>{tr('My rucksack')}</Label>
         {pack.length ? (

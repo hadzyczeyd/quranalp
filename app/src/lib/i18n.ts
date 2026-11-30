@@ -13,6 +13,3 @@ export function tr(s: string, vars?: Record<string, string | number>): string {
   const t = out ?? s;
   return vars ? t.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? '')) : t;
 }
-
-/** Jednina/množina: tn(n, '{n} word', '{n} words'). */
-export const tn = (n: number, one: string, many: string) => tr(n === 1 ? one : many, { n });

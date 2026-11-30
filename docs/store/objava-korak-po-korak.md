@@ -67,7 +67,7 @@ _Nazivi u Play Consoleu su na njemačkom, kako ih vidi Emira._
     - Pod **Tester** upiši svoj i Zejdov Gmail.
     - Nakon prvog učitavanja AAB-a otvori **Monetarisieren → In-App-Produkte** i napravi 5 proizvoda: `trinkgeld_1`, `trinkgeld_10`, `trinkgeld_25`, `trinkgeld_50`, `trinkgeld_100`, svi kao **„Verbrauchbar“**, s cijenama 1, 10, 25, 50 i 100 €. Proizvodi se mogu napraviti tek kad je učitan AAB s dozvolom za naplatu.
     - Pod **Einstellungen → Lizenztests** upiši iste Gmail adrese, pa se pri testu donacija ništa ne naplaćuje.
-    - **[Z]** Instaliraj aplikaciju preko linka za interni test i provjeri Einstellungen → Wertschätzung zeigen (Trinkgeld).
+    - **[Z]** Instaliraj aplikaciju preko linka za interni test i provjeri Einstellungen → Wertschätzung zeigen (Projektunterstützung).
 16. **[E] Geschlossener Test** (ovo Google traži za objavu):
     - **Testen → Geschlossener Test → Track erstellen**, i učitaj isti AAB.
     - Tester: lista s **najmanje 12 (bolje 14–15) Gmail adresa**.

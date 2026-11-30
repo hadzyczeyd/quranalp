@@ -42,7 +42,7 @@ const COPYRIGHT = '© 2026 Zejd Hadzic. Alle Rechte vorbehalten. Gestaltung, Pro
 const PRIVACY = [
   'QuranALP funktioniert vollständig offline. Die App hat keinen Internetzugriff, keine Werbung, keine Analyse- oder Tracking-Dienste und kein Benutzerkonto.',
   'Profilname, Lernfortschritt, gespeicherte Verse und Einstellungen werden nur auf diesem Gerät gespeichert und nicht an uns oder Dritte übertragen. Es gibt keine automatische Datensicherung in eine Cloud.',
-  'Trinkgeld (freiwillig): Wenn du unter „Wertschätzung zeigen“ einen Betrag wählst, wickelt Google Play die Zahlung ab. Wir erhalten keine Zahlungsdaten; es gelten die Datenschutzbestimmungen von Google.',
+  'Projektunterstützung (freiwillig): Wenn du unter „Wertschätzung zeigen“ einen Betrag wählst, wickelt Google Play die Zahlung ab. Wir erhalten keine Zahlungsdaten; es gelten die Datenschutzbestimmungen von Google.',
   'Nur wenn du selbst „Als PDF teilen“ wählst, wird eine PDF-Datei erstellt und an die App übergeben, die du auswählst.',
   'Beim Löschen eines Profils oder der App werden alle Daten auf dem Gerät gelöscht.',
 ];
@@ -54,7 +54,7 @@ export default function Settings() {
       <Text style={s.h1}>{tr('Settings')}</Text>
       {taps >= 7 ? <TestPanel /> : null}
       <TextSizePicker />
-      {/* jedini način doniranja: ekran „Spenden“ (Google Play) */}
+      {/* jedini način podrške: ekran „Wertschätzung zeigen“ (Google Play) */}
       <Card style={{ gap: 8 }}>
         <Label>{tr('Donate')}</Label>
         <Text style={s.src}>{tr('QuranALP is free. You can support the project voluntarily via Google Play (3, 5, 10 or 20 €). A donation unlocks nothing.')}</Text>
@@ -107,7 +107,6 @@ const s = StyleSheet.create({
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14 },
   sectionTitle: { fontFamily: F.bold, fontSize: 16, color: C.ink },
   h1: { fontFamily: F.bold, fontSize: 26, color: C.ink },
-  goalN: { fontFamily: F.bold, fontSize: 20, color: C.ink },
   src: { fontFamily: F.text, fontSize: 15, color: C.inkSoft, lineHeight: 22 },
   author: { fontFamily: F.bold, fontSize: 16, color: C.ink, lineHeight: 23 },
 });

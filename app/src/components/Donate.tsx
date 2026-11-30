@@ -18,8 +18,8 @@ export function DonateStatus({ state }: { state: DonateState }) {
 }
 
 /**
- * Podsjetnik na donaciju na kraju etapa 3, 7, 14 i 20 (COFFEE_STAGES). Ne naplaćuje ništa sam:
- * dugme vodi na jedini način doniranja, ekran „Spenden“ (Google Play).
+ * Podsjetnik na kraju etapa 3, 7, 14 i 21 (REMINDER_STAGES). Ne naplaćuje ništa sam:
+ * dugme vodi na jedini način podrške, ekran „Wertschätzung zeigen“ (Google Play).
  */
 export function DonateReminder() {
   return (

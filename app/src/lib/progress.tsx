@@ -12,7 +12,7 @@ import { loadItem, removeItem, saveItem } from './storage';
  * Tokom lekcije se ništa ne upisuje (staza ispod se ne iscrtava ponovo) — sve se upiše odjednom na kraju.
  *
  * Nagrade (jednostavno, vidi lib/rewards.ts): Fähnchen (1–3) po lekciji = isto toliko Bergkristalle;
- * kristali se troše u Hüttenkiosku na odmorištu; Wanderschuhe se osvajaju (vidi BOOTS).
+ * kristali se troše u Halal-Kiosku na odmorištu; Wanderschuhe se osvajaju (vidi BOOTS).
  * (Stara polja xp/xpByDay/shields/shieldDays/boost/badges/reviews/days i postavke showTranslation/dailyGoal
  * se pri učitavanju brišu iz zapisa — 29.11.2026.)
  */
@@ -33,7 +33,7 @@ interface Saved {
   saved: string[];
   /** učenje napamet (odmorište): 'ok' = „Kann ich“, 'again' = „Noch üben“ (ID primjera) */
   memo: Record<string, 'ok' | 'again'>;
-  /** Hüttenkiosk: šta je učenik sebi „priuštio“ na odmorištu (id -> broj) — „Mein Rucksack“ */
+  /** Halal-Kiosk: šta je učenik sebi „priuštio“ na odmorištu (id -> broj) — „Meine Erfrischungen“ */
   rucksack: Record<string, number>;
   /** obučene Wanderschuhe (boja na stazi) i dostupne boje (početne + osvojene na kraju etapa 5/10/15/20) */
   boots: string;
@@ -76,7 +76,7 @@ interface Ctx extends Saved {
   finishReview: (answers: Answer[]) => Reward;
   /** kamp (odmorište) na kraju dionice: kratko igranje s njenim riječima; kristali se troše u kiosku */
   finishCamp: (id: string, answers: Answer[]) => Reward;
-  /** Hüttenkiosk: zamijeni Bergkristalle za hranu/piće (false = nema dovoljno) */
+  /** Halal-Kiosk: zamijeni Bergkristalle za hranu/piće (false = nema dovoljno) */
   buyKiosk: (items: KioskItem[]) => boolean;
   /** boja cipela na stazi za etapu n (završene etape zadržavaju svoju boju) */
   bootsOf: (level: number) => string;
@@ -217,7 +217,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const s = state;
     const lemmas = apply(s, answers, lemmaKey);
     lemmas[lemmaKey] = introduce(lemmas[lemmaKey]);
-    // prva lekcija etape: etapa dobija cipele koje su sada obučene (kasnije kupljene vrijede od sljedeće etape)
+    // prva lekcija etape: etapa dobija cipele koje su sada obučene (kasnije obučene vrijede od sljedeće etape)
     const lv = String(lessonById(id)?.level ?? '');
     const stageBoots = lv && !s.stageBoots[lv] ? { ...s.stageBoots, [lv]: s.boots } : s.stageBoots;
     const base: Saved = {

@@ -25,7 +25,7 @@ import { C, F, etappeOf, levelColor, restOfCamp } from '@/theme';
 
 /**
  * Odmorište na kraju dionice (10 riječi): odmori se, pa ponovi.
- *  1. dolazak: „Rastplatz erreicht!“ — Erfrischung u Hüttenkiosku PO IZBORU, „Wörter wiederholen“ OBAVEZNO;
+ *  1. dolazak: „Rastplatz erreicht!“ — Erfrischung u Halal-Kiosku PO IZBORU, „Wörter wiederholen“ OBAVEZNO;
  *  2. ponavljanje („Finde die Paare“); tek tada se odmorište računa kao pređeno;
  *  3. „Wanderung fortsetzen“ → sljedeća riječ (prije ponavljanja sljedeća dionica ostaje zaključana).
  */

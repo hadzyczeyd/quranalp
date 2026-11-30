@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 /**
- * Freiwilliges Trinkgeld über Google Play Billing (expo-iap). Keine Paywall: es schaltet nichts frei.
+ * Freiwillige Projektunterstützung über Google Play Billing (expo-iap). Keine Paywall: es schaltet nichts frei.
  * Iznosi su potrošni proizvodi („Verbrauchbar“) koje autorica kreira u Play Console s tačno ovim ID-jevima;
  * svaki se može kupiti više puta (finishTransaction s isConsumable).
  *
@@ -12,7 +12,7 @@ import { Platform } from 'react-native';
  * Aplikacija i dalje nema dozvolu INTERNET: plaćanje obavlja aplikacija Google Play (dozvola com.android.vending.BILLING).
  */
 /**
- * „Trinkgeld“ (odluka autorice 30.11.2026): 1, 10, 25 € + „Anderer Betrag“ (50, 100 €), svaki s veselim opisom.
+ * Projektunterstützung (odluka autorice 30.11.2026): 1, 10, 25 € + „Anderer Betrag“ (50, 100 €), svaki s veselim opisom.
  * Google Play ne dozvoljava slobodan unos iznosa — svaki iznos je poseban proizvod u Play Console.
  */
 export const DONATION_SKUS = ['trinkgeld_1', 'trinkgeld_10', 'trinkgeld_25'] as const;

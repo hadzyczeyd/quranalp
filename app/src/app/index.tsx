@@ -356,7 +356,6 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
 const s = StyleSheet.create({
   bootsTip: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12, backgroundColor: C.card, borderWidth: 2, borderColor: C.gold, overflow: 'hidden' },
   bootsGlow: { backgroundColor: C.goldSoft },
-  bootsIcon: { fontSize: 26 },
   bootsTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink },
   bootsText: { fontFamily: F.text, fontSize: 13, color: C.inkSoft, lineHeight: 18, marginTop: 2 },
   safe: { flex: 1, backgroundColor: C.bg },

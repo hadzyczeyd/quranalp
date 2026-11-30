@@ -80,7 +80,7 @@ export function ProgressBar({ value, color = C.pri, height = 14, track = C.line 
   );
 }
 
-/** Mala oznaka sa ikonom (niz dana, XP, riječi). */
+/** Mala oznaka sa ikonom (npr. Bergkristalle na početnoj). */
 export function Chip({ icon, text, color, bg, label }: { icon: IconName; text: string | number; color: string; bg: string; label?: string }) {
   return (
     <View style={[s.chip, { backgroundColor: bg }]} accessibilityLabel={label}>

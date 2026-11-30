@@ -57,8 +57,8 @@ Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. 
 
 💚 KOSTENLOS – FÜR IMMER
 Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Dir gefällt die App? Unter Einstellungen →
-„Wertschätzung zeigen“ kannst du dem Entwickler ein freiwilliges Trinkgeld geben (1, 10 oder 25 €, andere Beträge
-50 oder 100 €, über Google Play). Das Trinkgeld schaltet nichts frei und ist keine Zakat- oder Sadaqa-Zahlung.
+„Wertschätzung zeigen“ kannst du das Projekt freiwillig unterstützen (1, 10 oder 25 €, andere Beträge
+50 oder 100 €, über Google Play). Die Projektunterstützung schaltet nichts frei und ist keine Zakat- oder Sadaqa-Zahlung.
 
 ✍️ ÜBER DEN AUTOR
 QuranALP ist ein Lern-Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
@@ -81,11 +81,11 @@ Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 | Kontakt-E-Mail | [E-Mail-Adresse] |
 | Datenschutzerklärung (URL) | [öffentliche Adresse von datenschutz.md, z. B. eigene Website oder GitHub Pages] |
 | Preis | kostenlos |
-| In-App-Käufe | Ja – nur freiwilliges Trinkgeld (verbrauchbare Produkte, siehe unten) |
+| In-App-Käufe | Ja – nur freiwillige Projektunterstützung (verbrauchbare Produkte, siehe unten) |
 | Werbung | Nein |
 | Zielgruppe | 13 Jahre und älter (bei „unter 13“ gilt die strengere Familienrichtlinie) |
 
-### In-App-Produkte für Trinkgeld (Play Console → Monetarisieren → In-App-Produkte)
+### In-App-Produkte für die Projektunterstützung (Play Console → Monetarisieren → In-App-Produkte)
 
 Fünf **einmalige, verbrauchbare** Produkte mit genau diesen Produkt-IDs anlegen (die App fragt sie so ab).
 Google Play erlaubt keinen frei eingegebenen Betrag – „Anderer Betrag“ in der App zeigt die zwei zusätzlichen Beträge.
@@ -98,13 +98,13 @@ Google Play erlaubt keinen frei eingegebenen Betrag – „Anderer Betrag“ in 
 | `trinkgeld_50` | Ein großes digitales High-Five (anderer Betrag) | 50,00 € |
 | `trinkgeld_100` | Offizieller VIP-Sponsor (anderer Betrag) | 100,00 € |
 
-Beschreibung jeweils: „Freiwilliges Trinkgeld für den Entwickler. Schaltet nichts frei; keine Zakat/Sadaqa.“
+Beschreibung jeweils: „Freiwillige Projektunterstützung. Schaltet nichts frei; keine Zakat/Sadaqa.“
 Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Konto als Lizenztester eintragen
 (Einstellungen → Lizenztests) – dann wird nichts abgebucht.
 
 ### Datensicherheit (Data safety)
 
-- Erhebt die App Nutzerdaten? **Nein** – die App selbst überträgt nichts. Trinkgeld läuft über Google Play
+- Erhebt die App Nutzerdaten? **Nein** – die App selbst überträgt nichts. Die Projektunterstützung läuft über Google Play
   (Kaufverlauf/Zahlungsdaten verarbeitet Google). Ob „Kaufverlauf“ trotzdem anzugeben ist, beim Ausfüllen anhand der
   Google-Hilfe zum Formular „Datensicherheit“ prüfen.
 - Teilt die App Daten mit Dritten? **Nein**
@@ -113,7 +113,7 @@ Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Kon
 
 ### Einstufung (IARC-Fragebogen)
 
-Keine Gewalt, keine sexuellen Inhalte, keine Schimpfwörter, kein Glücksspiel, nur freiwilliges Trinkgeld als digitale Käufe, keine Interaktion zwischen
+Keine Gewalt, keine sexuellen Inhalte, keine Schimpfwörter, kein Glücksspiel, nur freiwillige Projektunterstützung als digitale Käufe, keine Interaktion zwischen
 Nutzern, kein Standort. Religiöser Bildungsinhalt.
 
 ### Grafiken

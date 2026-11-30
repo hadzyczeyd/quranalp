@@ -22,7 +22,7 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
   doneText?: string;
   /** dodatni red ispod nje (odmorište: udio riječi Kur'ana) */
   doneNote?: string;
-  /** dodatni dio na završnom ekranu (odmorište: Hüttenkiosk) */
+  /** dodatni dio na završnom ekranu (kraj etape: nove cipele, podsjetnik, PDF savjet) */
   doneExtra?: ReactNode;
   items: ReviewItem[]; label: string; color: string; tint: string;
   /** etapa čiji se pejzaž blijedo vidi u pozadini */
