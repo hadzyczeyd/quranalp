@@ -17,7 +17,7 @@ import { Body, Btn, Label, ProgressBar } from './ui';
  * Zajednički tok za ponavljanje i kamp (međukorak): niz vježbi, odgovori se upisuju jednom na kraju,
  * pa ekran s nagradom. `onFinish` upiše napredak i vrati nagradu.
  */
-export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneExtra, doneIcon = 'ribbon', doneSymbol, empty, extraFooter, doneOverlay, doneHero }: {
+export function ReviewSession({ items, label, color, tint, etappe, onFinish, doneTitle, doneText, doneNote, doneExtra, doneIcon = 'ribbon', doneSymbol, empty, extraFooter, doneOverlay, doneHero, reviewHint }: {
   /** kratka rečenica za motivaciju ispod naslova (odmorište) */
   doneText?: string;
   /** dodatni red ispod nje (odmorište: udio riječi Kur'ana) */
@@ -33,6 +33,8 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
   doneOverlay?: ReactNode;
   /** umjesto znaka odmorišta na završnom ekranu (kraj etape: Wanderabzeichen) */
   doneHero?: ReactNode;
+  /** umjesto „Richtig: x von y · +n“ samo napomena o ponavljanju (kraj etape) */
+  reviewHint?: boolean;
 }) {
   const p = useProgress();
   const scale = scaleOf(p.settings.fontScale);
@@ -66,11 +68,15 @@ export function ReviewSession({ items, label, color, tint, etappe, onFinish, don
         <Text style={[s.h1, { color, textAlign: 'center' }]}>{items.length ? doneTitle : tr('All caught up')}</Text>
         {items.length && doneText ? <Text style={[s.cheer, { color }]}>{doneText}</Text> : null}
         {items.length && doneNote ? <Body style={{ textAlign: 'center', fontFamily: F.medium, fontSize: 16, lineHeight: 22 }}>{doneNote}</Body> : null}
-        <Body style={{ textAlign: 'center' }}>
+        {/* kraj etape: kristali su već u naslovu („… 163 Bergkristalle gewonnen“) — umjesto „Richtig: 3 von 15 · +5“
+            samo sitna, ohrabrujuća napomena šta slijedi s pogrešnim riječima */}
+        {items.length && reviewHint ? (
+          <Text style={s.hint}>{total - ok > 0 ? tr('🔁 {n} words come back for review soon.', { n: total - ok }) : tr('All pairs correct!')}</Text>
+        ) : <Body style={{ textAlign: 'center' }}>
           {items.length
             ? (reward?.gems ? tr('Correct: {ok} of {total} · +{gems} crystals', { ok, total, gems: reward.gems }) : tr('Correct: {ok} of {total}', { ok, total }))
             : tr('No words to review right now. Come back tomorrow.')}
-        </Body>
+        </Body>}
         {items.length ? doneExtra : null}
       </Screen>
       {items.length ? doneOverlay : null}
@@ -96,4 +102,5 @@ const s = StyleSheet.create({
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   h1: { fontFamily: F.bold, fontSize: 23, color: C.ink },
   cheer: { fontFamily: F.bold, fontSize: 17, textAlign: 'center', lineHeight: 24 },
+  hint: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center', lineHeight: 20 },
 });

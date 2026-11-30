@@ -100,7 +100,7 @@ function CampScreen({ id }: { id: string }) {
     <ReviewSession items={items} label={`${tr(rest.label)} · ${camp.level}.${camp.k}`} color={color.main} tint={color.soft} etappe={camp.level}
       // redoslijed: ponavljanje → na kraju pohvala i šta je postignuto (riječi, % Qur'ana, kristali, nagrade)
       doneTitle={stageEnd && level ? `${level.done || tr('Stage {n} done!', { n: level.n })} – ${tr('{g} crystals won', { g: stageGems })}` : tr('Words reviewed!')}
-      doneSymbol={rest.symbol}
+      doneSymbol={rest.symbol} reviewHint={stageEnd}
       doneHero={stageEnd && level ? <Animated.View entering={ZoomIn.springify().damping(9)}><HikeBadge symbol={etappeOf(level.n).symbol} size={100} /></Animated.View> : undefined}
       doneText={stageEnd && level?.cheer ? level.cheer : undefined}
       doneNote={stageEnd
