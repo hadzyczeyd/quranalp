@@ -37,7 +37,7 @@ export const DE: Record<string, string> = {
   'tip_50': 'Ein großes digitales High-Five',
   'tip_100': 'Offizieller VIP-Sponsor',
   'QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.':
-    'Dir gefällt die App? QuranALP ist kostenlos, offline und ohne Werbung. Unterstütze das Projekt mit einem freiwilligen Betrag zur Projektunterstützung.',
+    'Dir gefällt die App? QuranALP ist kostenlos, offline und ohne Werbung. Unterstütze das Projekt mit einem freiwilligen Betrag.',
   'Thank you for your support! May Allah reward you with good.': 'Danke für deine Unterstützung! Möge Allah dich dafür mit Gutem belohnen.',
   'Connecting to Google Play …': 'Verbindung zu Google Play …',
   'The payment could not be completed. Nothing was charged. Please try again.': 'Die Zahlung konnte nicht abgeschlossen werden. Es wurde nichts abgebucht. Bitte versuche es noch einmal.',
