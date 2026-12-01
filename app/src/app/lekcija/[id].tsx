@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
 import { ArabicText } from '@/components/ArabicText';
+import { EtappeMiniSign } from '@/components/EtappeSign';
 import { Burst, ExerciseView, type ExerciseResult } from '@/components/Exercises';
 import { PinButton } from '@/components/PinButton';
 import { ArabicLine, Translation, type WordMark } from '@/components/Fragment';
@@ -123,9 +124,13 @@ function LessonScreen({ id }: { id: string }) {
     // Bez animacije pri otvaranju lekcije (na zahtjev korisnika).
     body = (
       <View style={{ gap: 14 }}>
-        <View style={[s.kicker, { backgroundColor: color.soft }]}>
-          <Ionicons name="sparkles" size={16} color={color.dark} />
-          <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{LESSONS.indexOf(lesson) + 1}</Text>
+        {/* „Neues Wort · #52“ i desno ista mala tabla etape kao na početnoj strani */}
+        <View style={s.kickerRow}>
+          <View style={[s.kicker, { backgroundColor: color.soft }]}>
+            <Ionicons name="sparkles" size={16} color={color.dark} />
+            <Text style={[s.kickerText, { color: color.dark }]}>{tr(STEPS[0])} · #{LESSONS.indexOf(lesson) + 1}</Text>
+          </View>
+          <EtappeMiniSign n={lesson.level} label={tr('Level {n}', { n: lesson.level })} />
         </View>
         {/* kompaktno: zvuk i riječ u istom redu (manje skrolanja) */}
         {/* učestalost i vrsta riječi: sitno, u kartici ispod riječi (jedan red manje za skrolanje) */}
@@ -290,6 +295,7 @@ function ContextCard({ example, index, color, scale, known, lemma, onOpen, play,
 
 const s = StyleSheet.create({
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  kickerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' },
   kicker: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6 },
   kickerText: { fontFamily: F.bold, fontSize: 14 },
   wordCard: { backgroundColor: C.card, borderRadius: 24, borderWidth: 3, borderBottomWidth: 6, paddingTop: 8, paddingBottom: 8, paddingHorizontal: 16, alignItems: 'center', gap: 2 },
