@@ -79,16 +79,18 @@ function CampScreen({ id }: { id: string }) {
         <Burst symbol={rest.symbol} color={color.main} size={72} />
         {/* dolazak: samo „Rastplatz/Hütte erreicht!“ — šta je postignuto (Etappe geschafft, riječi, kristali) dolazi na kraju, poslije ponavljanja */}
         <Text style={[s.h1, { color: color.main }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr(rest.done)}</Text>
-        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')}</Text>
-        <Kiosk />
-        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr(stageEnd ? 'Review the words of the whole stage' : 'Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr(summit ? 'then you reach the summit' : 'then the hike goes on')} (+{stageEnd ? GEMS.stageReview : GEMS.camp} 💎)</Text></Text>
-        {/* kraj etape 5/10/15/20: poslije ponavljanja nove Wanderschuhe */}
+        {/* kraj etape 5/10/15/20: odmah ispod naslova (na telefonu se vidi bez skrolanja) — poslije ponavljanja nove Wanderschuhe */}
         {prize && !p.ownedBoots.includes(prize.id) ? (
           <View style={s.boots}>
             <BootIcon size={40} color={prize.id} />
             <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('After that you win new hiking boots: {x}!', { x: tr(prize.name) })}</Text>
           </View>
         ) : null}
+        {/* Gipfel: najava kiše kristala */}
+        {summit ? <Text style={[s.rain, { color: color.dark }]} maxFontSizeMultiplier={MAX_FONT_MULT}>💎 {tr('After that your {g} crystals rain down on the summit!', { g: p.gems })}</Text> : null}
+        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')}</Text>
+        <Kiosk />
+        <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr(stageEnd ? 'Review the words of the whole stage' : 'Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr(summit ? 'then you reach the summit' : 'then the hike goes on')} (+{stageEnd ? GEMS.stageReview : GEMS.camp} 💎)</Text></Text>
         {/* 📌 spremljeni dijelovi ajeta: dugme se pojavi poslije ponavljanja — ovdje se najavi */}
         {memoCount > 0 ? (
           <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>3. 📌 {tr('Memorise verses')} ({memoCount})</Text>

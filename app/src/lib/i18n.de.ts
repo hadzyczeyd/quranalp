@@ -124,6 +124,7 @@ export const DE: Record<string, string> = {
   'Create profile': 'Profil erstellen', 'Your name': 'Dein Name', 'e.g. Amina': 'z. B. Amina', 'Avatar': 'Avatar', 'Colour': 'Farbe',
   'Avatar {n}': 'Avatar {n}', 'Colour {n}': 'Farbe {n}',
   'Type a name to continue.': 'Gib einen Namen ein, um fortzufahren.',
+  'After that your {g} crystals rain down on the summit!': 'Danach regnen deine {g} Bergkristalle auf den Gipfel!',
   'Learn {n} of the most frequent words of the Qur’an in their context.': 'Lerne {n} der häufigsten Wörter des Qur’an in ihrem Kontext.',
   'Put the ayah you want to learn by heart on your PDF list. You find the vocabulary list to listen to in “My words”.':
     'Setze die Ayah, die du auswendig lernen willst, auf deine PDF-Liste. Die Vokabelliste zum Anhören findest du in „Meine Wörter“.',

@@ -13,7 +13,8 @@ export function CrystalRain({ count }: { count: number }) {
   })));
   if (!drops.length) return null;
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+    // zIndex + elevation: na Androidu kartice i dugmad s elevation inače prekriju kišu
+    <View style={[StyleSheet.absoluteFill, { zIndex: 50, elevation: 50 }]} pointerEvents="none">
       {drops.map((d, i) => <Drop key={i} {...d} width={width} height={height} />)}
     </View>
   );
