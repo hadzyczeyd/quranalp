@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { LESSONS, quranCoverage } from '@/content';
+import { LESSONS } from '@/content';
 import { tr } from '@/lib/i18n';
 import { useProgress } from '@/lib/progress';
 import { C, F } from '@/theme';
@@ -30,10 +30,10 @@ export function Welcome() {
           <View style={{ alignItems: 'center', gap: 6 }}>
             <BrandLockup size={170} />
             <Text style={s.tagline}>{tr('Discover the most frequent words of the Qur’an in the context of the verses')}</Text>
-            <Text style={s.h1}>{tr('Welcome!')}</Text>
-            {/* najvažnije odmah: šta se uči */}
-            {/* isti tekst kao „Ziel“ u Info: broj riječi i udio u Qur'anu */}
-            <Text style={s.goal}>{tr('You learn {n} important words of the Qur’an – each one in real verses. Together they make up about {p}% of the Qur’an text.', { n: LESSONS.length.toLocaleString('de'), p: quranCoverage(LESSONS.map((l) => l.id)) })}</Text>
+            <Text style={s.h1}>As-Salamu alaykum!</Text>
+            {/* najvažnije odmah: šta se uči, pa PDF lista i „Meine Wörter“ */}
+            <Text style={s.goal}>{tr('Learn {n} of the most frequent words of the Qur’an in their context.', { n: LESSONS.length.toLocaleString('de') })}</Text>
+            <Text style={s.hint}>{tr('Put the ayah you want to learn by heart on your PDF list. You find the vocabulary list to listen to in “My words”.')}</Text>
             <Text style={s.sub}>{tr('“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)')}</Text>
           </View>
           <Card style={{ gap: 12 }}>
@@ -61,6 +61,7 @@ const s = StyleSheet.create({
   tagline: { fontFamily: F.bold, fontSize: 17, lineHeight: 24, color: BRAND.green, textAlign: 'center', marginTop: -2 },
   goal: { fontFamily: F.bold, fontSize: 17, lineHeight: 23, color: C.ink, textAlign: 'center' },
   h2: { fontFamily: F.bold, fontSize: 21, color: C.ink },
+  hint: { fontFamily: F.medium, fontSize: 15, lineHeight: 21, color: C.ink, textAlign: 'center' },
   sub: { fontFamily: F.text, fontSize: 14, color: C.inkSoft, textAlign: 'center', fontStyle: 'italic', lineHeight: 20 },
   step: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   stepIcon: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.pri, alignItems: 'center', justifyContent: 'center' },
