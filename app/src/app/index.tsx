@@ -184,9 +184,7 @@ function CurrentLevelCard({ level }: { level: Level }) {
         <Path d="M140,30 L150,18 L160,30 L153,27 L150,32 Z" fill="rgba(255,255,255,0.45)" />
       </Svg>
       {/* pozdrav — broj etape već stoji gore u zaglavlju i na tabli staze */}
-      <Text style={s.levelKicker} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2}>As-Salamu alaykum!</Text>
-      {/* najvažnije odmah na početku: šta se uči */}
-      <Text style={s.levelGoal} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('You learn {n} of the most frequent words of the Qur’an.', { n: LESSONS.length.toLocaleString('de') })}</Text>
+      <Text style={s.levelKicker} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} maxFontSizeMultiplier={1.2}>{tr('Welcome!')}</Text>
       <View style={s.levelCardHead}>
         <EtappeIcon n={level.n} size={54} ring />
         {/* naziv etape: ista veličina u svih 20 etapa (koliko stane najduži naziv), uvijek cijela riječ u jednom redu */}
@@ -381,7 +379,6 @@ const s = StyleSheet.create({
   cardMountains: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   levelCardHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   levelKicker: { fontFamily: F.bold, fontSize: 16, color: 'rgba(255,255,255,0.9)', marginBottom: -8 },
-  levelGoal: { fontFamily: F.medium, fontSize: 14, lineHeight: 19, color: 'rgba(255,255,255,0.9)', marginBottom: -4 },
   levelTitle: { fontFamily: F.bold, fontSize: 26, color: '#fff', marginTop: 2 },
   levelMeta: { fontFamily: F.medium, fontSize: 14, color: 'rgba(255,255,255,0.92)' },
   levelMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },

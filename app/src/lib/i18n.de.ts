@@ -124,6 +124,7 @@ export const DE: Record<string, string> = {
   'Create profile': 'Profil erstellen', 'Your name': 'Dein Name', 'e.g. Amina': 'z. B. Amina', 'Avatar': 'Avatar', 'Colour': 'Farbe',
   'Avatar {n}': 'Avatar {n}', 'Colour {n}': 'Farbe {n}',
   'Type a name to continue.': 'Gib einen Namen ein, um fortzufahren.',
+  'Welcome!': 'Willkommen!',
   'After that your {g} crystals rain down on the summit!': 'Danach regnen deine {g} Bergkristalle auf den Gipfel!',
   'Learn {n} of the most frequent words of the Qur’an in their context.': 'Lerne {n} der häufigsten Wörter des Qur’an in ihrem Kontext.',
   'Put the ayah you want to learn by heart on your PDF list. You find the vocabulary list to listen to in “My words”.':
@@ -173,7 +174,6 @@ export const DE: Record<string, string> = {
   // Wanderschuhe (boje)
   'Red': 'Rot', 'Blue': 'Blau', 'Green': 'Grün', 'Purple': 'Lila', 'Gold': 'Gold',
   // So funktioniert’s
-  'You learn {n} of the most frequent words of the Qur’an.': 'Du lernst {n} der häufigsten Wörter des Qur’an.',
   'Goal': 'Ziel', 'How you learn': 'So lernst du', 'Rewards': 'Belohnungen',
   'You learn {n} important words of the Qur’an – each one in real verses. Together they make up about {p}% of the Qur’an text.':
     'Du lernst {n} der häufigsten Wörter des Qur’an – jedes in echten Versen. Zusammen machen sie etwa {p} % des Qur’an-Textes aus.',
