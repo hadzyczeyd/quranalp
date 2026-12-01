@@ -283,7 +283,7 @@ const LevelSection = memo(function LevelSection({ level, width, vh, scrollY, bas
                 a11y={camp ? `${tr(rest!.label)} ${camp.level}.${camp.k}` : undefined} camp={!!camp}
                 color={color} done={completed.includes(id)} current={id === next}
                 stars={stars[id] ?? 0} tagLeft={OFFSETS[i % OFFSETS.length] > 0}
-                startTip={!(level.n === 1 && i === 0)} boots={boots}
+                startTip={!(level.n === 1 && i === 0) && !(level.n === LEVELS.length && i === items.length - 1)} boots={boots}
                 onPress={() => onOpen(id)} />
             </View>
           );
@@ -312,7 +312,7 @@ function StartTooltip({ color, top }: { color: string; top: number }) {
 /** Čvor puta: riječ (planinarska cipela — blijeda dok nije dostignuta) ili odmorište (znak iz liste etapa, međukorak na kraju dionice). */
 function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, tagLeft, startTip, boots, onPress }: {
   title: string; a11y?: string; restSymbol?: EtappeSymbol; camp: boolean; color: LevelColor; done: boolean; current: boolean; stars: number; tagLeft: boolean;
-  /** oznaka „START“ iznad trenutnog čvora (ne na prvom čvoru — tamo je već Start-Tafel) */
+  /** oznaka „START“ iznad trenutnog čvora (ne na prvom čvoru — tamo je već Start-Tafel; ni na Gipfelu — tamo je cilj) */
   startTip: boolean; boots: string; onPress: () => void;
 }) {
   const reachable = done || current;
