@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import { useEffect, useState } from 'react';
+import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import Animated, { ZoomIn, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
+import { ArabicText } from '@/components/ArabicText';
 import { CrystalRain } from '@/components/CrystalRain';
 import { DonateReminder } from '@/components/Donate';
 import { BootIcon, HikeBadge } from '@/components/EtappeIcon';
@@ -103,12 +104,13 @@ function CampScreen({ id }: { id: string }) {
       // redoslijed: ponavljanje → na kraju pohvala i šta je postignuto (riječi, % Qur'ana, kristali, nagrade)
       doneTitle={stageEnd && level ? `${level.done || tr('Stage {n} done!', { n: level.n })} – ${tr('{g} crystals won', { g: stageGems })}` : tr('Words reviewed!')}
       doneSymbol={rest.symbol} reviewHint={stageEnd}
-      doneHero={stageEnd && level ? <Animated.View entering={ZoomIn.springify().damping(9)}><HikeBadge symbol={etappeOf(level.n).symbol} size={100} /></Animated.View> : undefined}
+      doneHero={summit ? <SummitHero /> : stageEnd && level ? <Animated.View entering={ZoomIn.springify().damping(9)}><HikeBadge symbol={etappeOf(level.n).symbol} size={100} /></Animated.View> : undefined}
       doneText={stageEnd && level?.cheer ? level.cheer : undefined}
       doneNote={stageEnd
         ? `${words >= LESSONS.length ? tr('Bravo! You now know all {n} words in this app.', { n: LESSONS.length }) : tr('Bravo! Words learned so far: {w} of {t}.', { w: words, t: LESSONS.length })} ${coverage}`
         : `${tr('Words learned so far: {n}', { n: learned })} · ${coverage}`}
-      doneOverlay={summit ? <CrystalRain count={p.gems} /> : undefined}
+      // Gipfel: prvo trepće „Al-hamdu lillah“, pa kiša kristala dok je ekran otvoren
+      doneOverlay={summit ? <CrystalRain count={p.gems} startDelay={2500} times={-1} /> : undefined}
       doneExtra={stageEnd ? (
         <View style={{ gap: 12 }}>
           {summit ? <Text style={[s.rain, { color: color.dark }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('Your {g} crystals rain down on the summit!', { g: p.gems })}</Text> : null}
@@ -119,6 +121,17 @@ function CampScreen({ id }: { id: string }) {
                 {tr('New hiking boots won: {x}!', { x: tr(prize.name) })}{'\n'}
                 <Text style={s.optional}>{tr('Put them on for stage {n}.', { n: camp.level + 1 })}</Text>
               </Text>
+              <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
+            </Pressable>
+          ) : null}
+          {/* Gipfel: preporuči aplikaciju — dijeljenje linka (Play Store) preko telefona */}
+          {summit ? (
+            <Pressable onPress={shareApp} accessibilityRole="button" style={({ pressed }) => [s.tip, pressed && { opacity: 0.8 }]}>
+              <Ionicons name="share-social" size={26} color={C.pri} />
+              <View style={{ flex: 1 }}>
+                <Text style={s.tipTitle} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('Recommend the app')}</Text>
+                <Text style={s.optional} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('Share the link to QuranALP with family and friends.')}</Text>
+              </View>
               <Ionicons name="chevron-forward" size={20} color={C.inkSoft} />
             </Pressable>
           ) : null}
@@ -153,7 +166,33 @@ function CampScreen({ id }: { id: string }) {
   );
 }
 
+/** Gipfel: „الحمد لله“ trepće (polako, bez kraja) iznad Wanderabzeichen */
+function SummitHero() {
+  const o = useSharedValue(1);
+  useEffect(() => {
+    o.value = withRepeat(withSequence(withTiming(0.2, { duration: 700 }), withTiming(1, { duration: 700 })), -1, false);
+    return () => cancelAnimation(o);
+  }, [o]);
+  const blink = useAnimatedStyle(() => ({ opacity: o.value }));
+  return (
+    <View style={{ alignItems: 'center', gap: 4 }}>
+      <Animated.View style={blink} accessible accessibilityLabel="Al-hamdu lillah">
+        <ArabicText size={52} tight>ٱلْحَمْدُ لِلَّهِ</ArabicText>
+      </Animated.View>
+      <Text style={s.hamd}>Al-hamdu lillah</Text>
+      <Animated.View entering={ZoomIn.springify().damping(9)}><HikeBadge symbol={etappeOf(LEVELS.length).symbol} size={84} /></Animated.View>
+    </View>
+  );
+}
+
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=app.quranalp.de';
+const shareApp = () => {
+  // Share otvara izbornik telefona (WhatsApp, SMS …); aplikacija sama ništa ne šalje
+  void Share.share({ message: `${tr('I am learning the most frequent words of the Qur’an with QuranALP – free and without ads:')} ${PLAY_URL}` }).catch(() => {});
+};
+
 const s = StyleSheet.create({
+  hamd: { fontFamily: F.medium, fontSize: 14, color: C.inkSoft, marginTop: -4 },
   close: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   h1: { fontFamily: F.bold, fontSize: 24, textAlign: 'center' },
   rain: { fontFamily: F.bold, fontSize: 17, textAlign: 'center', lineHeight: 23 },
