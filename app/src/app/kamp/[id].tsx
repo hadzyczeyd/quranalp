@@ -87,8 +87,6 @@ function CampScreen({ id }: { id: string }) {
             <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('After that you win new hiking boots: {x}!', { x: tr(prize.name) })}</Text>
           </View>
         ) : null}
-        {/* Gipfel: najava kiše kristala */}
-        {summit ? <Text style={[s.rain, { color: color.dark }]} maxFontSizeMultiplier={MAX_FONT_MULT}>💎 {tr('After that your {g} crystals rain down on the summit!', { g: p.gems })}</Text> : null}
         <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')}</Text>
         <Kiosk />
         <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>2. {tr(stageEnd ? 'Review the words of the whole stage' : 'Review words')} <Text style={[s.optional, { color: color.dark }]}>– {tr(summit ? 'then you reach the summit' : 'then the hike goes on')} (+{stageEnd ? GEMS.stageReview : GEMS.camp} 💎)</Text></Text>

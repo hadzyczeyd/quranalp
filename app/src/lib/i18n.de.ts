@@ -131,7 +131,6 @@ export const DE: Record<string, string> = {
   'Recommend the app': 'App empfehlen',
   'Share the link to QuranALP with family and friends.': 'Teile den Link zu QuranALP mit Familie und Freunden.',
   'I am learning the most frequent words of the Qur’an with QuranALP – free and without ads:': 'Ich lerne die häufigsten Wörter des Qur’an mit QuranALP – kostenlos und ohne Werbung:',
-  'After that your {g} crystals rain down on the summit!': 'Danach regnen deine {g} Bergkristalle auf den Gipfel!',
   'Learn {n} of the most frequent words of the Qur’an in their context.': 'Lerne {n} der häufigsten Wörter des Qur’an in ihrem Kontext.',
   'Put the ayah you want to learn by heart on your PDF list. You find the vocabulary list to listen to in “My words”.':
     'Setze die Ayah, die du auswendig lernen willst, auf deine PDF-Liste. Die Vokabelliste zum Anhören findest du in „Meine Wörter“.',
