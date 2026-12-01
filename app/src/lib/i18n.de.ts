@@ -77,7 +77,7 @@ export const DE: Record<string, string> = {
   'then the hike goes on': 'danach geht die Wanderung weiter', 'Words reviewed!': 'Wörter wiederholt!', 'Take a break': 'Pause machen', '{g} crystals won': '{g} Bergkristalle gewonnen',
   'Review the words of the whole stage': 'Wörter der ganzen Etappe wiederholen',
   'then you reach the summit': 'danach bist du am Gipfel',
-  'After that you win new hiking boots: {x}!': 'Danach gewinnst du neue Wanderschuhe: {x}!',
+  'Win new hiking boots here!': 'Hier neue Wanderschuhe gewinnen!',
   'Your {g} crystals rain down on the summit!': 'Deine {g} Bergkristalle regnen auf den Gipfel!',
   'Stage {n} done!': 'Etappe {n} geschafft!',
   'Rest stop reached!': 'Rastplatz erreicht!', 'Forest hut reached!': 'Waldhütte erreicht!',

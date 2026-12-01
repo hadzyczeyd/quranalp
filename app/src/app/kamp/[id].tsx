@@ -84,7 +84,7 @@ function CampScreen({ id }: { id: string }) {
         {prize && !p.ownedBoots.includes(prize.id) ? (
           <View style={s.boots}>
             <BootIcon size={40} color={prize.id} />
-            <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('After that you win new hiking boots: {x}!', { x: tr(prize.name) })}</Text>
+            <Text style={s.bootsText} maxFontSizeMultiplier={MAX_FONT_MULT}>{tr('Win new hiking boots here!')}</Text>
           </View>
         ) : null}
         <Text style={s.step} maxFontSizeMultiplier={MAX_FONT_MULT}>1. {tr('Get a refreshment')}</Text>
