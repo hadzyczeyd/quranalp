@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -11,21 +12,28 @@ import { sayGerman, stopGerman } from '@/lib/speakDe';
 import { LEMMAS, LEMMA_CONTEXT, LESSONS, LEVELS, levelLemmas } from '@/content';
 import { MAX_FONT_MULT } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
-import { goBack } from '@/lib/nav';
+import { go, goBack } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { LEVEL_LABEL, levelOf, type Level } from '@/lib/srs';
 import { C, F, levelColor, scaleOf } from '@/theme';
 
 const ORDER: Level[] = ['repeat', 'learning', 'known'];
 
+/**
+ * „Meine Wörter“ — ili, sa `?weak=1`, „Schwache Wörter“: ista lista za slušanje, samo slabe riječi
+ * (najslabije prve) i dugme za vježbu.
+ */
 export default function Progress() {
   const p = useProgress();
+  const weak = useLocalSearchParams<{ weak?: string }>().weak === '1';
   const scale = scaleOf(p.settings.fontScale);
   const entries = Object.entries(p.lemmas).filter(([k]) => LEMMA_CONTEXT[k]);
   const by = (lv: Level) => entries.filter(([, v]) => levelOf(v) === lv);
   const recognized = entries.filter(([, v]) => v.recognize.ok > 0).length;
   const started = LEVELS.filter((lv) => lv.lessons.some((id) => p.completed.includes(id)));
-  const listed = ORDER.flatMap((lv) => by(lv).map(([k]) => k));
+  // slabe riječi: lista se zapamti pri otvaranju (da se ne pomjera dok se sluša)
+  const [weakList] = useState(() => p.weakLemmas);
+  const listed = weak ? weakList : ORDER.flatMap((lv) => by(lv).map(([k]) => k));
 
   // Slušanje: dodir na riječ pušta arapski snimak, pa njemačko značenje (glas telefona);
   // „Alle anhören“ pušta sve riječi redom: arapski → njemački → kratka pauza → sljedeća
@@ -56,6 +64,24 @@ export default function Progress() {
   };
   useEffect(() => () => { run.current++; stopSound(); stopGerman(); }, []);
   const curCtx = cur ? LEMMA_CONTEXT[cur] : null;
+  const row = (k: string) => {
+    const ctx = LEMMA_CONTEXT[k];
+    const on = cur === k;
+    return (
+      <Pressable key={k} onPress={() => sayOne(k)} accessibilityRole="button" accessibilityLabel={`${LEMMAS[k]?.short || ctx.word.gloss}, ${tr('listen')}`}
+        style={({ pressed }) => [s.row, on && s.rowOn, pressed && { opacity: 0.6 }]}>
+        <ArabicText size={24 * scale} center={false} tight>{LEMMAS[k]?.ar ?? ctx.word.ar}</ArabicText>
+        <View style={s.rowLeft}>
+          <Ionicons name="volume-medium" size={18} color={on ? C.pri : C.inkSoft} />
+          <Text style={[s.bs, { fontSize: 15 * scale }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{LEMMAS[k]?.short || ctx.word.gloss || '—'}</Text>
+        </View>
+      </Pressable>
+    );
+  };
+  const listenBtn = listed.length > 0 && (
+    <Btn kind="primary" icon={cur ? 'stop' : 'headset'} title={cur ? tr('Stop') : tr('Listen to all words ({n})', { n: listed.length })}
+      onPress={cur ? stopAll : () => playAll()} />
+  );
 
   return (
     <Screen footer={curCtx && cur ? (
@@ -66,6 +92,15 @@ export default function Progress() {
         <Btn kind="secondary" icon="stop" title={tr('Stop')} onPress={stopAll} small />
       </View>
     ) : <Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
+      {weak ? (
+        <>
+          <Text style={s.h1}>{tr('Weak words')}</Text>
+          <Body>{weakList.length ? tr('These words were often wrong. Listen to them – then practise them.') : tr('No weak words right now. Well done!')}</Body>
+          {weakList.length > 0 && <Btn kind="secondary" icon="barbell" title={tr('Practise weak words ({n})', { n: weakList.length })} onPress={() => { stopAll(); go('/ponavljanje'); }} />}
+          {listenBtn}
+          {weakList.length > 0 && <Card style={{ gap: 4 }}>{weakList.filter((k) => LEMMA_CONTEXT[k]).map(row)}</Card>}
+        </>
+      ) : <>
       <Text style={s.h1}>{tr('My words')}</Text>
       <View style={s.stats}>
         {/* samo riječi (Fähnchen su u profilu; Lektionen = Wörter, pa jedna kartica) */}
@@ -92,29 +127,18 @@ export default function Progress() {
       )}
 
       {entries.length === 0 && <Body>{tr('Finish your first lesson and your words will appear here.')}</Body>}
-      {listed.length > 0 && (
-        <Btn kind="primary" icon={cur ? 'stop' : 'headset'} title={cur ? tr('Stop') : tr('Listen to all words ({n})', { n: listed.length })}
-          onPress={cur ? stopAll : () => playAll()} />
+      {/* schwache Wörter: eigene Liste zum Anhören */}
+      {p.weakLemmas.length > 0 && (
+        <Btn kind="secondary" icon="barbell" title={`${tr('Weak words')} (${p.weakLemmas.length})`} onPress={() => { stopAll(); go({ pathname: '/napredak', params: { weak: '1' } }); }} />
       )}
+      {listenBtn}
       {ORDER.map((lv) => by(lv).length > 0 && (
         <Card key={lv} style={{ gap: 4 }}>
           <Label>{tr(LEVEL_LABEL[lv])} · {by(lv).length}</Label>
-          {by(lv).map(([k]) => {
-            const ctx = LEMMA_CONTEXT[k];
-            const on = cur === k;
-            return (
-              <Pressable key={k} onPress={() => sayOne(k)} accessibilityRole="button" accessibilityLabel={`${LEMMAS[k]?.short || ctx.word.gloss}, ${tr('listen')}`}
-                style={({ pressed }) => [s.row, on && s.rowOn, pressed && { opacity: 0.6 }]}>
-                <ArabicText size={24 * scale} center={false} tight>{LEMMAS[k]?.ar ?? ctx.word.ar}</ArabicText>
-                <View style={s.rowLeft}>
-                  <Ionicons name="volume-medium" size={18} color={on ? C.pri : C.inkSoft} />
-                  <Text style={[s.bs, { fontSize: 15 * scale }]} maxFontSizeMultiplier={MAX_FONT_MULT}>{LEMMAS[k]?.short || ctx.word.gloss || '—'}</Text>
-                </View>
-              </Pressable>
-            );
-          })}
+          {by(lv).map(([k]) => row(k))}
         </Card>
       ))}
+      </>}
     </Screen>
   );
 }

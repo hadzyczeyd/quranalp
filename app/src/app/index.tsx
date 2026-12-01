@@ -122,7 +122,11 @@ export default function Home() {
               <Btn kind="secondary" icon="refresh" title={tr('Review words ({n})', { n: p.dueLemmas.length })} onPress={() => go('/ponavljanje')} />
             ) : p.weakLemmas.length > 0 ? (
               // Anki: nema ničeg na redu, ali ima riječi koje su često pogrešne
-              <Btn kind="secondary" icon="barbell" title={tr('Practise weak words ({n})', { n: p.weakLemmas.length })} onPress={() => go('/ponavljanje')} />
+              // pored: lista slabih riječi za slušanje (kao „Meine Wörter“)
+              <View style={s.weakRow}>
+                <Btn kind="secondary" icon="barbell" style={{ flex: 1 }} title={tr('Practise weak words ({n})', { n: p.weakLemmas.length })} onPress={() => go('/ponavljanje')} />
+                <Btn kind="secondary" small icon="list" title={tr('List')} onPress={() => go({ pathname: '/napredak', params: { weak: '1' } })} />
+              </View>
             ) : null}
           </View>
         }
@@ -352,6 +356,7 @@ function PathNode({ title, a11y, restSymbol, camp, color, done, current, stars, 
 }
 
 const s = StyleSheet.create({
+  weakRow: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
   bootsTip: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, padding: 12, backgroundColor: C.card, borderWidth: 2, borderColor: C.gold, overflow: 'hidden' },
   bootsGlow: { backgroundColor: C.goldSoft },
   bootsTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink },

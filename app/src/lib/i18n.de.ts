@@ -11,6 +11,9 @@ export const DE: Record<string, string> = {
   'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
   // slabe riječi (Anki)
   'Practise weak words ({n})': 'Schwache Wörter üben ({n})', 'Weak words': 'Schwache Wörter',
+  'These words were often wrong. Listen to them – then practise them.': 'Diese Wörter waren oft falsch. Hör sie dir an – dann übe sie.',
+  'No weak words right now. Well done!': 'Gerade keine schwachen Wörter. Gut gemacht!',
+  'List': 'Liste',
   'Tap the word in each verse': 'Tippe das Wort in jedem Vers an', 'Here: “{g}”': 'Hier: „{g}“',
   'part of the verse': 'Teil des Verses', 'Listen word by word': 'Wort für Wort anhören', 'Stop': 'Stopp',
   'Listen to all words ({n})': 'Alle Wörter anhören ({n})', 'listen': 'anhören',
