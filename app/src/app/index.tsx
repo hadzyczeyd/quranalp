@@ -188,9 +188,9 @@ function CurrentLevelCard({ level }: { level: Level }) {
         <Path d="M140,30 L150,18 L160,30 L153,27 L150,32 Z" fill="rgba(255,255,255,0.45)" />
       </Svg>
       {/* početak: Bismillah — broj etape već stoji gore u zaglavlju i na tabli staze */}
+      {/* ista veličina kao pohvala u lekciji (Al-hamdu lillah, Ma sha’ Allah …) */}
       <View style={s.bismillahRow} accessible accessibilityLabel="Bismillāhi">
-        <ArabicText size={22} tight center={false} style={{ color: '#FFFFFF' }}>بِسْمِ ٱللَّٰهِ</ArabicText>
-        <Text style={s.levelKicker} numberOfLines={1} maxFontSizeMultiplier={1.2}>bismillāhi</Text>
+        <ArabicText size={26} tight style={{ color: '#FFFFFF' }}>بِسْمِ ٱللَّٰهِ</ArabicText>
       </View>
       <View style={s.levelCardHead}>
         <EtappeIcon n={level.n} size={54} ring />
@@ -387,7 +387,7 @@ const s = StyleSheet.create({
   cardMountains: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   levelCardHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   levelKicker: { fontFamily: F.bold, fontSize: 16, color: 'rgba(255,255,255,0.9)' },
-  bismillahRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: -6, marginBottom: -12 },
+  bismillahRow: { alignItems: 'center', marginTop: -6, marginBottom: -12 },
   levelTitle: { fontFamily: F.bold, fontSize: 26, color: '#fff', marginTop: 2 },
   levelMeta: { fontFamily: F.medium, fontSize: 14, color: 'rgba(255,255,255,0.92)' },
   levelMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },

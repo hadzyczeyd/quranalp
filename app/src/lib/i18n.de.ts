@@ -133,8 +133,8 @@ export const DE: Record<string, string> = {
   'Learn {n} of the most frequent words of the Qur’an in their context.': 'Lerne {n} der häufigsten Wörter des Qur’an in ihrem Kontext.',
   'Put the ayah you want to learn by heart on your PDF list. You find the vocabulary list to listen to in “My words”.':
     'Setze die Ayah, die du auswendig lernen willst, auf deine PDF-Liste. Die Vokabelliste zum Anhören findest du in „Meine Wörter“.',
-  // Untertitel der App (QuranALP), zweizeilig wie vorgegeben
-  'Discover the most frequent words of the Qur’an in the context of the verses': 'QUR’AN APP\nQur’an Traum im Alpen-Raum',
+  // Untertitel der App (QuranALP), wie auf dem Splash-Bild
+  'Discover the most frequent words of the Qur’an in the context of the verses': 'QUR’AN APP',
   // doslovni izvod iz Rowwada za 58:11 (ne prepričavati)
   '“Allah will raise those who have believed among you and those who were given knowledge, by degrees.” (58:11)':
     '„Allah erhebt diejenigen unter euch, die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.“ (58:11)',
