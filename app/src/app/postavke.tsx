@@ -4,7 +4,6 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
-import { TestPanel } from '@/components/TestPanel';
 import { TextSizePicker } from '@/components/TextSizePicker';
 import { Body, Btn, Card, Label } from '@/components/ui';
 import { tr } from '@/lib/i18n';
@@ -48,11 +47,9 @@ const PRIVACY = [
 ];
 
 export default function Settings() {
-  const [taps, setTaps] = useState(0);
   return (
     <Screen footer={<Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
       <Text style={s.h1}>{tr('Settings')}</Text>
-      {taps >= 7 ? <TestPanel /> : null}
       <TextSizePicker />
       {/* jedini način podrške: ekran „Wertschätzung zeigen“ (Google Play) */}
       <Card style={{ gap: 8 }}>
@@ -64,8 +61,7 @@ export default function Settings() {
       <Card style={{ gap: 0, paddingVertical: 4 }}>
         <Text style={[s.author, { paddingTop: 10 }]}>{tr('Idea, content and development: {name}', { name: AUTHOR })}</Text>
         {/* broj verzije: da se vidi koji APK je instaliran (raste sa svakim APK-om) */}
-        {/* 7 dodira na verziju otvara Testmodus (skok na etape, za testiranje prelaza) */}
-        <Text style={[s.src, { fontSize: 13, paddingBottom: 10 }]} onPress={() => setTaps((t) => t + 1)} suppressHighlighting>Version {Constants.expoConfig?.version ?? '–'}</Text>
+        <Text style={[s.src, { fontSize: 13, paddingBottom: 10 }]}>Version {Constants.expoConfig?.version ?? '–'}</Text>
         <Section title={tr('Sources')}>
           {SOURCES.map((t) => <Text key={t} style={s.src}>• {t}</Text>)}
           <Body style={{ fontSize: 15, color: C.inkSoft, lineHeight: 22 }}>
