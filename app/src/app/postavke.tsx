@@ -22,8 +22,8 @@ const SOURCES = [
 ];
 
 // Impressum (§ 5 ECG / § 25 MedienG, Österreich): pružateljica = vlasnica developer naloga i merchant profila (AT račun);
-// autor aplikacije je Zejd Hadzic. Isto kao u docs/store/datenschutz.md. E-Mail je obavezna — upisati čim stigne.
-const EMAIL = '';
+// autor aplikacije je Zejd Hadzic. Isto kao u docs/store/datenschutz.md.
+const EMAIL = 'wientuzla@gmail.com';
 /** autor aplikacije (Idee, Inhalte, Entwicklung) — vidi se u „Über die App“ i u Impressumu */
 const AUTHOR = 'Zejd Hadzic';
 const IMPRINT = [

@@ -9,7 +9,7 @@ Anbieterin, Medieninhaberin, Herausgeberin und Verantwortliche im Sinne der DSGV
 Emira Hadzic
 Roesslergasse 11/18
 1230 Wien, Österreich
-E-Mail: [E-Mail-Adresse]
+E-Mail: wientuzla@gmail.com
 
 Idee, Inhalte und Entwicklung: Zejd Hadzic
 Gegenstand: Bereitstellung der Lern-App QuranALP, eines Lern-Projekts von Zejd Hadzic.

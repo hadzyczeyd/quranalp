@@ -78,7 +78,7 @@ Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 | Kontoinhaberin / Zahlungsprofil | Emira Hadzic, Roesslergasse 11/18, 1230 Wien (AT-Bankkonto); diese Adresse zeigt Google bei Apps mit Käufen öffentlich an |
 | Kategorie | Bildung |
 | Tags | Sprachen lernen, Bildung, Religion |
-| Kontakt-E-Mail | [E-Mail-Adresse] |
+| Kontakt-E-Mail | wientuzla@gmail.com |
 | Datenschutzerklärung (URL) | [öffentliche Adresse von datenschutz.md, z. B. eigene Website oder GitHub Pages] |
 | Preis | kostenlos |
 | In-App-Käufe | Ja – nur freiwillige Projektunterstützung (verbrauchbare Produkte, siehe unten) |

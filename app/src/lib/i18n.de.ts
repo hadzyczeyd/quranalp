@@ -127,7 +127,6 @@ export const DE: Record<string, string> = {
   'Create profile': 'Profil erstellen', 'Your name': 'Dein Name', 'e.g. Amina': 'z. B. Amina', 'Avatar': 'Avatar', 'Colour': 'Farbe',
   'Avatar {n}': 'Avatar {n}', 'Colour {n}': 'Farbe {n}',
   'Type a name to continue.': 'Gib einen Namen ein, um fortzufahren.',
-  'Welcome!': 'Willkommen!',
   'Recommend the app': 'App empfehlen',
   'Share the link to QuranALP with family and friends.': 'Teile den Link zu QuranALP mit Familie und Freunden.',
   'I am learning the most frequent words of the Qur’an with QuranALP – free and without ads:': 'Ich lerne die häufigsten Wörter des Qur’an mit QuranALP – kostenlos und ohne Werbung:',
