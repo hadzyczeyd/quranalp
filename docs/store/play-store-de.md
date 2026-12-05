@@ -10,8 +10,6 @@ QuranALP – Quran-Wörter lernen
 
 ## Vollständige Beschreibung (max. 4000 Zeichen)
 
-QUR’AN APP – Qur’an Traum im Alpen-Raum
-
 Verstehe, was du liest: Mit QuranALP lernst du 1.050 der häufigsten Wortformen des Qur’an –
 immer im echten Vers. Diese Wörter machen zusammen fast zwei Drittel des gesamten Qur’an-Textes aus.
 
@@ -44,7 +42,7 @@ kannst du auch als PDF teilen.
 🥾 MOTIVATION OHNE DRUCK
 Für jede Lektion gibt es 1–3 Fähnchen – jedes Fähnchen ist ein Bergkristall. Am Rastplatz gönnst du dir damit im
 Halal-Kiosk etwas (Tee, Kakao, Pizza …). Vor dem Start wählst du Wanderschuhe (Orange oder Grün); neue gewinnst du
-nach den Etappen 5, 10, 15 und 20. Am Gipfel regnen deine übrigen Bergkristalle herab. Am Ende jeder Etappe wartet ein Wanderabzeichen.
+nach den Etappen 5, 10, 15 und 20. Am Ende jeder Etappe wartet ein Wanderabzeichen.
 Ohne Strafen: Ein verpasster Tag wird verziehen.
 
 👨‍👩‍👧 FÜR DIE GANZE FAMILIE
