@@ -28,8 +28,10 @@
 - **Podnaslov:** „Korak po korak kroz Bosnu“
 - Android package: **`app.rijecporijec.bs`**. Package se poslije ne može mijenjati, pa me pitaj da ga potvrdim prije `eas init`. Neka je drugačiji od `app.quranalp.de`, da se obje aplikacije mogu instalirati.
 - Novi EAS projekat (`npx.cmd eas-cli@latest init`), `version` 1.0.0, `versionCode` 1.
-- **Logo (moj, ne mijenjaj crtež):** karta Bosne i Hercegovine u tamnoplavoj boji sa zlatnim rubom, a preko nje niz bisera koji rastu (riječ po riječ) uz zlatne trake. Fajl: `app/assets/images/logo-original.png`.
-  - U prazan plavi dio (gore desno) ide tekst **„Kuran riječ po riječ“**, bijelo ili zlatno, čitljivo i na maloj ikonici.
+- **Logo (moj, ne mijenjaj crtež):** karta Bosne i Hercegovine u tamnoplavoj boji sa zlatnim rubom, a preko nje niz bisera koji rastu (riječ po riječ) uz zlatne trake.
+  - Original bez teksta: `docs/bs/logo/logo-bosna-original.webp` (u QuranALP projektu).
+  - **Izabrana varijanta A:** `docs/bs/logo/logo-varijanta-A.png`. U praznom plavom dijelu stoji „KURAN“ bijelo, a ispod „riječ po riječ“ zlatno (Montserrat). Izvor je `docs/bs/logo/varijante.html#a`.
+  - Kopiraj oba u `app/assets/images/` (`logo-original.webp`, `logo-tekst.png`).
   - `content/icon.mjs` iz loga napravi ikonicu (s tekstom i bez teksta, za launcher), splash i logo-lockup. Pokaži mi rezultat prije ugradnje.
 
 Aplikacija mora imati **sve što QuranALP ima danas**: isti tok lekcije, isti zvuk, istu brzinu i sigurnost, ista pravila nagrada. Razlike su samo dvije:
@@ -155,7 +157,7 @@ Struktura učenja ostaje ista: 21 etapa × 50 riječi i stanica iza svakih 10 ri
 Svaki red CSV-a je jedna stanica na stazi, s pravim imenom (`Lokacija`).
 - **Odmorište** (riječi 10, 20, 30, 40 u etapi):
   - prvo ponavljanje tih 10 riječi, kao kamp u QuranALP;
-  - zatim **okrijepa**: tri ponude te stanice (`Slano_Jelo`, `Pice`, `Slatko_Jelo`). Korisnik ih uzima za kristale, isto kao u Halal-Kiosku, a uzeto ide u ruksak;
+  - zatim **okrijepa**: tri ponude te stanice (`Slano_Jelo`, `Pice`, `Slatko_Jelo`). Korisnik ih uzima za bisere, isto kao u Halal-Kiosku, a uzeto ide u ruksak;
   - nema više liste od 15 stvari, svaka stanica ima svoja tri jela.
 - **Cilj etape** (riječi 50, 100, …):
   - ponavljanje cijele etape;
@@ -166,7 +168,7 @@ Svaki red CSV-a je jedna stanica na stazi, s pravim imenom (`Lokacija`).
   - plus **regionalni trofej obuće** (`Regionalni_Trofej_Obuca`): mestve, nanule, kundure, opanci, carske kundure.
 - **VELIKO FINALE** (riječ 1050, Gazi Husrev-begova džamija i Baščaršija):
   - ima i okrijepu, i nagradu (Zlatni pečatnjak), i glavni trofej (sarajevske jemenije), i završnu poruku;
-  - ovdje ostaje **kiša kristala kao iznenađenje**. Nigdje je ne najavljuj, ni u poruci ni u opisu za Play Store.
+  - ovdje ostaje kiša, ali **kiša bisera** (umjesto kristala) i kao **iznenađenje** (`CrystalRain.tsx` → biseri). Nigdje je ne najavljuj, ni u poruci ni u opisu za Play Store.
 
 ### 5.3 Sehara i obuća
 
@@ -191,7 +193,10 @@ Svaki red CSV-a je jedna stanica na stazi, s pravim imenom (`Lokacija`).
 
 ## 6. Nagrade i tekstovi (isti sistem, bosanski nazivi)
 
-- Fähnchen → **biser** (1–3 po lekciji), a 1 biser = 1 **kristal**. Kristali se troše na okrijepe na odmorištima (tačka 5.2).
+- **Umjesto kristala (Bergkristalle) su biseri.** Fähnchen i kristali postaju jedno: za svaku lekciju dobiješ 1–3 **bisera**, i to je ujedno i valuta.
+  - Biseri se troše na okrijepe na odmorištima (tačka 5.2).
+  - Ikona je bijeli sedefasti biser, isti kao u logu, i stoji svuda gdje je bio kristal: gornja traka, kraj lekcije, kiosk, profil.
+  - Riječ „kristal“ se nigdje ne pojavljuje.
 - Na stanici prije kraja regije stoji „Ovdje osvoji regionalni trofej!“, umjesto „Hier neue Wanderschuhe gewinnen!“.
 - Početna kartica: بِسْمِ ٱللَّٰهِ, centrirano i veliko (26 pt), bez transliteracije, kao u QuranALP.
 - Pohvale: „Elhamdulillah“, „Mašallah“, „Bravo!“, „Svaka čast!“ … (bosanski pravopis za arapske izraze).
@@ -243,7 +248,7 @@ Svaki red CSV-a je jedna stanica na stazi, s pravim imenom (`Lokacija`).
 
 ## 10. Play Store (kad aplikacija bude gotova)
 
-- `docs/store/play-store-bs.md`: naziv „Riječ po riječ kroz Kuran“, kratki opis do 80 znakova, puni opis po uzoru na `play-store-de.md`, ali bez najave kiše kristala.
+- `docs/store/play-store-bs.md`: naziv „Riječ po riječ kroz Kuran“, kratki opis do 80 znakova, puni opis po uzoru na `play-store-de.md`, ali bez najave kiše bisera.
 - Grafike skriptom `docs/store/grafike/src/shoot.mjs`: ikonica 512, feature 1024×500 s tekstom „Korak po korak kroz Bosnu“ i 6 screenshotova 1080×1920 s bosanskim demo-profilom.
 - Na istom developer računu se pravi nova aplikacija. Opet treba zatvoreni test s 12 testera kroz 14 dana; vodi me korak po korak, kao za QuranALP.
 
