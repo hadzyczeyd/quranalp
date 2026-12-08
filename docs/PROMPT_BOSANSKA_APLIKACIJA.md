@@ -126,51 +126,73 @@ Na kraju napravi `docs/pregled-znacenja-bs.md` za moj pregled: oblik, značenje 
 - Imena sura su na bosanskom (`content/surah-names.json` → bosanski oblici: El-Fatiha, El-Bekara, Ali Imran …).
 - `app/src/content/index.ts` učitava `./text/bs.json`, a `Lang` je `'bs'`.
 
-## 5. Put kroz Bosnu (21 etapa)
+## 5. Put kroz Bosnu i Hercegovinu (moj koncept, obavezan)
 
-Struktura ostaje ista:
-- 21 etapa × 50 riječi, odmorište iza svakih 10;
-- isti predjeli u `theme.ts` → `ETAPPEN`: `tal`, `wiese`, `wald`, `lichtung`, `alm`, `hang`, `fels`, `hoch`, `gipfel`.
+Cijeli put je u mom fajlu **`docs/bs/rijec_po_rijec_ruta_bosna.csv`** (u QuranALP projektu, kopiraj ga u `content/bs/ruta.csv`). Fajl ima 105 redova, jedan za svakih 10 riječi (10, 20, … 1050).
 
-Mijenjaju se imena, crteži i visina. Ovo je **moj prijedlog, pitaj me za konačnu listu** prije crtanja:
+Kolone: `Rijec_Broj`, `Etapa_Broj`, `Regija`, `Tip_Stanice`, `Lokacija`, `Slano_Jelo`, `Pice`, `Slatko_Jelo`, `Etapna_Nagrada`, `Regionalni_Trofej_Obuca`, `Popup_Poruka`.
 
-| # | Etapa | Predio |
-|---|---|---|
-| 1 | Dolina Save | tal |
-| 2 | Majevica | wiese |
-| 3 | Panonska jezera (Tuzla) | lichtung |
-| 4 | Konjuh | wald |
-| 5 | Kladanj i Muška voda | wald |
-| 6 | Bosna kod Visokog | tal/wiese |
-| 7 | Sarajevo – Baščaršija | lichtung |
-| 8 | Igman | wald |
-| 9 | Bjelašnica | alm |
-| 10 | Lukomir | alm |
-| 11 | Kanjon Rakitnice | hang |
-| 12 | Visočica | hang |
-| 13 | Treskavica | fels |
-| 14 | Neretva i Stari most | tal |
-| 15 | Prenj | fels |
-| 16 | Čvrsnica i Blidinje | hoch |
-| 17 | Vran | hoch |
-| 18 | Perućica (prašuma) | wald |
-| 19 | Sutjeska | hang |
-| 20 | Zelengora i Trnovačko jezero | hoch |
-| 21 | **Maglić – vrh Bosne i Hercegovine (2.386 m)** | gipfel |
+**Ovo zamjenjuje alpski koncept iz QuranALP.** Nema više Tal/Wiese/Wald… do Gipfela, nema visine u metrima, nema Halal-Kioska sa 15 stvari i nema Wanderschuhe u bojama.
+Struktura učenja ostaje ista: 21 etapa × 50 riječi i stanica iza svakih 10 riječi, s ponavljanjem tih riječi.
 
-- **Visina:** vrh je Maglić, 2.386 m, a ne 8.848 m. Prilagodi `altitudeOf` i `altitudeAtWords` tako da visina raste od doline Save do Maglića.
-- `EtappeArt.tsx`: novi minimalistički crteži za svaku etapu, u istom stilu (tri sloja za parallax, nježne boje, jasna staza), s prepoznatljivim motivom: Stari most, Lukomirske kuće, Trnovačko jezero u obliku srca, šuma Perućice, kameni vrh Maglića. Bez zastava i bez političkih simbola.
-- **Odmorišta** (`REST`): Odmorište (klupa), Lugarnica (šumarska kuća), Planinarski dom, Katun (pastirske kolibe na planini), Sklonište; zadnje „Cilj“ (zastava). Kraj odmorišta ide u obliku „Stigao/la si do lugarnice!“, ali bez „/la“: napiši neutralno, npr. „Lugarnica – stigli smo!“.
-- Kraj etape: znak etape (Wanderabzeichen → „planinarska značka“), naslovi iz `LEVEL_DONE` / `LEVEL_CHEER` na bosanskom.
-- Tabla na početku etape: „Etapa n“; „START“ na prvoj, „50 % PUTA“ na pola, na kraju tabla „Maglić“ s trakom „CILJ“ / „CILJ DOSTIGNUT“. Na samom vrhu nema dugmeta START.
-- Kiša kristala na vrhu ostaje **iznenađenje**: nigdje se ne najavljuje.
+### 5.1 Regije i etape
+
+| Regija | Etape |
+|---|---|
+| Sjeveroistočna i Sjeverna Bosna | 1–3 (Tuzla, Gradačac, Majevica, Srebrenik, Tešanj) |
+| Bosanska Krajina | 4–7 (Banja Luka, Prijedor, Velika Kladuša, Cazin, Una, Bihać) |
+| Centralna i Jugozapadna Bosna | 8–10 (Jajce, Travnik, Vranica, Livno, Blidinje) |
+| Hercegovina | 11–14 (Kravica, Stolac, Počitelj, Mostar, Prenj, Konjic) |
+| Istočna Bosna – Podrinje | 15–18 (Sutjeska, Foča, Višegrad, Bijambare, Knežina) |
+| Sarajevska regija – Veliko finale | 19–21 (Bjelašnica, Igman, Vrelo Bosne, Baščaršija, Gazi Husrev-begova džamija) |
+
+- **Ime etape** neka je lokacija njenog cilja (red s `Tip_Stanice` = „Cilj etape…“), skraćeno ako je predugo. Prije ugradnje mi pokaži listu svih 21 imena na potvrdu.
+- Početna kartica i staza pokazuju **regiju** i etapu („Hercegovina · Etapa 13“).
+- **Umjesto visine u metrima** prikazuje se napredak na putu, npr. „650 od 1.050 riječi · 62 % puta“. `altitudeOf` i `altitudeAtWords` izbaci.
+
+### 5.2 Stanice (svakih 10 riječi)
+
+Svaki red CSV-a je jedna stanica na stazi, s pravim imenom (`Lokacija`).
+- **Odmorište** (riječi 10, 20, 30, 40 u etapi):
+  - prvo ponavljanje tih 10 riječi, kao kamp u QuranALP;
+  - zatim **okrijepa**: tri ponude te stanice (`Slano_Jelo`, `Pice`, `Slatko_Jelo`). Korisnik ih uzima za kristale, isto kao u Halal-Kiosku, a uzeto ide u ruksak;
+  - nema više liste od 15 stvari, svaka stanica ima svoja tri jela.
+- **Cilj etape** (riječi 50, 100, …):
+  - ponavljanje cijele etape;
+  - zatim **etapna nagrada** (`Etapna_Nagrada`), predmet koji ide u **seharu**;
+  - zatim iskače **`Popup_Poruka`**, i to doslovno, kako sam je napisao.
+- **Cilj etape / Kraj regije** (etape 3, 7, 10, 14, 18):
+  - sve kao „Cilj etape“;
+  - plus **regionalni trofej obuće** (`Regionalni_Trofej_Obuca`): mestve, nanule, kundure, opanci, carske kundure.
+- **VELIKO FINALE** (riječ 1050, Gazi Husrev-begova džamija i Baščaršija):
+  - ima i okrijepu, i nagradu (Zlatni pečatnjak), i glavni trofej (sarajevske jemenije), i završnu poruku;
+  - ovdje ostaje **kiša kristala kao iznenađenje**. Nigdje je ne najavljuj, ni u poruci ni u opisu za Play Store.
+
+### 5.3 Sehara i obuća
+
+- **„Moja sehara“** je novi ekran (umjesto „Mein Rucksack“ i izbora cipela). Tu su sve osvojene etapne nagrade i trofeji obuće, s imenom mjesta gdje su osvojeni. Još neosvojeni predmeti su sivi, s lokotom.
+- Ruksak s okrijepama ostaje i prikazuje se u seharu ili pored nje.
+- **Obuća na stazi:** na početku nema izbora cipela. Jednostavna obuća je prikazana dok se ne osvoji prvi trofej (mestve, nakon etape 3). Zatim se na stazi prikazuje zadnji osvojeni trofej obuće, a korisnik u sehari može izabrati i raniji.
+- `ownedBoots`, `bootsChosen` i `stageBoots` iz QuranALP prilagodi ovome. Stari ekran „Wanderschuhe wählen“ prije prve etape se izbacuje.
+
+### 5.4 Izgled
+
+- `EtappeArt.tsx`: novi minimalistički crtež za svaku od 21 etape, u istom stilu kao QuranALP: tri sloja za parallax, nježne boje, jasna staza.
+  - Motiv je cilj etape: Kula Gradaščevića, Ferhadija, Štrbački buk, vodopad Plive, Stari most, Ćuprija na Drini, Sebilj …
+  - Boja prati regiju: zeleni brežuljci na sjeveru, smaragdna Una u Krajini, šume i jezera u centralnoj Bosni, kamen i smokve u Hercegovini, Drina i prašuma u Podrinju, Baščaršija u Sarajevu.
+  - Bez zastava i bez političkih simbola. Džamije su crtane s poštovanjem, jednostavno.
+- **Čvorovi riječi na stazi su biseri,** kao u logu: blijedi dok nisu dostignuti, sjajni kad jesu. Stanice imaju svoj znak:
+  - odmorište: šoljica ili sofra;
+  - cilj etape: kupola ili kula;
+  - kraj regije: zlatni znak;
+  - finale: Gazi Husrev-begova džamija.
+- Tabla na početku etape: „Etapa n“ i regija. „START“ je samo na prvoj, a na kraju puta tabla „Baščaršija“ s trakom „CILJ“ / „CILJ DOSTIGNUT“. Na samom kraju nema dugmeta START.
+- **Tekstovi iz CSV-a su moji:** `Popup_Poruka`, imena jela, nagrada i lokacija koristi tačno kako su napisani. Ako nađeš tipfeler, ne ispravljaj ga sam, nego mi ga javi u listi. Pravilo o rodu iz tačke 7 važi samo za tekst koji ti pišeš.
 
 ## 6. Nagrade i tekstovi (isti sistem, bosanski nazivi)
 
-- Fähnchen → **zastavica** (1–3 po lekciji), a 1 zastavica = 1 **planinski kristal**.
-- „Halal-Kiosk“ → **„Halal kiosk“** na odmorištu. Bira se 3 od 15 stvari, a sve ide u „Moj ruksak“.
-  Prijedlog stvari: čaj, salep, boza, kakao, limunada, burek, sirnica, ćevapi, somun, kifla, tufahija, hurmašica, baklava, suhe smokve, jabuka.
-- Wanderschuhe → **planinarske cipele**: na početku narandžaste ili zelene, nove (ljubičaste, plave, crvene, zlatne) nakon etapa 5, 10, 15 i 20. Tekst na odmorištu: „Ovdje osvoji nove planinarske cipele!“.
+- Fähnchen → **biser** (1–3 po lekciji), a 1 biser = 1 **kristal**. Kristali se troše na okrijepe na odmorištima (tačka 5.2).
+- Na stanici prije kraja regije stoji „Ovdje osvoji regionalni trofej!“, umjesto „Hier neue Wanderschuhe gewinnen!“.
 - Početna kartica: بِسْمِ ٱللَّٰهِ, centrirano i veliko (26 pt), bez transliteracije, kao u QuranALP.
 - Pohvale: „Elhamdulillah“, „Mašallah“, „Bravo!“, „Svaka čast!“ … (bosanski pravopis za arapske izraze).
 - Na odmorištu naizmjence: „Duboko udahni.“, „Ovaj odmor si zaslužio/la.“ (bez „/la“: „Ovaj odmor je zaslužen.“), „Korak po korak do cilja.“
@@ -188,7 +210,7 @@ Mijenjaju se imena, crteži i visina. Ovo je **moj prijedlog, pitaj me za konač
   - Tekst neka se obraća korisniku na „ti“.
   - Pazi na rod: izbjegavaj oblike koji traže „-o/-la“ (napiši „Etapa je završena!“, a ne „Završio si etapu!“).
 - `tr()` čita `BS`. Prilagodi `app/scripts/check-i18n.mjs` na `i18n.bs.ts`: **nijedan njemački ni engleski tekst ne smije ostati na ekranu.**
-- `Intl` formateri su `'bs'` (2.386 m, „decembar 2026“). Hermes nema svaki locale, pa provjeri na telefonu, a ako treba, formatiraj ručno. Navodnici su „…“.
+- `Intl` formateri su `'bs'` (1.050, „decembar 2026“). Hermes nema svaki locale, pa provjeri na telefonu, a ako treba, formatiraj ručno. Navodnici su „…“.
 - Množina za brojeve (1 riječ, 2–4 riječi, 5+ riječi): napravi malu funkciju `plural(n, 'riječ', 'riječi', 'riječi')` umjesto njemačkog `tn`.
 
 ## 8. Postavke, Impressum, podrška
@@ -234,15 +256,15 @@ Mijenjaju se imena, crteži i visina. Ovo je **moj prijedlog, pitaj me za konač
 5. `build.mjs` za `bs` i `text/bs.json`.
 6. `i18n.bs.ts`, `check-i18n` bez ijednog nedostajućeg ključa.
 7. Ime, logo, ikonica i splash (prvo mi pokaži prijedloge).
-8. Etape kroz Bosnu: imena (moja potvrda), crteži, visina do 2.386 m, odmorišta, kiosk.
+8. Put kroz BiH iz `ruta.csv`: imena etapa (moja potvrda), regije, stanice s okrijepom, nagrade, popup poruke, sehara, trofeji obuće, crteži, biseri na stazi.
 9. Postavke, Izvori, Impressum, Pokaži zahvalnost, politika privatnosti.
 10. Provjere: `npx.cmd tsc --noEmit`, `npx.cmd eslint src`, `node scripts/check-i18n.mjs`.
-11. Web preview: dobrodošlica → profil → cipele → staza → lekcija → odmorište s kioskom → kraj etape → Moje riječi → Nauči napamet → postavke. Bez grešaka u konzoli, a zvuk riječi i ajeta radi.
+11. Web preview: dobrodošlica → profil → staza → lekcija → odmorište s okrijepom → cilj etape s nagradom i porukom → kraj regije s trofejem → sehara → Moje riječi → Nauči napamet → postavke. Bez grešaka u konzoli, a zvuk riječi i ajeta radi.
 12. Pregled za mene: `docs/pregled-znacenja-bs.md`. **Build tek kad ja kažem.**
 
 ## 12. Gotovo je kad
 
 - Svih 1.050 oblika ima bosansko značenje, a svaki primjer ima doslovan izvod iz bosanskog Rowwada.
 - Na ekranu nema nijedne njemačke ni engleske riječi.
-- Put vodi kroz 21 bosansku etapu do Maglića, a sve iz QuranALP radi isto.
+- Put vodi kroz 6 regija i 21 etapu, od Tuzle do Gazi Husrev-begove džamije. Sve stanice, jela, nagrade, trofeji i poruke iz `ruta.csv` su u aplikaciji, a sve ostalo iz QuranALP radi isto.
 - README i `docs/ARHITEKTURA.md` opisuju bosansku verziju, i sve je commitano lokalno.
