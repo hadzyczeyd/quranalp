@@ -1,15 +1,18 @@
 import { Asset } from 'expo-asset';
 
 import { FILES, VERSES, WORDS } from '@/content/wordAudio';
+import { needQf, qfUri } from '@/lib/qfAudio';
 
 /**
- * JEDAN izvor zvuka za cijelu aplikaciju: „muallim“ snimci riječi, ugrađeni (rade bez interneta).
+ * Ugrađeni zvuk: „muallim“ snimci riječi (rade bez interneta).
  * Svaki primjer (ajet ili dio ajeta) je jedan fajl u kojem su riječi jedna za drugom;
- * riječ = njen dio fajla, ajet = cijeli fajl. Glas je zato svuda isti.
+ * riječ = njen dio fajla, ajet = cijeli fajl.
+ * Pojedinačne riječi: ako je korisnik uključio snimke Quran Foundation (lib/qfAudio), svira preuzeti
+ * snimak; dok ga nema, svira ugrađeni. Cijeli ajet je uvijek ugrađeni glas.
  */
 export type Sound = number | { uri: string };
-/** dio fajla: fajl, početak i kraj u ms; za ajet i početak svake riječi */
-export interface Clip { file: number; start: number; end: number; locs?: string[]; starts?: number[] }
+/** dio fajla: ugrađeni fajl (broj) ili adresa preuzetog snimka, početak i kraj u ms; za ajet i početak svake riječi */
+export interface Clip { file: number | string; start: number; end: number; locs?: string[]; starts?: number[] }
 
 const keyOf = (locs: string[]) => `${locs[0]}-${locs[locs.length - 1]}`;
 
@@ -22,8 +25,14 @@ export function verseClip(locs: string[]): Clip | null {
   return { file: v[0], start: starts[0], end: v[v.length - 1], locs, starts };
 }
 
-/** Jedna riječ. Ako je poznat primjer u kojem se prikazuje, uzima se iz njegovog fajla (već pripremljen). */
+/** Jedna riječ: preuzeti snimak (cijeli fajl), inače ugrađeni. */
 export function wordClip(loc: string, inLocs?: string[]): Clip | null {
+  const uri = qfUri(loc);
+  return uri ? { file: uri, start: 0, end: Infinity } : builtInWordClip(loc, inLocs);
+}
+
+/** Ugrađeni snimak riječi. Ako je poznat primjer u kojem se prikazuje, uzima se iz njegovog fajla (već pripremljen). */
+export function builtInWordClip(loc: string, inLocs?: string[]): Clip | null {
   if (inLocs) {
     const v = verseClip(inLocs);
     const i = inLocs.indexOf(loc);
@@ -35,7 +44,8 @@ export function wordClip(loc: string, inLocs?: string[]): Clip | null {
 
 // Lokalne kopije ugrađenih fajlova, da dodir odmah zasvira i u Expo Go (gdje fajlovi stižu preko mreže).
 const localUri = new Map<number, string>();
-export const sourceOf = (file: number): Sound => {
+export const sourceOf = (file: number | string): Sound => {
+  if (typeof file === 'string') return { uri: file };
   const uri = localUri.get(file);
   return uri ? { uri } : FILES[file];
 };
@@ -46,8 +56,9 @@ export const sourceOf = (file: number): Sound => {
  * Android media dekoder na glavnoj niti, baš dok se otvarala lekcija.
  */
 export function preloadAudio(fragments: string[][], words: string[] = []) {
+  needQf([...fragments.flat(), ...words]); // preuzmi i snimke pojedinačnih riječi (samo ako je uključeno)
   const files = new Set<number>();
-  for (const f of fragments) { const v = verseClip(f); if (v) files.add(v.file); }
+  for (const f of fragments) { const v = verseClip(f); if (typeof v?.file === 'number') files.add(v.file); }
   for (const l of words) { const w = WORDS[l]; if (w) files.add(w[0]); }
   return Promise.all([...files].filter((f) => !localUri.has(f)).map(async (f) => {
     try {

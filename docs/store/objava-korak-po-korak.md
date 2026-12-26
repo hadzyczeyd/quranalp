@@ -50,7 +50,7 @@ _Nazivi u Play Consoleu su na njemačkom, kako ih vidi Emira._
     - **Werbung:** Nein
     - **Einstufung des Inhalts (IARC):** upitnik, kategorija „Bildung/Referenz“, sve „Nein“; digitalne kupovine: Ja (samo donacije)
     - **Zielgruppe:** 13 Jahre und älter
-    - **Datensicherheit (Data safety):** „Erhebt keine Daten“; za Kaufverlauf vidi napomenu u `play-store-de.md`
+    - **Datensicherheit (Data safety):** „Erhebt keine Daten“; za Kaufverlauf i za preuzimanje snimaka riječi (IP adresa) vidi napomene u `play-store-de.md`
     - **Behörden-, Finanz-, Gesundheits-, Nachrichten-App:** Nein
 13. **[E] Store-Eintrag (Hauptinhalt):**
     - Titel: **QuranALP – Quran-Wörter lernen**

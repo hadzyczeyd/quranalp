@@ -6,8 +6,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { TextSizePicker } from '@/components/TextSizePicker';
 import { Body, Btn, Card, Label } from '@/components/ui';
+import { WordAudioCard } from '@/components/WordAudio';
 import { tr } from '@/lib/i18n';
 import { go, goBack } from '@/lib/nav';
+import { QF_CREDIT } from '@/lib/qfAudio.shared';
 import { C, F } from '@/theme';
 
 // Izvori (već na njemačkom, ne prolaze kroz tr)
@@ -16,7 +18,8 @@ const SOURCES = [
   'Wortformen und Wortfolge: Quranic Arabic Corpus von Kais Dukes (corpus.quran.com), GNU General Public License',
   'Wortliste, Bedeutungen und Beispielsätze: QAC-Wortformen, deutsche Ausgabe (G01–G20); die Wortbedeutung im Vers wurde Wort für Wort mit dem Quranic Arabic Corpus abgeglichen',
   'Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com (german_rwwad v1.0.16-csv.1), unverändert; einige Beispielsätze sind Arbeitsübersetzungen nach Rowwad',
-  'Alle Aufnahmen (Wörter und Verse, eine Stimme): „muallim“-Lehrrezitation, zaibihassan/Quranic-Word-By-Word-Audio-Data auf Hugging Face (Apache 2.0)',
+  `Aufnahmen einzelner Wörter (nur wenn eingeschaltet, werden heruntergeladen): ${QF_CREDIT} (quran.foundation)`,
+  'Eingebaute Aufnahmen (Verse und Wörter): „muallim“-Lehrrezitation, zaibihassan/Quranic-Word-By-Word-Audio-Data auf Hugging Face (Apache 2.0)',
   'Hinweis: Für das Lernen in der App wurden die Inhalte aufbereitet – passende Versauszüge gewählt, das gelernte Wort im Satz hervorgehoben, Wortbedeutungen vereinfacht und Grammatikangaben ergänzt bzw. korrigiert. Der Wortlaut der Übersetzung (Rowwad) und der arabische Text (Tanzil) bleiben dabei unverändert.',
 ];
 
@@ -39,7 +42,8 @@ const COPYRIGHT = '© 2026 Zejd Hadzic. Alle Rechte vorbehalten. Gestaltung, Pro
 
 // Datenschutz (kratko; puni tekst za Play Store je u docs/store/datenschutz.md)
 const PRIVACY = [
-  'QuranALP funktioniert vollständig offline. Die App hat keinen Internetzugriff, keine Werbung, keine Analyse- oder Tracking-Dienste und kein Benutzerkonto.',
+  'QuranALP funktioniert offline. Die App hat keine Werbung, keine Analyse- oder Tracking-Dienste und kein Benutzerkonto.',
+  'Internet nur auf deinen Wunsch: Wenn du „Aufnahmen der Wörter“ einschaltest, lädt die App Tonaufnahmen vom Server der Quran Foundation (audio.qurancdn.com). Dabei sieht der Server technisch bedingt deine IP-Adresse und welche Aufnahmen geladen werden – keinen Namen und keinen Lernfortschritt. Die Aufnahmen liegen nur im privaten Speicher der App. Mit „Ausschalten und löschen“ beendest du das jederzeit.',
   'Profilname, Lernfortschritt, gespeicherte Verse und Einstellungen werden nur auf diesem Gerät gespeichert und nicht an uns oder Dritte übertragen. Es gibt keine automatische Datensicherung in eine Cloud.',
   'Projektunterstützung (freiwillig): Wenn du unter „Wertschätzung zeigen“ einen Betrag wählst, wickelt Google Play die Zahlung ab. Wir erhalten keine Zahlungsdaten; es gelten die Datenschutzbestimmungen von Google.',
   'Nur wenn du selbst „Als PDF teilen“ wählst, wird eine PDF-Datei erstellt und an die App übergeben, die du auswählst.',
@@ -51,6 +55,7 @@ export default function Settings() {
     <Screen footer={<Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
       <Text style={s.h1}>{tr('Settings')}</Text>
       <TextSizePicker />
+      <WordAudioCard />
       {/* jedini način podrške: ekran „Wertschätzung zeigen“ (Google Play) */}
       <Card style={{ gap: 8 }}>
         <Label>{tr('Donate')}</Label>

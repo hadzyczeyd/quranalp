@@ -19,6 +19,7 @@ import { MAX_FONT_MULT } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { goBack, goReplace } from '@/lib/nav';
 import { useProgress, type Answer, type Reward } from '@/lib/progress';
+import { needQf } from '@/lib/qfAudio';
 import { lessonExercises } from '@/lib/quiz';
 import { nextPraise } from '@/lib/praise';
 import { C, F, levelColor, restOfCamp, scaleOf, type LevelColor } from '@/theme';
@@ -47,6 +48,9 @@ function LessonScreen({ id }: { id: string }) {
     // Zvuk se priprema tek kad se ekran otvori (poslije animacije prelaza), da ništa ne koči sam prelaz.
     const t = setTimeout(() => {
       void preloadAudio(lesson.examples.map(locsOf)).then(() => warmUpSound(wordClip(focusWord(lesson.examples[0]).loc, locsOf(lesson.examples[0]))));
+      // snimci ostalih riječi do odmorišta, da su spremni kad korisnik dođe do njih (i bez interneta)
+      const part = levelOfItem(lesson.id)?.sections.find((ls) => ls.includes(lesson.id)) ?? [];
+      needQf(part.slice(part.indexOf(lesson.id) + 1).flatMap((x) => lessonById(x)?.examples.flatMap(locsOf) ?? []), false);
     }, 380);
     return () => {
       clearTimeout(t);

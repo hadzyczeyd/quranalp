@@ -8,6 +8,18 @@ export const DE: Record<string, string> = {
   // lekcija
   'New word': 'Neues Wort', 'The word in verses': 'Das Wort in Versen', 'Practice': 'Üben', 'Done': 'Fertig',
   '{n}× in the Qur’an': '{n}× im Qur’an',
+  // Aufnahmen der Wörter (Quran Foundation, nur auf Wunsch)
+  'Word recordings': 'Aufnahmen der Wörter',
+  'Would you like to hear each word in a separate recording?': 'Jedes Wort als eigene Aufnahme hören?',
+  'The app downloads the recordings from the Quran Foundation (about 1 MB per lesson, 55 MB per stage) and keeps them only in the app. After that they also play offline. The server sees your IP address.':
+    'Die App lädt die Aufnahmen von der Quran Foundation (etwa 1 MB pro Lektion, 55 MB pro Etappe) und speichert sie nur in der App. Danach spielen sie auch offline. Der Server sieht dabei deine IP-Adresse.',
+  'Without them you hear the built-in voice.': 'Ohne sie hörst du die eingebaute Stimme.',
+  'Switch on': 'Einschalten', 'Not now': 'Nicht jetzt', 'Switch off and delete': 'Ausschalten und löschen',
+  'Switched on. {n} recordings saved ({mb} MB).': 'Eingeschaltet. {n} Aufnahmen gespeichert ({mb} MB).',
+  'Switched on. The words play directly from the internet.': 'Eingeschaltet. Die Wörter spielen direkt aus dem Internet.',
+  'Downloading – {n} left': 'Wird geladen – noch {n}',
+  'Download failed. Check internet and storage space.': 'Laden hat nicht geklappt. Prüfe Internet und Speicherplatz.',
+  'Download all of stage {n}': 'Etappe {n} komplett laden', 'Stage {n} is downloaded.': 'Etappe {n} ist geladen.',
   'Listen to the word': 'Wort anhören', 'Listen to {w}': '{w} anhören',
   // slabe riječi (Anki)
   'Practise weak words ({n})': 'Schwache Wörter üben ({n})', 'Weak words': 'Schwache Wörter',
@@ -39,7 +51,7 @@ export const DE: Record<string, string> = {
   'tip_25': 'Damit die App im Store bleibt',
   'tip_50': 'Ein großes digitales High-Five',
   'tip_100': 'Offizieller VIP-Sponsor',
-  'QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.':
+  'QuranALP is free and works offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.':
     'Dir gefällt die App? QuranALP ist kostenlos, offline und ohne Werbung. Unterstütze das Projekt mit einem freiwilligen Betrag.',
   'Thank you for your support! May Allah reward you with good.': 'Danke für deine Unterstützung! Möge Allah dich dafür mit Gutem belohnen.',
   'Connecting to Google Play …': 'Verbindung zu Google Play …',

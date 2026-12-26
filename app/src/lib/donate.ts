@@ -9,7 +9,7 @@ import { Platform } from 'react-native';
  *
  * expo-iap je nativni modul: nema ga na webu ni u Expo Go, pa se učitava tek ovdje i samo na Androidu —
  * bez njega ekran pokaže napomenu umjesto da se aplikacija sruši.
- * Aplikacija i dalje nema dozvolu INTERNET: plaćanje obavlja aplikacija Google Play (dozvola com.android.vending.BILLING).
+ * Plaćanje obavlja aplikacija Google Play (dozvola com.android.vending.BILLING); INTERNET treba samo za snimke riječi (lib/qfAudio).
  */
 /**
  * Projektunterstützung (odluka autorice 30.11.2026): 1, 10, 25 € + „Anderer Betrag“ (50, 100 €), svaki s veselim opisom.

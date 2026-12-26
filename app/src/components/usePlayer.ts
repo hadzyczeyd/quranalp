@@ -1,7 +1,8 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioSource, type AudioStatus } from 'expo-audio';
 import { useSyncExternalStore } from 'react';
 
-import { sourceOf, verseClip, wordClip, type Clip } from '@/lib/audio';
+import { builtInWordClip, sourceOf, verseClip, wordClip, type Clip } from '@/lib/audio';
+import { dropQf } from '@/lib/qfAudio';
 
 /**
  * JEDAN plejer za cijelu aplikaciju (pravi se jednom, pri pokretanju).
@@ -11,7 +12,7 @@ import { sourceOf, verseClip, wordClip, type Clip } from '@/lib/audio';
  * Isti fajl se ne učitava ponovo — samo se premota.
  */
 let player: AudioPlayer | null = null;
-let loaded: number | null = null;
+let loaded: number | string | null = null;
 let stopAt: number | null = null;
 let seq = 0;
 let verseNow: { id: string; clip: Clip } | null = null;
@@ -101,13 +102,23 @@ export function stopSound() {
   emit(null);
 }
 
+/** Pusti riječ; ako preuzeti snimak ne zasvira, obriši ga i pusti ugrađeni. */
+async function startWord(loc: string, inLocs: string[] | undefined, c: Clip): Promise<boolean | null> {
+  const ok = await start(c);
+  if (ok !== false || typeof c.file !== 'string') return ok;
+  loaded = null;
+  dropQf(loc);
+  const own = builtInWordClip(loc, inLocs);
+  return own ? start(own) : false;
+}
+
 export function playWord(loc: string, inLocs?: string[]) {
   const c = wordClip(loc, inLocs);
   if (!c) return;
   verseNow = null;
   doneCb = null;
   emit(null);
-  void start(c);
+  void startWord(loc, inLocs, c);
 }
 
 /**
@@ -120,7 +131,7 @@ export function playWordThen(loc: string, inLocs: string[] | undefined, done: ()
   verseNow = null;
   emit(null);
   doneCb = done;
-  void start(c).then((ok) => { if (ok === false && doneCb === done) { doneCb = null; setTimeout(done, 300); } });
+  void startWord(loc, inLocs, c).then((ok) => { if (ok === false && doneCb === done) { doneCb = null; setTimeout(done, 300); } });
 }
 
 export function playVerse(id: string, locs: string[]) {

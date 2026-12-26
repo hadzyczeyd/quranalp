@@ -38,7 +38,7 @@ export default function Donate() {
         <Ionicons name="heart" size={40} color={C.pri} />
         <Text style={s.h1}>{tr('Support QuranALP')}</Text>
       </View>
-      <Body>{tr('QuranALP is free and works completely offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.')}</Body>
+      <Body>{tr('QuranALP is free and works offline – without ads and without a subscription. If you would like to support the project, you can donate any amount you choose.')}</Body>
 
       <View style={{ gap: 10 }}>{DONATION_SKUS.map(row)}</View>
       {more ? <View style={{ gap: 10 }}>{DONATION_MORE_SKUS.map(row)}</View> : (

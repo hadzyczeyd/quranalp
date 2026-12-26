@@ -1,0 +1,176 @@
+import { Directory, File, Paths } from 'expo-file-system';
+import { readDirectoryAsync } from 'expo-file-system/legacy';
+import { useSyncExternalStore } from 'react';
+
+import { QF_ALLOWED, QF_KEY, qfUrl, type QfState } from './qfAudio.shared';
+import { loadItem, saveItem } from './storage';
+
+/**
+ * Snimci pojedinačnih riječi: Quran Foundation (dozvola e-mailom, decembar 2026).
+ * Pravila iz dozvole: snimci se NE ugrađuju u aplikaciju; preuzimaju se tek kad korisnik to uključi,
+ * stoje samo u privatnoj memoriji aplikacije i brišu se na zahtjev korisnika ili Quran Foundation (QF_ALLOWED).
+ * Bez njih (isključeno, bez interneta, još nije preuzeto) svira ugrađeni „muallim“ snimak.
+ */
+export const QF_STORES = true;
+
+const PARALLEL = 3;
+/** razmak između početaka preuzimanja: ispod 300 zahtjeva u minuti */
+const GAP_MS = 220;
+const TIMEOUT_MS = 20000;
+/** poslije toliko neuspjeha zaredom stani (nema interneta) i probaj tek na sljedeći zahtjev */
+const MAX_FAILS = 3;
+const MIN_FREE = 150 * 1024 * 1024;
+
+const folder = () => new Directory(Paths.document, 'qf-wbw');
+const nameOf = (loc: string) => `${loc.replace(/:/g, '_')}.mp3`;
+
+let state: QfState = { ready: false, on: false, asked: false, files: 0, pending: 0, failed: false };
+const subs = new Set<() => void>();
+const set = (x: Partial<QfState>) => { state = { ...state, ...x }; for (const f of subs) f(); };
+
+/** adresa foldera na telefonu; snimljene riječi po imenu fajla */
+let base = '';
+const have = new Set<string>();
+/** riječi kojih nema na serveru: ne traže se ponovo do sljedećeg pokretanja */
+const missing = new Set<string>();
+let queue: string[] = [];
+const active = new Map<string, AbortController>();
+let fails = 0;
+let lastStart = 0;
+let timer: ReturnType<typeof setTimeout> | null = null;
+
+const progress = (x: Partial<QfState> = {}) => set({ files: have.size, pending: queue.length + active.size, ...x });
+
+let started: Promise<void> | null = null;
+/** Jednom pri pokretanju: šta je korisnik izabrao i koji su snimci već na telefonu. */
+export function initQf() {
+  started ??= (async () => {
+    try {
+      const choice = await loadItem(QF_KEY);
+      if (!QF_ALLOWED || choice !== 'on') wipe(); // isključeno ili više nije dozvoljeno: na telefonu ne ostaje ništa
+      else {
+        openFolder();
+        for (const n of await readDirectoryAsync(base)) {
+          if (n.endsWith('.mp3')) have.add(n);
+          else try { new File(folder(), n).delete(); } catch { /* prekinuto preuzimanje */ }
+        }
+      }
+      set({ ready: true, on: QF_ALLOWED && choice === 'on', asked: !QF_ALLOWED || choice !== null, files: have.size });
+    } catch { set({ ready: true, asked: true }); /* bez ovih snimaka: svira ugrađeni glas */ }
+  })();
+  return started;
+}
+
+function openFolder() {
+  const d = folder();
+  if (!d.exists) d.create({ intermediates: true, idempotent: true });
+  base = d.uri.endsWith('/') ? d.uri : `${d.uri}/`;
+}
+
+function wipe() {
+  have.clear();
+  base = '';
+  const d = folder();
+  if (d.exists) d.delete();
+}
+
+/** Snimak riječi na telefonu, ili null (tada svira ugrađeni glas). */
+export function qfUri(loc: string): string | null {
+  const n = nameOf(loc);
+  return state.on && have.has(n) ? base + n : null;
+}
+
+/** Snimak ne svira (oštećen fajl): obriši ga, preuzeće se ponovo. */
+export function dropQf(loc: string) {
+  const n = nameOf(loc);
+  if (!have.delete(n)) return;
+  try { new File(folder(), n).delete(); } catch { /* */ }
+  progress();
+}
+
+/** Preuzmi ove riječi (ako već nisu na telefonu). `first` = ispred svih koje čekaju. */
+export function needQf(locs: string[], first = true) {
+  if (!state.on) return;
+  const want = [...new Set(locs)].filter((l) => !have.has(nameOf(l)) && !missing.has(l) && !active.has(l));
+  if (!want.length) return;
+  const w = new Set(want);
+  const rest = queue.filter((l) => !w.has(l));
+  queue = first ? [...want, ...rest] : [...queue, ...want.filter((l) => !queue.includes(l))];
+  fails = 0;
+  progress({ failed: false });
+  pump();
+}
+
+/** Koliko ovih riječi još nije na telefonu. (`files` = trenutni broj snimaka: React tako zna kad ponovo računati.) */
+export const qfMissing = (locs: string[], files: number) => (files ? locs.filter((l) => !have.has(nameOf(l)) && !missing.has(l)).length : locs.length);
+
+function pump() {
+  if (timer || !state.on || !queue.length || active.size >= PARALLEL) return;
+  timer = setTimeout(() => {
+    timer = null;
+    const loc = queue.shift();
+    if (!loc || !state.on) return;
+    lastStart = Date.now();
+    void fetchOne(loc);
+    pump();
+  }, Math.max(0, lastStart + GAP_MS - Date.now()));
+}
+
+async function fetchOne(loc: string) {
+  const abort = new AbortController();
+  active.set(loc, abort);
+  const limit = setTimeout(() => abort.abort(), TIMEOUT_MS);
+  const name = nameOf(loc);
+  let part: File | null = null;
+  try {
+    if (Paths.availableDiskSpace < MIN_FREE) { fails = MAX_FAILS; throw new Error('nema mjesta'); }
+    // prvo privremeni fajl, pa preimenovanje: prekinuto preuzimanje nikad ne izgleda kao gotov snimak
+    part = new File(folder(), `${name}.part`);
+    await File.downloadFileAsync(qfUrl(loc), part, { idempotent: true, signal: abort.signal });
+    if (abort.signal.aborted || !state.on) throw new Error('prekinuto');
+    if (part.size < 1000) throw new Error('prazan fajl');
+    await part.move(new File(folder(), name), { overwrite: true });
+    if (state.on) have.add(name);
+    fails = 0;
+  } catch (e) {
+    try { if (part?.exists) part.delete(); } catch { /* */ }
+    if (/status: (404|410)/.test(String(e))) missing.add(loc);
+    else fails++;
+  } finally {
+    clearTimeout(limit);
+    if (active.get(loc) === abort) active.delete(loc);
+  }
+  if (!state.on) return;
+  if (fails >= MAX_FAILS) { queue = []; progress({ failed: true }); return; }
+  progress();
+  pump();
+}
+
+/** Uključi preuzimanje, ili isključi i obriši sve snimke s telefona. */
+export async function setQf(on: boolean) {
+  if (!QF_ALLOWED) return;
+  await initQf();
+  try {
+    if (on) openFolder();
+    else {
+      queue = [];
+      if (timer) { clearTimeout(timer); timer = null; }
+      for (const a of active.values()) a.abort();
+      active.clear();
+      set({ on: false });
+      wipe();
+    }
+    await saveItem(QF_KEY, on ? 'on' : 'off');
+    fails = 0;
+    progress({ on, asked: true, failed: false });
+  } catch { progress({ on: false, asked: true, failed: on }); }
+}
+
+/** Veličina snimaka na telefonu u bajtovima (`files` kao gore). */
+export function qfBytes(files: number): number {
+  try { return state.on && files ? folder().size ?? 0 : 0; } catch { return 0; }
+}
+
+const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+const snapshot = () => state;
+export const useQf = () => useSyncExternalStore(subscribe, snapshot, snapshot);

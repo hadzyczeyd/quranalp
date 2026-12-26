@@ -123,7 +123,7 @@ Wandernadeln, 📌 gespeicherte Verse i postavke ostaju (`restartPath` u `progre
 
 Expo SDK 58, expo-router, expo-audio (jedan globalni plejer, bez `preload()`, priprema zvuka ~380 ms
 poslije prelaza), reanimated, expo-sqlite (na webu localStorage). Fontovi ugrađeni pri buildu,
-samo `arm64-v8a`, R8, shrink resources. Potpuno offline (blokirani INTERNET i ostale dozvole),
+samo `arm64-v8a`, R8, shrink resources. Radi offline; INTERNET samo za snimke riječi Quran Foundation (`src/lib/qfAudio.ts`, tek kad korisnik uključi; ostale dozvole blokirane),
 `allowBackup: false`, `usesCleartextTraffic: false`, `+native-intent.tsx` vodi svaki vanjski link na `/`.
 
 ## 6. Otvoreno

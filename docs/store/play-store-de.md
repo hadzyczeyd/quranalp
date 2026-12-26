@@ -27,6 +27,7 @@ die Wörter der ganzen Etappe.
 
 🔊 HÖREN
 Jedes Wort und jeder Vers ist vertont. Tippe auf ein Wort, um es zu hören, oder lass dir den Vers Wort für Wort vortragen.
+Auf Wunsch lädt die App zusätzlich Aufnahmen einzelner Wörter von der Quran Foundation – danach auch offline.
 Unter „Meine Wörter“ kannst du dir alle gelernten Wörter nacheinander anhören – auch unterwegs, ohne zu üben.
 
 🔁 WIEDERHOLEN, DAMIT ES BLEIBT
@@ -48,10 +49,10 @@ Ohne Strafen: Ein verpasster Tag wird verziehen.
 👨‍👩‍👧 FÜR DIE GANZE FAMILIE
 Mehrere Profile auf einem Gerät: Jeder wandert mit seinem eigenen Fortschritt. Die Textgröße lässt sich vergrößern.
 
-🔒 VOLLSTÄNDIG OFFLINE UND PRIVAT
-• Kein Internet nötig – die App hat gar keinen Internetzugriff
+🔒 OFFLINE UND PRIVAT
+• Lernen ohne Internet – es wird nur für die zusätzlichen Wortaufnahmen gebraucht, und nur wenn du sie einschaltest
 • Keine Werbung, kein Tracking, kein Konto
-• Alle Daten bleiben auf deinem Gerät
+• Dein Lernfortschritt bleibt auf deinem Gerät
 
 💚 KOSTENLOS – FÜR IMMER
 Alle Inhalte sind kostenlos, ohne Abo und ohne Paywall. Dir gefällt die App? Unter Einstellungen →
@@ -65,6 +66,7 @@ QuranALP ist ein Lern-Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
 • Arabischer Text: Tanzil Project (tanzil.net), Uthmani-Schrift
 • Wortformen und Wortfolge: Quranic Arabic Corpus (corpus.quran.com); jede Wortbedeutung wurde damit abgeglichen
 • Übersetzung der Bedeutungen: Rowwad Translation Center, QuranEnc.com
+• Aufnahmen einzelner Wörter: Quran data provided by Quran Foundation (quran.foundation)
 Die App bietet keine Auslegung (Tafsir); sie zeigt den Originaltext, eine veröffentlichte Übersetzung der
 Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 
@@ -102,11 +104,13 @@ Zum Testen: App im Track „Interner Test“ hochladen und das eigene Google-Kon
 
 ### Datensicherheit (Data safety)
 
-- Erhebt die App Nutzerdaten? **Nein** – die App selbst überträgt nichts. Die Projektunterstützung läuft über Google Play
+- Erhebt die App Nutzerdaten? **Voraussichtlich Nein** – wir erhalten nichts. Seit Version 1.0.13 lädt die App aber auf Wunsch Tondateien von
+  audio.qurancdn.com (Quran Foundation); dabei sieht dieser Server die IP-Adresse. Beim Ausfüllen anhand der Google-Hilfe prüfen,
+  ob das anzugeben ist. Die Projektunterstützung läuft über Google Play
   (Kaufverlauf/Zahlungsdaten verarbeitet Google). Ob „Kaufverlauf“ trotzdem anzugeben ist, beim Ausfüllen anhand der
   Google-Hilfe zum Formular „Datensicherheit“ prüfen.
 - Teilt die App Daten mit Dritten? **Nein**
-- Werden Daten bei der Übertragung verschlüsselt? Entfällt – keine Übertragung
+- Werden Daten bei der Übertragung verschlüsselt? **Ja** – Tondateien werden nur über HTTPS geladen
 - Können Nutzer das Löschen ihrer Daten beantragen? Daten werden in der App gelöscht (Profil löschen) oder durch Deinstallation
 
 ### Einstufung (IARC-Fragebogen)

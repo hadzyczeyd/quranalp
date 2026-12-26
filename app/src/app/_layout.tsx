@@ -10,6 +10,7 @@ import { Loading } from '@/components/Loading';
 import { warmUpSound } from '@/components/usePlayer';
 import { Welcome } from '@/components/Welcome';
 import { ProgressProvider, useProgress } from '@/lib/progress';
+import { initQf } from '@/lib/qfAudio';
 import { C } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -26,6 +27,7 @@ function Root() {
   const [fontsLoaded, fontError] = useFonts(embedded ? {} : FONTS);
   const loaded = ready && (fontsLoaded || !!fontError);
   const [loading, setLoading] = useState<'show' | 'hide' | 'gone'>('show');
+  useEffect(() => { void initQf(); }, []); // preuzeti snimci riječi (ako su uključeni)
   useEffect(() => {
     if (!loaded) return;
     void SplashScreen.hideAsync();

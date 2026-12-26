@@ -14,6 +14,7 @@ import { Avatar } from '@/components/Avatar';
 import { BootIcon, EtappeIcon, SymbolIcon } from '@/components/EtappeIcon';
 import { EtappeMiniSign, EtappeSign, SIGN_H } from '@/components/EtappeSign';
 import { BrandName, Logo } from '@/components/Logo';
+import { WordAudioAsk } from '@/components/WordAudio';
 import { HomeBackdrop, LevelScene, Trail } from '@/components/Scenery';
 import { Btn, Chip, ProgressBar } from '@/components/ui';
 import { LESSONS, LEVELS, campById, isCamp, lessonById, levelLemmas, type Level } from '@/content';
@@ -21,6 +22,7 @@ import { MAX_FONT_MULT, fitLine, shown } from '@/lib/fit';
 import { tr } from '@/lib/i18n';
 import { go } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
+import { useQf } from '@/lib/qfAudio';
 import { prizeBoots } from '@/lib/rewards';
 import { C, F, altitudeLabel, altitudeWordsLabel, etappeOf, groundOf, levelColor, restOf, restOfCamp, type EtappeSymbol, type LevelColor } from '@/theme';
 
@@ -62,15 +64,17 @@ export default function Home() {
   const contentW = Math.min(vw, 560) - 32;
 
   // Automatski skrol do sljedeće lekcije (jednom, kad je poznata visina zaglavlja).
+  // Dok korisnik ne odgovori na pitanje o snimcima riječi, ekran ostaje na vrhu da se pitanje vidi.
+  const { asked } = useQf();
   const scrolled = useRef(false);
   useEffect(() => {
-    if (!headerH || scrolled.current || !p.nextLesson) return;
+    if (!asked || !headerH || scrolled.current || !p.nextLesson) return;
     const li = LEVELS.findIndex((lv) => ITEMS[lv.n - 1].includes(p.nextLesson!));
     if (li < 0) return;
     scrolled.current = true;
     const y = PAD + headerH + OFFSETS_Y[li] + HEAD + ITEMS[li].indexOf(p.nextLesson) * ROW + CY;
     setTimeout(() => list.current?.scrollToOffset({ offset: Math.max(0, y - vh * 0.42), animated: true }), 300);
-  }, [headerH, p.nextLesson, vh, list]);
+  }, [asked, headerH, p.nextLesson, vh, list]);
 
   return (
     <SafeAreaView style={s.safe} edges={['top']}>
@@ -118,6 +122,7 @@ export default function Home() {
           <View style={[s.inner, { paddingBottom: SEP }]} onLayout={(e) => setHeaderH(e.nativeEvent.layout.height)}>
             <CurrentLevelCard level={currentLevel} />
             <BootsReminder level={currentLevel} />
+            <WordAudioAsk />
             {p.dueLemmas.length > 0 ? (
               <Btn kind="secondary" icon="refresh" title={tr('Review words ({n})', { n: p.dueLemmas.length })} onPress={() => go('/ponavljanje')} />
             ) : p.weakLemmas.length > 0 ? (
