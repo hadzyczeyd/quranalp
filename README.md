@@ -1,5 +1,10 @@
 # QuranALP (Deutsch)
 
+> **Stanje 26. 12. 2026.:** verzija 1.0.13 (versionCode 13) je javno na Google Playu. Sada je 1.050 riječi u 21 etapi, a pored ugrađenog
+> zvuka korisnik može uključiti snimke Quran Foundation (`app/src/lib/qfAudio.ts`, ne ugrađuju se). Stariji brojevi ispod (970 riječi, 20 nivoa,
+> XP, perkovi) opisuju početnu verziju. Tekstovi, slike i koraci za Google Play: `docs/store/`.
+> Bosanska aplikacija je poseban projekat: repozitorij `sedef`. Repozitorij je javan.
+
 **QuranALP** — „QUR’AN APP · Qur’an Traum im Alpen-Raum“. Samostalna aplikacija, nastala iz engleske
 verzije (`C:\arabic app`): isti zvuk, ista brzina i sigurnost, ali je **sučelje i sav sadržaj na njemačkom**.
 Android package / iOS bundle `app.quranalp.de` (slug `quranalp-de`, scheme `quranalp`), verzija 1.0.0.
@@ -41,7 +46,7 @@ Pravila su u `app/src/lib/perks.ts`. Ikonica: `node content/icon.mjs`.
 Zvuk je kopiran iz engleske verzije (primjeri su identični: 975 oblika, 3008 primjera, isti ajeti
 i pozicije riječi — provjereno, 0 razlika). `content/audio.mjs` ga po potrebi pravi ponovo.
 
-Izvori se drže u `data/sources/` (ne idu u git): `de/` (kopija zip-a `QAC_Formen_DE_G01-G20.zip`),
+Izvori su u `data/sources/`, samo na računaru (nisu u gitu): `de/` (kopija zip-a `QAC_Formen_DE_G01-G20.zip`),
 QAC 0.4, QAC 2.0 (`qac2-*`), Tanzil.
 
 ## Struktura
