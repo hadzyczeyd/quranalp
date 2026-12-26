@@ -70,6 +70,14 @@ QuranALP ist ein Lern-Projekt von Zejd Hadzic (Idee, Inhalte und Entwicklung).
 Die App bietet keine Auslegung (Tafsir); sie zeigt den Originaltext, eine veröffentlichte Übersetzung der
 Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 
+## Neuigkeiten in dieser Version (max. 500 Zeichen)
+
+### 1.0.13
+
+• Wörter hören: Auf Wunsch lädt die App Aufnahmen einzelner Wörter von der Quran Foundation – danach auch offline. Einschalten auf dem Startbildschirm oder in den Einstellungen.
+• Bedeutung im Vers: Jetzt sind alle deutschen Teile eines Wortes markiert, z. B. „Wir haben … gemacht“.
+• Datenschutzerklärung aktualisiert
+
 ## Weitere Angaben für die Play Console
 
 | Feld | Vorschlag |
