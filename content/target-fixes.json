@@ -5,9 +5,9 @@
     "why": "أصحاب الأخدود: Wortbedeutung „Freunde/Gefährten“ (Wunsch der Autorin 27.11.2026); Rowwad-Satz bleibt „Leute“"
   },
   "F0175-E01": {
-    "target": "erklärten … für Lüge",
+    "target": "sie erklärten … für Lüge",
     "gloss": "sie erklärten für Lüge",
-    "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck markiert (zwei Teile im Satz)"
+    "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck markiert (zwei Teile im Satz); cijela oznaka 26.12.2026"
   },
   "F0175-E02": {
     "target": "für Lüge erklär(t)en",
@@ -15,9 +15,9 @@
     "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck"
   },
   "F0175-E03": {
-    "target": "erklären (es) für Lüge",
+    "target": "sie erklären (es) für Lüge",
     "gloss": "sie erklären für Lüge",
-    "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck"
+    "why": "كذّبوا = für Lüge erklären — ganzer Ausdruck; cijela oznaka 26.12.2026"
   },
   "F0669-E01": {
     "target": "bezichtigte … der Lüge",
@@ -30,19 +30,20 @@
     "why": "كذّبت = der Lüge bezichtigen — ganzer Ausdruck (zwei Teile im Satz)"
   },
   "F0034-E01": {
-    "target": "pflegten",
+    "target": "sie … pflegten",
     "gloss": "sie pflegten (zu tun)",
-    "why": "كانوا + Verb = sie pflegten zu …; das Verb (lügen) ist ein eigenes Wort"
+    "why": "كانوا + Verb = sie pflegten zu …; das Verb (lügen) ist ein eigenes Wort; cijela oznaka 26.12.2026",
+    "occ": 2
   },
   "F0034-E02": {
-    "target": "pflegten",
+    "target": "Sie pflegten",
     "gloss": "sie pflegten (zu tun)",
-    "why": "كانوا + Verb = sie pflegten zu …; das Verb (schlafen) ist ein eigenes Wort"
+    "why": "كانوا + Verb = sie pflegten zu …; das Verb (schlafen) ist ein eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0034-E04": {
-    "target": "pflegten",
+    "target": "sie … pflegten",
     "gloss": "sie pflegten (zu tun)",
-    "why": "كانوا + Verb = sie pflegten zu …; das Verb (tun) ist ein eigenes Wort"
+    "why": "كانوا + Verb = sie pflegten zu …; das Verb (tun) ist ein eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0108-E03": {
     "target": "wir pflegten",
@@ -50,9 +51,9 @@
     "why": "كنا + Verb = wir pflegten zu …; das Verb (eingehen) ist ein eigenes Wort"
   },
   "F0528-E03": {
-    "target": "pflege",
+    "target": "Ich pflege",
     "gloss": "ich pflege (zu tun)",
-    "why": "كنت + Verb = ich pflege zu …; das Verb (entscheiden) ist ein eigenes Wort"
+    "why": "كنت + Verb = ich pflege zu …; das Verb (entscheiden) ist ein eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0010-E01": {
     "target": "nur",
@@ -147,14 +148,14 @@
     "why": "'denjenigen' übersetzt الذين"
   },
   "F0045-E02": {
-    "target": "Wir",
+    "target": "Wir … fürwahr",
     "gloss": "wahrlich wir",
-    "why": "'gehören' übersetzt لله"
+    "why": "'gehören' übersetzt لله; cijela oznaka 26.12.2026"
   },
   "F0045-E03": {
-    "target": "Wir",
+    "target": "Wir … ja",
     "gloss": "wahrlich Wir",
-    "why": "'haben euch' gehört zu خلقناكم"
+    "why": "'haben euch' gehört zu خلقناكم; cijela oznaka 26.12.2026"
   },
   "F0046-E02": {
     "target": "ihr",
@@ -218,9 +219,9 @@
     "why": "'wird nur' = يصيب/إلا; lan nicht übersetzt"
   },
   "F0079-E02": {
-    "target": "als",
+    "target": "mehr … als",
     "gloss": "außer",
-    "why": "'mehr auf' übersetzt يكلف"
+    "why": "'mehr auf' übersetzt يكلف; cijela oznaka 26.12.2026"
   },
   "F0083-E01": {
     "target": "",
@@ -243,14 +244,14 @@
     "why": "'an das Jenseits' = بالآخرة"
   },
   "F0091-E01": {
-    "target": "Gewiss",
+    "target": "Gewiss … sie",
     "gloss": "wahrlich sie",
-    "why": "'genau sie' übersetzt هم (Wort 3)"
+    "why": "'genau sie' übersetzt هم (Wort 3); cijela oznaka 26.12.2026"
   },
   "F0091-E02": {
-    "target": "Gewiss",
+    "target": "Gewiss … sie",
     "gloss": "wahrlich sie",
-    "why": "'genau sie' übersetzt هم (Wort 3)"
+    "why": "'genau sie' übersetzt هم (Wort 3); cijela oznaka 26.12.2026"
   },
   "F0093-E01": {
     "target": "uns",
@@ -291,14 +292,14 @@
     "why": "'Weißt du' = تعلم"
   },
   "F0109-E02": {
-    "target": "denn nicht",
-    "gloss": "nicht? (Frage)",
-    "why": "'Haben Wir' gehört zu نجعل"
+    "target": "Haben … denn nicht",
+    "gloss": "haben nicht? (Frage)",
+    "why": "'Haben Wir' gehört zu نجعل; cijela oznaka 26.12.2026"
   },
   "F0109-E03": {
-    "target": "(denn) nicht",
-    "gloss": "nicht? (Frage)",
-    "why": "'Hat Er dich' = يجدك"
+    "target": "Hat … (denn) nicht",
+    "gloss": "hat nicht? (Frage)",
+    "why": "'Hat Er dich' = يجدك; cijela oznaka 26.12.2026"
   },
   "F0113-E01": {
     "target": "ihnen",
@@ -311,20 +312,19 @@
     "why": "'Heiligkeit rühmen' = نقدس"
   },
   "F0129-E03": {
-    "target": "gekommen",
-    "gloss": "er brachte",
-    "why": "Spanne enthält 'mit der Wahrheit' = بالحق"
+    "target": "ist er … gekommen",
+    "gloss": "er ist gekommen",
+    "why": "Spanne enthält 'mit der Wahrheit' = بالحق; cijela oznaka 26.12.2026"
   },
   "F0133-E02": {
-    "target": "Du",
+    "target": "Du … fürwahr",
     "gloss": "wahrlich du",
-    "why": "'wirst (es)' = لن تستطيع"
+    "why": "'wirst (es)' = لن تستطيع; cijela oznaka 26.12.2026"
   },
   "F0134-E03": {
-    "target": "erschuf",
-    "gloss": "und erschuf",
-    "occ": 2,
-    "why": "Wort 10 = zweites 'erschuf'"
+    "target": "erschuf Er",
+    "gloss": "Er erschuf",
+    "why": "Wort 10 = zweites 'erschuf'; cijela oznaka 26.12.2026"
   },
   "F0137-E01": {
     "target": "",
@@ -342,9 +342,9 @@
     "why": "Spanne enthielt du/Wissen/hast (andere Wörter)"
   },
   "F0158-E02": {
-    "target": "wisst",
+    "target": "ihr … wisst",
     "gloss": "ihr wisst",
-    "why": "nicht = لا, eigenes Wort"
+    "why": "nicht = لا, eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0166-E01": {
     "target": "",
@@ -392,14 +392,14 @@
     "why": "darin = فيها, anderes Wort"
   },
   "F0197-E02": {
-    "target": "ewig darin zu verweilen",
+    "target": "ewig … zu verweilen",
     "gloss": "ewig verweilend",
-    "why": "Glosse ohne darin (فيها)"
+    "why": "Glosse ohne darin (فيها); cijela oznaka 26.12.2026"
   },
   "F0197-E03": {
-    "target": "Ewig werden sie darin verweilen",
-    "gloss": "ewig verweilend",
-    "why": "Glosse ohne darin (فيها)"
+    "target": "Ewig werden sie … verweilen",
+    "gloss": "sie werden ewig verweilen",
+    "why": "Glosse ohne darin (فيها); cijela oznaka 26.12.2026"
   },
   "F0204-E01": {
     "target": "",
@@ -412,45 +412,45 @@
     "why": "kein dass im Satz; Schicke = أرسل"
   },
   "F0205-E01": {
-    "target": "Herr",
+    "target": "euer … Herr",
     "gloss": "euer Herr",
-    "why": "höchster = الأعلى, anderes Wort"
+    "why": "höchster = الأعلى, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0215-E01": {
-    "target": "hinabgesandt",
+    "target": "Wir haben … hinabgesandt",
     "gloss": "Wir sandten herab",
-    "why": "Wir haben ist nur Hilfsverb"
+    "why": "Wir haben ist nur Hilfsverb; cijela oznaka 26.12.2026"
   },
   "F0215-E02": {
-    "target": "herabkommen lassen",
+    "target": "Wir haben … herabkommen lassen",
     "gloss": "Wir ließen herabkommen",
-    "why": "Wir haben ist nur Hilfsverb"
+    "why": "Wir haben ist nur Hilfsverb; cijela oznaka 26.12.2026"
   },
   "F0215-E03": {
-    "target": "hinabgesandt",
+    "target": "Wir haben … hinabgesandt",
     "gloss": "Wir sandten herab",
-    "why": "Wir haben ist nur Hilfsverb"
+    "why": "Wir haben ist nur Hilfsverb; cijela oznaka 26.12.2026"
   },
   "F0216-E01": {
-    "target": "wenn",
+    "target": "wenn … doch",
     "gloss": "wenn doch",
-    "why": "ihr (es) = Subjekt von تصدقون"
+    "why": "ihr (es) = Subjekt von تصدقون; cijela oznaka 26.12.2026"
   },
   "F0216-E02": {
-    "target": "Wenn",
+    "target": "Wenn … doch",
     "gloss": "wenn doch",
-    "why": "ihr = Subjekt von تذكرون"
+    "why": "ihr = Subjekt von تذكرون; cijela oznaka 26.12.2026"
   },
   "F0216-E03": {
-    "target": "Wenn",
+    "target": "Wenn … doch",
     "gloss": "wenn doch",
-    "occ": 2,
-    "why": "ihr = Subjekt von تشكرون; zweites Wenn"
+    "why": "ihr = Subjekt von تشكرون; zweites Wenn; cijela oznaka 26.12.2026",
+    "occ": 2
   },
   "F0222-E02": {
-    "target": "dass",
+    "target": "dass … nicht",
     "gloss": "dass … nicht",
-    "why": "er sich = يزكى, anderes Wort"
+    "why": "er sich = يزكى, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0225-E03": {
     "target": "Anbetungswürdigen",
@@ -458,24 +458,24 @@
     "why": "keinen = لا, eigenes Wort"
   },
   "F0228-E01": {
-    "target": "die Macht",
+    "target": "hat … die Macht",
     "gloss": "allmächtig",
-    "why": "zu allem = على كل شيء"
+    "why": "zu allem = على كل شيء; cijela oznaka 26.12.2026"
   },
   "F0228-E02": {
-    "target": "die Macht",
+    "target": "hat … die Macht",
     "gloss": "allmächtig",
-    "why": "zu allem = على كل شيء"
+    "why": "zu allem = على كل شيء; cijela oznaka 26.12.2026"
   },
   "F0228-E03": {
-    "target": "die Macht",
+    "target": "hat … die Macht",
     "gloss": "allmächtig",
-    "why": "zu allem = على كل شيء"
+    "why": "zu allem = على كل شيء; cijela oznaka 26.12.2026"
   },
   "F0235-E01": {
-    "target": "du",
+    "target": "du … sein solltest",
     "gloss": "du bist",
-    "why": "Glosse nur Pronomen, Verb fehlt"
+    "why": "Glosse nur Pronomen, Verb fehlt; cijela oznaka 26.12.2026"
   },
   "F0238-E01": {
     "target": "über",
@@ -483,9 +483,9 @@
     "why": "all diese = كل أولئك"
   },
   "F0244-E03": {
-    "target": "wirst du",
+    "target": "wirst du … sehen",
     "gloss": "du wirst sehen",
-    "why": "Glosse ohne Verbbedeutung"
+    "why": "Glosse ohne Verbbedeutung; cijela oznaka 26.12.2026"
   },
   "F0245-E01": {
     "target": "",
@@ -498,19 +498,19 @@
     "why": "gegen = على, anderes Wort"
   },
   "F0251-E01": {
-    "target": "denn nicht",
+    "target": "Haben … denn nicht",
     "gloss": "haben … nicht?",
-    "why": "wir dir = ننهك"
+    "why": "wir dir = ننهك; cijela oznaka 26.12.2026"
   },
   "F0251-E02": {
-    "target": "Hat denn",
+    "target": "Hat denn … nicht",
     "gloss": "hat … nicht?",
-    "why": "der Mensch = الإنسان"
+    "why": "der Mensch = الإنسان; cijela oznaka 26.12.2026"
   },
   "F0251-E03": {
-    "target": "Haben",
+    "target": "Haben … nicht",
     "gloss": "haben … nicht?",
-    "why": "sie = Subjekt von يروا"
+    "why": "sie = Subjekt von يروا; cijela oznaka 26.12.2026"
   },
   "F0254-E02": {
     "target": "Zeichen",
@@ -538,19 +538,19 @@
     "why": "weder = لم, eigenes Wort"
   },
   "F0278-E01": {
-    "target": "gesehen",
+    "target": "Hast du … gesehen",
     "gloss": "(du) siehst",
-    "why": "Hast du denn nicht = ألم"
+    "why": "Hast du denn nicht = ألم; cijela oznaka 26.12.2026"
   },
   "F0278-E02": {
-    "target": "gesehen",
+    "target": "Hast du … gesehen",
     "gloss": "(du) siehst",
-    "why": "Hast du nicht = ألم"
+    "why": "Hast du nicht = ألم; cijela oznaka 26.12.2026"
   },
   "F0278-E03": {
-    "target": "gesehen",
+    "target": "Hast du … gesehen",
     "gloss": "(du) siehst",
-    "why": "Hast du nicht = ألم"
+    "why": "Hast du nicht = ألم; cijela oznaka 26.12.2026"
   },
   "F0286-E03": {
     "target": "glauben",
@@ -564,39 +564,39 @@
     "why": "Spanne übersetzt ganzen Satz (Junge, gegeben)"
   },
   "F0334-E03": {
-    "target": "sagten",
+    "target": "Wir … sagten",
     "gloss": "Wir sagten",
-    "why": "zu den Engeln = لِلملائكة, anderes Wort"
+    "why": "zu den Engeln = لِلملائكة, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0335-E02": {
-    "target": "gaben",
+    "target": "Wir … gaben",
     "gloss": "Wir gaben",
-    "why": "Musa, Schrift, Unterscheidung = andere Wörter"
+    "why": "Musa, Schrift, Unterscheidung = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0335-E03": {
-    "target": "verliehen",
+    "target": "Wir haben … verliehen",
     "gloss": "Wir gaben",
-    "why": "Verb ist 'verliehen', nicht 'Wir haben'"
+    "why": "Verb ist 'verliehen', nicht 'Wir haben'; cijela oznaka 26.12.2026"
   },
   "F0340-E01": {
-    "target": "gekommen",
+    "target": "zu euch ist … gekommen",
     "gloss": "kam zu euch",
-    "why": "Beweis, von eurem Herrn = andere Wörter"
+    "why": "Beweis, von eurem Herrn = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0340-E02": {
-    "target": "gekommen",
+    "target": "Zu euch ist … gekommen",
     "gloss": "kam zu euch",
-    "why": "Gesandter aus euren Reihen = andere Wörter"
+    "why": "Gesandter aus euren Reihen = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0340-E03": {
-    "target": "zu euch gekommen",
+    "target": "war … zu euch gekommen",
     "gloss": "kam zu euch",
-    "why": "'war doch' = لقد, anderes Wort"
+    "why": "'war doch' = لقد, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0342-E01": {
-    "target": "entschwunden",
+    "target": "ist … entschwunden",
     "gloss": "ging verloren",
-    "why": "ihnen = عنهم, anderes Wort"
+    "why": "ihnen = عنهم, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0342-E02": {
     "target": "entschwunden ist",
@@ -604,9 +604,9 @@
     "why": "ihnen das = andere Wörter"
   },
   "F0342-E03": {
-    "target": "in die Irre gegangen",
+    "target": "in die Irre gegangen ist",
     "gloss": "ist irregegangen",
-    "why": "Nicht = ما, eigenes Wort"
+    "why": "Nicht = ما, eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0355-E01": {
     "target": "Wir",
@@ -614,14 +614,14 @@
     "why": "gießen = صببنا, anderes Wort"
   },
   "F0356-E01": {
-    "target": "ewig darin verweilen",
+    "target": "ewig … verweilen",
     "gloss": "ewig verweilend",
-    "why": "Sie werden = هم, eigenes Wort; kürzer"
+    "why": "Sie werden = هم, eigenes Wort; kürzer; cijela oznaka 26.12.2026"
   },
   "F0356-E02": {
-    "target": "ewig darin verweilen",
+    "target": "ewig … verweilen",
     "gloss": "ewig verweilend",
-    "why": "Sie werden = هم, eigenes Wort; kürzer"
+    "why": "Sie werden = هم, eigenes Wort; kürzer; cijela oznaka 26.12.2026"
   },
   "F0362-E01": {
     "target": "euch",
@@ -634,29 +634,29 @@
     "why": "verziehen Wir = عفونا, anderes Wort"
   },
   "F0370-E03": {
-    "target": "Zeichen",
+    "target": "ein … Zeichen",
     "gloss": "ein Zeichen",
-    "why": "klares = بينة, anderes Wort"
+    "why": "klares = بينة, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0373-E01": {
-    "target": "eingaben",
+    "target": "Wir … eingaben",
     "gloss": "Wir gaben ein",
-    "why": "deiner Mutter = إلى أمك, andere Wörter"
+    "why": "deiner Mutter = إلى أمك, andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0374-E01": {
-    "target": "erschaffen",
+    "target": "Wir haben … erschaffen",
     "gloss": "Wir erschufen",
-    "why": "'Wir haben' ohne Verb erschaffen"
+    "why": "'Wir haben' ohne Verb erschaffen; cijela oznaka 26.12.2026"
   },
   "F0374-E02": {
-    "target": "erschaffen",
+    "target": "Wir haben … erschaffen",
     "gloss": "Wir erschufen",
-    "why": "'Wir haben' ohne Verb erschaffen"
+    "why": "'Wir haben' ohne Verb erschaffen; cijela oznaka 26.12.2026"
   },
   "F0374-E03": {
-    "target": "erschaffen",
+    "target": "Wir haben … erschaffen",
     "gloss": "Wir erschufen",
-    "why": "'Wir haben' ohne Verb erschaffen"
+    "why": "'Wir haben' ohne Verb erschaffen; cijela oznaka 26.12.2026"
   },
   "F0377-E03": {
     "target": "einer",
@@ -664,19 +664,19 @@
     "why": "des anderen = لبعض, anderes Wort"
   },
   "F0383-E01": {
-    "target": "kehrten",
+    "target": "kehrten sie",
     "gloss": "sie wandten sich ab",
-    "why": "ihm den Rücken = عنه مدبرين, andere Wörter"
+    "why": "ihm den Rücken = عنه مدبرين, andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0383-E03": {
-    "target": "abkehren",
+    "target": "sie sich … abkehren",
     "gloss": "sie kehren sich ab",
-    "why": "jedoch gehört nicht zum Wort"
+    "why": "jedoch gehört nicht zum Wort; cijela oznaka 26.12.2026"
   },
   "F0401-E01": {
-    "target": "Gesandter",
+    "target": "ein … Gesandter",
     "gloss": "ein Gesandter",
-    "why": "deutlicher = مبين, anderes Wort"
+    "why": "deutlicher = مبين, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0415-E02": {
     "target": "von",
@@ -694,19 +694,19 @@
     "why": "dicht hinter euch = ردف لكم, andere Wörter"
   },
   "F0416-E03": {
-    "target": "wird er",
+    "target": "wird er … gehören",
     "gloss": "er wird sein",
-    "why": "vielleicht = عسى, anderes Wort"
+    "why": "vielleicht = عسى, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0418-E02": {
-    "target": "Zeichen",
+    "target": "Unseren … Zeichen",
     "gloss": "Unsere Zeichen",
-    "why": "größten = الكبرى, anderes Wort"
+    "why": "größten = الكبرى, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0419-E02": {
-    "target": "gehörst",
+    "target": "du … gehörst",
     "gloss": "du seist",
-    "why": "nicht = لا, anderes Wort"
+    "why": "nicht = لا, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0420-E01": {
     "target": "Zeichen",
@@ -720,39 +720,39 @@
     "why": "gewiss = لَ (anderes Wort)"
   },
   "F0424-E01": {
-    "target": "will",
+    "target": "Er … will",
     "gloss": "Er will",
-    "why": "etwas = شيئا, anderes Wort"
+    "why": "etwas = شيئا, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0425-E02": {
-    "target": "es",
-    "gloss": "wahrlich, es",
-    "why": "Klammer-Erklärung zu lang"
+    "target": "es … ist fürwahr",
+    "gloss": "wahrlich, es ist",
+    "why": "Klammer-Erklärung zu lang; cijela oznaka 26.12.2026"
   },
   "F0428-E03": {
-    "target": "Weges",
+    "target": "des Weges",
     "gloss": "des Weges",
-    "why": "dem Sohn = ابن, anderes Wort"
+    "why": "dem Sohn = ابن, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0429-E02": {
-    "target": "genommen",
+    "target": "hat Sich … genommen",
     "gloss": "hat sich genommen",
-    "why": "Kind = ولدا, anderes Wort"
+    "why": "Kind = ولدا, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0429-E03": {
-    "target": "genommen",
+    "target": "hat Sich … genommen",
     "gloss": "hat sich genommen",
-    "why": "Kind = ولدا, anderes Wort"
+    "why": "Kind = ولدا, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0437-E02": {
-    "target": "Ungläubigen",
+    "target": "die … Ungläubigen",
     "gloss": "die Ungläubigen",
-    "why": "wahren = حقا, anderes Wort"
+    "why": "wahren = حقا, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0445-E01": {
-    "target": "zurückgebracht",
+    "target": "werdet ihr … zurückgebracht",
     "gloss": "ihr werdet zurückgebracht",
-    "why": "zu Uns = إلينا, anderes Wort"
+    "why": "zu Uns = إلينا, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0476-E02": {
     "target": "nicht",
@@ -765,19 +765,19 @@
     "why": "Lebendigen = أحياء, anderes Wort"
   },
   "F0499-E01": {
-    "target": "dass",
+    "target": "dass … (nur)",
     "gloss": "dass (nur)",
-    "why": "Wir = خلقناكم, nicht أنما"
+    "why": "Wir = خلقناكم, nicht أنما; cijela oznaka 26.12.2026"
   },
   "F0499-E02": {
-    "target": "dass",
+    "target": "dass … nur",
     "gloss": "dass nur",
-    "why": "ich = أنا (eigenes Wort)"
+    "why": "ich = أنا (eigenes Wort); cijela oznaka 26.12.2026"
   },
   "F0499-E03": {
-    "target": "dass",
-    "gloss": "dass",
-    "why": "euer Besitz = أموالكم"
+    "target": "dass … fürwahr",
+    "gloss": "dass fürwahr",
+    "why": "euer Besitz = أموالكم; cijela oznaka 26.12.2026"
   },
   "F0501-E01": {
     "target": "welch ein schlechter",
@@ -800,14 +800,14 @@
     "why": "Aussage = حديث"
   },
   "F0511-E03": {
-    "target": "gehört",
-    "gloss": "wir hörten",
-    "why": "Spanne enthält Quran/beeindruckenden"
+    "target": "wir haben … gehört",
+    "gloss": "wir haben gehört",
+    "why": "Spanne enthält Quran/beeindruckenden; cijela oznaka 26.12.2026"
   },
   "F0522-E01": {
-    "target": "besitzen",
+    "target": "diejenigen … die … besitzen",
     "gloss": "Besitzer (von)",
-    "why": "Verstand = الألباب"
+    "why": "Verstand = الألباب; cijela oznaka 26.12.2026"
   },
   "F0522-E03": {
     "target": "",
@@ -815,24 +815,24 @@
     "why": "Verwandten = أولو القربى zusammen, kein eigenes Wort"
   },
   "F0528-E01": {
-    "target": "ich",
+    "target": "ich … konnte",
     "gloss": "ich war",
-    "why": "doch sehen = قد/بصيرا"
+    "why": "doch sehen = قد/بصيرا; cijela oznaka 26.12.2026"
   },
   "F0535-E02": {
-    "target": "umkehren",
-    "gloss": "sie kehren um",
-    "why": "nicht = لا (eigenes Wort)"
+    "target": "werden … umkehren",
+    "gloss": "sie werden umkehren",
+    "why": "nicht = لا (eigenes Wort); cijela oznaka 26.12.2026"
   },
   "F0536-E01": {
-    "target": "erschaffen hat",
+    "target": "euch … erschaffen hat",
     "gloss": "Er erschuf euch",
-    "why": "euch allein ohne Verb; Verb fehlt"
+    "why": "euch allein ohne Verb; Verb fehlt; cijela oznaka 26.12.2026"
   },
   "F0536-E03": {
-    "target": "erschaffen hat",
+    "target": "euch … erschaffen hat",
     "gloss": "Er erschuf euch",
-    "why": "euch allein ohne Verb; Verb fehlt"
+    "why": "euch allein ohne Verb; Verb fehlt; cijela oznaka 26.12.2026"
   },
   "F0541-E01": {
     "target": "",
@@ -850,9 +850,9 @@
     "why": "dass = أن (eigenes Wort)"
   },
   "F0544-E03": {
-    "target": "Anbetungswürdigen",
+    "target": "einen … Anbetungswürdigen",
     "gloss": "einen Gott",
-    "why": "anderen = غير"
+    "why": "anderen = غير; cijela oznaka 26.12.2026"
   },
   "F0554-E03": {
     "target": "einem Buch",
@@ -875,19 +875,20 @@
     "why": "gewaltiger = عظيم"
   },
   "F0563-E03": {
-    "target": "anrufen",
-    "gloss": "ihr ruft an",
-    "why": "Ihn = إياه"
+    "target": "werdet ihr … anrufen",
+    "gloss": "ihr werdet anrufen",
+    "why": "Ihn = إياه; cijela oznaka 26.12.2026"
   },
   "F0573-E02": {
-    "target": "trafen",
+    "target": "Wir … trafen",
     "gloss": "Wir nahmen",
-    "why": "Abkommen = ميثاق, mit euch = كم"
+    "why": "Abkommen = ميثاق, mit euch = كم; cijela oznaka 26.12.2026"
   },
   "F0574-E01": {
-    "target": "tun",
+    "target": "sie … tun",
     "gloss": "sie tun",
-    "why": "nicht = لا (eigenes Wort)"
+    "why": "nicht = لا (eigenes Wort); cijela oznaka 26.12.2026",
+    "occ": 2
   },
   "F0576-E01": {
     "target": "",
@@ -905,9 +906,9 @@
     "why": "er = يفتدي"
   },
   "F0583-E03": {
-    "target": "Pflicht",
+    "target": "eine … Pflicht",
     "gloss": "eine Pflicht",
-    "why": "obliegende = علينا"
+    "why": "obliegende = علينا; cijela oznaka 26.12.2026"
   },
   "F0584-E02": {
     "target": "",
@@ -915,14 +916,14 @@
     "why": "Satz umgestellt; Ableugnen = تكذبون"
   },
   "F0590-E03": {
-    "target": "Unrecht zugefügt",
+    "target": "ihnen wird … Unrecht zugefügt",
     "gloss": "ihnen wird Unrecht getan",
-    "why": "in nichts = شيئا"
+    "why": "in nichts = شيئا; cijela oznaka 26.12.2026"
   },
   "F0597-E02": {
-    "target": "einzige",
+    "target": "eine einzige",
     "gloss": "eine (einzige)",
-    "why": "eine = Artikel von أمة"
+    "why": "eine = Artikel von أمة; cijela oznaka 26.12.2026"
   },
   "F0611-E02": {
     "target": "nicht",
@@ -940,21 +941,19 @@
     "why": "abgekehrt = تولوا"
   },
   "F0627-E01": {
-    "target": "Gemeinschaft",
+    "target": "einer … Gemeinschaft",
     "gloss": "eine Gemeinschaft",
-    "why": "einzigen = واحدة"
+    "why": "einzigen = واحدة; cijela oznaka 26.12.2026"
   },
   "F0627-E03": {
-    "target": "Gemeinschaft",
+    "target": "eine … Gemeinschaft",
     "gloss": "eine Gemeinschaft",
-    "occ": 2,
-    "why": "einzige = واحدة; 1. Vorkommen = أمتكم"
+    "why": "einzige = واحدة; 1. Vorkommen = أمتكم; cijela oznaka 26.12.2026"
   },
   "F0629-E01": {
-    "target": "gegeben",
+    "target": "dem wurde … gegeben",
     "gloss": "ihm wurde gegeben",
-    "occ": 2,
-    "why": "1. gegeben wurde = يؤت"
+    "why": "1. gegeben wurde = يؤت; cijela oznaka 26.12.2026"
   },
   "F0639-E01": {
     "target": "",
@@ -967,19 +966,19 @@
     "why": "'wurde er' übersetzt andere Wörter (hiya)"
   },
   "F0653-E01": {
-    "target": "bereitet",
+    "target": "hat … bereitet",
     "gloss": "hat bereitet",
-    "why": "Spanne enthält Allah, für sie, strenge Strafe"
+    "why": "Spanne enthält Allah, für sie, strenge Strafe; cijela oznaka 26.12.2026"
   },
   "F0653-E02": {
-    "target": "bereitet",
+    "target": "hat Er … bereitet",
     "gloss": "Er hat bereitet",
-    "why": "Spanne enthält schmerzhafte Strafe"
+    "why": "Spanne enthält schmerzhafte Strafe; cijela oznaka 26.12.2026"
   },
   "F0653-E03": {
-    "target": "bereitet",
+    "target": "Er hat … bereitet",
     "gloss": "und Er hat bereitet",
-    "why": "Spanne enthält für die Ungläubigen, Strafe"
+    "why": "Spanne enthält für die Ungläubigen, Strafe; cijela oznaka 26.12.2026"
   },
   "F0656-E01": {
     "target": "",
@@ -992,24 +991,24 @@
     "why": "'das einem nahe ist' übersetzt maqraba"
   },
   "F0660-E03": {
-    "target": "eingegeben",
+    "target": "wird … eingegeben",
     "gloss": "wird eingegeben",
-    "why": "'Mir wird nur' = ilayya/innama, nicht das Verb"
+    "why": "'Mir wird nur' = ilayya/innama, nicht das Verb; cijela oznaka 26.12.2026"
   },
   "F0662-E01": {
-    "target": "hinabgesandt",
+    "target": "Wir haben es … hinabgesandt",
     "gloss": "Wir sandten es herab",
-    "why": "Verb fehlte in Spanne"
+    "why": "Verb fehlte in Spanne; cijela oznaka 26.12.2026"
   },
   "F0662-E02": {
-    "target": "hinabgesandt",
+    "target": "haben Wir ihn … hinabgesandt",
     "gloss": "Wir sandten es herab",
-    "why": "Verb fehlte in Spanne"
+    "why": "Verb fehlte in Spanne; cijela oznaka 26.12.2026"
   },
   "F0662-E03": {
-    "target": "hinabgesandt haben",
+    "target": "Wir … hinabgesandt haben",
     "gloss": "Wir sandten es herab",
-    "why": "'zu dir' = ilayka, anderes Wort"
+    "why": "'zu dir' = ilayka, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0672-E03": {
     "target": "ist das Gleichnis",
@@ -1017,10 +1016,9 @@
     "why": "'der Spinne' = al-ankabut, anderes Wort"
   },
   "F0683-E01": {
-    "target": "Unrecht",
+    "target": "fügen … Unrecht zu",
     "gloss": "sie tun Unrecht",
-    "occ": 2,
-    "why": "'sich selbst' = anfusahum, anderes Wort"
+    "why": "'sich selbst' = anfusahum, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0683-E02": {
     "target": "fügten sie Unrecht zu",
@@ -1033,29 +1031,30 @@
     "why": "'sich selbst' = anfusahum, anderes Wort"
   },
   "F0686-E01": {
-    "target": "glaubten",
+    "target": "sie … glaubten",
     "gloss": "sie glauben",
-    "why": "'an Allah' = andere Wörter"
+    "why": "'an Allah' = andere Wörter; cijela oznaka 26.12.2026",
+    "occ": 2
   },
   "F0686-E02": {
-    "target": "glauben",
+    "target": "sie … glauben",
     "gloss": "sie glauben",
-    "why": "Spanne enthält nicht/an diese Botschaft"
+    "why": "Spanne enthält nicht/an diese Botschaft; cijela oznaka 26.12.2026"
   },
   "F0686-E03": {
-    "target": "geglaubt haben",
+    "target": "sie … geglaubt haben",
     "gloss": "sie glauben",
-    "why": "Spanne enthält nicht/daran (lam, bihi)"
+    "why": "Spanne enthält nicht/daran (lam, bihi); cijela oznaka 26.12.2026"
   },
   "F0692-E01": {
-    "target": "Wir haben dich",
+    "target": "Wir haben dich … gesandt",
     "gloss": "Wir sandten dich",
-    "why": "'nur' = illa, anderes Wort"
+    "why": "'nur' = illa, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0692-E03": {
-    "target": "Wir haben dich",
+    "target": "Wir haben dich … gesandt",
     "gloss": "Wir sandten dich",
-    "why": "'nur' = illa, anderes Wort"
+    "why": "'nur' = illa, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0700-E01": {
     "target": "Nehmt euch",
@@ -1068,44 +1067,44 @@
     "why": "Negation 'nicht' = la, anderes Wort"
   },
   "F0711-E01": {
-    "target": "bereitet",
+    "target": "Wir haben … bereitet",
     "gloss": "Wir haben bereitet",
-    "why": "Verb fehlte, nur Hilfsverb markiert"
+    "why": "Verb fehlte, nur Hilfsverb markiert; cijela oznaka 26.12.2026"
   },
   "F0711-E02": {
-    "target": "bereitet",
+    "target": "haben Wir … bereitet",
     "gloss": "Wir haben bereitet",
-    "why": "Verb fehlte, nur Hilfsverb markiert"
+    "why": "Verb fehlte, nur Hilfsverb markiert; cijela oznaka 26.12.2026"
   },
   "F0711-E03": {
-    "target": "bereitet",
+    "target": "haben Wir … bereitet",
     "gloss": "und Wir haben bereitet",
-    "why": "Verb fehlte, nur Hilfsverb markiert"
+    "why": "Verb fehlte, nur Hilfsverb markiert; cijela oznaka 26.12.2026"
   },
   "F0716-E01": {
-    "target": "(vor)gefunden",
+    "target": "Wir haben … (vor)gefunden",
     "gloss": "wir fanden",
-    "why": "Verb fehlte, nur Hilfsverb markiert"
+    "why": "Verb fehlte, nur Hilfsverb markiert; cijela oznaka 26.12.2026"
   },
   "F0717-E01": {
-    "target": "haben sein lassen",
+    "target": "Wir … haben sein lassen",
     "gloss": "dann setzten Wir es",
-    "why": "Spanne enthält 'in einem festen Aufenthaltsort'"
+    "why": "Spanne enthält 'in einem festen Aufenthaltsort'; cijela oznaka 26.12.2026"
   },
   "F0719-E01": {
-    "target": "nicht",
-    "gloss": "ist nicht?",
-    "why": "'dieser (Schöpfer)' = dhalika, anderes Wort"
+    "target": "Hat … nicht",
+    "gloss": "hat nicht?",
+    "why": "'dieser (Schöpfer)' = dhalika, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0722-E03": {
-    "target": "gekommen",
+    "target": "sind … gekommen",
     "gloss": "sind gekommen",
-    "why": "'mit der Wahrheit' = bil-haqq, anderes Wort"
+    "why": "'mit der Wahrheit' = bil-haqq, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0725-E01": {
-    "target": "sind",
+    "target": "sie … sind",
     "gloss": "sie seien",
-    "why": "'keine Gläubigen' = la/mu'minin, andere Wörter"
+    "why": "'keine Gläubigen' = la/mu'minin, andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0725-E03": {
     "target": "zu werden",
@@ -1128,14 +1127,14 @@
     "why": "'was' = ma, anderes Wort"
   },
   "F0732-E03": {
-    "target": "sehen",
-    "gloss": "sie sehen",
-    "why": "'wie könnten … da' = fa-anna, andere Wörter"
+    "target": "könnten sie … sehen",
+    "gloss": "könnten sie sehen",
+    "why": "'wie könnten … da' = fa-anna, andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0752-E01": {
-    "target": "kommt",
+    "target": "zu dir … kommt",
     "gloss": "kam zu dir",
-    "why": "'geeilt' = yas'a, anderes Wort"
+    "why": "'geeilt' = yas'a, anderes Wort; cijela oznaka 26.12.2026"
   },
   "F0755-E03": {
     "target": "kam",
@@ -1188,39 +1187,39 @@
     "why": "'dem' = ma, anderes Wort"
   },
   "F0805-E01": {
-    "target": "denn nicht",
-    "gloss": "… denn nicht?",
-    "why": "'Haben sie' gehört zum Verb yaddabbaru"
+    "target": "Haben … denn nicht",
+    "gloss": "haben … denn nicht?",
+    "why": "'Haben sie' gehört zum Verb yaddabbaru; cijela oznaka 26.12.2026"
   },
   "F0805-E02": {
-    "target": "denn nicht",
-    "gloss": "… denn nicht?",
-    "why": "'Hattet ihr' gehört zum Verb ta'qilu"
+    "target": "Hattet … denn nicht",
+    "gloss": "hattet … denn nicht?",
+    "why": "'Hattet ihr' gehört zum Verb ta'qilu; cijela oznaka 26.12.2026"
   },
   "F0805-E03": {
-    "target": "denn nicht",
-    "gloss": "… denn nicht?",
-    "why": "'Sind sie' gehört zum Verb yasiru"
+    "target": "Sind … denn nicht",
+    "gloss": "sind … denn nicht?",
+    "why": "'Sind sie' gehört zum Verb yasiru; cijela oznaka 26.12.2026"
   },
   "F0812-E02": {
-    "target": "in die Irre gehen",
+    "target": "lässt … in die Irre gehen",
     "gloss": "lässt irregehen",
-    "why": "Allah/die Ungläubigen sind andere Wörter"
+    "why": "Allah/die Ungläubigen sind andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0817-E02": {
-    "target": "unterstützt",
+    "target": "werden sie … unterstützt",
     "gloss": "ihnen wird geholfen",
-    "why": "nicht = لا, eigenes Wort"
+    "why": "nicht = لا, eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0826-E03": {
-    "target": "deutlich geworden",
+    "target": "es ist … deutlich geworden",
     "gloss": "es wurde klar",
-    "why": "euch = لكم, eigenes Wort"
+    "why": "euch = لكم, eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0852-E03": {
-    "target": "getroffen hat",
+    "target": "Er … getroffen hat",
     "gloss": "Er hat genommen",
-    "why": "Abkommen/mit euch = andere Wörter"
+    "why": "Abkommen/mit euch = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0854-E01": {
     "target": "Handhabe",
@@ -1233,39 +1232,39 @@
     "why": "keine = ما, eigenes Wort"
   },
   "F0857-E01": {
-    "target": "finden",
-    "gloss": "du findest",
-    "why": "Spanne enthält Objekt/Präpositionalphrase"
+    "target": "du wirst … finden",
+    "gloss": "du wirst finden",
+    "why": "Spanne enthält Objekt/Präpositionalphrase; cijela oznaka 26.12.2026"
   },
   "F0857-E02": {
-    "target": "finden",
-    "gloss": "du findest",
-    "why": "Spanne enthält Objekt/Präpositionalphrase"
+    "target": "du wirst … finden",
+    "gloss": "du wirst finden",
+    "why": "Spanne enthält Objekt/Präpositionalphrase; cijela oznaka 26.12.2026"
   },
   "F0857-E03": {
-    "target": "finden",
-    "gloss": "du findest",
-    "why": "Spanne enthält Objekt/Präpositionalphrase"
+    "target": "du wirst … finden",
+    "gloss": "du wirst finden",
+    "why": "Spanne enthält Objekt/Präpositionalphrase; cijela oznaka 26.12.2026"
   },
   "F0858-E02": {
-    "target": "wende dich",
+    "target": "wende dich … ab",
     "gloss": "wende dich ab",
-    "why": "von den Toren = عن الجاهلين"
+    "why": "von den Toren = عن الجاهلين; cijela oznaka 26.12.2026"
   },
   "F0858-E03": {
-    "target": "lasse",
-    "gloss": "wende dich ab",
-    "why": "davon = عن هذا"
+    "target": "lasse … ab",
+    "gloss": "lasse ab",
+    "why": "davon = عن هذا; cijela oznaka 26.12.2026"
   },
   "F0865-E03": {
-    "target": "angeordnet",
+    "target": "Mir wurde … angeordnet",
     "gloss": "mir wurde befohlen",
-    "why": "ja nur = إنما, eigenes Wort"
+    "why": "ja nur = إنما, eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0870-E02": {
-    "target": "Hat Er",
-    "gloss": "Er macht",
-    "why": "nicht = لم, eigenes Wort"
+    "target": "Hat Er … lassen",
+    "gloss": "Er ließ",
+    "why": "nicht = لم, eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0870-E03": {
     "target": "gemacht hat",
@@ -1273,19 +1272,19 @@
     "why": "nichts Krummes = عوجا"
   },
   "F0881-E01": {
-    "target": "was",
+    "target": "was … angeht",
     "gloss": "was … betrifft",
-    "why": "den Jungen = الغلام"
+    "why": "den Jungen = الغلام; cijela oznaka 26.12.2026"
   },
   "F0881-E02": {
-    "target": "Was",
+    "target": "Was … angeht",
     "gloss": "was … betrifft",
-    "why": "die Thamud = ثمود"
+    "why": "die Thamud = ثمود; cijela oznaka 26.12.2026"
   },
   "F0881-E03": {
-    "target": "Was",
+    "target": "Was … angeht",
     "gloss": "was … betrifft",
-    "why": "den einen von euch = أحدكما"
+    "why": "den einen von euch = أحدكما; cijela oznaka 26.12.2026"
   },
   "F0886-E01": {
     "target": "Nichts",
@@ -1353,14 +1352,14 @@
     "why": "geringen = قليلا"
   },
   "F0896-E02": {
-    "target": "rufe",
+    "target": "rufe … an",
     "gloss": "rufe an",
-    "why": "für uns deinen Herrn = andere Wörter"
+    "why": "für uns deinen Herrn = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0899-E01": {
-    "target": "werde ich",
+    "target": "werde ich … leisten",
     "gloss": "ich werde sein",
-    "why": "Übeltätern/Beistand = andere Wörter"
+    "why": "Übeltätern/Beistand = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0913-E01": {
     "target": "rechtgeleitet",
@@ -1373,14 +1372,15 @@
     "why": "nicht = لا, eigenes Wort"
   },
   "F0923-E02": {
-    "target": "fürchtet",
+    "target": "ihr … fürchtet",
     "gloss": "ihr fürchtet",
-    "why": "Allah = Objekt, eigenes Wort"
+    "why": "Allah = Objekt, eigenes Wort; cijela oznaka 26.12.2026",
+    "occ": 2
   },
   "F0929-E01": {
-    "target": "vergeben",
-    "gloss": "Er vergibt",
-    "why": "euch/Sünden = andere Wörter"
+    "target": "Er wird … vergeben",
+    "gloss": "Er wird vergeben",
+    "why": "euch/Sünden = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0931-E02": {
     "target": "dich",
@@ -1393,19 +1393,19 @@
     "why": "bringen = جئنا"
   },
   "F0938-E01": {
-    "target": "finden",
-    "gloss": "sie finden",
-    "why": "kein Entrinnen = محيصا"
+    "target": "sie werden … finden",
+    "gloss": "sie werden finden",
+    "why": "kein Entrinnen = محيصا; cijela oznaka 26.12.2026"
   },
   "F0944-E01": {
-    "target": "traten",
+    "target": "traten … ein",
     "gloss": "sie traten ein",
-    "why": "bei ihm = عليه"
+    "why": "bei ihm = عليه; cijela oznaka 26.12.2026"
   },
   "F0958-E03": {
-    "target": "genützt",
-    "gloss": "es nützte",
-    "why": "Nicht = ما, eigenes Wort"
+    "target": "genützt hat",
+    "gloss": "es hat genützt",
+    "why": "Nicht = ما, eigenes Wort; cijela oznaka 26.12.2026"
   },
   "F0960-E01": {
     "target": "in seiner",
@@ -1438,9 +1438,9 @@
     "why": "verstohlen = استرق"
   },
   "F0968-E02": {
-    "target": "Dienern",
+    "target": "Unseren … Dienern",
     "gloss": "Unsere Diener",
-    "why": "gläubigen = المؤمنين"
+    "why": "gläubigen = المؤمنين; cijela oznaka 26.12.2026"
   },
   "F0969-E01": {
     "target": "Sie verfügen",
@@ -1453,9 +1453,9 @@
     "why": "nicht = لا, eigenes Wort"
   },
   "F0970-E01": {
-    "target": "führt",
+    "target": "er führt … an",
     "gloss": "er führt an",
-    "why": "Uns ein Beispiel = andere Wörter"
+    "why": "Uns ein Beispiel = andere Wörter; cijela oznaka 26.12.2026"
   },
   "F0038-E03": {
     "target": "dann",
@@ -1463,14 +1463,14 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0131-E01": {
-    "target": "gemacht",
+    "target": "Wir haben … gemacht",
     "gloss": "Wir haben gemacht",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0131-E02": {
-    "target": "gesetzt",
+    "target": "Wir haben … gesetzt",
     "gloss": "Wir haben gesetzt",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0237-E01": {
     "target": "Strafe",
@@ -1484,9 +1484,9 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0190-E03": {
-    "target": "und was",
-    "gloss": "und was",
-    "why": "Pregled sadržaja 2026-11-21"
+    "target": "und was … angeht",
+    "gloss": "und was … angeht",
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0366-E03": {
     "target": "in dem, was",
@@ -1543,14 +1543,14 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0590-E01": {
-    "target": "Unrecht zugefügt",
+    "target": "es wird … Unrecht zugefügt",
     "gloss": "ihnen wird Unrecht getan",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0590-E02": {
-    "target": "Unrecht zugefügt",
+    "target": "es wird … Unrecht zugefügt",
     "gloss": "ihnen wird Unrecht getan",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0914-E02": {
     "target": "Schutzmonat",
@@ -1600,19 +1600,19 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0187-E01": {
-    "target": "Ihr kommt",
+    "target": "Ihr kommt … zu",
     "gloss": "ihr (kommt zu)",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0373-E02": {
-    "target": "Wir gaben",
+    "target": "Wir gaben … ein",
     "gloss": "Wir gaben ein",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0373-E03": {
-    "target": "Wir gaben",
+    "target": "Wir gaben … ein",
     "gloss": "Wir gaben ein",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0318-E02": {
     "target": "der Herr",
@@ -1625,9 +1625,9 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0229-E01": {
-    "target": "weiß",
+    "target": "weiß … Bescheid",
     "gloss": "allwissend",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0403-E01": {
     "target": "bei Allah",
@@ -1640,9 +1640,9 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0405-E03": {
-    "target": "Verstand",
+    "target": "haben … Verstand",
     "gloss": "sie begreifen",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0446-E02": {
     "target": "einander",
@@ -1665,9 +1665,9 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0508-E02": {
-    "target": "Ich bin",
+    "target": "Ich bin ja",
     "gloss": "dass ich",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0512-E02": {
     "target": "vor ihm",
@@ -1685,24 +1685,24 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0635-E01": {
-    "target": "macht",
+    "target": "macht … klar",
     "gloss": "macht klar",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0635-E02": {
-    "target": "macht",
+    "target": "macht … klar",
     "gloss": "macht klar",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0669-E03": {
-    "target": "erklärten",
+    "target": "erklärten … für Lüge",
     "gloss": "erklärten für Lüge",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0692-E02": {
-    "target": "Wir haben dich",
+    "target": "Wir haben dich … gesandt",
     "gloss": "Wir sandten dich",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0709-E01": {
     "target": "Befehlshabern",
@@ -1725,19 +1725,19 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0838-E01": {
-    "target": "wohl ergehen",
-    "gloss": "ihr habt Erfolg",
-    "why": "Pregled sadržaja 2026-11-21"
+    "target": "es euch wohl ergehen möge",
+    "gloss": "ihr möget Erfolg haben",
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0838-E02": {
-    "target": "wohl ergehen",
-    "gloss": "ihr habt Erfolg",
-    "why": "Pregled sadržaja 2026-11-21"
+    "target": "es euch wohl ergehen möge",
+    "gloss": "ihr möget Erfolg haben",
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0838-E03": {
-    "target": "wohl ergehen",
-    "gloss": "ihr habt Erfolg",
-    "why": "Pregled sadržaja 2026-11-21"
+    "target": "es euch wohl ergehen möge",
+    "gloss": "ihr möget Erfolg haben",
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0836-E01": {
     "target": "Nichts",
@@ -1770,13 +1770,1353 @@
     "why": "Pregled sadržaja 2026-11-21"
   },
   "F0809-E02": {
-    "target": "Gewissheit",
+    "target": "über … Gewissheit verfügen",
     "gloss": "sie haben Gewissheit",
-    "why": "Pregled sadržaja 2026-11-21"
+    "why": "Pregled sadržaja 2026-11-21; cijela oznaka 26.12.2026"
   },
   "F0083-E04": {
     "target": "andere",
     "gloss": "von ihnen (manche)",
     "why": "Satz an den arabischen Auszug angepasst (Teil des Rowwad-Verses 2:74), 21.11.2026"
+  },
+  "F0005-E04": {
+    "target": "diejenigen … die",
+    "gloss": "diejenigen, die",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0031-E02": {
+    "target": "an das … was",
+    "gloss": "an das, was",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0031-E01": {
+    "target": "dafür … dass",
+    "gloss": "dafür, dass",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0032-E04": {
+    "target": "das, womit",
+    "gloss": "das, womit",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0045-E04": {
+    "target": "Wahrlich, Wir … ja",
+    "gloss": "Wahrlich, Wir",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0046-E03": {
+    "target": "ihr … seid",
+    "gloss": "ihr seid",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0049-E02": {
+    "target": "Sie … fürwahr",
+    "gloss": "wahrlich, sie",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0051-E04": {
+    "target": "Wenn jemand",
+    "gloss": "wenn jemand",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0066-E02": {
+    "target": "von dem … was",
+    "gloss": "von dem, was",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0067-E03": {
+    "target": "Oder … etwa",
+    "gloss": "Oder",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0067-E01": {
+    "target": "Oder … etwa",
+    "gloss": "Oder",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0072-E01": {
+    "target": "an dem Tag, da",
+    "gloss": "an dem Tag, da",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0077-E03": {
+    "target": "nicht",
+    "gloss": "nicht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0079-E04": {
+    "target": "außer",
+    "gloss": "außer",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0112-E02": {
+    "target": "Er hat … gesetzt",
+    "gloss": "Er hat gesetzt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0115-E01": {
+    "target": "diesseitige Leben",
+    "gloss": "diesseitige (Leben)",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0115-E03": {
+    "target": "diesseitige Leben",
+    "gloss": "diesseitige (Leben)",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0115-E02": {
+    "target": "diesseitige Leben",
+    "gloss": "diesseitige (Leben)",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0134-E02": {
+    "target": "erschaffen hat",
+    "gloss": "erschaffen hat",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0134-E01": {
+    "target": "erschaffen hat",
+    "gloss": "erschaffen hat",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0140-E03": {
+    "target": "sandte … herab",
+    "gloss": "sandte herab",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0141-E03": {
+    "target": "am Tag, da",
+    "gloss": "am Tag, da",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0141-E02": {
+    "target": "Am Tag, da",
+    "gloss": "am Tag, da",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0149-E03": {
+    "target": "er … sagte",
+    "gloss": "er sagte",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0153-E03": {
+    "target": "zu tun",
+    "gloss": "tun",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0153-E01": {
+    "target": "zu tun",
+    "gloss": "tun",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0153-E02": {
+    "target": "zu tun",
+    "gloss": "tun",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0155-E02": {
+    "target": "hätte … gewollt",
+    "gloss": "hätte gewollt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0155-E03": {
+    "target": "hätte … gewollt",
+    "gloss": "hätte gewollt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0190-E02": {
+    "target": "Was nun … angeht",
+    "gloss": "Was nun … angeht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0190-E01": {
+    "target": "Was nun … angeht",
+    "gloss": "Was nun … angeht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0196-E02": {
+    "target": "Sie … sagte",
+    "gloss": "sie sagte",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0226-E03": {
+    "target": "werden … bald",
+    "gloss": "werden bald",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0235-E03": {
+    "target": "du … gehörst",
+    "gloss": "du gehörst",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0240-E01": {
+    "target": "ihr fürwahr",
+    "gloss": "ihr fürwahr",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0241-E02": {
+    "target": "mit … denjenigen … die",
+    "gloss": "mit denjenigen, die",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0244-E02": {
+    "target": "du … siehst",
+    "gloss": "du siehst",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0248-E01": {
+    "target": "wäre nicht … gewesen",
+    "gloss": "wäre nicht gewesen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0248-E02": {
+    "target": "wäre nicht … gewesen",
+    "gloss": "wäre nicht gewesen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0271-E02": {
+    "target": "rechtschaffen",
+    "gloss": "rechtschaffen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0285-E01": {
+    "target": "wollt ihr beide … leugnen",
+    "gloss": "wollt ihr beide leugnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0285-E02": {
+    "target": "wollt ihr beide … leugnen",
+    "gloss": "wollt ihr beide leugnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0285-E03": {
+    "target": "wollt ihr beide … leugnen",
+    "gloss": "wollt ihr beide leugnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0320-S03": {
+    "target": "wird er … sein",
+    "gloss": "er wird sein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0328-E03": {
+    "target": "sie … sehen",
+    "gloss": "sie sehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0328-E02": {
+    "target": "Haben sie … gesehen",
+    "gloss": "sie haben gesehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0328-E01": {
+    "target": "sie … sehen",
+    "gloss": "sie sehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0329-E03": {
+    "target": "Er … erklärte (es) für Lüge",
+    "gloss": "er erklärte (es) für Lüge",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0329-E01": {
+    "target": "haben … der Lüge bezichtigt",
+    "gloss": "haben der Lüge bezichtigt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0329-E02": {
+    "target": "Für Lüge erklärt haben",
+    "gloss": "haben für Lüge erklärt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0336-E01": {
+    "target": "weil ihnen",
+    "gloss": "weil ihnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0348-E01": {
+    "target": "sich … nehmen",
+    "gloss": "nehmen sich",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0348-E02": {
+    "target": "sie haben sich … genommen",
+    "gloss": "sie haben sich genommen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0348-E03": {
+    "target": "haben sie sich … genommen",
+    "gloss": "sie haben sich genommen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0361-E02": {
+    "target": "Wollt ihr … begreifen",
+    "gloss": "wollt ihr begreifen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0361-E03": {
+    "target": "ihr begreifen möget",
+    "gloss": "ihr möget begreifen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0361-E01": {
+    "target": "ihr begreifen möget",
+    "gloss": "ihr möget begreifen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0366-E02": {
+    "target": "über das … worüber",
+    "gloss": "über das, worüber",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0366-E01": {
+    "target": "über das … worüber",
+    "gloss": "über das, worüber",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0386-E03": {
+    "target": "sie … anrufen",
+    "gloss": "sie rufen an",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0405-E02": {
+    "target": "Begreifen sie",
+    "gloss": "sie begreifen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0411-E02": {
+    "target": "sie … merkten",
+    "gloss": "sie merkten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0411-E01": {
+    "target": "merken sie",
+    "gloss": "sie merken",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0412-E03": {
+    "target": "ihr … dienen sollt",
+    "gloss": "ihr sollt dienen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0413-E02": {
+    "target": "diejenigen … die",
+    "gloss": "diejenigen, die",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0413-E01": {
+    "target": "diejenigen … die",
+    "gloss": "diejenigen, die",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0413-E03": {
+    "target": "diejenigen … deren",
+    "gloss": "diejenigen, deren",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0419-E03": {
+    "target": "wirst du … gehören",
+    "gloss": "du wirst gehören",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0419-E01": {
+    "target": "wirst du … gehören",
+    "gloss": "du wirst gehören",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0431-E03": {
+    "target": "ließen ihnen … zukommen",
+    "gloss": "ließen ihnen zukommen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0431-E01": {
+    "target": "Wir ließen ihnen … zukommen",
+    "gloss": "Wir ließen ihnen zukommen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0441-E01": {
+    "target": "Sie verhielten sich aber hochmütig",
+    "gloss": "sie verhielten sich aber hochmütig",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0441-E03": {
+    "target": "sich … hochmütig verhalten",
+    "gloss": "sich hochmütig verhalten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0444-E03": {
+    "target": "Wollt ihr … (Allah) fürchten",
+    "gloss": "ihr wollt (Allah) fürchten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0448-E01": {
+    "target": "ihr … dankbar sein würdet",
+    "gloss": "ihr würdet dankbar sein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0448-E03": {
+    "target": "ihr dankbar wäret",
+    "gloss": "ihr wäret dankbar",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0448-E02": {
+    "target": "ihr dankbar sein möget",
+    "gloss": "ihr möget dankbar sein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0459-E02": {
+    "target": "(Allah) gefürchtet hätten",
+    "gloss": "(Allah) gefürchtet hätten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0466-E03": {
+    "target": "Sie erwarten",
+    "gloss": "sie erwarten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0467-E02": {
+    "target": "zu glauben",
+    "gloss": "glauben",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0481-E03": {
+    "target": "sie (Ihm) beigesellen",
+    "gloss": "sie gesellen (Ihm) bei",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0486-E01": {
+    "target": "vergab Er … nahm seine Reue an",
+    "gloss": "Er vergab (und nahm seine Reue an)",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0487-E01": {
+    "target": "Geht … ein",
+    "gloss": "Geht ein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0489-E02": {
+    "target": "Gott",
+    "gloss": "Gott",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0489-E01": {
+    "target": "Anbetungswürdiger",
+    "gloss": "Anbetungswürdiger",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0494-E01": {
+    "target": "sie … (Allah) fürchten wollen",
+    "gloss": "sie wollen (Allah) fürchten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0501-E02": {
+    "target": "Wie schlecht ist",
+    "gloss": "Wie schlecht ist",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0502-E03": {
+    "target": "Wir haben … vernichtet",
+    "gloss": "Wir haben vernichtet",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0502-E02": {
+    "target": "haben Wir … vernichtet",
+    "gloss": "Wir haben vernichtet",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0512-E01": {
+    "target": "(beiden) Hände",
+    "gloss": "(beiden) Hände",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0522-S03": {
+    "target": "diejenigen, die … besitzen",
+    "gloss": "die Besitzer von",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0524-E01": {
+    "target": "zu ersinnen",
+    "gloss": "ersinnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0524-E03": {
+    "target": "sie … ersinnen",
+    "gloss": "sie ersinnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0531-E03": {
+    "target": "ihr … bedenkt",
+    "gloss": "ihr bedenkt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0531-E01": {
+    "target": "ihr … bedenken würdet",
+    "gloss": "ihr würdet bedenken",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0531-E02": {
+    "target": "Bedenkt ihr",
+    "gloss": "Bedenkt ihr",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0533-E03": {
+    "target": "sei … gepriesen",
+    "gloss": "gepriesen sei",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0535-E01": {
+    "target": "sie umkehren mögen",
+    "gloss": "sie mögen umkehren",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0540-E03": {
+    "target": "folgten sie",
+    "gloss": "sie folgten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0545-E02": {
+    "target": "sie verdient hat",
+    "gloss": "sie verdient hat",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0555-E02": {
+    "target": "Wurden … verlesen",
+    "gloss": "wurden verlesen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0563-E02": {
+    "target": "ihr … anruft",
+    "gloss": "ihr ruft an",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0563-E01": {
+    "target": "ihr … anruft",
+    "gloss": "ihr ruft an",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0569-E03": {
+    "target": "Er hat … dienstbar gemacht",
+    "gloss": "Er hat dienstbar gemacht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0573-E01": {
+    "target": "Wir … ergreifen",
+    "gloss": "Wir ergreifen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0573-E03": {
+    "target": "Wir ergriffen",
+    "gloss": "Wir ergriffen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0574-E03": {
+    "target": "zu tun",
+    "gloss": "tun",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0576-S01": {
+    "target": "Wenn … (doch) nur",
+    "gloss": "wenn (doch) nur",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0581-E02": {
+    "target": "ergangen ist",
+    "gloss": "ergangen ist",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0581-E01": {
+    "target": "sind … ergangen",
+    "gloss": "sind ergangen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0581-E03": {
+    "target": "vergangen ist",
+    "gloss": "vergangen ist",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0589-E03": {
+    "target": "sie können",
+    "gloss": "sie können",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0589-E02": {
+    "target": "können sie",
+    "gloss": "sie können",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0604-E02": {
+    "target": "sie geduldig gewesen sind",
+    "gloss": "sie sind geduldig gewesen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0604-E03": {
+    "target": "sie geduldig waren",
+    "gloss": "sie waren geduldig",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0608-E03": {
+    "target": "er … rief",
+    "gloss": "er rief",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0615-E02": {
+    "target": "ruft … an",
+    "gloss": "ruft an",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0615-E03": {
+    "target": "Ruft … an",
+    "gloss": "Ruft an",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0615-E01": {
+    "target": "Ruft … an",
+    "gloss": "Ruft an",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0619-E03": {
+    "target": "zu erwerben",
+    "gloss": "erwerben",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0619-E01": {
+    "target": "sie erworben haben",
+    "gloss": "sie erworben haben",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0619-E02": {
+    "target": "zu erwerben",
+    "gloss": "erwerben",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0620-E03": {
+    "target": "euch abwendet",
+    "gloss": "euch abwendet",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0622-E01": {
+    "target": "sie … vorausgeschickt … hat",
+    "gloss": "sie hat vorausgeschickt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0624-E01": {
+    "target": "Gepriesen … ist Er",
+    "gloss": "Gepriesen ist Er",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0635-E03": {
+    "target": "um … zu verdeutlichen",
+    "gloss": "um zu verdeutlichen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0645-E02": {
+    "target": "Lügen ersinnt",
+    "gloss": "Lügen ersinnt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0647-E03": {
+    "target": "Wie trefflich ist",
+    "gloss": "Wie trefflich ist",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0657-E03": {
+    "target": "Würdest … sein können",
+    "gloss": "würdest sein können",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0658-E03": {
+    "target": "sich lustig zu machen",
+    "gloss": "sich lustig zu machen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0658-E02": {
+    "target": "sich lustig zu machen",
+    "gloss": "sich lustig zu machen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0658-E01": {
+    "target": "sie sich … lustig gemacht hätten",
+    "gloss": "sie hätten sich lustig gemacht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0674-E01": {
+    "target": "verkünde (diese) frohe Botschaft",
+    "gloss": "verkünde frohe Botschaft",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0674-E03": {
+    "target": "verkünde … die frohe Botschaft",
+    "gloss": "verkünde die frohe Botschaft",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0675-E01": {
+    "target": "ihr ungläubig wart",
+    "gloss": "ihr ungläubig wart",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0675-E03": {
+    "target": "könnt ihr … verleugnen",
+    "gloss": "könnt ihr verleugnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0677-E03": {
+    "target": "wohin … auch",
+    "gloss": "wohin auch",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0678-E01": {
+    "target": "werden … traurig sein",
+    "gloss": "werden traurig sein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0678-E03": {
+    "target": "sollen … traurig sein",
+    "gloss": "sollen traurig sein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0678-E02": {
+    "target": "sollen … traurig sein",
+    "gloss": "sollen traurig sein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0684-E02": {
+    "target": "sie ungläubig waren",
+    "gloss": "sie ungläubig waren",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0697-E02": {
+    "target": "sie … sehen",
+    "gloss": "sie sehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0697-E01": {
+    "target": "sie … sehen",
+    "gloss": "sie sehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0697-E03": {
+    "target": "sie … sehen",
+    "gloss": "sie sehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0698-E02": {
+    "target": "es … aufgeschrieben würde",
+    "gloss": "es aufgeschrieben würde",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0698-E03": {
+    "target": "vorgeschrieben ist",
+    "gloss": "vorgeschrieben ist",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0705-E02": {
+    "target": "uns",
+    "gloss": "uns",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0714-E02": {
+    "target": "sie … verstehen",
+    "gloss": "sie verstehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0732-E01": {
+    "target": "Sie werden … sehen",
+    "gloss": "sie werden sehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0734-E01": {
+    "target": "hat Sich … erhoben",
+    "gloss": "hat Sich erhoben",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0734-E03": {
+    "target": "Sich … erhob (und diesem zuwandte)",
+    "gloss": "erhob Sich (und wandte Sich diesem zu)",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0738-E02": {
+    "target": "er … kennenlernt",
+    "gloss": "er lernt kennen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0739-E02": {
+    "target": "an dem, was",
+    "gloss": "an dem, was",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0739-E03": {
+    "target": "denjenigen … Der",
+    "gloss": "denjenigen, Der",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0744-E02": {
+    "target": "sie … beigesellt haben",
+    "gloss": "sie haben beigesellt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0748-E01": {
+    "target": "Er … bestimmt",
+    "gloss": "Er bestimmt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0748-E03": {
+    "target": "Er … bestimmt",
+    "gloss": "Er bestimmt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0752-E03": {
+    "target": "ist … zu dir gekommen",
+    "gloss": "ist zu dir gekommen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0759-E02": {
+    "target": "Er hat … offenbart hinabgesandt",
+    "gloss": "Er hat offenbart hinabgesandt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0760-E03": {
+    "target": "würde Er … übriglassen",
+    "gloss": "würde Er übriglassen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0760-E02": {
+    "target": "würde Er … übriglassen",
+    "gloss": "würde Er übriglassen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0764-E01": {
+    "target": "Sie hatten … gerechnet",
+    "gloss": "sie hatten gerechnet",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0775-E01": {
+    "target": "Wollt ihr … essen",
+    "gloss": "wollt ihr essen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0785-E03": {
+    "target": "Er … in die Irre gehen lässt",
+    "gloss": "Er in die Irre gehen lässt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0786-E03": {
+    "target": "warf … hin",
+    "gloss": "warf hin",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0786-E02": {
+    "target": "Er hat … gesetzt",
+    "gloss": "Er hat gesetzt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0786-E01": {
+    "target": "warf er … hin",
+    "gloss": "warf er hin",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0787-E03": {
+    "target": "gleich sind",
+    "gloss": "gleich sind",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0787-E01": {
+    "target": "Sind … gleich",
+    "gloss": "sind gleich",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0787-E02": {
+    "target": "gleich sind",
+    "gloss": "gleich sind",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0789-E01": {
+    "target": "sind sie abgeirrt",
+    "gloss": "sie sind abgeirrt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0789-E03": {
+    "target": "sind … abgeirrt",
+    "gloss": "sind abgeirrt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0794-E02": {
+    "target": "euch … angedroht wurde",
+    "gloss": "euch angedroht wurde",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0795-E03": {
+    "target": "wurde … unvermeidlich fällig",
+    "gloss": "wurde unvermeidlich fällig",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0795-E02": {
+    "target": "ist … unvermeidlich fällig geworden",
+    "gloss": "ist unvermeidlich fällig geworden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0795-E01": {
+    "target": "ist … unvermeidlich fällig geworden",
+    "gloss": "ist unvermeidlich fällig geworden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0809-E03": {
+    "target": "sind sie … überzeugt",
+    "gloss": "sie sind überzeugt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0810-E03": {
+    "target": "Er … hervorbringt",
+    "gloss": "Er bringt hervor",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0812-E01": {
+    "target": "Er in die Irre gehen lässt",
+    "gloss": "Er in die Irre gehen lässt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0826-E01": {
+    "target": "hat sich … klar unterschieden",
+    "gloss": "hat sich klar unterschieden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0834-E03": {
+    "target": "sie uneinig waren",
+    "gloss": "sie uneinig waren",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0840-E01": {
+    "target": "wird … entschieden",
+    "gloss": "wird entschieden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0841-E01": {
+    "target": "sich … abmühen",
+    "gloss": "sich abmühen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0841-E02": {
+    "target": "mühten sich … ab",
+    "gloss": "mühten sich ab",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0841-E03": {
+    "target": "sich … abmühen",
+    "gloss": "sich abmühen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0849-E02": {
+    "target": "eure … Rückkehr",
+    "gloss": "eure Rückkehr",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0865-E02": {
+    "target": "ist mir befohlen worden",
+    "gloss": "ist mir befohlen worden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0866-E02": {
+    "target": "ist … eingegeben worden",
+    "gloss": "ist eingegeben worden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0866-E03": {
+    "target": "ist … eingegeben worden",
+    "gloss": "ist eingegeben worden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0867-E01": {
+    "target": "werden … sehen",
+    "gloss": "werden sehen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0867-E02": {
+    "target": "er … sah",
+    "gloss": "er sah",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0869-E01": {
+    "target": "sie stellen … zur Seite",
+    "gloss": "sie stellen zur Seite",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0869-E03": {
+    "target": "sie stellen … her",
+    "gloss": "sie stellen her",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0888-E02": {
+    "target": "bringt … zurück",
+    "gloss": "bringt zurück",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0888-E01": {
+    "target": "Bringt … bei",
+    "gloss": "Bringt bei",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0888-E03": {
+    "target": "bringt … her",
+    "gloss": "bringt her",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0899-E02": {
+    "target": "werde ich … sein",
+    "gloss": "ich werde sein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0900-E01": {
+    "target": "kommen … hervor",
+    "gloss": "kommen hervor",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0900-E03": {
+    "target": "kommt … hervor",
+    "gloss": "kommt hervor",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0901-E02": {
+    "target": "dafür, dass",
+    "gloss": "dafür, dass",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0901-E01": {
+    "target": "dafür, dass",
+    "gloss": "dafür, dass",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0906-E03": {
+    "target": "Wahrlich, welch schlimmer",
+    "gloss": "wahrlich, welch schlimmer",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0907-E01": {
+    "target": "wird … richten",
+    "gloss": "wird richten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0908-E02": {
+    "target": "sie uneinig sind",
+    "gloss": "sie sind uneinig",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0917-E02": {
+    "target": "werden … geleitet",
+    "gloss": "werden geleitet",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0921-E03": {
+    "target": "wurde … ausgeschmückt",
+    "gloss": "wurde ausgeschmückt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0937-E02": {
+    "target": "hat … versprochen",
+    "gloss": "hat versprochen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0938-E02": {
+    "target": "sie werden … finden",
+    "gloss": "sie werden finden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0944-E02": {
+    "target": "sie … eintraten",
+    "gloss": "sie traten ein",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0949-E02": {
+    "target": "er … erreichte",
+    "gloss": "er erreichte",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0949-E01": {
+    "target": "er … erlangt hatte",
+    "gloss": "er hatte erlangt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0950-E01": {
+    "target": "sie … über sie kommt",
+    "gloss": "sie kommt über sie",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F0966-E03": {
+    "target": "soll … nützen",
+    "gloss": "soll nützen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0970-E03": {
+    "target": "führte … an",
+    "gloss": "führte an",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0975-E03": {
+    "target": "ihnen angedroht ist",
+    "gloss": "ihnen ist angedroht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0975-E01": {
+    "target": "ihnen … angedroht wurde",
+    "gloss": "ihnen wurde angedroht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0975-E02": {
+    "target": "ihnen angedroht wird",
+    "gloss": "ihnen wird angedroht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2011-E02": {
+    "target": "es mehrte ihnen",
+    "gloss": "es mehrte ihnen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2022-E03": {
+    "target": "wird … strafen",
+    "gloss": "er wird strafen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2022-E01": {
+    "target": "Er straft",
+    "gloss": "Er straft",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2022-E02": {
+    "target": "Er straft",
+    "gloss": "Er straft",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2029-E03": {
+    "target": "wären sie … gestorben",
+    "gloss": "sie wären gestorben",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2030-E01": {
+    "target": "Sie waren … zufrieden",
+    "gloss": "sie waren zufrieden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2030-E03": {
+    "target": "Sie waren … zufrieden",
+    "gloss": "sie waren zufrieden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2034-E01": {
+    "target": "wird er … zurückgebracht",
+    "gloss": "er wird zurückgebracht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2037-E02": {
+    "target": "Sie haben … vergessen",
+    "gloss": "sie vergaßen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2037-E03": {
+    "target": "sie … vergaßen",
+    "gloss": "sie vergaßen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2038-E02": {
+    "target": "du aufstehst",
+    "gloss": "du stehst auf",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2038-E01": {
+    "target": "du aufrecht stehst",
+    "gloss": "du stehst aufrecht",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2039-E03": {
+    "target": "wird … nützen",
+    "gloss": "es wird nützen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2041-E02": {
+    "target": "Ihr habt … verweilt",
+    "gloss": "ihr habt verweilt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2041-E01": {
+    "target": "Ihr habt … verweilt",
+    "gloss": "ihr habt verweilt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2041-E03": {
+    "target": "Ihr habt … verweilt",
+    "gloss": "ihr habt verweilt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2049-E02": {
+    "target": "ihr Erbarmen finden möget",
+    "gloss": "ihr möget Erbarmen finden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2049-E03": {
+    "target": "ihr Barmherzigkeit (vor)finden möget",
+    "gloss": "ihr möget Erbarmen finden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2049-E01": {
+    "target": "ihr Barmherzigkeit (vor)finden möget",
+    "gloss": "ihr möget Erbarmen finden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2051-E01": {
+    "target": "sie werden … antworten",
+    "gloss": "sie werden antworten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2051-E02": {
+    "target": "werden sie … antworten",
+    "gloss": "sie werden antworten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2051-E03": {
+    "target": "sie … erhören",
+    "gloss": "sie erhören",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2068-E03": {
+    "target": "sie zusammentragen",
+    "gloss": "sie tragen zusammen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2068-E01": {
+    "target": "sie zusammentragen",
+    "gloss": "sie tragen zusammen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2068-E02": {
+    "target": "sie zusammentragen",
+    "gloss": "sie tragen zusammen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2070-E01": {
+    "target": "Ränke … sie schmieden",
+    "gloss": "sie schmieden Ränke",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2070-E02": {
+    "target": "Sie schmieden … Ränke",
+    "gloss": "sie schmieden Ränke",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2072-E02": {
+    "target": "sich … ergeben hat",
+    "gloss": "er ergab sich",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2077-E03": {
+    "target": "ihr heimlich tut",
+    "gloss": "ihr verbergt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2077-E01": {
+    "target": "ihr verschweigt",
+    "gloss": "ihr verschweigt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2077-E02": {
+    "target": "ihr verbergt",
+    "gloss": "ihr verbergt",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2083-E01": {
+    "target": "ihr … in Sicherheit seid",
+    "gloss": "ihr seid in Sicherheit",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F2084-E01": {
+    "target": "wird … zu ihnen sprechen",
+    "gloss": "er wird zu ihnen sprechen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2084-E02": {
+    "target": "wird zu ihnen … sprechen",
+    "gloss": "er wird zu ihnen sprechen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2092-E01": {
+    "target": "ihr zu beschleunigen wünscht",
+    "gloss": "ihr wollt beschleunigen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2092-E02": {
+    "target": "ihr zu beschleunigen wünscht",
+    "gloss": "ihr wollt beschleunigen",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2093-E03": {
+    "target": "Wir … als Nießbrauch gewähren",
+    "gloss": "wir gewährten (Genuss)",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2093-E02": {
+    "target": "Wir … an Nießbrauch gewährt haben",
+    "gloss": "wir gewährten (Genuss)",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2096-E02": {
+    "target": "Sie halten … geheim",
+    "gloss": "sie hielten geheim",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2096-E01": {
+    "target": "sie … geheimgehalten haben",
+    "gloss": "sie hielten geheim",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)",
+    "occ": 2
+  },
+  "F2104-E03": {
+    "target": "es … zuwider ist",
+    "gloss": "es ist (ihnen) zuwider",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2104-E01": {
+    "target": "es … zuwider ist",
+    "gloss": "es ist (ihnen) zuwider",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2104-E02": {
+    "target": "es … zuwider ist",
+    "gloss": "es ist (ihnen) zuwider",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F2110-E01": {
+    "target": "kehrten sie … zurück",
+    "gloss": "sie kehrten zurück",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0444-E01": {
+    "target": "ihr (Allah) fürchten möget",
+    "gloss": "ihr möget (Allah) fürchten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0444-E02": {
+    "target": "ihr (Allah) fürchten möget",
+    "gloss": "ihr möget (Allah) fürchten",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0817-E01": {
+    "target": "sie Unterstützung finden mögen",
+    "gloss": "sie mögen Unterstützung finden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0856-E03": {
+    "target": "sie nachdenken mögen",
+    "gloss": "sie mögen nachdenken",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
+  },
+  "F0917-E01": {
+    "target": "sie rechtgeleitet werden mögen",
+    "gloss": "sie mögen rechtgeleitet werden",
+    "why": "cijela oznaka: svi dijelovi rijeci u recenici (26.12.2026)"
   }
 }

@@ -1,0 +1,644 @@
+F0001-E03 | Verhältniswort | von, aus | وَنَحْنُ أَقْرَبُ إِلَيْهِ ⟦مِنْ⟧ حَبْلِ ٱلْوَرِيدِ | als | Und Wir sind ihm ja näher [als] seine Halsschlagader.
+F0001-E02 | Verhältniswort | von, aus | إِنَّا خَلَقْنَٰكُم ⟦مِّن⟧ ذَكَرٍ وَأُنثَىٰ | von | O ihr Menschen, Wir haben euch ja [von] einem männlichen und einem weiblichen Wesen erschaffen.
+F0001-E01 | Verhältniswort | von, aus | يُخْرِجُهُم ⟦مِّنَ⟧ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِ | aus | Er bringt sie [aus] den Finsternissen hinaus ins Licht.
+F0001-E04 | Verhältniswort | von, aus | قَوْلٌ مَّعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ ⟦مِّن⟧ صَدَقَةٍ يَتْبَعُهَآ أَذًى | als | Freundliche (gute) Worte und Vergebung sind besser [als] ein Almosen, dem Ungemach nachfolgen.
+F0002-E03 | Verneinung | es gibt kein, kein | ⟦لَآ⟧ أَعْبُدُ مَا تَعْبُدُونَ | nicht | ich diene [nicht] dem, dem ihr dient,
+F0002-E04 | Verneinung | es gibt kein, kein | أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ ⟦لَا⟧ خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ | keine | Sicherlich, über die Gefolgsleute Allahs soll [keine] Furcht kommen, noch sollen sie traurig sein.
+F0002-E01 | Verneinung | es gibt kein, kein | ذَٰلِكَ ٱلْكِتَٰبُ ⟦لَا⟧ رَيْبَ فِيهِ | gibt es keinen | Dieses Buch, (und) an ihm [gibt es keinen] Zweifel.
+F0002-E02 | Verneinung | es gibt kein, kein | ⟦لَآ⟧ إِكْرَاهَ فِى ٱلدِّينِ | Es gibt keinen | [Es gibt keinen] Zwang im Glauben.
+F0003-E03 | Verhältniswort | in, an | لَّقَدْ كَانَ لَكُمْ ⟦فِى⟧ رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ | im | Ihr habt ja [im] Gesandten Allahs ein schönes Vorbild.
+F0003-E04 | Verhältniswort | in, an | وَلَا تُفْسِدُوا۟ ⟦فِى⟧ ٱلْأَرْضِ | auf | Und stiftet [auf] der Erde nicht Unheil!
+F0003-E02 | Verhältniswort | in, an | إِنَّ ⟦فِى⟧ خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ لَـَٔايَٰتٍ لِّأُو۟لِى ٱلْأَلْبَٰبِ | in | Wahrlich, [in] der Schöpfung der Himmel und der Erde und in dem Unterschied von Nacht und Tag liegen fürwahr Zeichen für diejenigen, die Verstand besitzen.
+F0003-E01 | Verhältniswort | in, an | ⟦فِى⟧ قُلُوبِهِم مَّرَضٌ | In | [In] ihren Herzen ist Krankheit.
+F0005-E04 | Bezugswort | diejenigen, die (männlich Mehrzahl) | إِنَّ ⟦ٱلَّذِينَ⟧ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ | diejenigen | Wahrlich, [diejenigen] aber, die glauben und rechtschaffene Werke tun, jene sind die besten Geschöpfe.
+F0005-E03 | Bezugswort | diejenigen, die (männlich Mehrzahl) | قُلْ هَلْ يَسْتَوِى ⟦ٱلَّذِينَ⟧ يَعْلَمُونَ وَٱلَّذِينَ لَا يَعْلَمُونَ | diejenigen, die | Sag: „Sind etwa [diejenigen, die] wissen, und diejenigen, die nicht wissen, gleich?“
+F0005-E02 | Bezugswort | diejenigen, die (männlich Mehrzahl) | ⟦ٱلَّذِينَ⟧ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ | Diejenigen, die | [Diejenigen, die] glauben und deren Herzen im Gedenken Allahs Ruhe finden.
+F0005-E01 | Bezugswort | diejenigen, die (männlich Mehrzahl) | ⟦ٱلَّذِينَ⟧ يُؤْمِنُونَ بِٱلْغَيْبِ | die | [die] an das Verborgene glauben
+F0006-E01 | Bezugswort | was, das, was | لَآ أَعْبُدُ ⟦مَا⟧ تَعْبُدُونَ | dem, dem | ich diene nicht [dem, dem] ihr dient,
+F0006-E04 | Bezugswort | was, das, was | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ ⟦مَا⟧ لَا تَفْعَلُونَ | was | O die ihr glaubt, warum sagt ihr, [was] ihr nicht tut?
+F0006-E03 | Bezugswort | was, das, was | إِنِّىٓ أَعْلَمُ ⟦مَا⟧ لَا تَعْلَمُونَ | was | „Wahrlich, Ich weiß, [was] ihr nicht wisst.“
+F0006-E02 | Bezugswort | was, das, was | لَّهُۥ ⟦مَا⟧ فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ | was | Ihm gehört, [was] in den Himmeln und was auf der Erde ist.
+F0008-E03 | Partikel | wahrlich, gewiss | ⟦إِنَّ⟧ ٱلشِّرْكَ لَظُلْمٌ عَظِيمٌ | Wahrlich | [Wahrlich], der Götzendienst ist ja ein gewaltiges Unrecht.
+F0008-E02 | Partikel | wahrlich, gewiss | ⟦وَإِنَّ⟧ ٱللَّهَ لَمَعَ ٱلْمُحْسِنِينَ | fürwahr | Und Allah ist [fürwahr] mit den Gutes Tuenden.
+F0008-E04 | Partikel | wahrlich, gewiss | ⟦إِنَّ⟧ هَٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ | Wahrlich | [Wahrlich], dieser Quran leitet zu dem, was richtiger ist.
+F0008-E01 | Partikel | wahrlich, gewiss | ⟦إِنَّ⟧ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ | Wahrlich | [Wahrlich], Allah ist mit den Geduldigen.
+F0009-E04 | Verhältniswort | auf | وَتَعَاوَنُوا۟ ⟦عَلَى⟧ ٱلْبِرِّ وَٱلتَّقْوَىٰ | zur | Und helft einander [zur] Güte und Furcht (vor Allah).
+F0009-E02 | Verhältniswort | auf | فَتَوَكَّلْ ⟦عَلَى⟧ ٱللَّهِ | auf | Und wenn du dich entschlossen hast, dann verlasse dich [auf] Allah!
+F0009-E01 | Verhältniswort | auf | أُو۟لَٰٓئِكَ ⟦عَلَىٰ⟧ هُدًى مِّن رَّبِّهِمْ | auf | Jene befinden sich [auf] einer Rechtleitung von ihrem Herrn.
+F0009-E03 | Verhältniswort | auf | أَلَمْ تَعْلَمْ أَنَّ ٱللَّهَ ⟦عَلَىٰ⟧ كُلِّ شَىْءٍ قَدِيرٌ | zu | Weißt du denn nicht, dass Allah [zu] allem die Macht hat?
+F0010-E01 | Verneinung | nicht (Verneinung) | ⟦وَمَا⟧ خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ | nicht (… außer) | Und Ich habe die Jinn und die Menschen [nur] (dazu) erschaffen, damit sie Mir dienen.
+F0010-E02 | Verneinung | nicht (Verneinung) | ⟦وَمَآ⟧ أَرْسَلْنَٰكَ إِلَّا رَحْمَةً لِّلْعَٰلَمِينَ | nicht (… außer) | Und Wir haben dich [nur] als Barmherzigkeit für die Weltenbewohner gesandt.
+F0010-E03 | Verneinung | nicht (Verneinung) | ⟦وَمَا⟧ ٱلْحَيَوٰةُ ٱلدُّنْيَآ إِلَّا مَتَٰعُ | nicht (… außer) | Und das diesseitige Leben ist ja [nur] ein trügerischer Genuss.
+F0010-E04 | Verneinung | nicht (Verneinung) | رَبَّنَا ⟦مَا⟧ خَلَقْتَ هَٰذَا بَٰطِلًا | nicht | „Unser Herr, Du hast (all) dies [nicht] umsonst erschaffen.“
+F0012-E03 | Einschränkung | außer, nur | هَلْ جَزَآءُ ٱلْإِحْسَٰنِ ⟦إِلَّا⟧ ٱلْإِحْسَٰنُ | nicht ebenfalls | Ist der Lohn des Guten [nicht ebenfalls] das Gute?
+F0012-E01 | Einschränkung | außer, nur | لَآ إِلَٰهَ ⟦إِلَّا⟧ ٱللَّهُ | außer | Wisse also, dass es keinen Anbetungswürdigen [außer] Allah gibt.
+F0012-E02 | Einschränkung | außer, nur | وَمَآ أَرْسَلْنَٰكَ ⟦إِلَّا⟧ رَحْمَةً لِّلْعَٰلَمِينَ | nur | Und Wir haben dich [nur] als Barmherzigkeit für die Weltenbewohner gesandt.
+F0012-E04 | Einschränkung | außer, nur | قُل لَّن يُصِيبَنَآ ⟦إِلَّا⟧ مَا كَتَبَ ٱللَّهُ لَنَا | nur | Sag: „Uns wird [nur] das treffen, was Allah für uns geschrieben hat.“
+F0013-E02 | Verb | er sagte | وَإِذْ ⟦قَالَ⟧ لُقْمَٰنُ لِٱبْنِهِۦ وَهُوَ يَعِظُهُۥ يَٰبُنَىَّ لَا تُشْرِكْ بِٱللَّهِ | sagte | Und (gedenke,) als Luqman zu seinem Sohn [sagte], indem er ihn ermahnte: „O mein lieber Sohn, geselle Allah nichts bei!“
+F0013-E03 | Verb | er sagte | ⟦قَالَ⟧ رَبِّ ٱشْرَحْ لِى صَدْرِى | Er sagte | [Er sagte]: „Mein Herr, weite mir meine Brust,
+F0013-E01 | Verb | er sagte | وَإِذْ ⟦قَالَ⟧ رَبُّكَ لِلْمَلَٰٓئِكَةِ إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً | sagte | Und als dein Herr zu den Engeln [sagte]: „Wahrlich, Ich werde auf der Erde einen Statthalter einsetzen.“
+F0013-E04 | Verb | er sagte | ⟦قَالَ⟧ إِنَّ ٱللَّهَ مُبْتَلِيكُم بِنَهَرٍ | Sagte er | [Sagte er]: „Wahrlich, Allah wird euch mit einem Fluss prüfen.“
+F0014-S01 | Bindewort | dass, zu (mit einem Verb) | أَيَحْسَبُ ⟦أَن⟧ لَّمْ يَرَهُۥٓ أَحَدٌ | dass | Denkt er etwa, [dass] niemand ihn gesehen hat?
+F0014-S02 | Bindewort | dass, zu (mit einem Verb) | أَيَحْسَبُ ٱلْإِنسَٰنُ ⟦أَن⟧ يُتْرَكَ سُدًى | dass | Denkt der Mensch (etwa), [dass] er einfach so ungebunden gelassen wird?
+F0014-E03 | Bindewort | dass, zu (mit einem Verb) | إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا ⟦أَن⟧ يَقُولَ لَهُۥ كُن فَيَكُونُ | dass / zu | Sein Befehl, wenn Er etwas will, ist, dazu nur [zu] sagen: „Sei!“, und so ist es.
+F0014-E04 | Bindewort | dass, zu (mit einem Verb) | أَلَا تُحِبُّونَ ⟦أَن⟧ يَغْفِرَ ٱللَّهُ لَكُمْ | dass | Liebt ihr es (selbst) nicht, [dass] Allah euch vergibt?
+F0015-E03 | Bedingungswort | wenn, falls | ⟦وَإِن⟧ لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ | wenn | Und [wenn] Du uns nicht vergibst und Dich unser erbarmst, werden wir ganz gewiss zu den Verlorenen gehören.
+F0015-E01 | Bedingungswort | wenn, falls | قُلْ ⟦إِن⟧ كُنتُمْ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ | Wenn | Sag: „[Wenn] ihr Allah liebt, dann folgt mir, so wird euch Allah lieben.“
+F0015-E02 | Bedingungswort | wenn, falls | وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ ⟦إِن⟧ كُنتُم مُّؤْمِنِينَ | wenn | Und werdet nicht schwach noch seid traurig, wo ihr doch die Oberhand haben werdet, [wenn] ihr (wirklich) gläubig seid.
+F0015-E04 | Bedingungswort | wenn, falls | رَبَّنَا لَا تُؤَاخِذْنَآ ⟦إِن⟧ نَّسِينَآ أَوْ أَخْطَأْنَا | wenn | „Unser Herr, belange uns nicht, [wenn] wir (etwas) vergessen oder einen Fehler begehen.“
+F0016-E04 | Bezugswort | wer, wer auch immer | يَهْدِى ٱللَّهُ لِنُورِهِۦ ⟦مَن⟧ يَشَآءُ | wen | Allah führt zu Seinem Licht, [wen] Er will.
+F0016-E03 | Bezugswort | wer, wer auch immer | تُؤْتِى ٱلْمُلْكَ ⟦مَن⟧ تَشَآءُ | wem | Du gibst die Herrschaft, [wem] Du willst.
+F0016-E01 | Bezugswort | wer, wer auch immer | وَمِنَ ٱلنَّاسِ ⟦مَن⟧ يَقُولُ ءَامَنَّا بِٱللَّهِ | manche, die | Und unter den Menschen gibt es [manche, die] sagen: „Wir glauben an Allah.“
+F0016-E02 | Bezugswort | wer, wer auch immer | وَمِنْهُم ⟦مَّن⟧ يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً | solche, die | Und unter ihnen gibt es aber auch [solche, die] sagen: „Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes.“
+F0017-E02 | Fürwort | er | ⟦هُوَ⟧ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ إِلَّا هُوَ | Er | [Er] ist Allah, außer dem es keinen Anbetungswürdigen gibt.
+F0017-E03 | Fürwort | er | ⟦وَهُوَ⟧ مَعَكُمْ أَيْنَ مَا كُنتُمْ | Er | Und [Er] ist mit euch, wo immer ihr auch seid.
+F0017-E01 | Fürwort | er | لَيْسَ كَمِثْلِهِۦ شَىْءٌ ⟦وَهُوَ⟧ ٱلسَّمِيعُ ٱلْبَصِيرُ | Er | Nichts ist Ihm gleich; und [Er] ist der Allhörende und der Allsehende.
+F0017-E04 | Fürwort | er | إِنَّهُۥ ⟦هُوَ⟧ ٱلْغَفُورُ ٱلرَّحِيمُ | Er | [Er] ist ja der Allvergebende und der Barmherzige.
+F0018-E02 | Fürwort | sie (Mehrzahl) | إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ ⟦هُمْ⟧ خَيْرُ ٱلْبَرِيَّةِ | jene | Wahrlich, diejenigen aber, die glauben und rechtschaffene Werke tun, [jene] sind die besten Geschöpfe.
+F0018-E03 | Fürwort | sie (Mehrzahl) | أُو۟لَٰٓئِكَ كَٱلْأَنْعَٰمِ بَلْ ⟦هُمْ⟧ أَضَلُّ | sie | Jene sind wie das Vieh. Vielmehr sind [sie] noch irregeleiteter!
+F0018-E04 | Fürwort | sie (Mehrzahl) | وَبِٱلْـَٔاخِرَةِ ⟦هُمْ⟧ يُوقِنُونَ | die | und [die] vom Jenseits überzeugt sind
+F0018-E01 | Fürwort | sie (Mehrzahl) | أُو۟لَٰٓئِكَ أَصْحَٰبُ ٱلنَّارِ ⟦هُمْ⟧ فِيهَا خَٰلِدُونَ | Sie | Jene sind Insassen des (Höllen)feuers. [Sie] werden ewig darin verweilen.
+F0019-E03 | Verhältniswort | zu, hin zu | لَقَدْ أَرْسَلْنَا نُوحًا ⟦إِلَىٰ⟧ قَوْمِهِۦ | zu | Wir sandten bereits Nuh [zu] seinem Volk.
+F0019-E02 | Verhältniswort | zu, hin zu | فَإِن تَنَٰزَعْتُمْ فِى شَىْءٍ فَرُدُّوهُ ⟦إِلَى⟧ ٱللَّهِ وَٱلرَّسُولِ | vor | Wenn ihr nun miteinander über etwas streitet, dann bringt es [vor] Allah und den Gesandten.
+F0019-E01 | Verhältniswort | zu, hin zu | وَلْتَكُن مِّنكُمْ أُمَّةٌ يَدْعُونَ ⟦إِلَى⟧ ٱلْخَيْرِ | zum | Und es soll aus euch eine Gemeinschaft entstehen, die [zum] Guten aufruft.
+F0019-E04 | Verhältniswort | zu, hin zu | يُخْرِجُونَهُم مِّنَ ٱلنُّورِ ⟦إِلَى⟧ ٱلظُّلُمَٰتِ | in | Sie bringen sie aus dem Licht hinaus [in] die Finsternisse.
+F0020-E03 | Fürwort | für sie | أَنَّ ⟦لَهُمْ⟧ أَجْرًا كَبِيرًا | für sie | dass es [für sie] großen Lohn geben wird
+F0020-E04 | Fürwort | für sie | ⟦لَهُمْ⟧ قُلُوبٌ لَّا يَفْقَهُونَ بِهَا | Sie haben | [Sie haben] Herzen, mit denen sie nicht verstehen.
+F0020-E01 | Fürwort | für sie | ⟦وَلَهُمْ⟧ عَذَابٌ أَلِيمٌۢ | für sie | Und [für sie] wird es schmerzhafte Strafe geben.
+F0020-E02 | Fürwort | für sie | ⟦فَلَهُمْ⟧ أَجْرُهُمْ عِندَ رَبِّهِمْ | haben sie | So [haben sie] ihren Lohn bei ihrem Herrn.
+F0021-S01 | Verb | er war | إِنَّهُۥ ⟦كَانَ⟧ فِىٓ أَهْلِهِۦ مَسْرُورًا | er war | Wahrlich, er [war] (einst) froh inmitten seiner Angehörigen.
+F0021-E04 | Verb | er war | لَّقَدْ ⟦كَانَ⟧ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ | war (hier: ihr habt) | Ihr [habt] ja im Gesandten Allahs ein schönes Vorbild.
+F0021-E02 | Verb | er war | وَلَا تَقْرَبُوا۟ ٱلزِّنَىٰٓ إِنَّهُۥ ⟦كَانَ⟧ فَٰحِشَةً وَسَآءَ سَبِيلًا | ist | Und nähert euch nicht der Unzucht. Sie [ist] fürwahr etwas Abscheuliches - und welch ein schlechter Weg!
+F0021-E03 | Verb | er war | وَقُلْ جَآءَ ٱلْحَقُّ وَزَهَقَ ٱلْبَٰطِلُ إِنَّ ٱلْبَٰطِلَ ⟦كَانَ⟧ زَهُوقًا | ist | Und sag: „Die Wahrheit ist gekommen, und die Falschheit geht dahin. Wahrlich, die Falschheit [ist] ja dazu bestimmt, dahinzugehen.“
+F0022-E04 | Zeitangabe | wenn, sobald | إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ ⟦إِذَا⟧ ذُكِرَ ٱللَّهُ وَجِلَتْ قُلُوبُهُمْ | wenn | Die (wahren) Gläubigen sind ja diejenigen, deren Herzen sich vor Ehrfurcht regen, [wenn] Allahs gedacht wird.
+F0022-E02 | Zeitangabe | wenn, sobald | ⟦وَإِذَا⟧ حُيِّيتُم بِتَحِيَّةٍ فَحَيُّوا۟ بِأَحْسَنَ مِنْهَآ أَوْ رُدُّوهَآ | wenn | Und [wenn] ihr gegrüßt werdet, dann grüßt mit einem schöneren (zurück) oder erwidert ihn.
+F0022-E03 | Zeitangabe | wenn, sobald | ٱلَّذِينَ ⟦إِذَآ⟧ أَصَٰبَتْهُم مُّصِيبَةٌ قَالُوٓا۟ إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ | wenn | die, [wenn] sie ein Unglück trifft, sagen: „Wir gehören fürwahr Allah, und zu Ihm kehren wir zurück.“
+F0022-E01 | Zeitangabe | wenn, sobald | ⟦وَإِذَا⟧ سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ | wenn | Und [wenn] dich Meine Diener nach Mir fragen, so bin Ich fürwahr nahe.
+F0023-E01 | Fürwort | für euch, euch (Mehrzahl) | وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ ⟦لَكُمْ⟧ | euch | Und euer Herr sagt: „Ruft Mich an, so erhöre Ich [euch].“
+F0023-E04 | Fürwort | für euch, euch (Mehrzahl) | أَلَا تُحِبُّونَ أَن يَغْفِرَ ٱللَّهُ ⟦لَكُمْ⟧ | euch | Liebt ihr es (selbst) nicht, dass Allah [euch] vergibt?
+F0023-E03 | Fürwort | für euch, euch (Mehrzahl) | ٱلْيَوْمَ أَكْمَلْتُ ⟦لَكُمْ⟧ دِينَكُمْ | euch | Heute habe Ich [euch] eure Religion vervollkommnet.
+F0023-E02 | Fürwort | für euch, euch (Mehrzahl) | يُحْبِبْكُمُ ٱللَّهُ وَيَغْفِرْ ⟦لَكُمْ⟧ ذُنُوبَكُمْ | euch | So wird euch Allah lieben und [euch] eure Sünden vergeben.
+F0024-E03 | Bindewort | dann, darauf | هُوَ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ فِى سِتَّةِ أَيَّامٍ ⟦ثُمَّ⟧ ٱسْتَوَىٰ عَلَى ٱلْعَرْشِ | hierauf | Er ist es, Der die Himmel und die Erde in sechs Tagen erschuf und Sich [hierauf] über den Thron erhob.
+F0024-E02 | Bindewort | dann, darauf | إِنَّ ٱلَّذِينَ قَالُوا۟ رَبُّنَا ٱللَّهُ ⟦ثُمَّ⟧ ٱسْتَقَٰمُوا۟ تَتَنَزَّلُ عَلَيْهِمُ ٱلْمَلَٰٓئِكَةُ | hierauf | Wahrlich, diejenigen, die sagen: „Unser Herr ist Allah“, und sich [hierauf] recht verhalten, auf sie kommen die Engel herab.
+F0024-E04 | Bindewort | dann, darauf | ٱلْحَمْدُ لِلَّهِ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَجَعَلَ ٱلظُّلُمَٰتِ وَٱلنُّورَ ⟦ثُمَّ⟧ ٱلَّذِينَ كَفَرُوا۟ بِرَبِّهِمْ يَعْدِلُونَ | dennoch | Das Lob gebührt Allah, Der die Himmel und die Erde erschaffen und die Finsternisse und das Licht gemacht hat; [dennoch] setzen diejenigen, die ungläubig sind, ihrem Herrn (andere) gleich.
+F0024-E01 | Bindewort | dann, darauf | ⟦ثُمَّ⟧ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ثُمَّ إِلَيْهِ تُرْجَعُونَ | dann, darauf | [Hierauf] lässt Er euch sterben und darauf macht Er euch wieder lebendig, und dann werdet ihr zu Ihm zurückgebracht.
+F0025-E03 | Verb | sag! (Befehl, Einzahl) | ⟦قُلْ⟧ هَلْ يَسْتَوِى ٱلَّذِينَ يَعْلَمُونَ وَٱلَّذِينَ لَا يَعْلَمُونَ | Sag | [Sag]: „Sind etwa diejenigen, die wissen, und diejenigen, die nicht wissen, gleich?“
+F0025-E02 | Verb | sag! (Befehl, Einzahl) | ⟦وَقُل⟧ رَّبِّ زِدْنِى عِلْمًا | sag | Und [sag]: „Mein Herr, mehre mich an Wissen.“
+F0025-E01 | Verb | sag! (Befehl, Einzahl) | ⟦وَقُلْ⟧ جَآءَ ٱلْحَقُّ وَزَهَقَ ٱلْبَٰطِلُ | sag | Und [sag]: „Die Wahrheit ist gekommen, und die Falschheit geht dahin.“
+F0025-E04 | Verb | sag! (Befehl, Einzahl) | ⟦قُلْ⟧ إِنَّ صَلَاتِى وَنُسُكِى وَمَحْيَاىَ وَمَمَاتِى لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ | Sag | [Sag]: „Wahrlich, mein Gebet und mein (Schlacht)opfer, mein Leben und mein Sterben gehören Allah, dem Herrn der Weltenbewohner.
+F0026-E03 | Verb | sie sagten | وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ٱلْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ ٱلْجَٰهِلُونَ ⟦قَالُوا۟⟧ سَلَٰمًا | sagen | Und die Diener des Allerbarmers sind diejenigen, die bescheiden auf der Erde umhergehen und die, wenn die Toren sie ansprechen, [sagen]: „Frieden!“
+F0026-E02 | Verb | sie sagten | ⟦وَقَالُوا۟⟧ حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ | sie sagten | Und [sie sagten]: „Unsere Genüge ist Allah, und welch trefflicher Sachwalter!“
+F0026-E01 | Verb | sie sagten | ٱلَّذِينَ إِذَآ أَصَٰبَتْهُم مُّصِيبَةٌ ⟦قَالُوٓا۟⟧ إِنَّا لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ | sagen | die, wenn sie ein Unglück trifft, [sagen]: „Wir gehören fürwahr Allah, und zu Ihm kehren wir zurück.“
+F0026-E04 | Verb | sie sagten | ⟦وَقَالُوا۟⟧ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ | sie sagen | Und [sie sagen]: „Wir hören und gehorchen. Gewähre uns Deine Vergebung, unser Herr, und zu Dir ist die Rückkehr.“
+F0027-E02 | Verbot | nicht! (Verbot) | ⟦لَا⟧ تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ | nicht | Verliert [nicht] die Hoffnung auf die Barmherzigkeit Allahs.
+F0027-E03 | Verbot | nicht! (Verbot) | ⟦وَلَا⟧ تَقْرَبُوا۟ ٱلزِّنَىٰٓ | nicht | Und nähert euch [nicht] der Unzucht.
+F0027-E04 | Verbot | nicht! (Verbot) | ⟦وَلَا⟧ تَهِنُوا۟ وَلَا تَحْزَنُوا۟ | nicht | Und werdet [nicht] schwach noch seid traurig.
+F0027-E01 | Verbot | nicht! (Verbot) | ⟦لَا⟧ تُفْسِدُوا۟ فِى ٱلْأَرْضِ | nicht | „Stiftet [nicht] Unheil auf der Erde!“
+F0028-E02 | Nomen | die Erde | وَلَا تَبْغِ ٱلْفَسَادَ فِى ⟦ٱلْأَرْضِ⟧ | der Erde | Und trachte nicht nach Unheil auf [der Erde].
+F0028-E03 | Nomen | die Erde | وَعِبَادُ ٱلرَّحْمَٰنِ ٱلَّذِينَ يَمْشُونَ عَلَى ⟦ٱلْأَرْضِ⟧ هَوْنًا | der Erde | Und die Diener des Allerbarmers sind diejenigen, die bescheiden auf [der Erde] umhergehen.
+F0028-E04 | Nomen | die Erde | ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ ⟦وَٱلْأَرْضِ⟧ | der Erde | Allah ist das Licht der Himmel und [der Erde].
+F0028-E01 | Nomen | die Erde | إِنِّى جَاعِلٌ فِى ⟦ٱلْأَرْضِ⟧ خَلِيفَةً | der Erde | „Wahrlich, Ich werde auf [der Erde] einen Statthalter einsetzen.“
+F0029-E04 | Fürwort | damit, davon | وَلَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ وَنَعْلَمُ مَا تُوَسْوِسُ ⟦بِهِۦ⟧ نَفْسُهُۥ | ihm | Wir haben ja bereits den Menschen erschaffen und wissen, was [ihm] seine Seele einflüstert.
+F0029-E03 | Fürwort | damit, davon | وَلَا تَقْفُ مَا لَيْسَ لَكَ ⟦بِهِۦ⟧ عِلْمٌ | wovon | Und verfolge nicht das, [wovon] du kein Wissen hast.
+F0029-E01 | Fürwort | damit, davon | وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِى تَسَآءَلُونَ ⟦بِهِۦ⟧ وَٱلْأَرْحَامَ | in Dessen | Und fürchtet Allah, [in Dessen] (Namen) ihr einander bittet, und die Verwandtschaftsbande.
+F0029-E02 | Fürwort | damit, davon | وَمَا تُنفِقُوا۟ مِن شَىْءٍ فَإِنَّ ٱللَّهَ ⟦بِهِۦ⟧ عَلِيمٌ | darüber | Und was immer ihr ausgebt, so weiß Allah ja [darüber] Bescheid.
+F0030-E02 | Hinweiswort | jenes, das (zeigt auf etwas) | إِنَّ فِى ⟦ذَٰلِكَ⟧ لَـَٔايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ | darin | Wahrlich, [darin] sind ja Zeichen für Leute, die nachdenken.
+F0030-E04 | Hinweiswort | jenes, das (zeigt auf etwas) | ⟦ذَٰلِكَ⟧ فَضْلُ ٱللَّهِ يُؤْتِيهِ مَن يَشَآءُ | Dies | [Dies] ist die Huld Allahs, die Er gewährt, wem Er will.
+F0030-E03 | Hinweiswort | jenes, das (zeigt auf etwas) | ⟦وَذَٰلِكَ⟧ ٱلْفَوْزُ ٱلْعَظِيمُ | dies | Und [dies] ist der gewaltige Erfolg.
+F0030-E01 | Hinweiswort | jenes, das (zeigt auf etwas) | ⟦ذَٰلِكَ⟧ ٱلْكِتَٰبُ لَا رَيْبَ فِيهِ | Dieses | [Dieses] Buch, (und) an ihm gibt es keinen Zweifel.
+F0031-E04 | Bezugswort | für das, was | وَٱللَّهُ ⟦بِمَا⟧ تَعْمَلُونَ خَبِيرٌ | dessen, was | Und Allah ist [dessen, was] ihr tut, kundig.
+F0031-E03 | Bezugswort | für das, was | وَٱللَّهُ ⟦بِمَا⟧ تَعْمَلُونَ بَصِيرٌ | über das, was | Und Allah ist sehend [über das, was] ihr tut.
+F0031-E02 | Bezugswort | für das, was | وَٱلَّذِينَ يُؤْمِنُونَ ⟦بِمَآ⟧ أُنزِلَ إِلَيْكَ | an das | und die [an das] glauben, was zu dir (an Offenbarung) hinabgesandt worden ist
+F0031-E01 | Bezugswort | für das, was | وَلَهُمْ عَذَابٌ أَلِيمٌۢ ⟦بِمَا⟧ كَانُوا۟ يَكْذِبُونَ | dafür | Und für sie wird es schmerzhafte Strafe [dafür] geben, dass sie zu lügen pflegten.
+F0032-E02 | Bezugswort | der, derjenige, der (männlich Einzahl) | ⟦ٱلَّذِى⟧ خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا | Der | (Er ist es,) [Der] den Tod und das Leben erschaffen hat, damit Er euch prüfe, wer von euch die besten Taten begeht.
+F0032-E03 | Bezugswort | der, derjenige, der (männlich Einzahl) | هُوَ ⟦ٱلَّذِىٓ⟧ أَنزَلَ عَلَيْكَ ٱلْكِتَٰبَ | Der | Er ist es, [Der] das Buch (als Offenbarung) auf dich hinabgesandt hat.
+F0032-E01 | Bezugswort | der, derjenige, der (männlich Einzahl) | يَٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ ⟦ٱلَّذِى⟧ خَلَقَكُمْ | Der | O ihr Menschen, dient eurem Herrn, [Der] euch erschaffen hat.
+F0032-E04 | Bezugswort | der, derjenige, der (männlich Einzahl) | قَالُوا۟ هَٰذَا ⟦ٱلَّذِى⟧ رُزِقْنَا مِن قَبْلُ | womit | Sie sagen: „Das ist ja das, [womit] wir zuvor versorgt wurden.“
+F0033-E02 | Bindewort | oder | مَنْ عَمِلَ صَٰلِحًا مِّن ذَكَرٍ ⟦أَوْ⟧ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُۥ حَيَوٰةً طَيِّبَةً | oder | Wer rechtschaffene Werke verrichtet, sei es Mann [oder] Frau, und dabei ein Gläubiger ist, den werden Wir ganz gewiss ein gutes Leben leben lassen.
+F0033-E01 | Bindewort | oder | وَإِذَا حُيِّيتُم بِتَحِيَّةٍ فَحَيُّوا۟ بِأَحْسَنَ مِنْهَآ ⟦أَوْ⟧ رُدُّوهَآ | oder | Dann grüßt mit einem schöneren (zurück) [oder] erwidert ihn.
+F0033-E03 | Bindewort | oder | رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ ⟦أَوْ⟧ أَخْطَأْنَا | oder | „Unser Herr, belange uns nicht, wenn wir (etwas) vergessen [oder] einen Fehler begehen.“
+F0034-E02 | Verb | sie waren | ⟦كَانُوا۟⟧ قَلِيلًا مِّنَ ٱلَّيْلِ مَا يَهْجَعُونَ | sie pflegten (zu tun) | Sie [pflegten] nur ein wenig in der Nacht zu schlafen,
+F0034-S03 | Verb | sie waren | وَمَا ظَلَمْنَٰهُمْ وَلَٰكِن ⟦كَانُوا۟⟧ هُمُ ٱلظَّٰلِمِينَ | sie waren | Nicht Wir haben ihnen Unrecht getan, sondern sie (selbst) [waren] die Ungerechten.
+F0034-E04 | Verb | sie waren | وَلَنَجْزِيَنَّهُمْ أَجْرَهُم بِأَحْسَنِ مَا ⟦كَانُوا۟⟧ يَعْمَلُونَ | sie pflegten (zu tun) | Und Wir werden ihnen ganz gewiss mit ihrem Lohn das Beste von dem vergelten, was sie zu tun [pflegten].
+F0034-E01 | Verb | sie waren | وَلَهُمْ عَذَابٌ أَلِيمٌۢ بِمَا ⟦كَانُوا۟⟧ يَكْذِبُونَ | sie pflegten (zu tun) | Und für sie wird es schmerzhafte Strafe dafür geben, dass sie zu lügen [pflegten].
+F0035-E01 | Fürwort | für ihn, ihm | وَلَمْ يَكُن ⟦لَّهُۥ⟧ كُفُوًا أَحَدٌۢ | Ihm | und niemand ist [Ihm] jemals gleich.“
+F0035-E03 | Fürwort | für ihn, ihm | وَمَن يَتَّقِ ٱللَّهَ يَجْعَل ⟦لَّهُۥ⟧ مَخْرَجًا | dem | Und wer Allah fürchtet, [dem] schafft Er einen Ausweg
+F0035-E02 | Fürwort | für ihn, ihm | إِنَّا نَحْنُ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا ⟦لَهُۥ⟧ لَحَٰفِظُونَ | ihr | Wahrlich, Wir haben die Ermahnung offenbart, und Wir sind ja fürwahr [ihr] Behüter.
+F0035-E04 | Fürwort | für ihn, ihm | ⟦لَّهُۥ⟧ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ | Ihm | [Ihm] gehört, was in den Himmeln und was auf der Erde ist.
+F0036-E03 | Verb | sie glaubten (oft: die glauben) | يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ⟦ءَامَنُوا۟⟧ مِنكُمْ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَٰتٍ | glauben | Allah erhebt diejenigen unter euch, die [glauben], und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.
+F0036-E04 | Verb | sie glaubten (oft: die glauben) | ٱلَّذِينَ ⟦ءَامَنُوا۟⟧ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ | glauben | Diejenigen, die [glauben] und deren Herzen im Gedenken Allahs Ruhe finden.
+F0036-E01 | Verb | sie glaubten (oft: die glauben) | يَٰٓأَيُّهَا ٱلَّذِينَ ⟦ءَامَنُوا۟⟧ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ | glaubt | O die ihr [glaubt], sucht Hilfe in der Geduld und im Gebet!
+F0036-E02 | Verb | sie glaubten (oft: die glauben) | ٱللَّهُ وَلِىُّ ٱلَّذِينَ ⟦ءَامَنُوا۟⟧ يُخْرِجُهُم مِّنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِ | glauben | Allah ist der Schutzherr derjenigen, die [glauben].
+F0037-E02 | Verhältniswort | darin (weiblich) | مَثَلُ نُورِهِۦ كَمِشْكَوٰةٍ ⟦فِيهَا⟧ مِصْبَاحٌ | in der | Das Gleichnis Seines Lichtes ist das einer Nische, [in der] eine Lampe ist.
+F0037-E03 | Verhältniswort | darin (weiblich) | وَعَدَ ٱللَّهُ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ جَنَّٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ ⟦فِيهَا⟧ | darin | Allah hat den gläubigen Männern und Frauen Gärten versprochen, unter denen Bäche fließen, ewig [darin] zu verweilen.
+F0037-E01 | Verhältniswort | darin (weiblich) | قَالُوٓا۟ أَتَجْعَلُ ⟦فِيهَا⟧ مَن يُفْسِدُ فِيهَا وَيَسْفِكُ ٱلدِّمَآءَ | auf ihr | Sie sagten: „Willst Du [auf ihr] etwa jemanden einsetzen, der auf ihr Unheil stiftet und Blut vergießt?“
+F0037-E04 | Verhältniswort | darin (weiblich) | أُو۟لَٰٓئِكَ أَصْحَٰبُ ٱلنَّارِ هُمْ ⟦فِيهَا⟧ خَٰلِدُونَ | darin | Jene sind Insassen des (Höllen)feuers. Sie werden ewig [darin] verweilen.
+F0038-E02 | Zeitangabe | als (in der Vergangenheit) | ⟦وَإِذْ⟧ قَالَ لُقْمَٰنُ لِٱبْنِهِۦ وَهُوَ يَعِظُهُۥ يَٰبُنَىَّ لَا تُشْرِكْ بِٱللَّهِ | als | Und (gedenke,) [als] Luqman zu seinem Sohn sagte, indem er ihn ermahnte: „O mein lieber Sohn, geselle Allah nichts bei!“
+F0038-E03 | Zeitangabe | als (in der Vergangenheit) | ⟦إِذْ⟧ يَقُولُ لِصَٰحِبِهِۦ لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا | als | als sie beide in der Höhle waren und er [dann] zu seinem Gefährten sagte: „Sei nicht traurig! Wahrlich, Allah ist mit uns!“
+F0038-E04 | Zeitangabe | als (in der Vergangenheit) | رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ ⟦إِذْ⟧ هَدَيْتَنَا | nachdem | „Unser Herr, lasse unsere Herzen nicht abschweifen, [nachdem] Du uns rechtgeleitet hast.“
+F0038-E01 | Zeitangabe | als (in der Vergangenheit) | ⟦وَإِذْ⟧ قَالَ رَبُّكَ لِلْمَلَٰٓئِكَةِ إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً | als | Und [als] dein Herr zu den Engeln sagte: „Wahrlich, Ich werde auf der Erde einen Statthalter einsetzen.“
+F0039-E02 | Verhältniswort | von | إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ ⟦عَنِ⟧ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ | davon | Wahrlich, das Gebet hält [davon] ab, das Schändliche und das Verwerfliche (zu tun).
+F0039-S01 | Verhältniswort | von | إِنَّهُمْ ⟦عَنِ⟧ ٱلسَّمْعِ لَمَعْزُولُونَ | von | Sie sind ja fürwahr [vom] Hören ausgeschlossen.
+F0039-S03 | Verhältniswort | von | وَنَبِّئْهُمْ ⟦عَن⟧ ضَيْفِ إِبْرَٰهِيمَ | über | Und gib ihnen Kunde [über] die Gäste Ibrahims.
+F0039-E04 | Verhältniswort | von | وَيَسْـَٔلُونَكَ ⟦عَنِ⟧ ٱلْمَحِيضِ قُلْ هُوَ أَذًى | nach | Und sie fragen dich [nach] der Menstruation. Sag: „Sie ist ein Leiden.“
+F0040-E04 | Bekräftigung | wahrlich, gewiss | ⟦قَدْ⟧ جَعَلَ ٱللَّهُ لِكُلِّ شَىْءٍ قَدْرًا | gewiss (bereits) | Allah hat [ja bereits] für alles ein Maß festgelegt.
+F0040-E01 | Bekräftigung | wahrlich, gewiss | ⟦قَدْ⟧ أَفْلَحَ ٱلْمُؤْمِنُونَ | ja | Wohl ergeht es [ja] den Gläubigen,
+F0040-E03 | Bekräftigung | wahrlich, gewiss | إِنَّ ٱلنَّاسَ ⟦قَدْ⟧ جَمَعُوا۟ لَكُمْ | gewiss (schon) | „Wahrlich, die Menschen haben sich [ja] gegen euch versammelt.“
+F0040-E02 | Bekräftigung | wahrlich, gewiss | ⟦قَد⟧ تَّبَيَّنَ ٱلرُّشْدُ مِنَ ٱلْغَىِّ | gewiss (schon) | (Der Weg der) Besonnenheit hat sich [nun] klar unterschieden von (dem Weg der) Verirrung.
+F0041-E01 | Verneinung | nicht (Verneinung der Vergangenheit: „hat nicht …“) | ⟦لَمْ⟧ يَلِدْ وَلَمْ يُولَدْ | nicht | Er hat [nicht] gezeugt und ist nicht gezeugt worden,
+F0041-E03 | Verneinung | nicht (Verneinung der Vergangenheit: „hat nicht …“) | وَإِن ⟦لَّمْ⟧ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ | nicht | Und wenn Du uns [nicht] vergibst und Dich unser erbarmst, werden wir ganz gewiss zu den Verlorenen gehören.
+F0041-E02 | Verneinung | nicht (Verneinung der Vergangenheit: „hat nicht …“) | إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ ⟦لَمْ⟧ تُنذِرْهُمْ لَا يُؤْمِنُونَ | nicht | Wahrlich, denjenigen, die ungläubig sind, ist es gleich, ob du sie gewarnt hast oder [nicht] warnst; sie glauben nicht.
+F0041-E04 | Verneinung | nicht (Verneinung der Vergangenheit: „hat nicht …“) | وَمَن ⟦لَّمْ⟧ يَطْعَمْهُ فَإِنَّهُۥ مِنِّىٓ | nicht | Und wer [nicht] davon kostet, der gehört zu mir.
+F0042-S04 | Verhältniswort | auf ihnen, über sie | ⟦عَلَيْهِمْ⟧ نَارٌ مُّؤْصَدَةٌۢ | über ihnen | [Über ihnen] liegt ein (sie) umschließendes Feuer.
+F0042-E03 | Verhältniswort | auf ihnen, über sie | إِنَّ ٱلَّذِينَ قَالُوا۟ رَبُّنَا ٱللَّهُ ثُمَّ ٱسْتَقَٰمُوا۟ تَتَنَزَّلُ ⟦عَلَيْهِمُ⟧ ٱلْمَلَٰٓئِكَةُ | auf sie | Wahrlich, diejenigen, die sagen: „Unser Herr ist Allah“, und sich hierauf recht verhalten, [auf sie] kommen die Engel herab.
+F0042-E01 | Verhältniswort | auf ihnen, über sie | أَلَآ إِنَّ أَوْلِيَآءَ ٱللَّهِ لَا خَوْفٌ ⟦عَلَيْهِمْ⟧ وَلَا هُمْ يَحْزَنُونَ | über | Sicherlich, [über] die Gefolgsleute Allahs soll keine Furcht kommen, noch sollen sie traurig sein.
+F0042-E02 | Verhältniswort | auf ihnen, über sie | وَإِذَا تُلِيَتْ ⟦عَلَيْهِمْ⟧ ءَايَٰتُهُۥ زَادَتْهُمْ إِيمَٰنًا | ihnen | und die, wenn [ihnen] Seine Zeichen verlesen werden, es ihren Glauben mehrt
+F0043-E03 | Hinweiswort | dies, dieser (männlich) | فَلْيَعْبُدُوا۟ رَبَّ ⟦هَٰذَا⟧ ٱلْبَيْتِ | dieses | So sollen sie dem Herrn [dieses] Hauses dienen,
+F0043-E01 | Hinweiswort | dies, dieser (männlich) | إِنَّ ⟦هَٰذَا⟧ ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ | dieser | Wahrlich, [dieser] Quran leitet zu dem, was richtiger ist.
+F0043-E04 | Hinweiswort | dies, dieser (männlich) | ⟦وَهَٰذَا⟧ كِتَٰبٌ أَنزَلْنَٰهُ مُبَارَكٌ | das | Und [das] ist ein Buch, das Wir hinabgesandt haben; ein gesegnetes (Buch).
+F0043-E02 | Hinweiswort | dies, dieser (männlich) | رَبَّنَا مَا خَلَقْتَ ⟦هَٰذَا⟧ بَٰطِلًا | dies | „Unser Herr, Du hast (all) [dies] nicht umsonst erschaffen.“
+F0044-E02 | Hinweiswort | jene, diese | إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ ⟦أُو۟لَٰٓئِكَ⟧ هُمْ خَيْرُ ٱلْبَرِيَّةِ | jene | Wahrlich, diejenigen aber, die glauben und rechtschaffene Werke tun, [jene] sind die besten Geschöpfe.
+F0044-E03 | Hinweiswort | jene, diese | ⟦أُو۟لَٰٓئِكَ⟧ كَٱلْأَنْعَٰمِ بَلْ هُمْ أَضَلُّ | Jene | [Jene] sind wie das Vieh. Vielmehr sind sie noch irregeleiteter!
+F0044-E01 | Hinweiswort | jene, diese | ⟦وَأُو۟لَٰٓئِكَ⟧ هُمُ ٱلْمُفْلِحُونَ | jene | und das sind [jene], denen es wohl ergeht
+F0044-E04 | Hinweiswort | jene, diese | ⟦أُو۟لَٰٓئِكَ⟧ أَصْحَٰبُ ٱلنَّارِ هُمْ فِيهَا خَٰلِدُونَ | Jene | [Jene] sind Insassen des (Höllen)feuers. Sie werden ewig darin verweilen.
+F0045-E04 | Partikel | wahrlich Wir, wahrlich wir | ⟦إِنَّآ⟧ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ | Wahrlich, Wir | [Wahrlich, Wir] haben dir ja Al-Kauthar gegeben.
+F0045-E03 | Partikel | wahrlich Wir, wahrlich wir | يَٰٓأَيُّهَا ٱلنَّاسُ ⟦إِنَّا⟧ خَلَقْنَٰكُم مِّن ذَكَرٍ وَأُنثَىٰ | wahrlich Wir | O ihr Menschen, [Wir] haben euch ja von einem männlichen und einem weiblichen Wesen erschaffen.
+F0045-E01 | Partikel | wahrlich Wir, wahrlich wir | ⟦إِنَّا⟧ نَحْنُ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ | Wahrlich, Wir | [Wahrlich, Wir] haben die Ermahnung offenbart, und Wir sind ja fürwahr ihr Behüter.
+F0045-E02 | Partikel | wahrlich Wir, wahrlich wir | ⟦إِنَّا⟧ لِلَّهِ وَإِنَّآ إِلَيْهِ رَٰجِعُونَ | wahrlich wir | „[Wir] gehören fürwahr Allah, und zu Ihm kehren wir zurück.“
+F0046-E03 | Verb | ihr wart | وَهُوَ مَعَكُمْ أَيْنَ مَا ⟦كُنتُمْ⟧ | ihr auch seid | Und Er ist mit euch, wo immer [ihr auch seid].
+F0046-E04 | Verb | ihr wart | وَأَبْشِرُوا۟ بِٱلْجَنَّةِ ٱلَّتِى ⟦كُنتُمْ⟧ تُوعَدُونَ | ihr wart | „Vernehmt die frohe Botschaft vom (Paradies)garten, der euch [stets] versprochen wurde.“
+F0046-E02 | Verb | ihr wart | قُلْ إِن ⟦كُنتُمْ⟧ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ | ihr seid | Sag: „Wenn [ihr] Allah liebt, dann folgt mir, so wird euch Allah lieben.“
+F0046-E01 | Verb | ihr wart | ⟦كُنتُمْ⟧ خَيْرَ أُمَّةٍ أُخْرِجَتْ لِلنَّاسِ | Ihr seid | [Ihr seid] die beste Gemeinschaft, die für die Menschen hervorgebracht worden ist.
+F0047-E02 | Verb | sie waren ungläubig (oft: die ungläubig sind) | وَجَعَلَ كَلِمَةَ ٱلَّذِينَ ⟦كَفَرُوا۟⟧ ٱلسُّفْلَىٰ وَكَلِمَةُ ٱللَّهِ هِىَ ٱلْعُلْيَا | ungläubig waren | und erniedrigte das Wort derjenigen, die [ungläubig waren], während Allahs Wort (doch) das hohe ist
+F0047-E03 | Verb | sie waren ungläubig (oft: die ungläubig sind) | ثُمَّ ٱلَّذِينَ ⟦كَفَرُوا۟⟧ بِرَبِّهِمْ يَعْدِلُونَ | ungläubig sind | Dennoch setzen diejenigen, die [ungläubig sind], ihrem Herrn (andere) gleich.
+F0047-E01 | Verb | sie waren ungläubig (oft: die ungläubig sind) | إِنَّ ٱلَّذِينَ ⟦كَفَرُوا۟⟧ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ | ungläubig sind | Wahrlich, denjenigen, die [ungläubig sind], ist es gleich, ob du sie gewarnt hast oder nicht warnst; sie glauben nicht.
+F0047-E04 | Verb | sie waren ungläubig (oft: die ungläubig sind) | وَٱلَّذِينَ ⟦كَفَرُوٓا۟⟧ أَوْلِيَآؤُهُمُ ٱلطَّٰغُوتُ | ungläubig sind | Diejenigen aber, die [ungläubig sind], ihre Schutzherren sind die Tawaghit (also die falschen Gottheiten).
+F0048-E01 | Verhältniswort | von ihnen, unter ihnen | ⟦فَمِنْهُمْ⟧ ظَالِمٌ لِّنَفْسِهِۦ وَمِنْهُم مُّقْتَصِدٌ وَمِنْهُمْ سَابِقٌۢ بِٱلْخَيْرَٰتِ بِإِذْنِ ٱللَّهِ | von ihnen | Mancher [von ihnen] tut sich demnach selbst Unrecht, mancher von ihnen zeigt ein gemäßigtes Verhalten, und mancher von ihnen geht mit den guten Dingen mit der Erlaubnis Allahs voran.
+F0048-E04 | Verhältniswort | von ihnen, unter ihnen | ⟦وَمِنْهُم⟧ مَّنْ عَٰهَدَ ٱللَّهَ | unter ihnen | Und [unter ihnen] gibt es manche, die gegenüber Allah eine Verpflichtung eingegangen sind.
+F0048-E03 | Verhältniswort | von ihnen, unter ihnen | ⟦مِّنْهُمُ⟧ ٱلْمُؤْمِنُونَ وَأَكْثَرُهُمُ ٱلْفَٰسِقُونَ | Unter ihnen | [Unter ihnen] gibt es Gläubige, aber die meisten von ihnen sind Frevler.
+F0048-E02 | Verhältniswort | von ihnen, unter ihnen | ⟦مِّنْهُم⟧ مَّن كَلَّمَ ٱللَّهُ | unter ihnen | Und [unter ihnen] gibt es manche, zu denen Allah gesprochen hat.
+F0049-E01 | Partikel | wahrlich er, wahrlich es | ⟦إِنَّهُۥ⟧ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ | Er ist ja | Wahrlich, Allah vergibt die Sünden alle. [Er ist ja] der Allvergebende und der Barmherzige.
+F0049-E02 | Partikel | wahrlich er, wahrlich es | وَلَا تَقْرَبُوا۟ ٱلزِّنَىٰٓ ⟦إِنَّهُۥ⟧ كَانَ فَٰحِشَةً وَسَآءَ سَبِيلًا | Sie ist fürwahr | Und nähert euch nicht der Unzucht. [Sie ist fürwahr] etwas Abscheuliches - und welch ein schlechter Weg!
+F0049-E03 | Partikel | wahrlich er, wahrlich es | وَلَا تَا۟يْـَٔسُوا۟ مِن رَّوْحِ ٱللَّهِ ⟦إِنَّهُۥ⟧ لَا يَا۟يْـَٔسُ مِن رَّوْحِ ٱللَّهِ إِلَّا ٱلْقَوْمُ ٱلْكَٰفِرُونَ | Wahrlich | Und gebt nicht die Hoffnung auf die Erleichterung Allahs auf. [Wahrlich], die Hoffnung auf die Erleichterung Allahs gibt nur das ungläubige Volk auf.
+F0050-E02 | Bekräftigung | gewiss, wahrlich | ⟦لَقَدْ⟧ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ | ja | Wir haben [ja] den Menschen in schönster Gestaltung erschaffen,
+F0050-E04 | Bekräftigung | gewiss, wahrlich | ⟦وَلَقَدْ⟧ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ | ja bereits | Und Wir haben den Quran [ja bereits] leicht zum Bedenken gemacht. Gibt es nun jemanden, der bedenkt?
+F0050-E01 | Bekräftigung | gewiss, wahrlich | ⟦لَّقَدْ⟧ كَانَ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ | ja | Ihr habt [ja] im Gesandten Allahs ein schönes Vorbild.
+F0050-E03 | Bekräftigung | gewiss, wahrlich | ⟦لَقَدْ⟧ جَآءَكُمْ رَسُولٌ مِّنْ أَنفُسِكُمْ | nunmehr | Zu euch ist [nunmehr] ein Gesandter aus euren eigenen Reihen gekommen.
+F0051-E03 | Bedingungswort | wer (im Sinne von: wer auch immer …) | ⟦وَمَن⟧ يُطِعِ ٱللَّهَ وَرَسُولَهُۥ يُدْخِلْهُ جَنَّٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا | Wer | [Wer] nun Allah und Seinem Gesandten gehorcht, den wird Er in Gärten eingehen lassen, durcheilt von Bächen, ewig verweilen sie darin.
+F0051-E02 | Bedingungswort | wer (im Sinne von: wer auch immer …) | ⟦فَمَن⟧ زُحْزِحَ عَنِ ٱلنَّارِ وَأُدْخِلَ ٱلْجَنَّةَ فَقَدْ فَازَ | Wer | [Wer] dann dem (Höllen)feuer entrückt und in den (Paradies)garten eingelassen wird, der hat gewiss einen Erfolg erzielt.
+F0051-E04 | Bedingungswort | wer (im Sinne von: wer auch immer …) | ⟦فَمَنِ⟧ ٱعْتَدَىٰ عَلَيْكُمْ فَٱعْتَدُوا۟ عَلَيْهِ بِمِثْلِ مَا ٱعْتَدَىٰ عَلَيْكُمْ | jemand | Wenn [jemand] nun gegen euch übertritt, dann geht (auch ihr) in gleichem Maß gegen ihn vor, wie er gegen euch übertreten hat.
+F0051-E01 | Bedingungswort | wer (im Sinne von: wer auch immer …) | ⟦فَمَن⟧ يَكْفُرْ بِٱلطَّٰغُوتِ وَيُؤْمِنۢ بِٱللَّهِ فَقَدِ ٱسْتَمْسَكَ بِٱلْعُرْوَةِ ٱلْوُثْقَىٰ | Wer | [Wer] also den Taghut (also die falschen Gottheiten) verleugnet und an Allah glaubt, der hält sich an der festesten Handhabe.
+F0052-S01 | Nomen | Sache, etwas | وَكُلَّ ⟦شَىْءٍ⟧ أَحْصَيْنَٰهُ كِتَٰبًا | Ding, Sache | Und alle [Dinge] haben Wir schriftlich (in einem Buch) erfasst.
+F0052-S04 | Nomen | Sache, etwas | إِنَّا كُلَّ ⟦شَىْءٍ⟧ خَلَقْنَٰهُ بِقَدَرٍ | Ding (mit „jedes“: alles) | Wahrlich, Wir haben [alles] in (bestimmtem) Maß erschaffen.
+F0052-S02 | Nomen | Sache, etwas | أَمْ خُلِقُوا۟ مِنْ غَيْرِ ⟦شَىْءٍ⟧ أَمْ هُمُ ٱلْخَٰلِقُونَ | etwas (mit „ohne“: Nichts) | Oder sind sie etwa aus dem [Nichts] erschaffen worden, oder sind sie (gar) selbst die Schöpfer?
+F0052-E03 | Nomen | Sache, etwas | فَإِن تَنَٰزَعْتُمْ فِى ⟦شَىْءٍ⟧ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ | etwas | Wenn ihr nun miteinander über [etwas] streitet, dann bringt es vor Allah und den Gesandten.
+F0053-E03 | Bedingungswort | wenn (doch) | إِنَّ ٱلَّذِينَ تَدْعُونَ مِن دُونِ ٱللَّهِ لَن يَخْلُقُوا۟ ذُبَابًا ⟦وَلَوِ⟧ ٱجْتَمَعُوا۟ لَهُۥ | auch wenn | Wahrlich, diejenigen, die ihr anstatt Allahs anruft, werden nicht (einmal) eine Fliege erschaffen (können), [auch wenn] sie sich dafür zusammentun.
+F0053-E02 | Bedingungswort | wenn (doch) | ⟦وَلَوْ⟧ ءَامَنَ أَهْلُ ٱلْكِتَٰبِ لَكَانَ خَيْرًا لَّهُم | wenn (… würden) | Und [würden] die Leute der Schrift glauben, wäre es gewiss besser für sie.
+F0053-E01 | Bedingungswort | wenn (doch) | ⟦وَلَوْ⟧ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ | wenn (… wärst du) | [Wärst du] aber grob und hartherzig, wären sie gewiss rings um dich fortgelaufen.
+F0054-E04 | Nomen | die Himmel | هُوَ ٱلَّذِى خَلَقَ ⟦ٱلسَّمَٰوَٰتِ⟧ وَٱلْأَرْضَ فِى سِتَّةِ أَيَّامٍ ثُمَّ ٱسْتَوَىٰ عَلَى ٱلْعَرْشِ | Himmel | Er ist es, Der die [Himmel] und die Erde in sechs Tagen erschuf und Sich hierauf über den Thron erhob.
+F0054-E01 | Nomen | die Himmel | ٱللَّهُ نُورُ ⟦ٱلسَّمَٰوَٰتِ⟧ وَٱلْأَرْضِ | Himmel | Allah ist das Licht der [Himmel] und der Erde.
+F0054-E03 | Nomen | die Himmel | ٱلْحَمْدُ لِلَّهِ ٱلَّذِى خَلَقَ ⟦ٱلسَّمَٰوَٰتِ⟧ وَٱلْأَرْضَ | Himmel | Das Lob gebührt Allah, Der die [Himmel] und die Erde erschaffen hat.
+F0054-E02 | Nomen | die Himmel | إِنَّ فِى خَلْقِ ⟦ٱلسَّمَٰوَٰتِ⟧ وَٱلْأَرْضِ وَٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ لَـَٔايَٰتٍ لِّأُو۟لِى ٱلْأَلْبَٰبِ | Himmel | Wahrlich, in der Schöpfung der [Himmel] und der Erde und in dem Unterschied von Nacht und Tag liegen fürwahr Zeichen für diejenigen, die Verstand besitzen.
+F0055-E03 | Verhältniswort | auf euch, über euch (Mehrzahl) | وَأَتْمَمْتُ ⟦عَلَيْكُمْ⟧ نِعْمَتِى | an euch | Und Meine Gunst [an euch] vollendet.
+F0055-E02 | Verhältniswort | auf euch, über euch (Mehrzahl) | إِنَّ ٱللَّهَ كَانَ ⟦عَلَيْكُمْ⟧ رَقِيبًا | über euch | Wahrlich, Allah wacht [über euch].
+F0055-E04 | Verhältniswort | auf euch, über euch (Mehrzahl) | فَمَنِ ٱعْتَدَىٰ ⟦عَلَيْكُمْ⟧ فَٱعْتَدُوا۟ عَلَيْهِ بِمِثْلِ مَا ٱعْتَدَىٰ عَلَيْكُمْ | gegen euch | Wenn jemand nun [gegen euch] übertritt, dann geht (auch ihr) in gleichem Maß gegen ihn vor, wie er gegen euch übertreten hat.
+F0055-E01 | Verhältniswort | auf euch, über euch (Mehrzahl) | كُتِبَ ⟦عَلَيْكُمُ⟧ ٱلْقِتَالُ | euch | Vorgeschrieben ist [euch] der Kampf.
+F0056-E03 | Zeitangabe | als (es geschah) | ⟦فَلَمَّا⟧ رَأَوْهَا قَالُوٓا۟ إِنَّا لَضَآلُّونَ | Als | [Als] sie ihn aber dann (verbrannt) sahen, sagten sie: „Wir sind ja fürwahr Geirrte gewesen.
+F0056-E04 | Zeitangabe | als (es geschah) | ⟦فَلَمَّآ⟧ أَتَىٰهَا نُودِىَ يَٰمُوسَىٰٓ | Als | [Als] er dann zu ihm kam, wurde ihm zugerufen: „O Musa!
+F0056-E01 | Zeitangabe | als (es geschah) | ⟦وَلَمَّا⟧ بَلَغَ أَشُدَّهُۥٓ ءَاتَيْنَٰهُ حُكْمًا وَعِلْمًا وَكَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ | als | Und [als] er seine Vollreife erlangt hatte, gaben Wir ihm Urteil(skraft) und Wissen. Und auf diese Weise vergelten Wir den Gutes Tuenden.
+F0056-E02 | Zeitangabe | als (es geschah) | ⟦وَلَمَّا⟧ فَصَلَتِ ٱلْعِيرُ قَالَ أَبُوهُمْ إِنِّى لَأَجِدُ رِيحَ يُوسُفَ لَوْلَآ أَن تُفَنِّدُونِ | Als | [Als] nun die Karawane (von Ägypten aus) aufgebrochen war, sagte ihr Vater: „Wahrlich, ich nehme Yusufs Geruch war. Wenn ihr mich nur nicht bezichtigen würdet, Unsinn zu reden!“
+F0057-E03 | Verhältniswort | auf ihm, über ihn | ثُمَّ ٱجْتَبَٰهُ رَبُّهُۥ فَتَابَ ⟦عَلَيْهِ⟧ وَهَدَىٰ | ihm | Hierauf erwählte ihn sein Herr, und so vergab Er [ihm] (und nahm seine Reue an) und leitete (ihn) recht.
+F0057-E02 | Verhältniswort | auf ihm, über ihn | ⟦عَلَيْهِ⟧ تَوَكَّلْتُ وَعَلَيْهِ فَلْيَتَوَكَّلِ ٱلْمُتَوَكِّلُونَ | Auf Ihn | [Auf Ihn] verlasse ich mich; und auf Ihn sollen sich diejenigen verlassen, die sich (auf jemanden) verlassen (wollen).
+F0057-E01 | Verhältniswort | auf ihm, über ihn | فَأَنزَلَ ٱللَّهُ سَكِينَتَهُۥ ⟦عَلَيْهِ⟧ | auf ihn | Da sandte Allah Seine innere Ruhe [auf ihn] herab.
+F0057-E04 | Verhältniswort | auf ihm, über ihn | فَمَنِ ٱعْتَدَىٰ عَلَيْكُمْ فَٱعْتَدُوا۟ ⟦عَلَيْهِ⟧ بِمِثْلِ مَا ٱعْتَدَىٰ عَلَيْكُمْ | gegen ihn | Wenn jemand nun gegen euch übertritt, dann geht (auch ihr) in gleichem Maß [gegen ihn] vor, wie er gegen euch übertreten hat.
+F0058-E04 | Partikel | wahrlich ich | وَلَمَّا فَصَلَتِ ٱلْعِيرُ قَالَ أَبُوهُمْ ⟦إِنِّى⟧ لَأَجِدُ رِيحَ يُوسُفَ لَوْلَآ أَن تُفَنِّدُونِ | Wahrlich, ich | Als nun die Karawane (von Ägypten aus) aufgebrochen war, sagte ihr Vater: „[Wahrlich, ich] nehme Yusufs Geruch war. Wenn ihr mich nur nicht bezichtigen würdet, Unsinn zu reden!“
+F0058-E03 | Partikel | wahrlich ich | ⟦إِنِّىٓ⟧ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ عَظِيمٍ | Wahrlich, ich | „[Wahrlich, ich] fürchte für euch die Strafe eines gewaltigen Tages.“
+F0058-E01 | Partikel | wahrlich ich | ⟦إِنِّى⟧ جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً | Wahrlich, Ich | „[Wahrlich, Ich] werde auf der Erde einen Statthalter einsetzen.“
+F0058-E02 | Partikel | wahrlich ich | ⟦إِنِّىٓ⟧ أَعْلَمُ مَا لَا تَعْلَمُونَ | Wahrlich, Ich | Er sagte: „[Wahrlich, Ich] weiß, was ihr nicht wisst.“
+F0060-E01 | Partikel | nur, wahrlich nur | ⟦إِنَّمَا⟧ ٱلْمُؤْمِنُونَ إِخْوَةٌ | ja fürwahr | Die Gläubigen sind [ja fürwahr] Brüder.
+F0060-E03 | Partikel | nur, wahrlich nur | ⟦إِنَّمَا⟧ يَتَذَكَّرُ أُو۟لُوا۟ ٱلْأَلْبَٰبِ | nur | Jedoch bedenken [nur] diejenigen, die Verstand besitzen.
+F0060-E02 | Partikel | nur, wahrlich nur | ⟦إِنَّمَآ⟧ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ | nur | Sein Befehl, wenn Er etwas will, ist, dazu [nur] zu sagen: „Sei!“, und so ist es.
+F0060-E04 | Partikel | nur, wahrlich nur | ⟦إِنَّمَا⟧ ٱلْمُؤْمِنُونَ ٱلَّذِينَ إِذَا ذُكِرَ ٱللَّهُ وَجِلَتْ قُلُوبُهُمْ | ja | Die (wahren) Gläubigen sind [ja] diejenigen, deren Herzen sich vor Ehrfurcht regen, wenn Allahs gedacht wird.
+F0061-E03 | Partikel | dass | وَبَشِّرِ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ ⟦أَنَّ⟧ لَهُمْ جَنَّٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ | dass | Und verkünde denen, die glauben und rechtschaffene Werke tun, (die frohe Botschaft,) [dass] ihnen Gärten zuteil werden, unter denen Bäche fließen.
+F0061-E01 | Partikel | dass | أَلَمْ تَعْلَمْ ⟦أَنَّ⟧ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ | dass | Weißt du denn nicht, [dass] Allah zu allem die Macht hat?
+F0061-E02 | Partikel | dass | وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ ⟦أَنَّ⟧ ٱللَّهَ مَعَ ٱلْمُتَّقِينَ | dass | Und fürchtet Allah und wisst, [dass] Allah mit den (Allah-)Fürchtenden ist.
+F0062-E03 | Nomen | o (Anrede, z. B. „o ihr Menschen“) | ⟦يَٰٓأَيُّهَا⟧ ٱلنَّاسُ إِنَّا خَلَقْنَٰكُم مِّن ذَكَرٍ وَأُنثَىٰ | O | [O] ihr Menschen, Wir haben euch ja von einem männlichen und einem weiblichen Wesen erschaffen.
+F0062-E04 | Nomen | o (Anrede, z. B. „o ihr Menschen“) | ⟦يَٰٓأَيُّهَا⟧ ٱلنَّاسُ أَنتُمُ ٱلْفُقَرَآءُ إِلَى ٱللَّهِ وَٱللَّهُ هُوَ ٱلْغَنِىُّ ٱلْحَمِيدُ | O | [O] ihr Menschen, ihr seid die Bedürftigen gegenüber Allah; Allah aber ist der Unbedürftige und der Lobenswürdige.
+F0062-E01 | Nomen | o (Anrede, z. B. „o ihr Menschen“) | ⟦يَٰٓأَيُّهَا⟧ ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُمْ | O | [O] ihr Menschen, dient eurem Herrn, Der euch erschaffen hat.
+F0062-E02 | Nomen | o (Anrede, z. B. „o ihr Menschen“) | ⟦يَٰٓأَيُّهَا⟧ ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ | O | [O] die ihr glaubt, sucht Hilfe in der Geduld und im Gebet!
+F0064-E01 | Verhältniswort | darin (männlich) | ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ⟦فِيهِ⟧ | an ihm | Dieses Buch, (und) [an ihm] gibt es keinen Zweifel.
+F0064-E02 | Verhältniswort | darin (männlich) | شَهْرُ رَمَضَانَ ٱلَّذِىٓ أُنزِلَ ⟦فِيهِ⟧ ٱلْقُرْءَانُ | in dem | Der Monat Ramadan ist es, [in dem] der Quran hinabgesandt wurde.
+F0064-E03 | Verhältniswort | darin (männlich) | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَنفِقُوا۟ مِمَّا رَزَقْنَٰكُم مِّن قَبْلِ أَن يَأْتِىَ يَوْمٌ لَّا بَيْعٌ ⟦فِيهِ⟧ | an dem | O die ihr glaubt, gebt aus von dem, womit Wir euch versorgt haben, bevor ein Tag kommt, [an dem] es keinen Verkauf gibt!
+F0065-E02 | Nomen | jeder, alle | إِنَّ ٱللَّهَ كَانَ عَلَىٰ ⟦كُلِّ⟧ شَىْءٍ حَسِيبًا | alles | Wahrlich, Allah ist Abrechner über [alles].
+F0065-E03 | Nomen | jeder, alle | إِنَّكَ عَلَىٰ ⟦كُلِّ⟧ شَىْءٍ قَدِيرٌ | allem | Wahrlich, Du hast zu [allem] die Macht.
+F0065-E01 | Nomen | jeder, alle | أَلَمْ تَعْلَمْ أَنَّ ٱللَّهَ عَلَىٰ ⟦كُلِّ⟧ شَىْءٍ قَدِيرٌ | allem | Weißt du denn nicht, dass Allah zu [allem] die Macht hat?
+F0066-E02 | Verhältniswort | von dem, was | لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ ⟦مِمَّا⟧ تُحِبُّونَ | von dem | Ihr werdet die Güte nicht erreichen, bis ihr [von dem] ausgebt, was euch lieb ist.
+F0066-E01 | Verhältniswort | von dem, was | ⟦وَمِمَّا⟧ رَزَقْنَٰهُمْ يُنفِقُونَ | von dem, womit | und [von dem, womit] Wir sie versorgt haben, ausgeben
+F0066-E03 | Verhältniswort | von dem, was | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَنفِقُوا۟ ⟦مِمَّا⟧ رَزَقْنَٰكُم مِّن قَبْلِ أَن يَأْتِىَ يَوْمٌ لَّا بَيْعٌ فِيهِ | von dem, womit | O die ihr glaubt, gebt aus [von dem, womit] Wir euch versorgt haben, bevor ein Tag kommt, an dem es keinen Verkauf gibt!
+F0067-E03 | Bindewort | oder | ⟦أَمْ⟧ خُلِقُوا۟ مِنْ غَيْرِ شَىْءٍ أَمْ هُمُ ٱلْخَٰلِقُونَ | Oder | [Oder] sind sie etwa aus dem Nichts erschaffen worden, oder sind sie (gar) selbst die Schöpfer?
+F0067-E04 | Bindewort | oder | أَفَلَا يَتَدَبَّرُونَ ٱلْقُرْءَانَ ⟦أَمْ⟧ عَلَىٰ قُلُوبٍ أَقْفَالُهَآ | Oder | Denken sie denn nicht besonnen über den Quran nach? [Oder] sind an (diesen) Herzen deren Verriegelungen (angebracht)?
+F0067-E02 | Bindewort | oder | إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ ⟦أَمْ⟧ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ | oder | Wahrlich, denjenigen, die ungläubig sind, ist es gleich, ob du sie gewarnt hast [oder] nicht warnst; sie glauben nicht.
+F0067-E01 | Bindewort | oder | ⟦أَمْ⟧ حَسِبْتُمْ أَن تَدْخُلُوا۟ ٱلْجَنَّةَ وَلَمَّا يَأْتِكُم مَّثَلُ ٱلَّذِينَ خَلَوْا۟ مِن قَبْلِكُم | Oder | [Oder] meint ihr etwa, dass ihr in den (Paradies)garten eingehen werdet, noch bevor Gleiches über euch gekommen ist, wie über diejenigen, die vor euch dahingegangen sind?
+F0068-E04 | Fürwort | ihr (Mehrzahl) | يَٰٓأَيُّهَا ٱلنَّاسُ ⟦أَنتُمُ⟧ ٱلْفُقَرَآءُ إِلَى ٱللَّهِ وَٱللَّهُ هُوَ ٱلْغَنِىُّ ٱلْحَمِيدُ | ihr | O ihr Menschen, [ihr] seid die Bedürftigen gegenüber Allah; Allah aber ist der Unbedürftige und der Lobenswürdige.
+F0068-E02 | Fürwort | ihr (Mehrzahl) | وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ ⟦وَأَنتُمُ⟧ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ | ihr doch | Und werdet nicht schwach noch seid traurig, wo [ihr doch] die Oberhand haben werdet, wenn ihr (wirklich) gläubig seid.
+F0068-E03 | Fürwort | ihr (Mehrzahl) | وَلَا تَلْبِسُوا۟ ٱلْحَقَّ بِٱلْبَٰطِلِ وَتَكْتُمُوا۟ ٱلْحَقَّ ⟦وَأَنتُمْ⟧ تَعْلَمُونَ | ihr | Und vertuscht nicht das Wahre mit dem Falschen, und verschweigt nicht die Wahrheit, wo [ihr] (es) doch wisst!
+F0068-E01 | Fürwort | ihr (Mehrzahl) | وَٱللَّهُ يَعْلَمُ ⟦وَأَنتُمْ⟧ لَا تَعْلَمُونَ | ihr | Und Allah weiß, [ihr] aber wisst (es) nicht.
+F0069-E01 | Hinweiswort | so, auf diese Weise | ⟦كَذَٰلِكَ⟧ نَجْزِى ٱلْمُحْسِنِينَ | Auf diese Weise | [Auf diese Weise] vergelten Wir den Gutes Tuenden.
+F0069-E02 | Hinweiswort | so, auf diese Weise | وَلَمَّا بَلَغَ أَشُدَّهُۥٓ ءَاتَيْنَٰهُ حُكْمًا وَعِلْمًا ⟦وَكَذَٰلِكَ⟧ نَجْزِى ٱلْمُحْسِنِينَ | auf diese Weise | Und als er seine Vollreife erlangt hatte, gaben Wir ihm Urteil(skraft) und Wissen. Und [auf diese Weise] vergelten Wir den Gutes Tuenden.
+F0069-E03 | Hinweiswort | so, auf diese Weise | ⟦كَذَٰلِكَ⟧ يُبَيِّنُ ٱللَّهُ ءَايَٰتِهِۦ لِلنَّاسِ لَعَلَّهُمْ يَتَّقُونَ | Auf diese Weise | [Auf diese Weise] macht Allah den Menschen Seine Zeichen klar, auf dass sie (Allah) fürchten mögen.
+F0070-E03 | Widerspruch (sondern) | nein, vielmehr, sondern | ⟦بَلْ⟧ تُؤْثِرُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا | Vielmehr | [Vielmehr] zieht ihr das diesseitige Leben vor,
+F0070-E01 | Widerspruch (sondern) | nein, vielmehr, sondern | أُو۟لَٰٓئِكَ كَٱلْأَنْعَٰمِ ⟦بَلْ⟧ هُمْ أَضَلُّ | Vielmehr | Jene sind wie das Vieh. [Vielmehr] sind sie noch irregeleiteter!
+F0070-E02 | Widerspruch (sondern) | nein, vielmehr, sondern | وَلَا تَقُولُوا۟ لِمَن يُقْتَلُ فِى سَبِيلِ ٱللَّهِ أَمْوَٰتٌۢ ⟦بَلْ⟧ أَحْيَآءٌ وَلَٰكِن لَّا تَشْعُرُونَ | Vielmehr | Und sagt nicht über diejenigen, die auf dem Weg Allahs getötet werden, sie seien tot! [Vielmehr] sind sie lebendig; jedoch nehmt ihr es nicht wahr.
+F0071-E01 | Nomen | dein Herr | ٱقْرَأْ بِٱسْمِ ⟦رَبِّكَ⟧ ٱلَّذِى خَلَقَ | deines Herrn | Lies im Namen [deines Herrn], Der erschaffen hat,
+F0071-E02 | Nomen | dein Herr | وَإِلَىٰ ⟦رَبِّكَ⟧ فَٱرْغَب | deinem Herrn | und nach [deinem Herrn], so richte dein Begehren aus.
+F0071-E03 | Nomen | dein Herr | وَيَبْقَىٰ وَجْهُ ⟦رَبِّكَ⟧ ذُو ٱلْجَلَٰلِ وَٱلْإِكْرَامِ | deines Herrn | und bleiben wird (nur) das Angesicht [deines Herrn], Besitzer der Erhabenheit und Ehre.
+F0071-E04 | Nomen | dein Herr | ٱدْعُ إِلَىٰ سَبِيلِ ⟦رَبِّكَ⟧ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ | deines Herrn | Rufe zum Weg [deines Herrn] mit Weisheit und schöner Ermahnung.
+F0072-E04 | Nomen | der Tag | هَٰذَا نُزُلُهُمْ ⟦يَوْمَ⟧ ٱلدِّينِ | am Tag | Das ist ihre gastliche Aufnahme [am Tag] des Gerichts.
+F0072-E03 | Nomen | der Tag | إِنَّ ⟦يَوْمَ⟧ ٱلْفَصْلِ مِيقَٰتُهُمْ أَجْمَعِينَ | der Tag | Wahrlich, [der Tag] der Entscheidung ist ihrer aller festgesetzte Zeit,
+F0072-E01 | Nomen | der Tag | ⟦يَوْمَ⟧ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ | an dem Tag | [an dem Tag], da weder Besitz noch Söhne (jemandem) nützen,
+F0072-E02 | Nomen | der Tag | ثُمَّ إِنَّكُمْ ⟦يَوْمَ⟧ ٱلْقِيَٰمَةِ تُبْعَثُونَ | am Tag | Hierauf werdet ihr fürwahr [am Tag] der Auferstehung auferweckt werden.
+F0073-E02 | Verhältniswort | von euch, unter euch (Mehrzahl) | يَرْفَعِ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ ⟦مِنكُمْ⟧ وَٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ دَرَجَٰتٍ | unter euch | Allah erhebt diejenigen [unter euch], die glauben, und diejenigen, denen das Wissen gegeben worden ist, um Rangstufen.
+F0073-E03 | Verhältniswort | von euch, unter euch (Mehrzahl) | أَطِيعُوا۟ ٱللَّهَ وَأَطِيعُوا۟ ٱلرَّسُولَ وَأُو۟لِى ٱلْأَمْرِ ⟦مِنكُمْ⟧ | unter euch | O die ihr glaubt, gehorcht Allah und gehorcht dem Gesandten und den Befehlshabern [unter euch]!
+F0073-E01 | Verhältniswort | von euch, unter euch (Mehrzahl) | وَلْتَكُن ⟦مِّنكُمْ⟧ أُمَّةٌ يَدْعُونَ إِلَى ٱلْخَيْرِ | aus euch | Und es soll [aus euch] eine Gemeinschaft entstehen, die zum Guten aufruft.
+F0073-E04 | Verhältniswort | von euch, unter euch (Mehrzahl) | فَمَن شَهِدَ ⟦مِنكُمُ⟧ ٱلشَّهْرَ فَلْيَصُمْهُ | von euch | Wer [von euch] nun während dieses Monats anwesend ist, der soll ihn fasten.
+F0074-E01 | Verneinung | nicht (mit „außer“ zusammen: nur) | ⟦إِنْ⟧ أَنتَ إِلَّا نَذِيرٌ | nicht (… außer) | Du bist [nur] ein Warner.
+F0074-S02 | Verneinung | nicht (mit „außer“ zusammen: nur) | ⟦إِنْ⟧ أَنَا۠ إِلَّا نَذِيرٌ مُّبِينٌ | nicht (… außer) | Ich bin [nur] ein deutlicher Warner.
+F0074-E03 | Verneinung | nicht (mit „außer“ zusammen: nur) | مَا هَٰذَا بَشَرًا ⟦إِنْ⟧ هَٰذَآ إِلَّا مَلَكٌ كَرِيمٌ | nicht (… außer) | „Das ist kein Mensch, das ist [nur] ein edler Engel.“
+F0074-E04 | Verneinung | nicht (mit „außer“ zusammen: nur) | ⟦إِنِ⟧ ٱلْحُكْمُ إِلَّا لِلَّهِ | nicht (… außer) | Das Urteil ist [allein] Allahs.
+F0076-E01 | Verb | er will, er wünscht | يَهْدِى ٱللَّهُ لِنُورِهِۦ مَن ⟦يَشَآءُ⟧ | Er will | Allah führt zu Seinem Licht, wen [Er will].
+F0076-E02 | Verb | er will, er wünscht | ذَٰلِكَ فَضْلُ ٱللَّهِ يُؤْتِيهِ مَن ⟦يَشَآءُ⟧ | Er will | Dies ist die Huld Allahs, die Er gewährt, wem [Er will].
+F0076-E03 | Verb | er will, er wünscht | وَٱللَّهُ يَخْتَصُّ بِرَحْمَتِهِۦ مَن ⟦يَشَآءُ⟧ | Er will | Aber Allah zeichnet mit Seiner Barmherzigkeit aus, wen [Er will].
+F0077-S02 | Verneinung | niemals, nicht (Verneinung der Zukunft: „wird nie …“) | إِنَّهُۥ ظَنَّ أَن ⟦لَّن⟧ يَحُورَ | niemals, nicht | Er dachte ja, dass er (nach dem Tod) [nicht] zurückkehren würde.
+F0077-E03 | Verneinung | niemals, nicht (Verneinung der Zukunft: „wird nie …“) | إِنَّ ٱلَّذِينَ تَدْعُونَ مِن دُونِ ٱللَّهِ ⟦لَن⟧ يَخْلُقُوا۟ ذُبَابًا وَلَوِ ٱجْتَمَعُوا۟ لَهُۥ | werden nicht | Wahrlich, diejenigen, die ihr anstatt Allahs anruft, [werden nicht] (einmal) eine Fliege erschaffen (können).
+F0077-E04 | Verneinung | niemals, nicht (Verneinung der Zukunft: „wird nie …“) | قَالَ إِنَّكَ ⟦لَن⟧ تَسْتَطِيعَ مَعِىَ صَبْرًا | nicht | Er (also Al-Khadir) sagte: „Du wirst (es) fürwahr bei mir [nicht] mit Geduld aushalten können.
+F0077-E01 | Verneinung | niemals, nicht (Verneinung der Zukunft: „wird nie …“) | ⟦لَن⟧ تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ | niemals | Ihr werdet die Güte [nicht] erreichen, bis ihr von dem ausgebt, was euch lieb ist.
+F0078-E02 | Ortsangabe | bei, nahe | إِنَّ أَكْرَمَكُمْ ⟦عِندَ⟧ ٱللَّهِ أَتْقَىٰكُمْ | bei | Wahrlich, der Geehrteste von euch [bei] Allah ist der (Allah-)Fürchtendste von euch.
+F0078-E04 | Ortsangabe | bei, nahe | إِنَّ ٱلدِّينَ ⟦عِندَ⟧ ٱللَّهِ ٱلْإِسْلَٰمُ | bei | Wahrlich, die Religion ist [bei] Allah der Islam.
+F0078-E03 | Ortsangabe | bei, nahe | بَلْ أَحْيَآءٌ ⟦عِندَ⟧ رَبِّهِمْ يُرْزَقُونَ | bei | Vielmehr sind sie lebendig [bei] ihrem Herrn und werden versorgt.
+F0078-E01 | Ortsangabe | bei, nahe | فَلَهُمْ أَجْرُهُمْ ⟦عِندَ⟧ رَبِّهِمْ | bei | So haben sie ihren Lohn [bei] ihrem Herrn.
+F0079-E04 | Ausnahme (außer) | außer (Ausnahme) | هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ ⟦إِلَّا⟧ هُوَ | außer dem | Er ist Allah, [außer dem] es keinen Anbetungswürdigen gibt.
+F0079-E01 | Ausnahme (außer) | außer (Ausnahme) | فَشَرِبُوا۟ مِنْهُ ⟦إِلَّا⟧ قَلِيلًا مِّنْهُمْ | bis auf | Da tranken sie davon - [bis auf] wenige von ihnen.
+F0079-E03 | Ausnahme (außer) | außer (Ausnahme) | مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ ⟦إِلَّا⟧ بِإِذْنِهِۦ | außer | Wer ist es denn, der bei Ihm Fürsprache einlegen könnte - [außer] mit Seiner Erlaubnis?
+F0079-E02 | Ausnahme (außer) | außer (Ausnahme) | لَا يُكَلِّفُ ٱللَّهُ نَفْسًا ⟦إِلَّا⟧ وُسْعَهَا | außer | Allah erlegt keiner Seele mehr auf, [als] sie zu leisten vermag.
+F0080-E01 | Nomen | Herr (von …) | ٱلْحَمْدُ لِلَّهِ ⟦رَبِّ⟧ ٱلْعَٰلَمِينَ | Herrn | Das Lob gebührt Allah, dem [Herrn] der Welten(bewohner),
+F0080-E03 | Nomen | Herr (von …) | قَالَ ⟦رَبِّ⟧ ٱشْرَحْ لِى صَدْرِى | Mein Herr | Er sagte: „[Mein Herr], weite mir meine Brust,
+F0080-E02 | Nomen | Herr (von …) | وَقُل ⟦رَّبِّ⟧ زِدْنِى عِلْمًا | Mein Herr | Und sag: „[Mein Herr], mehre mich an Wissen.“
+F0080-E04 | Nomen | Herr (von …) | قُلْ إِنَّ صَلَاتِى وَنُسُكِى وَمَحْيَاىَ وَمَمَاتِى لِلَّهِ ⟦رَبِّ⟧ ٱلْعَٰلَمِينَ | Herrn | Sag: „Wahrlich, mein Gebet und mein (Schlacht)opfer, mein Leben und mein Sterben gehören Allah, dem [Herrn] der Weltenbewohner.
+F0081-E04 | Verhältniswort | zu ihm, hin zu ihm | وَنَحْنُ أَقْرَبُ ⟦إِلَيْهِ⟧ مِنْ حَبْلِ ٱلْوَرِيدِ | ihm | Und Wir sind [ihm] ja näher als seine Halsschlagader.
+F0081-E02 | Verhältniswort | zu ihm, hin zu ihm | ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ثُمَّ ⟦إِلَيْهِ⟧ تُرْجَعُونَ | zu Ihm | Hierauf lässt Er euch sterben und darauf macht Er euch wieder lebendig, und dann werdet ihr [zu Ihm] zurückgebracht.
+F0081-E01 | Verhältniswort | zu ihm, hin zu ihm | إِنَّا لِلَّهِ وَإِنَّآ ⟦إِلَيْهِ⟧ رَٰجِعُونَ | zu Ihm | „Wir gehören fürwahr Allah, und [zu Ihm] kehren wir zurück.“
+F0081-E03 | Verhältniswort | zu ihm, hin zu ihm | ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ ⟦إِلَيْهِ⟧ مِن رَّبِّهِۦ | ihm | Der Gesandte glaubt an das, was [ihm] von seinem Herrn hinabgesandt worden ist.
+F0082-E02 | Nomen | die Menschen | قُلْ أَعُوذُ بِرَبِّ ⟦ٱلنَّاسِ⟧ | Menschen | Sag: „Ich nehme Zuflucht beim Herrn der [Menschen],
+F0082-E04 | Nomen | die Menschen | وَلَٰكِنَّ أَكْثَرَ ⟦ٱلنَّاسِ⟧ لَا يَعْلَمُونَ | Menschen | Aber die meisten [Menschen] wissen nicht.
+F0082-E03 | Nomen | die Menschen | وَٱلْكَٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ⟦ٱلنَّاسِ⟧ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ | den Menschen | und ihren Grimm zurückhalten und [den Menschen] verzeihen. Und Allah liebt die Gutes Tuenden.
+F0082-E01 | Nomen | die Menschen | وَمِنَ ⟦ٱلنَّاسِ⟧ مَن يَقُولُ ءَامَنَّا بِٱللَّهِ | den Menschen | Und unter [den Menschen] gibt es manche, die sagen: „Wir glauben an Allah.“
+F0083-S03 | Verhältniswort | von ihr, davon (weiblich) | أَخْرَجَ ⟦مِنْهَا⟧ مَآءَهَا وَمَرْعَىٰهَا | aus ihr (weiblich) | Er hat [aus ihr] ihr Wasser und ihre Weide hervorkommen lassen.
+F0083-S01 | Verhältniswort | von ihr, davon (weiblich) | ⟦مِنْهَا⟧ خَلَقْنَٰكُمْ | aus ihr (weiblich) | [Aus ihr] haben Wir euch erschaffen
+F0083-E02 | Verhältniswort | von ihr, davon (weiblich) | خَلَقَكُم مِّن نَّفْسٍ وَٰحِدَةٍ وَخَلَقَ ⟦مِنْهَا⟧ زَوْجَهَا | aus ihm | Der euch aus einem einzigen Wesen erschuf, und [aus ihm] erschuf Er seine Gattin.
+F0083-E04 | Verhältniswort | von ihr, davon (weiblich) | وَإِنَّ ⟦مِنْهَا⟧ لَمَا يَشَّقَّقُ فَيَخْرُجُ مِنْهُ ٱلْمَآءُ | von ihnen (manche) | und [andere], die sich spalten, sodass Wasser aus ihnen herausfließt
+F0084-E01 | Verhältniswort | bis | لَن تَنَالُوا۟ ٱلْبِرَّ ⟦حَتَّىٰ⟧ تُنفِقُوا۟ مِمَّا تُحِبُّونَ | bis | Ihr werdet die Güte nicht erreichen, [bis] ihr von dem ausgebt, was euch lieb ist.
+F0084-E03 | Verhältniswort | bis | وَكُلُوا۟ وَٱشْرَبُوا۟ ⟦حَتَّىٰ⟧ يَتَبَيَّنَ لَكُمُ ٱلْخَيْطُ ٱلْأَبْيَضُ مِنَ ٱلْخَيْطِ ٱلْأَسْوَدِ مِنَ ٱلْفَجْرِ | bis | Und esst und trinkt, [bis] sich für euch der weiße vom schwarzen Faden der Morgendämmerung (klar) unterscheidet.
+F0084-E02 | Verhältniswort | bis | وَلَا تَقْرَبُوهُنَّ ⟦حَتَّىٰ⟧ يَطْهُرْنَ | bis | Und nähert euch ihnen nicht, [bis] sie (wieder) rein sind.
+F0085-E03 | Nomen | mein Herr | قَالَ هَٰذَا رَحْمَةٌ مِّن ⟦رَّبِّى⟧ | meinem Herrn | Er sagte: „Das ist eine Barmherzigkeit von [meinem Herrn].“
+F0085-E02 | Nomen | mein Herr | إِنَّ ⟦رَبِّى⟧ لَغَفُورٌ رَّحِيمٌ | mein Herr | Wahrlich, [mein Herr] ist ja allvergebend und barmherzig.
+F0085-E04 | Nomen | mein Herr | قُلْ إِنَّمَا عِلْمُهَا عِندَ ⟦رَبِّى⟧ | meinem Herrn | Sag: „Das Wissen darüber ist fürwahr nur bei [meinem Herrn].“
+F0085-E01 | Nomen | mein Herr | قُلْ إِنَّنِى هَدَىٰنِى ⟦رَبِّىٓ⟧ إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ | mein Herr | Sag: „Wahrlich, mich hat [mein Herr] zu einem geraden Weg geleitet.“
+F0086-E04 | Fragewort | ist …?, sind …?, hat …? (Ja/Nein-Frage) | ⟦هَلْ⟧ أَتَىٰكَ حَدِيثُ ٱلْغَٰشِيَةِ | Ist | [Ist] zu dir die Geschichte der Überdeckenden gekommen?
+F0086-E03 | Fragewort | ist …?, sind …?, hat …? (Ja/Nein-Frage) | ⟦هَلْ⟧ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ | Ist | [Ist] der Lohn des Guten nicht ebenfalls das Gute?
+F0086-E02 | Fragewort | ist …?, sind …?, hat …? (Ja/Nein-Frage) | وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ ⟦فَهَلْ⟧ مِن مُّدَّكِرٍ | Gibt es nun | Und Wir haben den Quran ja bereits leicht zum Bedenken gemacht. [Gibt es nun] jemanden, der bedenkt?
+F0086-E01 | Fragewort | ist …?, sind …?, hat …? (Ja/Nein-Frage) | قُلْ ⟦هَلْ⟧ يَسْتَوِى ٱلَّذِينَ يَعْلَمُونَ وَٱلَّذِينَ لَا يَعْلَمُونَ | Sind etwa | Sag: „[Sind etwa] diejenigen, die wissen, und diejenigen, die nicht wissen, gleich?“
+F0087-E02 | Verhältniswort | von ihm, davon (männlich) | هُوَ ٱلَّذِىٓ أَنزَلَ عَلَيْكَ ٱلْكِتَٰبَ ⟦مِنْهُ⟧ ءَايَٰتٌ مُّحْكَمَٰتٌ | Dazu | Er ist es, Der das Buch (als Offenbarung) auf dich hinabgesandt hat. [Dazu] gehören eindeutige Verse.
+F0087-E03 | Verhältniswort | von ihm, davon (männlich) | وَإِنَّ مِنْهَا لَمَا يَشَّقَّقُ فَيَخْرُجُ ⟦مِنْهُ⟧ ٱلْمَآءُ | aus ihnen | und andere, die sich spalten, sodass Wasser [aus ihnen] herausfließt
+F0087-E01 | Verhältniswort | von ihm, davon (männlich) | فَمَن شَرِبَ ⟦مِنْهُ⟧ فَلَيْسَ مِنِّى | davon | Wer nun [davon] trinkt, gehört nicht zu mir.
+F0088-E04 | Verb | sie glauben | وَٱلَّذِينَ ⟦يُؤْمِنُونَ⟧ بِٱلْـَٔاخِرَةِ يُؤْمِنُونَ بِهِۦ | sie glauben | Und diejenigen, die an das Jenseits [glauben], glauben (auch) daran.
+F0088-E01 | Verb | sie glauben | ٱلَّذِينَ ⟦يُؤْمِنُونَ⟧ بِٱلْغَيْبِ | glauben | die an das Verborgene [glauben]
+F0088-E03 | Verb | sie glauben | وَٱلَّذِينَ ⟦يُؤْمِنُونَ⟧ بِمَآ أُنزِلَ إِلَيْكَ | glauben | und die an das [glauben], was zu dir (an Offenbarung) hinabgesandt worden ist
+F0088-E02 | Verb | sie glauben | إِنَّ ٱلَّذِينَ كَفَرُوا۟ سَوَآءٌ عَلَيْهِمْ ءَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا ⟦يُؤْمِنُونَ⟧ | sie glauben | Wahrlich, denjenigen, die ungläubig sind, ist es gleich, ob du sie gewarnt hast oder nicht warnst; [sie glauben] nicht.
+F0089-E03 | Nomen | der Himmel | وَإِلَى ⟦ٱلسَّمَآءِ⟧ كَيْفَ رُفِعَتْ | Himmel | und zum [Himmel], wie er emporgehoben worden ist,
+F0089-E02 | Nomen | der Himmel | وَمَا يَنزِلُ مِنَ ⟦ٱلسَّمَآءِ⟧ | Himmel | was vom [Himmel] herabkommt und was dorthin aufsteigt
+F0089-E01 | Nomen | der Himmel | وَأَنزَلَ مِنَ ⟦ٱلسَّمَآءِ⟧ مَآءً | Himmel | und vom [Himmel] Wasser herabkommen lässt
+F0089-E04 | Nomen | der Himmel | ثُمَّ ٱسْتَوَىٰٓ إِلَى ⟦ٱلسَّمَآءِ⟧ فَسَوَّىٰهُنَّ سَبْعَ سَمَٰوَٰتٍ | den Himmel | Und Sich danach (mit Seinem Wesen hoch) über [den Himmel] erhob (und diesem zuwandte) und ihn dann zu sieben Himmeln formte.
+F0090-E03 | Nomen | die Erde | هُوَ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ ⟦وَٱلْأَرْضَ⟧ فِى سِتَّةِ أَيَّامٍ ثُمَّ ٱسْتَوَىٰ عَلَى ٱلْعَرْشِ | die Erde | Er ist es, Der die Himmel und [die Erde] in sechs Tagen erschuf und Sich hierauf über den Thron erhob.
+F0090-E02 | Nomen | die Erde | ٱلْحَمْدُ لِلَّهِ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ ⟦وَٱلْأَرْضَ⟧ | die Erde | Das Lob gebührt Allah, Der die Himmel und [die Erde] erschaffen hat.
+F0090-E01 | Nomen | die Erde | ٱلَّذِى جَعَلَ لَكُمُ ⟦ٱلْأَرْضَ⟧ فِرَٰشًا وَٱلسَّمَآءَ بِنَآءً | die Erde | Der euch [die Erde] zu einem Ruhebett und den Himmel zu einem Bau gemacht hat.
+F0090-E04 | Nomen | die Erde | وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ ⟦وَٱلْأَرْضَ⟧ | die Erde | Sein Thronschemel umfasst die Himmel und [die Erde].
+F0091-E03 | Partikel | wahrlich sie | ⟦إِنَّهُمْ⟧ فِتْيَةٌ ءَامَنُوا۟ بِرَبِّهِمْ وَزِدْنَٰهُمْ هُدًى | Wahrlich, sie | [Wahrlich, sie] waren Jünglinge, die an ihren Herrn glaubten und denen Wir noch mehr Rechtleitung verliehen.
+F0091-E01 | Partikel | wahrlich sie | أَلَآ ⟦إِنَّهُمْ⟧ هُمُ ٱلْمُفْسِدُونَ وَلَٰكِن لَّا يَشْعُرُونَ | wahrlich sie | [Gewiss], genau sie sind doch die Unheilstifter, jedoch merken sie (es) nicht.
+F0091-E02 | Partikel | wahrlich sie | أَلَآ ⟦إِنَّهُمْ⟧ هُمُ ٱلسُّفَهَآءُ وَلَٰكِن لَّا يَعْلَمُونَ | wahrlich sie | [Gewiss], genau sie sind doch die Toren, jedoch wissen sie (es) nicht.
+F0092-E01 | Verb | sie wissen | قُلْ هَلْ يَسْتَوِى ٱلَّذِينَ ⟦يَعْلَمُونَ⟧ وَٱلَّذِينَ لَا يَعْلَمُونَ | wissen | Sag: „Sind etwa diejenigen, die [wissen], und diejenigen, die nicht wissen, gleich?“
+F0092-E03 | Verb | sie wissen | وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا ⟦يَعْلَمُونَ⟧ | wissen | Aber die meisten Menschen [wissen] nicht.
+F0092-E02 | Verb | sie wissen | أَلَآ إِنَّهُمْ هُمُ ٱلسُّفَهَآءُ وَلَٰكِن لَّا ⟦يَعْلَمُونَ⟧ | wissen sie | Gewiss, genau sie sind doch die Toren, jedoch [wissen sie] (es) nicht.
+F0093-E03 | Fürwort | für uns, uns | قُل لَّن يُصِيبَنَآ إِلَّا مَا كَتَبَ ٱللَّهُ ⟦لَنَا⟧ | für uns | Sag: „Uns wird nur das treffen, was Allah [für uns] geschrieben hat.“
+F0093-E02 | Fürwort | für uns, uns | وَإِن لَّمْ تَغْفِرْ ⟦لَنَا⟧ وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَٰسِرِينَ | uns | Und wenn Du [uns] nicht vergibst und Dich unser erbarmst, werden wir ganz gewiss zu den Verlorenen gehören.
+F0093-E01 | Fürwort | für uns, uns | رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ ⟦لَنَا⟧ مِن لَّدُنكَ رَحْمَةً | uns | „Unser Herr, lasse unsere Herzen nicht abschweifen, nachdem Du uns rechtgeleitet hast, und schenke [uns] Erbarmen von Dir.“
+F0093-E04 | Fürwort | für uns, uns | وَٱعْفُ عَنَّا وَٱغْفِرْ ⟦لَنَا⟧ وَٱرْحَمْنَآ | uns | Verzeihe uns, vergib [uns] und erbarme Dich unser!
+F0094-E03 | Nomen | außer, anstelle von | لَيْسَ لَهَا مِن ⟦دُونِ⟧ ٱللَّهِ كَاشِفَةٌ | außer | niemand [außer] Allah kann sie (also die Stunde) beheben.
+F0094-E04 | Nomen | außer, anstelle von | وَٱتَّخَذُوا۟ مِن ⟦دُونِ⟧ ٱللَّهِ ءَالِهَةً لَّعَلَّهُمْ يُنصَرُونَ | anstatt | Und sie haben sich [anstatt] Allahs (andere) Angebetete genommen, auf dass sie Unterstützung finden mögen.
+F0094-E02 | Nomen | außer, anstelle von | إِنَّ ٱلَّذِينَ تَدْعُونَ مِن ⟦دُونِ⟧ ٱللَّهِ لَن يَخْلُقُوا۟ ذُبَابًا وَلَوِ ٱجْتَمَعُوا۟ لَهُۥ | anstatt | Wahrlich, diejenigen, die ihr [anstatt] Allahs anruft, werden nicht (einmal) eine Fliege erschaffen (können).
+F0094-E01 | Nomen | außer, anstelle von | وَمِنَ ٱلنَّاسِ مَن يَتَّخِذُ مِن ⟦دُونِ⟧ ٱللَّهِ أَندَادًا | außer | Und unter den Menschen gibt es manche, die [außer] Allah andere als Seinesgleichen annehmen.
+F0095-E02 | Verb | ihr tut (Mehrzahl) | وَٱللَّهُ بِمَا ⟦تَعْمَلُونَ⟧ خَبِيرٌ | ihr tut | Und Allah ist dessen, was [ihr tut], kundig.
+F0095-E01 | Verb | ihr tut (Mehrzahl) | وَٱللَّهُ بِمَا ⟦تَعْمَلُونَ⟧ بَصِيرٌ | ihr tut | Und Allah ist sehend über das, was [ihr tut].
+F0095-E03 | Verb | ihr tut (Mehrzahl) | وَمَا ٱللَّهُ بِغَٰفِلٍ عَمَّا ⟦تَعْمَلُونَ⟧ | ihr tut | Und Allah ist nicht unachtsam dessen, was [ihr tut].
+F0096-E02 | Nomen | das Buch, die Schrift | ٱتْلُ مَآ أُوحِىَ إِلَيْكَ مِنَ ⟦ٱلْكِتَٰبِ⟧ | Buch | Rezitiere, was dir vom [Buch] (als Offenbarung) eingegeben wurde.
+F0096-E04 | Nomen | das Buch, die Schrift | تِلْكَ ءَايَٰتُ ⟦ٱلْكِتَٰبِ⟧ ٱلْمُبِينِ | Buches | Dies sind die Zeichen des deutlichen [Buches].
+F0096-E03 | Nomen | das Buch, die Schrift | هُوَ ٱلَّذِىٓ أَنزَلَ عَلَيْكَ ٱلْكِتَٰبَ مِنْهُ ءَايَٰتٌ مُّحْكَمَٰتٌ هُنَّ أُمُّ ⟦ٱلْكِتَٰبِ⟧ | Buches | Er ist es, Der das Buch (als Offenbarung) auf dich hinabgesandt hat. Dazu gehören eindeutige Verse - sie sind der Kern des [Buches].
+F0096-E01 | Nomen | das Buch, die Schrift | وَلَوْ ءَامَنَ أَهْلُ ⟦ٱلْكِتَٰبِ⟧ لَكَانَ خَيْرًا لَّهُم | Schrift | Und würden die Leute der [Schrift] glauben, wäre es gewiss besser für sie.
+F0097-E03 | Nomen | ihr Herr (Mehrzahl) | وَعَلَىٰ ⟦رَبِّهِمْ⟧ يَتَوَكَّلُونَ | ihren Herrn | und die sich auf [ihren Herrn] verlassen
+F0097-E04 | Nomen | ihr Herr (Mehrzahl) | بَلْ أَحْيَآءٌ عِندَ ⟦رَبِّهِمْ⟧ يُرْزَقُونَ | ihrem Herrn | Vielmehr sind sie lebendig bei [ihrem Herrn] und werden versorgt.
+F0097-E01 | Nomen | ihr Herr (Mehrzahl) | أُو۟لَٰٓئِكَ عَلَىٰ هُدًى مِّن ⟦رَّبِّهِمْ⟧ | ihrem Herrn | Jene befinden sich auf einer Rechtleitung von [ihrem Herrn].
+F0097-E02 | Nomen | ihr Herr (Mehrzahl) | فَلَهُمْ أَجْرُهُمْ عِندَ ⟦رَبِّهِمْ⟧ | ihrem Herrn | So haben sie ihren Lohn bei [ihrem Herrn].
+F0098-E03 | Nomen | nach | وَلَا تَكُونُوا۟ كَٱلَّذِينَ تَفَرَّقُوا۟ وَٱخْتَلَفُوا۟ مِنۢ ⟦بَعْدِ⟧ مَا جَآءَهُمُ ٱلْبَيِّنَٰتُ وَأُو۟لَٰٓئِكَ لَهُمْ عَذَابٌ عَظِيمٌ | nachdem | Und seid nicht wie jene, die auseinander gingen und uneinig wurden, [nachdem] die klaren Beweise zu ihnen gekommen waren. Und für jene gibt es gewaltige Strafe.
+F0098-E01 | Nomen | nach | ثُمَّ بَعَثْنَٰكُم مِّنۢ ⟦بَعْدِ⟧ مَوْتِكُمْ لَعَلَّكُمْ تَشْكُرُونَ | nach | Hierauf erweckten Wir euch [nach] eurem Tod (erneut zum Leben), auf dass ihr dankbar sein möget.
+F0098-E02 | Nomen | nach | ثُمَّ قَسَتْ قُلُوبُكُم مِّنۢ ⟦بَعْدِ⟧ ذَٰلِكَ | nach | Danach verhärteten sich dann ([nach] alledem) eure Herzen.
+F0099-E03 | Verhältniswort | zu dir (Einzahl) | ٱتْلُ مَآ أُوحِىَ ⟦إِلَيْكَ⟧ مِنَ ٱلْكِتَٰبِ | dir | Rezitiere, was [dir] vom Buch (als Offenbarung) eingegeben wurde.
+F0099-E01 | Verhältniswort | zu dir (Einzahl) | وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ ⟦إِلَيْكَ⟧ | zu dir | und die an das glauben, was [zu dir] (an Offenbarung) hinabgesandt worden ist
+F0099-E02 | Verhältniswort | zu dir (Einzahl) | وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا ⟦وَإِلَيْكَ⟧ ٱلْمَصِيرُ | zu Dir | „Gewähre uns Deine Vergebung, unser Herr, und [zu Dir] ist die Rückkehr.“
+F0100-E03 | Nomen | eine Strafe | وَلَا تَكُونُوا۟ كَٱلَّذِينَ تَفَرَّقُوا۟ وَٱخْتَلَفُوا۟ مِنۢ بَعْدِ مَا جَآءَهُمُ ٱلْبَيِّنَٰتُ وَأُو۟لَٰٓئِكَ لَهُمْ ⟦عَذَابٌ⟧ عَظِيمٌ | Strafe | Und seid nicht wie jene, die auseinander gingen und uneinig wurden, nachdem die klaren Beweise zu ihnen gekommen waren. Und für jene gibt es gewaltige [Strafe].
+F0100-E02 | Nomen | eine Strafe | وَلَهُمْ ⟦عَذَابٌ⟧ عَظِيمٌ | Strafe | Und für sie wird es eine gewaltige [Strafe] geben.
+F0100-E01 | Nomen | eine Strafe | وَلَهُمْ ⟦عَذَابٌ⟧ أَلِيمٌۢ | Strafe | Und für sie wird es schmerzhafte [Strafe] geben.
+F0100-E04 | Nomen | eine Strafe | وَلِلْكَٰفِرِينَ ⟦عَذَابٌ⟧ أَلِيمٌ | Strafe | Und den Ungläubigen steht eine schmerzhafte [Strafe] zu.
+F0101-E03 | Fürwort | wir | ⟦وَنَحْنُ⟧ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ ٱلْوَرِيدِ | Wir | Und [Wir] sind ihm ja näher als seine Halsschlagader.
+F0101-E01 | Fürwort | wir | إِنَّا ⟦نَحْنُ⟧ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ | wir | Wahrlich, [Wir] haben die Ermahnung offenbart, und Wir sind ja fürwahr ihr Behüter.
+F0101-E02 | Fürwort | wir | قَالُوٓا۟ إِنَّمَا ⟦نَحْنُ⟧ مُصْلِحُونَ | Wir | Sie sagen: „[Wir] sind ja nur Heilstifter.“
+F0102-E03 | Verb | sie sagen | أَمْ ⟦يَقُولُونَ⟧ نَحْنُ جَمِيعٌ مُّنتَصِرٌ | sagen sie | Oder [sagen sie]: „Wir halten zusammen und werden siegen?“
+F0102-E02 | Verb | sie sagen | وَأَنَّهُمْ ⟦يَقُولُونَ⟧ مَا لَا يَفْعَلُونَ | sie sagen | und dass [sie sagen], was sie nicht tun?
+F0102-E01 | Verb | sie sagen | سُبْحَٰنَهُۥ وَتَعَٰلَىٰ عَمَّا ⟦يَقُولُونَ⟧ عُلُوًّا كَبِيرًا | sie sagen | Gepriesen und erhaben ist Er über das, was [sie sagen], überaus hoch erhaben (ist Er)!
+F0103-E02 | Fragewort | wie | وَإِلَى ٱلسَّمَآءِ ⟦كَيْفَ⟧ رُفِعَتْ | wie | und zum Himmel, [wie] er emporgehoben worden ist,
+F0103-E03 | Fragewort | wie | مَا لَكُمْ ⟦كَيْفَ⟧ تَحْكُمُونَ | Wie | Was ist mit euch? [Wie] urteilt ihr?
+F0103-E01 | Fragewort | wie | ⟦كَيْفَ⟧ تَكْفُرُونَ بِٱللَّهِ | Wie | [Wie] könnt ihr Allah verleugnen?
+F0104-E02 | Nomen | das Buch, die Schrift | ثُمَّ أَوْرَثْنَا ⟦ٱلْكِتَٰبَ⟧ ٱلَّذِينَ ٱصْطَفَيْنَا مِنْ عِبَادِنَا | das Buch | Hierauf haben Wir [das Buch] denjenigen von Unseren Dienern zum Erbe gegeben, die Wir auserwählten.
+F0104-E01 | Nomen | das Buch, die Schrift | هُوَ ٱلَّذِىٓ أَنزَلَ عَلَيْكَ ⟦ٱلْكِتَٰبَ⟧ | das Buch | Er ist es, Der [das Buch] (als Offenbarung) auf dich hinabgesandt hat.
+F0104-E03 | Nomen | das Buch, die Schrift | أَتَأْمُرُونَ ٱلنَّاسَ بِٱلْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ وَأَنتُمْ تَتْلُونَ ⟦ٱلْكِتَٰبَ⟧ أَفَلَا تَعْقِلُونَ | die Schrift | Ordnet ihr denn den Menschen die Frömmigkeit an, während ihr euch selbst vergesst, wo ihr doch [die Schrift] lest? Begreift ihr denn nicht?
+F0105-E02 | Bezugswort | für diejenigen, die | ⟦وَلِلَّذِينَ⟧ كَفَرُوا۟ بِرَبِّهِمْ عَذَابُ جَهَنَّمَ وَبِئْسَ ٱلْمَصِيرُ | für diejenigen, die | Und [für diejenigen, die] ihren Herrn verleugnen, wird es die Strafe der Hölle geben - und wie schlimm ist dieser Ausgang!
+F0105-E01 | Bezugswort | für diejenigen, die | وَلَأَجْرُ ٱلْـَٔاخِرَةِ خَيْرٌ ⟦لِّلَّذِينَ⟧ ءَامَنُوا۟ وَكَانُوا۟ يَتَّقُونَ | für diejenigen, die | Und der Lohn des Jenseits ist gewiss besser [für diejenigen, die] glauben und (Allah) fürchten.
+F0105-E03 | Bezugswort | für diejenigen, die | قُل ⟦لِّلَّذِينَ⟧ كَفَرُوا۟ سَتُغْلَبُونَ وَتُحْشَرُونَ إِلَىٰ جَهَنَّمَ وَبِئْسَ ٱلْمِهَادُ | zu denjenigen, die | Sag [zu denjenigen, die] ungläubig sind: „Ihr werdet besiegt und zur Hölle versammelt werden - und welch eine schlimme Lagerstätte!“
+F0106-E01 | Ortsangabe | zwischen, unter | فَأَصْلِحُوا۟ ⟦بَيْنَ⟧ أَخَوَيْكُمْ | zwischen | So stiftet Frieden [zwischen] euren beiden Brüdern.
+F0106-E03 | Ortsangabe | zwischen, unter | يَعْلَمُ مَا ⟦بَيْنَ⟧ أَيْدِيهِمْ وَمَا خَلْفَهُمْ | vor ihnen | Er weiß, was [vor ihnen] und was hinter ihnen liegt.
+F0106-E02 | Ortsangabe | zwischen, unter | لَا نُفَرِّقُ ⟦بَيْنَ⟧ أَحَدٍ مِّن رُّسُلِهِۦ | zwischen | Wir machen keinen Unterschied [zwischen] Seinen Gesandten.
+F0107-E03 | Fürwort | damit, mit ihr (weiblich) | أَفَلَمْ يَسِيرُوا۟ فِى ٱلْأَرْضِ فَتَكُونَ لَهُمْ قُلُوبٌ يَعْقِلُونَ بِهَآ أَوْ ءَاذَانٌ يَسْمَعُونَ ⟦بِهَا⟧ | mit ihnen, damit | Sind sie denn nicht auf der Erde umhergereist, so dass sie Herzen bekommen, mit denen sie begreifen, oder Ohren, [mit denen] sie hören?
+F0107-E01 | Fürwort | damit, mit ihr (weiblich) | لَهُمْ قُلُوبٌ لَّا يَفْقَهُونَ ⟦بِهَا⟧ | mit denen | Sie haben Herzen, [mit denen] sie nicht verstehen.
+F0107-E02 | Fürwort | damit, mit ihr (weiblich) | وَلَهُمْ ءَاذَانٌ لَّا يَسْمَعُونَ ⟦بِهَآ⟧ | mit denen | Und sie haben Ohren, [mit denen] sie nicht hören.
+F0108-E03 | Verb | wir waren | ⟦وَكُنَّا⟧ نَخُوضُ مَعَ ٱلْخَآئِضِينَ | wir pflegten (zu tun) | und [wir pflegten] auf schweifende Reden mit denjenigen einzugehen, die solche führten,
+F0108-E02 | Verb | wir waren | فَأَغْوَيْنَٰكُمْ إِنَّا ⟦كُنَّا⟧ غَٰوِينَ | wir waren | Da haben wir euch in Verirrung fallen lassen, denn [wir waren] ja selbst in Verirrung gefallen.
+F0108-E01 | Verb | wir waren | وَمَا ⟦كُنَّا⟧ ظَٰلِمِينَ | sind Wir | Und nie [sind Wir] Ungerechte.
+F0109-E03 | Verneinung | hat … nicht?, haben … nicht? | ⟦أَلَمْ⟧ يَجِدْكَ يَتِيمًا فَـَٔاوَىٰ | nicht? (Frage) | Hat Er dich [(denn) nicht] als Waisenkind gefunden und (dir) dann Zuflucht verschafft
+F0109-E02 | Verneinung | hat … nicht?, haben … nicht? | ⟦أَلَمْ⟧ نَجْعَلِ ٱلْأَرْضَ مِهَٰدًا | nicht? (Frage) | Haben Wir [denn nicht] die Erde zu einer Lagerstatt gemacht
+F0109-E01 | Verneinung | hat … nicht?, haben … nicht? | ⟦أَلَمْ⟧ تَعْلَمْ أَنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ | nicht? (Frage) | Weißt du [denn nicht], dass Allah zu allem die Macht hat?
+F0110-E03 | Nomen | eine Sache, etwas | إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ ⟦شَيْـًٔا⟧ أَن يَقُولَ لَهُۥ كُن فَيَكُونُ | etwas | Sein Befehl, wenn Er [etwas] will, ist, dazu nur zu sagen: „Sei!“, und so ist es.
+F0110-E01 | Nomen | eine Sache, etwas | وَعَسَىٰٓ أَن تَكْرَهُوا۟ ⟦شَيْـًٔا⟧ وَهُوَ خَيْرٌ لَّكُمْ | etwas | Aber vielleicht ist euch [etwas] zuwider, während es gut für euch ist.
+F0110-E02 | Nomen | eine Sache, etwas | وَعَسَىٰٓ أَن تُحِبُّوا۟ ⟦شَيْـًٔا⟧ وَهُوَ شَرٌّ لَّكُمْ | etwas | Und vielleicht ist euch [etwas] lieb, während es schlecht für euch ist.
+F0111-E02 | Nomen | mit der Wahrheit | بَلْ جَآءَ ⟦بِٱلْحَقِّ⟧ وَصَدَّقَ ٱلْمُرْسَلِينَ | mit der Wahrheit | Vielmehr ist er [mit der Wahrheit] gekommen und hat die Gesandten bestätigt.
+F0111-E03 | Nomen | mit der Wahrheit | نَّحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُم ⟦بِٱلْحَقِّ⟧ | der Wahrheit entsprechend | Wir berichten dir ihre Geschichte [der Wahrheit entsprechend].
+F0111-E01 | Nomen | mit der Wahrheit | وَأَتَيْنَٰكَ ⟦بِٱلْحَقِّ⟧ وَإِنَّا لَصَٰدِقُونَ | mit der Gewissheit | Und wir sind zu dir [mit der Gewissheit] gekommen, und wir sind ja die Wahrheitssagenden.
+F0112-E02 | Verb | er machte, er setzte | ⟦وَجَعَلَ⟧ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً | gesetzt | Und Er hat Zuneigung und Barmherzigkeit zwischen euch [gesetzt].
+F0112-E03 | Verb | er machte, er setzte | ٱلْحَمْدُ لِلَّهِ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ⟦وَجَعَلَ⟧ ٱلظُّلُمَٰتِ وَٱلنُّورَ | gemacht hat | Das Lob gebührt Allah, Der die Himmel und die Erde erschaffen und die Finsternisse und das Licht [gemacht hat].
+F0112-E01 | Verb | er machte, er setzte | ٱلَّذِى ⟦جَعَلَ⟧ لَكُمُ ٱلْأَرْضَ فِرَٰشًا وَٱلسَّمَآءَ بِنَآءً | gemacht hat | Der euch die Erde zu einem Ruhebett und den Himmel zu einem Bau [gemacht hat].
+F0113-E02 | Verhältniswort | von ihnen | فَتَوَلَّ ⟦عَنْهُمْ⟧ حَتَّىٰ حِينٍ | von ihnen | So kehre dich für eine gewisse Zeit [von ihnen] ab
+F0113-E03 | Verhältniswort | von ihnen | فَأَعْرِضْ ⟦عَنْهُمْ⟧ وَٱنتَظِرْ إِنَّهُم مُّنتَظِرُونَ | von ihnen | So wende dich ab [von ihnen] und warte ab; sie warten ebenfalls ab.
+F0113-E01 | Verhältniswort | von ihnen | فَٱعْفُ ⟦عَنْهُمْ⟧ وَٱسْتَغْفِرْ لَهُمْ | (von) ihnen | So verzeihe [ihnen], bitte für sie um Vergebung.
+F0114-E01 | Nomen | die Gläubigen | وَيُبَشِّرُ ⟦ٱلْمُؤْمِنِينَ⟧ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّٰلِحَٰتِ | den Gläubigen | Und verkündet [den Gläubigen], die rechtschaffene Werke tun, dass es für sie großen Lohn geben wird.
+F0114-E02 | Nomen | die Gläubigen | وَعَدَ ٱللَّهُ ⟦ٱلْمُؤْمِنِينَ⟧ وَٱلْمُؤْمِنَٰتِ جَنَّٰتٍ | den gläubigen Männern | Allah hat [den gläubigen Männern] und Frauen Gärten versprochen.
+F0114-E03 | Nomen | die Gläubigen | أَذِلَّةٍ عَلَى ⟦ٱلْمُؤْمِنِينَ⟧ | den Gläubigen | (die) bescheiden gegenüber [den Gläubigen], mächtig (auftretend) gegenüber den Ungläubigen sind
+F0115-E01 | Adjektiv | die Welt, das Diesseits | بَلْ تُؤْثِرُونَ ٱلْحَيَوٰةَ ⟦ٱلدُّنْيَا⟧ | diesseitige | Vielmehr zieht ihr das [diesseitige] Leben vor,
+F0115-E03 | Adjektiv | die Welt, das Diesseits | وَءَاثَرَ ٱلْحَيَوٰةَ ⟦ٱلدُّنْيَا⟧ | diesseitige | und das [diesseitige] Leben vorgezogen hat,
+F0115-E02 | Adjektiv | die Welt, das Diesseits | وَمَا ٱلْحَيَوٰةُ ⟦ٱلدُّنْيَآ⟧ إِلَّا مَتَٰعُ ٱلْغُرُورِ | diesseitige | Und das [diesseitige] Leben ist ja nur ein trügerischer Genuss.
+F0116-E01 | Verb | sie taten (oft: die tun) | إِنَّ ٱلَّذِينَ ءَامَنُوا۟ ⟦وَعَمِلُوا۟⟧ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ | tun | Wahrlich, diejenigen aber, die glauben und rechtschaffene Werke [tun], jene sind die besten Geschöpfe.
+F0116-E03 | Verb | sie taten (oft: die tun) | ٱلَّذِينَ ءَامَنُوا۟ ⟦وَعَمِلُوا۟⟧ ٱلصَّٰلِحَٰتِ طُوبَىٰ لَهُمْ وَحُسْنُ مَـَٔابٍ | tun | Diejenigen, die glauben und rechtschaffene Werke [tun] - Glückseligkeit für sie, und (sie werden) eine schöne Heimstätte erhalten.
+F0116-E02 | Verb | sie taten (oft: die tun) | وَبَشِّرِ ٱلَّذِينَ ءَامَنُوا۟ ⟦وَعَمِلُوا۟⟧ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ جَنَّٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ | tun | Und verkünde denen, die glauben und rechtschaffene Werke [tun], (die frohe Botschaft,) dass ihnen Gärten zuteil werden.
+F0117-E03 | Verb | er weiß | وَٱللَّهُ ⟦يَعْلَمُ⟧ مَا تَصْنَعُونَ | weiß | Und Allah [weiß], was ihr macht.
+F0117-E01 | Verb | er weiß | وَٱللَّهُ ⟦يَعْلَمُ⟧ وَأَنتُمْ لَا تَعْلَمُونَ | weiß | Und Allah [weiß], ihr aber wisst (es) nicht.
+F0117-E02 | Verb | er weiß | ⟦يَعْلَمُ⟧ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ | Er weiß | [Er weiß], was vor ihnen und was hinter ihnen liegt.
+F0118-E02 | Nomen | unser Herr! | ⟦رَبَّنَا⟧ مَا خَلَقْتَ هَٰذَا بَٰطِلًا | Unser Herr | „[Unser Herr], Du hast (all) dies nicht umsonst erschaffen.“
+F0118-E01 | Nomen | unser Herr! | ⟦رَبَّنَآ⟧ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً | Unser Herr | „[Unser Herr], gib uns im Diesseits Gutes und im Jenseits Gutes.“
+F0118-E03 | Nomen | unser Herr! | ⟦رَبَّنَا⟧ لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا | Unser Herr | „[Unser Herr], belange uns nicht, wenn wir (etwas) vergessen oder einen Fehler begehen.“
+F0119-E01 | Nomen | der Weg (von …) | ٱدْعُ إِلَىٰ ⟦سَبِيلِ⟧ رَبِّكَ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ | Weg | Rufe zum [Weg] deines Herrn mit Weisheit und schöner Ermahnung.
+F0119-E03 | Nomen | der Weg (von …) | وَلَا تَحْسَبَنَّ ٱلَّذِينَ قُتِلُوا۟ فِى ⟦سَبِيلِ⟧ ٱللَّهِ أَمْوَٰتًۢا | Weg | Und meine ja nicht, diejenigen, die auf dem [Weg] Allahs getötet wurden, seien (wirklich) tot.
+F0119-E02 | Nomen | der Weg (von …) | وَلَا تَقُولُوا۟ لِمَن يُقْتَلُ فِى ⟦سَبِيلِ⟧ ٱللَّهِ أَمْوَٰتٌۢ بَلْ أَحْيَآءٌ وَلَٰكِن لَّا تَشْعُرُونَ | Weg | Und sagt nicht über diejenigen, die auf dem [Weg] Allahs getötet werden, sie seien tot! Vielmehr sind sie lebendig; jedoch nehmt ihr es nicht wahr.
+F0120-E01 | Fürwort | du (Einzahl) | إِنْ ⟦أَنتَ⟧ إِلَّا نَذِيرٌ | Du | [Du] bist nur ein Warner.
+F0120-E02 | Fürwort | du (Einzahl) | إِنَّكَ ⟦أَنتَ⟧ ٱلْوَهَّابُ | Du | [Du] bist ja der unablässig Schenkende.
+F0120-E03 | Fürwort | du (Einzahl) | ⟦أَنتَ⟧ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ | Du | [Du] bist unser Schutzherr, so verhilf uns zum Sieg über das ungläubige Volk!
+F0121-E01 | Fürwort | für dich, dir (Einzahl) | وَرَفَعْنَا ⟦لَكَ⟧ ذِكْرَكَ | dir | und [dir] dein Ansehen erhöht?
+F0121-E02 | Fürwort | für dich, dir (Einzahl) | إِنَّا فَتَحْنَا ⟦لَكَ⟧ فَتْحًا مُّبِينًا | dir | Wahrlich, Wir haben [dir] einen deutlichen Sieg verliehen,
+F0121-E03 | Fürwort | für dich, dir (Einzahl) | وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ ⟦لَكَ⟧ | dir, für Dich | wo wir Dich doch lobpreisen und [Deine] Heiligkeit rühmen
+F0122-E03 | Nomen | das Feuer | فَمَن زُحْزِحَ عَنِ ⟦ٱلنَّارِ⟧ وَأُدْخِلَ ٱلْجَنَّةَ فَقَدْ فَازَ | (Höllen)feuer | Wer dann dem [(Höllen)feuer] entrückt und in den (Paradies)garten eingelassen wird, der hat gewiss einen Erfolg erzielt.
+F0122-E01 | Nomen | das Feuer | وَقِنَا عَذَابَ ⟦ٱلنَّارِ⟧ | (Höllen)feuers | „Und bewahre uns vor der Strafe des [(Höllen)feuers]!“
+F0122-E02 | Nomen | das Feuer | أُو۟لَٰٓئِكَ أَصْحَٰبُ ⟦ٱلنَّارِ⟧ هُمْ فِيهَا خَٰلِدُونَ | (Höllen)feuers | Jene sind Insassen des [(Höllen)feuers]. Sie werden ewig darin verweilen.
+F0123-E02 | Nomen | die Auferstehung (Tag der Auferstehung) | لَآ أُقْسِمُ بِيَوْمِ ⟦ٱلْقِيَٰمَةِ⟧ | Auferstehung | Nein! Ich schwöre beim Tag der [Auferstehung].
+F0123-E01 | Nomen | die Auferstehung (Tag der Auferstehung) | ثُمَّ إِنَّكُمْ يَوْمَ ⟦ٱلْقِيَٰمَةِ⟧ تُبْعَثُونَ | Auferstehung | Hierauf werdet ihr fürwahr am Tag der [Auferstehung] auferweckt werden.
+F0123-E03 | Nomen | die Auferstehung (Tag der Auferstehung) | وَكُلُّهُمْ ءَاتِيهِ يَوْمَ ⟦ٱلْقِيَٰمَةِ⟧ فَرْدًا | Auferstehung | Und sie alle werden zu Ihm am Tag der [Auferstehung] einzeln kommen.
+F0124-E02 | Nomen | das Jenseits | وَلَأَجْرُ ⟦ٱلْـَٔاخِرَةِ⟧ خَيْرٌ لِّلَّذِينَ ءَامَنُوا۟ وَكَانُوا۟ يَتَّقُونَ | Jenseits | Und der Lohn des [Jenseits] ist gewiss besser für diejenigen, die glauben und (Allah) fürchten.
+F0124-E03 | Nomen | das Jenseits | لَا جَرَمَ أَنَّهُمْ فِى ⟦ٱلْـَٔاخِرَةِ⟧ هُمُ ٱلْأَخْسَرُونَ | Jenseits | Zweifellos sind sie im [Jenseits] die größten Verlierer.
+F0124-E01 | Nomen | das Jenseits | رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ⟦ٱلْـَٔاخِرَةِ⟧ حَسَنَةً | Jenseits | „Unser Herr, gib uns im Diesseits Gutes und im [Jenseits] Gutes.“
+F0125-E01 | Verb | fürchtet (Allah)! (Befehl, Mehrzahl) | ⟦وَٱتَّقُوا۟⟧ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ | fürchtet | Und [fürchtet] Allah, auf dass ihr Erbarmen finden möget.
+F0125-E02 | Verb | fürchtet (Allah)! (Befehl, Mehrzahl) | يَٰٓأَيُّهَا ٱلنَّاسُ ⟦ٱتَّقُوا۟⟧ رَبَّكُمُ ٱلَّذِى خَلَقَكُم | fürchtet | O ihr Menschen, [fürchtet] euren Herrn, Der euch aus einem einzigen Wesen erschuf.
+F0125-E03 | Verb | fürchtet (Allah)! (Befehl, Mehrzahl) | ⟦وَٱتَّقُوا۟⟧ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ مَعَ ٱلْمُتَّقِينَ | fürchtet | Und [fürchtet] Allah und wisst, dass Allah mit den (Allah-)Fürchtenden ist.
+F0126-E02 | Partikel | damit ihr, vielleicht ihr | وَٱتَّقُوا۟ ٱللَّهَ ⟦لَعَلَّكُمْ⟧ تُرْحَمُونَ | auf dass ihr | Und fürchtet Allah, [auf dass ihr] Erbarmen finden möget.
+F0126-E01 | Partikel | damit ihr, vielleicht ihr | يَٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُمْ وَٱلَّذِينَ مِن قَبْلِكُمْ ⟦لَعَلَّكُمْ⟧ تَتَّقُونَ | auf dass ihr | O ihr Menschen, dient eurem Herrn, Der euch und diejenigen vor euch erschaffen hat, [auf dass ihr] (Allah) fürchten möget!
+F0126-E03 | Partikel | damit ihr, vielleicht ihr | ثُمَّ بَعَثْنَٰكُم مِّنۢ بَعْدِ مَوْتِكُمْ ⟦لَعَلَّكُمْ⟧ تَشْكُرُونَ | auf dass ihr | Hierauf erweckten Wir euch nach eurem Tod (erneut zum Leben), [auf dass ihr] dankbar sein möget.
+F0127-E03 | Nomen | vorher, zuvor | إِنَّا كُنَّا مِن ⟦قَبْلُ⟧ نَدْعُوهُ إِنَّهُۥ هُوَ ٱلْبَرُّ ٱلرَّحِيمُ | früher | Wahrlich, [früher] pflegten wir Ihn anzurufen. Er ist ja fürwahr der Gütige und der Barmherzige.“
+F0127-E02 | Nomen | vorher, zuvor | وَٱلْجَآنَّ خَلَقْنَٰهُ مِن ⟦قَبْلُ⟧ مِن نَّارِ ٱلسَّمُومِ | zuvor | Und die Jinn haben Wir [zuvor] aus dem Feuer des Glutwindes erschaffen.
+F0127-E01 | Nomen | vorher, zuvor | قَالُوا۟ هَٰذَا ٱلَّذِى رُزِقْنَا مِن ⟦قَبْلُ⟧ | zuvor | Sie sagen: „Das ist ja das, womit wir [zuvor] versorgt wurden.“
+F0128-E01 | Zeitangabe | an jenem Tag | وُجُوهٌ ⟦يَوْمَئِذٍ⟧ نَّاضِرَةٌ | an jenem Tag | (Die einen) Gesichter werden [an jenem Tag] erstrahlt sein,
+F0128-E03 | Zeitangabe | an jenem Tag | ⟦فَيَوْمَئِذٍ⟧ وَقَعَتِ ٱلْوَاقِعَةُ | an jenem Tag | [an jenem Tag] dann trifft (die Stunde) ein, die eintreffen wird,
+F0128-E02 | Zeitangabe | an jenem Tag | فَوَيْلٌ ⟦يَوْمَئِذٍ⟧ لِّلْمُكَذِّبِينَ | an jenem Tag | So wehe [an jenem Tag] den Leugnern,
+F0129-E02 | Verb | er kam, es kam | ⟦وَجَآءَ⟧ رَبُّكَ وَٱلْمَلَكُ صَفًّا صَفًّا | kommt | und dein Herr [kommt] und (auch) die Engel, Reihe um Reihe,
+F0129-E03 | Verb | er kam, es kam | بَلْ ⟦جَآءَ⟧ بِٱلْحَقِّ وَصَدَّقَ ٱلْمُرْسَلِينَ | er brachte | Vielmehr ist er mit der Wahrheit [gekommen] und hat die Gesandten bestätigt.
+F0129-E01 | Verb | er kam, es kam | وَقُلْ ⟦جَآءَ⟧ ٱلْحَقُّ وَزَهَقَ ٱلْبَٰطِلُ | ist gekommen | Und sag: „Die Wahrheit [ist gekommen], und die Falschheit geht dahin.“
+F0130-E01 | Fragewort | was? (Fragewort) | ⟦مَا⟧ ٱلْحَآقَّةُ | was | [was] ist die fälligwerdende (Stunde)?
+F0130-E03 | Fragewort | was? (Fragewort) | ⟦مَا⟧ لَكُمْ لَا تَنَاصَرُونَ | Was | (Und es wird zu ihnen gesagt:) „[Was] ist mit euch, dass ihr einander nicht unterstützt?“
+F0130-E02 | Fragewort | was? (Fragewort) | ⟦وَمَا⟧ تِلْكَ بِيَمِينِكَ يَٰمُوسَىٰ | was | Und [was] ist dies da in deiner Rechten, o Musa?“
+F0131-E01 | Verb | Wir machten, Wir setzten | ⟦وَجَعَلْنَا⟧ نَوْمَكُمْ سُبَاتًا | Wir haben gemacht | Und Wir haben euren Schlaf zu einer (erholenden) Ruhe [gemacht].
+F0131-E03 | Verb | Wir machten, Wir setzten | ⟦وَجَعَلْنَا⟧ ذُرِّيَّتَهُۥ هُمُ ٱلْبَاقِينَ | machten | und [machten] seine Nachkommenschaft zu den Fortbestehenden.
+F0131-E02 | Verb | Wir machten, Wir setzten | وَلَقَدْ ⟦جَعَلْنَا⟧ فِى ٱلسَّمَآءِ بُرُوجًا وَزَيَّنَّٰهَا لِلنَّٰظِرِينَ | Wir haben gesetzt | Und Wir haben ja bereits im Himmel Türme [gesetzt] und ihn für die Betrachter ausgeschmückt.
+F0132-E01 | Berichtigung | aber, jedoch | أَلَآ إِنَّهُمْ هُمُ ٱلْمُفْسِدُونَ ⟦وَلَٰكِن⟧ لَّا يَشْعُرُونَ | jedoch | Gewiss, genau sie sind doch die Unheilstifter, [jedoch] merken sie (es) nicht.
+F0132-E03 | Berichtigung | aber, jedoch | ⟦وَلَٰكِن⟧ كَانُوٓا۟ أَنفُسَهُمْ يَظْلِمُونَ | sondern | Und sie fügten nicht Uns Unrecht zu, [sondern] sich selbst fügten sie Unrecht zu.
+F0132-E02 | Berichtigung | aber, jedoch | وَلَا تَقُولُوا۟ لِمَن يُقْتَلُ فِى سَبِيلِ ٱللَّهِ أَمْوَٰتٌۢ بَلْ أَحْيَآءٌ ⟦وَلَٰكِن⟧ لَّا تَشْعُرُونَ | jedoch | Und sagt nicht über diejenigen, die auf dem Weg Allahs getötet werden, sie seien tot! Vielmehr sind sie lebendig; [jedoch] nehmt ihr es nicht wahr.
+F0133-E02 | Partikel | wahrlich du (Einzahl) | قَالَ ⟦إِنَّكَ⟧ لَن تَسْتَطِيعَ مَعِىَ صَبْرًا | wahrlich du | Er (also Al-Khadir) sagte: „[Du] wirst (es) fürwahr bei mir nicht mit Geduld aushalten können.
+F0133-E01 | Partikel | wahrlich du (Einzahl) | ⟦إِنَّكَ⟧ أَنتَ ٱلْوَهَّابُ | Du bist ja | [Du bist ja] der unablässig Schenkende.
+F0133-E03 | Partikel | wahrlich du (Einzahl) | ⟦إِنَّكَ⟧ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ | Wahrlich, Du | [Wahrlich, Du] hast zu allem die Macht.
+F0134-E02 | Verb | er erschuf | ٱلَّذِى ⟦خَلَقَ⟧ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا | erschaffen | (Er ist es,) Der den Tod und das Leben [erschaffen] hat, damit Er euch prüfe, wer von euch die besten Taten begeht.
+F0134-E01 | Verb | er erschuf | ٱلْحَمْدُ لِلَّهِ ٱلَّذِى ⟦خَلَقَ⟧ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ | erschaffen | Das Lob gebührt Allah, Der die Himmel und die Erde [erschaffen] hat.
+F0134-E03 | Verb | er erschuf | خَلَقَكُم مِّن نَّفْسٍ وَٰحِدَةٍ ⟦وَخَلَقَ⟧ مِنْهَا زَوْجَهَا | und erschuf | Der euch aus einem einzigen Wesen erschuf, und aus ihm [erschuf] Er seine Gattin.
+F0135-E02 | Adjektiv | Allwissend, wissend | إِنَّ ٱللَّهَ ⟦عَلِيمٌ⟧ خَبِيرٌ | allwissend | Wahrlich, Allah ist [allwissend] und allkundig.
+F0135-E01 | Adjektiv | Allwissend, wissend | إِنَّ ٱللَّهَ وَٰسِعٌ ⟦عَلِيمٌ⟧ | (all)wissend | Wahrlich, Allah ist (all)umfassend und [(all)wissend].
+F0135-E03 | Adjektiv | Allwissend, wissend | وَٱللَّهُ سَمِيعٌ ⟦عَلِيمٌ⟧ | (all)wissend | Und Allah ist (all)hörend und [(all)wissend].
+F0136-E02 | Bezugswort | für den, der | ⟦وَلِمَنْ⟧ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ | für jemanden, der | Und [für jemanden, der] den Stand seines Herrn fürchtet, wird es zwei Gärten geben.
+F0136-E03 | Bezugswort | für den, der | لَّقَدْ كَانَ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ ⟦لِّمَن⟧ كَانَ يَرْجُوا۟ ٱللَّهَ وَٱلْيَوْمَ ٱلْـَٔاخِرَ وَذَكَرَ ٱللَّهَ كَثِيرًا | für einen jeden, der | Ihr habt ja im Gesandten Allahs ein schönes Vorbild, (und zwar) [für einen jeden, der] auf Allah und den Jüngsten Tag hofft und Allahs viel gedenkt.
+F0136-E01 | Bezugswort | für den, der | إِلَّا تَذْكِرَةً ⟦لِّمَن⟧ يَخْشَىٰ | für denjenigen, der | sondern als Erinnerung [für denjenigen, der] (Allah) fürchtet.
+F0137-S01 | Fürwort | sie, es | سَلَٰمٌ ⟦هِىَ⟧ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ | sie (es) | Frieden ist [sie] bis zum Anbruch der Morgendämmerung.
+F0137-S02 | Fürwort | sie, es | وَنَزَعَ يَدَهُۥ فَإِذَا ⟦هِىَ⟧ بَيْضَآءُ لِلنَّٰظِرِينَ | sie | Und er zog seine Hand (aus seinem Brustschlitz) heraus, da war [sie] weiß für die Betrachter.
+F0137-E03 | Fürwort | sie, es | ⟦فَهِىَ⟧ كَٱلْحِجَارَةِ أَوْ أَشَدُّ قَسْوَةً | sie | Danach verhärteten sich dann (nach alledem) eure Herzen, so dass [sie] wie Steine waren oder noch härter.
+F0138-E01 | Ortsangabe | zwischen ihnen, unter ihnen | إِنَّ رَبَّكَ يَقْضِى ⟦بَيْنَهُم⟧ بِحُكْمِهِۦ وَهُوَ ٱلْعَزِيزُ ٱلْعَلِيمُ | zwischen ihnen | Wahrlich, dein Herr wird [zwischen ihnen] durch Sein Urteil entscheiden. Und Er ist der Allmächtige und der Allwissende.
+F0138-E03 | Ortsangabe | zwischen ihnen, unter ihnen | وَتَقَطَّعُوٓا۟ أَمْرَهُم ⟦بَيْنَهُمْ⟧ كُلٌّ إِلَيْنَا رَٰجِعُونَ | untereinander | Aber sie spalteten sich in ihrer Angelegenheit [untereinander]; (und) sie alle werden zu Uns zurückkehren.
+F0138-E02 | Ortsangabe | zwischen ihnen, unter ihnen | فَتَنَٰزَعُوٓا۟ أَمْرَهُم ⟦بَيْنَهُمْ⟧ وَأَسَرُّوا۟ ٱلنَّجْوَىٰ | untereinander | Da stritten sie (also die Zauberer) [untereinander] über ihre Angelegenheit und führten insgeheim vertrauliche Gespräche.
+F0139-E01 | Nomen | die Welten | ٱلْحَمْدُ لِلَّهِ رَبِّ ⟦ٱلْعَٰلَمِينَ⟧ | Welten(bewohner) | Das Lob gebührt Allah, dem Herrn der [Welten(bewohner)],
+F0139-E03 | Nomen | die Welten | قَالُوٓا۟ ءَامَنَّا بِرَبِّ ⟦ٱلْعَٰلَمِينَ⟧ | Weltenbewohner | Sie sagten: „Wir glauben an den Herrn der [Weltenbewohner],
+F0139-E02 | Nomen | die Welten | قُلْ إِنَّ صَلَاتِى وَنُسُكِى وَمَحْيَاىَ وَمَمَاتِى لِلَّهِ رَبِّ ⟦ٱلْعَٰلَمِينَ⟧ | Weltenbewohner | Sag: „Wahrlich, mein Gebet und mein (Schlacht)opfer, mein Leben und mein Sterben gehören Allah, dem Herrn der [Weltenbewohner].
+F0140-E03 | Verb | er sandte herab, er offenbarte | ⟦فَأَنزَلَ⟧ ٱللَّهُ سَكِينَتَهُۥ عَلَيْهِ | sandte | Da [sandte] Allah Seine innere Ruhe auf ihn herab.
+F0140-E01 | Verb | er sandte herab, er offenbarte | هُوَ ٱلَّذِىٓ ⟦أَنزَلَ⟧ عَلَيْكَ ٱلْكِتَٰبَ | hinabgesandt hat | Er ist es, Der das Buch (als Offenbarung) auf dich [hinabgesandt hat].
+F0140-E02 | Verb | er sandte herab, er offenbarte | ⟦وَأَنزَلَ⟧ مِنَ ٱلسَّمَآءِ مَآءً | herabkommen lässt | und vom Himmel Wasser [herabkommen lässt]
+F0141-E03 | Zeitangabe | am Tag, an dem | ⟦يَوْمَ⟧ تُبْلَى ٱلسَّرَآئِرُ | am Tag | [am Tag], da die geheimsten Gedanken geprüft werden.
+F0141-E02 | Zeitangabe | am Tag, an dem | ⟦يَوْمَ⟧ تَرْجُفُ ٱلرَّاجِفَةُ | Am Tag | [Am Tag], da das Beben (der Erde beim ersten Hornblasen) einsetzt
+F0141-E01 | Zeitangabe | am Tag, an dem | وَإِنَّمَا تُوَفَّوْنَ أُجُورَكُمْ ⟦يَوْمَ⟧ ٱلْقِيَٰمَةِ | am Tag | Und erst [am Tag] der Auferstehung wird euch euer Lohn in vollem Maß zukommen.
+F0142-E02 | Bedingungswort | wahrlich, wenn | ⟦وَلَئِنْ⟧ أَطَعْتُم بَشَرًا مِّثْلَكُمْ إِنَّكُمْ إِذًا لَّخَٰسِرُونَ | wenn | Und [wenn] ihr einem menschlichen Wesen euresgleichen gehorcht, dann werdet ihr gewiss Verlierer sein.
+F0142-E03 | Bedingungswort | wahrlich, wenn | وَمِنْهُم مَّنْ عَٰهَدَ ٱللَّهَ ⟦لَئِنْ⟧ ءَاتَىٰنَا مِن فَضْلِهِۦ لَنَصَّدَّقَنَّ وَلَنَكُونَنَّ مِنَ ٱلصَّٰلِحِينَ | Wenn | Und unter ihnen gibt es manche, die gegenüber Allah eine Verpflichtung eingegangen sind (und sagen): „[Wenn] Er uns etwas von Seiner Huld gewährt, werden wir ganz gewiss spenden und ganz gewiss zu den Rechtschaffenen gehören.“
+F0142-E01 | Bedingungswort | wahrlich, wenn | ⟦وَلَئِن⟧ مُّتُّمْ أَوْ قُتِلْتُمْ لَإِلَى ٱللَّهِ تُحْشَرُونَ | wenn | Und [wenn] ihr sterbt oder getötet werdet, so werdet ihr gewiss zu Allah versammelt werden.
+F0143-E03 | Fürwort | ich | وَلَآ ⟦أَنَا۠⟧ عَابِدٌ مَّا عَبَدتُّمْ | ich | Und [ich] werde (auch) nicht dem dienen, dem ihr gedient habt,
+F0143-E01 | Fürwort | ich | فَقَالَ ⟦أَنَا۠⟧ رَبُّكُمُ ٱلْأَعْلَىٰ | Ich | So sagte er: „[Ich] bin euer höchster Herr.“
+F0143-E02 | Fürwort | ich | وَمَآ ⟦أَنَا۠⟧ بِطَارِدِ ٱلْمُؤْمِنِينَ | ich | Und [ich] werde die Gläubigen nicht abweisen.
+F0144-E02 | Nomen | Gutes | ذَٰلِكَ ⟦خَيْرٌ⟧ وَأَحْسَنُ تَأْوِيلًا | am besten | Das ist [am besten] und am ehesten ein guter Ausgang.
+F0144-E03 | Nomen | Gutes | وَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًٔا وَهُوَ ⟦خَيْرٌ⟧ لَّكُمْ | gut | Aber vielleicht ist euch etwas zuwider, während es [gut] für euch ist.
+F0144-E01 | Nomen | Gutes | قَوْلٌ مَّعْرُوفٌ وَمَغْفِرَةٌ ⟦خَيْرٌ⟧ مِّن صَدَقَةٍ يَتْبَعُهَآ أَذًى | besser | Freundliche (gute) Worte und Vergebung sind [besser] als ein Almosen, dem Ungemach nachfolgen.
+F0145-E03 | Bezugswort | die, welche (weiblich Einzahl) | ⟦ٱلَّتِى⟧ تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ | das | [das] in die Herzen gelangt.
+F0145-E01 | Bezugswort | die, welche (weiblich Einzahl) | وَأَبْشِرُوا۟ بِٱلْجَنَّةِ ⟦ٱلَّتِى⟧ كُنتُمْ تُوعَدُونَ | der | „Vernehmt die frohe Botschaft vom (Paradies)garten, [der] euch stets versprochen wurde.“
+F0145-E02 | Bezugswort | die, welche (weiblich Einzahl) | وَٱتَّقُوا۟ ٱلنَّارَ ⟦ٱلَّتِىٓ⟧ أُعِدَّتْ لِلْكَٰفِرِينَ | das | Und hütet euch vor dem (Höllen)feuer, [das] für die Ungläubigen bereitet wurde!
+F0146-E01 | Nomen | die rechtschaffenen Werke | إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ⟦ٱلصَّٰلِحَٰتِ⟧ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ | rechtschaffene Werke | Wahrlich, diejenigen aber, die glauben und [rechtschaffene Werke] tun, jene sind die besten Geschöpfe.
+F0146-E03 | Nomen | die rechtschaffenen Werke | وَيُبَشِّرُ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ⟦ٱلصَّٰلِحَٰتِ⟧ | rechtschaffene Werke | Und verkündet den Gläubigen, die [rechtschaffene Werke] tun, dass es für sie großen Lohn geben wird.
+F0146-E02 | Nomen | die rechtschaffenen Werke | ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ⟦ٱلصَّٰلِحَٰتِ⟧ طُوبَىٰ لَهُمْ وَحُسْنُ مَـَٔابٍ | rechtschaffene Werke | Diejenigen, die glauben und [rechtschaffene Werke] tun - Glückseligkeit für sie, und (sie werden) eine schöne Heimstätte erhalten.
+F0147-E01 | Fürwort | für mich, mir | قَالَ رَبِّ ٱشْرَحْ ⟦لِى⟧ صَدْرِى | mir | Er sagte: „Mein Herr, weite [mir] meine Brust,
+F0147-E02 | Fürwort | für mich, mir | وَيَسِّرْ ⟦لِىٓ⟧ أَمْرِى | mir | und erleichtere [mir] meine Angelegenheit.
+F0147-E03 | Fürwort | für mich, mir | فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ ⟦لِى⟧ وَلَا تَكْفُرُونِ | Mir | So gedenkt Meiner, dann gedenke Ich eurer, und danket [Mir] und seid nicht undankbar Mir gegenüber.
+F0148-E03 | Verb | ist nicht, es gibt nicht | ⟦لَيْسَ⟧ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ | es gibt keinen | [niemand] außer Allah kann sie (also die Stunde) beheben.
+F0148-E01 | Verb | ist nicht, es gibt nicht | ⟦لَيْسَ⟧ كَمِثْلِهِۦ شَىْءٌ وَهُوَ ٱلسَّمِيعُ ٱلْبَصِيرُ | Nichts ist | [Nichts ist] Ihm gleich; und Er ist der Allhörende und der Allsehende.
+F0148-E02 | Verb | ist nicht, es gibt nicht | وَلَا تَقْفُ مَا ⟦لَيْسَ⟧ لَكَ بِهِۦ عِلْمٌ | ist nicht | Und verfolge nicht das, wovon du [kein] Wissen hast.
+F0149-E03 | Verb | er sagt | إِذْ ⟦يَقُولُ⟧ لِصَٰحِبِهِۦ لَا تَحْزَنْ إِنَّ ٱللَّهَ مَعَنَا | sagte | als sie beide in der Höhle waren und er dann zu seinem Gefährten [sagte]: „Sei nicht traurig! Wahrlich, Allah ist mit uns!“
+F0149-E01 | Verb | er sagt | وَمِنَ ٱلنَّاسِ مَن ⟦يَقُولُ⟧ ءَامَنَّا بِٱللَّهِ | sagen | Und unter den Menschen gibt es manche, die [sagen]: „Wir glauben an Allah.“
+F0149-E02 | Verb | er sagt | وَمِنْهُم مَّن ⟦يَقُولُ⟧ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً | sagen | Und unter ihnen gibt es aber auch solche, die [sagen]: „Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes.“
+F0150-E02 | Adjektiv | Barmherzig | إِنَّ رَبِّى لَغَفُورٌ ⟦رَّحِيمٌ⟧ | barmherzig | Wahrlich, mein Herr ist ja allvergebend und [barmherzig].
+F0150-E03 | Adjektiv | Barmherzig | بِٱلْمُؤْمِنِينَ رَءُوفٌ ⟦رَّحِيمٌ⟧ | barmherzig | (er ist) zu den Gläubigen gnadenvoll und [barmherzig]
+F0150-E01 | Adjektiv | Barmherzig | وَٱللَّهُ غَفُورٌ ⟦رَّحِيمٌ⟧ | barmherzig | Und Allah ist allvergebend und [barmherzig].
+F0151-E02 | Verb | Wir sandten | وَلَقَدْ ⟦أَرْسَلْنَا⟧ فِيهِم مُّنذِرِينَ | Wir sandten | und [Wir sandten] ja zu ihnen Überbringer von Warnungen.
+F0151-E03 | Verb | Wir sandten | وَلَقَدْ ⟦أَرْسَلْنَا⟧ مُوسَىٰ بِـَٔايَٰتِنَا وَسُلْطَٰنٍ مُّبِينٍ | Wir sandten | Und [Wir sandten] bereits Musa mit Unseren Zeichen und mit einer deutlichen Ermächtigung
+F0151-E01 | Verb | Wir sandten | لَقَدْ ⟦أَرْسَلْنَا⟧ نُوحًا إِلَىٰ قَوْمِهِۦ | Wir sandten | [Wir sandten] bereits Nuh zu seinem Volk.
+F0152-E02 | Nomen | mit Unseren Zeichen, an Unsere Zeichen | وَكَذَّبُوا۟ ⟦بِـَٔايَٰتِنَا⟧ كِذَّابًا | Unsere Zeichen | Und sie erklärten [Unsere Zeichen] gänzlich für Lüge.
+F0152-E03 | Nomen | mit Unseren Zeichen, an Unsere Zeichen | ٱلَّذِينَ ءَامَنُوا۟ ⟦بِـَٔايَٰتِنَا⟧ وَكَانُوا۟ مُسْلِمِينَ | an Unsere Zeichen | (sie sind diejenigen,) die ihr [an Unsere Zeichen] glaubten und (Uns ergebene) Muslime waren.
+F0152-E01 | Nomen | mit Unseren Zeichen, an Unsere Zeichen | وَلَقَدْ أَرْسَلْنَا مُوسَىٰ ⟦بِـَٔايَٰتِنَا⟧ وَسُلْطَٰنٍ مُّبِينٍ | mit Unseren Zeichen | Und Wir sandten bereits Musa [mit Unseren Zeichen] und mit einer deutlichen Ermächtigung
+F0153-E03 | Verb | sie tun | جَزَآءًۢ بِمَا كَانُوا۟ ⟦يَعْمَلُونَ⟧ | tun | (All dies) als Lohn für das, was sie zu [tun] pflegten.
+F0153-E01 | Verb | sie tun | وَلَنَجْزِيَنَّهُمْ أَجْرَهُم بِأَحْسَنِ مَا كَانُوا۟ ⟦يَعْمَلُونَ⟧ | tun | Und Wir werden ihnen ganz gewiss mit ihrem Lohn das Beste von dem vergelten, was sie zu [tun] pflegten.
+F0153-E02 | Verb | sie tun | عَمَّا كَانُوا۟ ⟦يَعْمَلُونَ⟧ | tun | über das, was sie zu [tun] pflegten.
+F0154-E02 | Verhältniswort | auf dir, dir (Einzahl) | نَّحْنُ نَقُصُّ ⟦عَلَيْكَ⟧ نَبَأَهُم بِٱلْحَقِّ | dir | Wir berichten [dir] ihre Geschichte der Wahrheit entsprechend.
+F0154-E03 | Verhältniswort | auf dir, dir (Einzahl) | وَرُسُلًا قَدْ قَصَصْنَٰهُمْ ⟦عَلَيْكَ⟧ مِن قَبْلُ وَرُسُلًا لَّمْ نَقْصُصْهُمْ عَلَيْكَ | dir | Und (Wir schickten) Gesandte, über die Wir [dir] schon zuvor berichtet haben, und andere, über die Wir dir nicht berichtet haben.
+F0154-E01 | Verhältniswort | auf dir, dir (Einzahl) | هُوَ ٱلَّذِىٓ أَنزَلَ ⟦عَلَيْكَ⟧ ٱلْكِتَٰبَ | auf dich | Er ist es, Der das Buch (als Offenbarung) [auf dich] hinabgesandt hat.
+F0155-E02 | Verb | er wollte, er wünschte | وَلَوْ ⟦شَآءَ⟧ ٱللَّهُ مَا ٱقْتَتَلَ ٱلَّذِينَ مِنۢ بَعْدِهِم | gewollt | Und hätte Allah [gewollt], hätten diejenigen nach ihnen nicht miteinander gekämpft.
+F0155-E03 | Verb | er wollte, er wünschte | وَلَوْ ⟦شَآءَ⟧ ٱللَّهُ مَا ٱقْتَتَلُوا۟ | gewollt | Und hätte Allah [gewollt], hätten sie nicht miteinander gekämpft.
+F0155-E01 | Verb | er wollte, er wünschte | وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا ⟦شَآءَ⟧ | Er will | Sie aber umfassen nichts von Seinem Wissen - außer, was [Er will].
+F0156-E02 | Nomen | dein Herr | إِنَّ ⟦رَبَّكَ⟧ لَبِٱلْمِرْصَادِ | dein Herr | Wahrlich, [dein Herr] beobachtet ja (die Taten der Menschen).
+F0156-E01 | Nomen | dein Herr | ⟦وَرَبَّكَ⟧ فَكَبِّرْ | deinen Herrn | und [deinen Herrn], so preise (Ihn) als den Größten,
+F0156-E03 | Nomen | dein Herr | إِنَّ ⟦رَبَّكَ⟧ يَقْضِى بَيْنَهُم بِحُكْمِهِۦ وَهُوَ ٱلْعَزِيزُ ٱلْعَلِيمُ | dein Herr | Wahrlich, [dein Herr] wird zwischen ihnen durch Sein Urteil entscheiden. Und Er ist der Allmächtige und der Allwissende.
+F0157-E03 | Bindewort | wie, so wie | وَأَحْسِن ⟦كَمَآ⟧ أَحْسَنَ ٱللَّهُ إِلَيْكَ | so wie | Und tu Gutes, [so wie] Allah dir Gutes getan hat.
+F0157-E01 | Bindewort | wie, so wie | وَإِذَا قِيلَ لَهُمْ ءَامِنُوا۟ ⟦كَمَآ⟧ ءَامَنَ ٱلنَّاسُ قَالُوٓا۟ أَنُؤْمِنُ كَمَآ ءَامَنَ ٱلسُّفَهَآءُ | wie | Und wenn zu ihnen gesagt wird: „Glaubt, [wie] die Menschen glauben!“, sagen sie: „Sollen wir denn glauben, wie die Toren glauben?“
+F0157-E02 | Bindewort | wie, so wie | كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ ⟦كَمَا⟧ كُتِبَ عَلَى ٱلَّذِينَ مِن قَبْلِكُمْ | so wie | O die ihr glaubt, vorgeschrieben ist euch das Fasten, [so wie] es denjenigen vor euch vorgeschrieben war.
+F0158-E02 | Verb | ihr wisst (Mehrzahl) | إِنِّىٓ أَعْلَمُ مَا لَا ⟦تَعْلَمُونَ⟧ | ihr wisst | „Wahrlich, Ich weiß, was ihr nicht [wisst].“
+F0158-E03 | Verb | ihr wisst (Mehrzahl) | وَلَا تَلْبِسُوا۟ ٱلْحَقَّ بِٱلْبَٰطِلِ وَتَكْتُمُوا۟ ٱلْحَقَّ وَأَنتُمْ ⟦تَعْلَمُونَ⟧ | wisst | Und vertuscht nicht das Wahre mit dem Falschen, und verschweigt nicht die Wahrheit, wo ihr (es) doch [wisst]!
+F0158-E01 | Verb | ihr wisst (Mehrzahl) | وَٱللَّهُ يَعْلَمُ وَأَنتُمْ لَا ⟦تَعْلَمُونَ⟧ | wisst | Und Allah weiß, ihr aber [wisst] (es) nicht.
+F0159-E01 | Ortsangabe | mit | إِنَّ ٱللَّهَ ⟦مَعَ⟧ ٱلصَّٰبِرِينَ | mit | Wahrlich, Allah ist [mit] den Geduldigen.
+F0159-E02 | Ortsangabe | mit | وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ ⟦مَعَ⟧ ٱلْمُتَّقِينَ | mit | Und fürchtet Allah und wisst, dass Allah [mit] den (Allah-)Fürchtenden ist.
+F0159-E03 | Ortsangabe | mit | وَٱللَّهُ ⟦مَعَ⟧ ٱلصَّٰبِرِينَ | mit | „Und Allah ist [mit] den Geduldigen.“
+F0160-E03 | Zeitangabe | nach | وَٱلْأَرْضَ ⟦بَعْدَ⟧ ذَٰلِكَ دَحَىٰهَآ | danach | Und die Erde, Er hat sie [danach] ausgeweitet.
+F0160-E02 | Zeitangabe | nach | وَلَا تُفْسِدُوا۟ فِى ٱلْأَرْضِ ⟦بَعْدَ⟧ إِصْلَٰحِهَا | nachdem | Und stiftet auf der Erde nicht Unheil, [nachdem] sie in Ordnung gebracht worden ist!
+F0160-E01 | Zeitangabe | nach | رَبَّنَا لَا تُزِغْ قُلُوبَنَا ⟦بَعْدَ⟧ إِذْ هَدَيْتَنَا | nachdem | „Unser Herr, lasse unsere Herzen nicht abschweifen, [nachdem] Du uns rechtgeleitet hast.“
+F0162-E03 | Partikel | aber, jedoch | مَا خَلَقْنَٰهُمَآ إِلَّا بِٱلْحَقِّ ⟦وَلَٰكِنَّ⟧ أَكْثَرَهُمْ لَا يَعْلَمُونَ | Aber | Wir haben sie nur in Wahrheit erschaffen. [Aber] die meisten von ihnen wissen nicht.
+F0162-E02 | Partikel | aber, jedoch | إِنَّ ٱللَّهَ لَا يَظْلِمُ ٱلنَّاسَ شَيْـًٔا ⟦وَلَٰكِنَّ⟧ ٱلنَّاسَ أَنفُسَهُمْ يَظْلِمُونَ | sondern | Wahrlich, Allah fügt den Menschen kein Unrecht zu, [sondern] die Menschen fügen sich selbst Unrecht zu.
+F0162-E01 | Partikel | aber, jedoch | ⟦وَلَٰكِنَّ⟧ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ | Aber | [Aber] die meisten Menschen wissen nicht.
+F0163-E02 | Nomen | dein Herr | ٱقْرَأْ ⟦وَرَبُّكَ⟧ ٱلْأَكْرَمُ | dein Herr | Lies, und [dein Herr] ist der Edelste,
+F0163-E03 | Nomen | dein Herr | وَلَسَوْفَ يُعْطِيكَ ⟦رَبُّكَ⟧ فَتَرْضَىٰٓ | dein Herr | Und [dein Herr] wird dir gewiss geben, und hierauf wirst du zufrieden sein.
+F0163-E01 | Nomen | dein Herr | وَإِذْ قَالَ ⟦رَبُّكَ⟧ لِلْمَلَٰٓئِكَةِ إِنِّى جَاعِلٌ فِى ٱلْأَرْضِ خَلِيفَةً | dein Herr | Und als [dein Herr] zu den Engeln sagte: „Wahrlich, Ich werde auf der Erde einen Statthalter einsetzen.“
+F0164-E01 | Verhältniswort | auf uns, über uns | إِنَّ ⟦عَلَيْنَا⟧ لَلْهُدَىٰ | Uns obliegt | Wahrlich, [Uns obliegt] ja die Rechtleitung.
+F0164-E02 | Verhältniswort | auf uns, über uns | إِنَّ ⟦عَلَيْنَا⟧ جَمْعَهُۥ وَقُرْءَانَهُۥ | Uns obliegt | Wahrlich, [Uns obliegt] seine Sammlung und sein Vortragen.
+F0164-E03 | Verhältniswort | auf uns, über uns | وَمَا ⟦عَلَيْنَآ⟧ إِلَّا ٱلْبَلَٰغُ ٱلْمُبِينُ | uns obliegt | Und [uns obliegt] nur die deutliche Übermittlung (der Botschaft).
+F0165-E03 | Verhältniswort | auf ihr, darauf | ⟦عَلَيْهَا⟧ تِسْعَةَ عَشَرَ | Über ihm | [Über ihm] gibt es neunzehn (Wächter).
+F0165-E01 | Verhältniswort | auf ihr, darauf | كُلُّ مَنْ ⟦عَلَيْهَا⟧ فَانٍ | auf ihr | Alle, die [auf ihr] (also der Erde) sind, werden vergehen;
+F0165-E02 | Verhältniswort | auf ihr, darauf | لَهَا مَا كَسَبَتْ ⟦وَعَلَيْهَا⟧ مَا ٱكْتَسَبَتْ | gegen sie (zu ihren Lasten) | Ihr kommt (nur) zu, was sie verdient hat, und [angelastet wird ihr] (nur), was sie verdient hat.
+F0166-E03 | Nomen | jeder, alle | ⟦وَكُلَّ⟧ شَىْءٍ أَحْصَيْنَٰهُ كِتَٰبًا | alle | Und [alle] Dinge haben Wir schriftlich (in einem Buch) erfasst.
+F0166-S01 | Nomen | jeder, alle | ⟦كُلَّ⟧ يَوْمٍ هُوَ فِى شَأْنٍ | jeden | [Jeden] Tag befasst Er sich mit einer Angelegenheit.
+F0166-E02 | Nomen | jeder, alle | إِنَّا ⟦كُلَّ⟧ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍ | alles | Wahrlich, Wir haben [alles] in (bestimmtem) Maß erschaffen.
+F0167-E02 | Verb | er leitet recht | ⟦يَهْدِى⟧ ٱللَّهُ لِنُورِهِۦ مَن يَشَآءُ | führt | Allah [führt] zu Seinem Licht, wen Er will.
+F0167-E03 | Verb | er leitet recht | وَأَنَّ ٱللَّهَ ⟦يَهْدِى⟧ مَن يُرِيدُ | rechtleitet | Und (weil) Allah [rechtleitet], wen Er will.
+F0167-E01 | Verb | er leitet recht | إِنَّ هَٰذَا ٱلْقُرْءَانَ ⟦يَهْدِى⟧ لِلَّتِى هِىَ أَقْوَمُ | leitet | Wahrlich, dieser Quran [leitet] zu dem, was richtiger ist.
+F0169-E02 | Nomen | jeder, alle | ⟦وَكُلُّ⟧ صَغِيرٍ وَكَبِيرٍ مُّسْتَطَرٌ | alles | Und [alles], ob klein oder groß, ist in Zeilen niedergeschrieben.
+F0169-E03 | Nomen | jeder, alle | إِنَّ ٱلسَّمْعَ وَٱلْبَصَرَ وَٱلْفُؤَادَ ⟦كُلُّ⟧ أُو۟لَٰٓئِكَ كَانَ عَنْهُ مَسْـُٔولًا | alle | Wahrlich, das Gehör, Augenlicht und Herz, über [all] diese wird (nach Rechenschaft) gefragt werden.
+F0169-E01 | Nomen | jeder, alle | ⟦كُلُّ⟧ نَفْسٍ ذَآئِقَةُ ٱلْمَوْتِ | Jede | [Jede] Seele wird den Tod kosten.
+F0170-E03 | Nomen | für die Menschen | وَلَا تُصَعِّرْ خَدَّكَ ⟦لِلنَّاسِ⟧ | von den Menschen | Und drehe nicht [von den Menschen] hochmütig die Wange ab.
+F0170-E02 | Nomen | für die Menschen | وَيَضْرِبُ ٱللَّهُ ٱلْأَمْثَٰلَ ⟦لِلنَّاسِ⟧ | den Menschen | Und Allah prägt [den Menschen] die Gleichnisse.
+F0170-E01 | Nomen | für die Menschen | كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ ءَايَٰتِهِۦ ⟦لِلنَّاسِ⟧ لَعَلَّهُمْ يَتَّقُونَ | den Menschen | Auf diese Weise macht Allah [den Menschen] Seine Zeichen klar, auf dass sie (Allah) fürchten mögen.
+F0171-E03 | Nomen | für ein Volk, für Leute | كِتَٰبٌ فُصِّلَتْ ءَايَٰتُهُۥ قُرْءَانًا عَرَبِيًّا ⟦لِّقَوْمٍ⟧ يَعْلَمُونَ | für Leute | (Dies ist) ein Buch, dessen Zeichen ausführlich dargelegt sind, als ein arabischer Quran, [für Leute], die Bescheid wissen.
+F0171-E01 | Nomen | für ein Volk, für Leute | إِنَّ فِى ذَٰلِكَ لَـَٔايَٰتٍ ⟦لِّقَوْمٍ⟧ يَتَفَكَّرُونَ | für Leute | Wahrlich, darin sind ja Zeichen [für Leute], die nachdenken.
+F0171-E02 | Nomen | für ein Volk, für Leute | وَلَقَد تَّرَكْنَا مِنْهَآ ءَايَةًۢ بَيِّنَةً ⟦لِّقَوْمٍ⟧ يَعْقِلُونَ | für Leute | Und Wir ließen ja bereits von ihr (also von dieser Ortschaft) ein klares Zeichen zurück [für Leute], die begreifen.
+F0172-E02 | Nomen | die Gefährten, die Bewohner | أُو۟لَٰٓئِكَ ⟦أَصْحَٰبُ⟧ ٱلْمَيْمَنَةِ | Gefährten | Jene sind die [Gefährten] der rechten Seite.
+F0172-E03 | Nomen | die Gefährten, die Bewohner | قُتِلَ ⟦أَصْحَٰبُ⟧ ٱلْأُخْدُودِ | Freunde | Vernichtet seien die [Leute] des Grabens,
+F0172-E01 | Nomen | die Gefährten, die Bewohner | أُو۟لَٰٓئِكَ ⟦أَصْحَٰبُ⟧ ٱلنَّارِ هُمْ فِيهَا خَٰلِدُونَ | Insassen | Jene sind [Insassen] des (Höllen)feuers. Sie werden ewig darin verweilen.
+F0173-E03 | Verb | es wurde gesagt, es wird gesagt | يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا ⟦قِيلَ⟧ لَكُمْ تَفَسَّحُوا۟ فِى ٱلْمَجَٰلِسِ فَٱفْسَحُوا۟ يَفْسَحِ ٱللَّهُ لَكُمْ | gesagt wird | O die ihr glaubt, wenn zu euch [gesagt wird]: „Macht Platz“ in den Versammlungen, dann schafft Platz, so wird Allah euch ausgiebigen Platz machen.
+F0173-E01 | Verb | es wurde gesagt, es wird gesagt | وَإِذَا ⟦قِيلَ⟧ لَهُمْ لَا تُفْسِدُوا۟ فِى ٱلْأَرْضِ | gesagt wird | Und wenn zu ihnen [gesagt wird]: „Stiftet nicht Unheil auf der Erde!“
+F0173-E02 | Verb | es wurde gesagt, es wird gesagt | وَإِذَا ⟦قِيلَ⟧ لَهُمْ ءَامِنُوا۟ كَمَآ ءَامَنَ ٱلنَّاسُ قَالُوٓا۟ أَنُؤْمِنُ كَمَآ ءَامَنَ ٱلسُّفَهَآءُ | gesagt wird | Und wenn zu ihnen [gesagt wird]: „Glaubt, wie die Menschen glauben!“, sagen sie: „Sollen wir denn glauben, wie die Toren glauben?“
+F0174-E01 | Nomen | alle, allesamt | إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ ⟦جَمِيعًا⟧ | alle | Wahrlich, Allah vergibt die Sünden [alle].
+F0174-E03 | Nomen | alle, allesamt | وَٱعْتَصِمُوا۟ بِحَبْلِ ٱللَّهِ ⟦جَمِيعًا⟧ وَلَا تَفَرَّقُوا۟ | alle | Und haltet [alle] fest am Seil Allahs und geht nicht auseinander!
+F0174-E02 | Nomen | alle, allesamt | هُوَ ٱلَّذِى خَلَقَ لَكُم مَّا فِى ٱلْأَرْضِ ⟦جَمِيعًا⟧ | alles | Er ist es, Der für euch [alles] erschuf, was auf der Erde ist.
+F0175-E01 | Verb | sie erklärten für Lüge | ⟦وَكَذَّبُوا۟⟧ بِـَٔايَٰتِنَا كِذَّابًا | sie erklärten für Lüge | Und sie [erklärten] Unsere Zeichen gänzlich [für Lüge].
+F0175-E03 | Verb | sie erklärten für Lüge | ⟦وَكَذَّبُوا۟⟧ وَٱتَّبَعُوٓا۟ أَهْوَآءَهُمْ وَكُلُّ أَمْرٍ مُّسْتَقِرٌّ | sie erklären für Lüge | Und sie [erklären (es) für Lüge] und folgen ihren Neigungen, und jede Angelegenheit ist festgesetzt.
+F0175-E02 | Verb | sie erklärten für Lüge | وَٱلَّذِينَ ⟦كَذَّبُوا۟⟧ بِـَٔايَٰتِنَا يَمَسُّهُمُ ٱلْعَذَابُ بِمَا كَانُوا۟ يَفْسُقُونَ | für Lüge erklär(t)en | Diejenigen aber, die Unsere Zeichen [für Lüge erklär(t)en], wird die Strafe treffen dafür, dass sie zu freveln pflegten.
+F0176-E02 | Nomen | euer Herr | ثُمَّ إِنَّكُمْ يَوْمَ ٱلْقِيَٰمَةِ عِندَ ⟦رَبِّكُمْ⟧ تَخْتَصِمُونَ | eurem Herrn | Hierauf werdet ihr am Tag der Auferstehung bei [eurem Herrn] miteinander streiten.
+F0176-E03 | Nomen | euer Herr | يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَكُم بُرْهَٰنٌ مِّن ⟦رَّبِّكُمْ⟧ وَأَنزَلْنَآ إِلَيْكُمْ نُورًا مُّبِينًا | eurem Herrn | O ihr Menschen, zu euch ist bereits ein Beweis von [eurem Herrn] gekommen, und Wir haben zu euch ein klares Licht hinabgesandt.
+F0176-E01 | Nomen | euer Herr | وَسَارِعُوٓا۟ إِلَىٰ مَغْفِرَةٍ مِّن ⟦رَّبِّكُمْ⟧ وَجَنَّةٍ عَرْضُهَا ٱلسَّمَٰوَٰتُ وَٱلْأَرْضُ | eurem Herrn | Und beeilt euch um Vergebung von [eurem Herrn] und (um) einen (Paradies)garten, dessen Breite (wie) die Himmel und die Erde ist.
+F0177-E03 | Verb | es wurde herabgesandt, es wurde offenbart | وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ ⟦أُنزِلَ⟧ إِلَيْكَ | hinabgesandt worden ist | und die an das glauben, was zu dir (an Offenbarung) [hinabgesandt worden ist]
+F0177-E01 | Verb | es wurde herabgesandt, es wurde offenbart | شَهْرُ رَمَضَانَ ٱلَّذِىٓ ⟦أُنزِلَ⟧ فِيهِ ٱلْقُرْءَانُ | hinabgesandt wurde | Der Monat Ramadan ist es, in dem der Quran [hinabgesandt wurde].
+F0177-E02 | Verb | es wurde herabgesandt, es wurde offenbart | ءَامَنَ ٱلرَّسُولُ بِمَآ ⟦أُنزِلَ⟧ إِلَيْهِ مِن رَّبِّهِۦ | hinabgesandt worden ist | Der Gesandte glaubt an das, was ihm von seinem Herrn [hinabgesandt worden ist].
+F0178-E03 | Verb | es fließt, sie fließen (weiblich) | وَعَدَ ٱللَّهُ ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ جَنَّٰتٍ ⟦تَجْرِى⟧ مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا | fließen | Allah hat den gläubigen Männern und Frauen Gärten versprochen, unter denen Bäche [fließen], ewig darin zu verweilen.
+F0178-E02 | Verb | es fließt, sie fließen (weiblich) | وَمَن يُطِعِ ٱللَّهَ وَرَسُولَهُۥ يُدْخِلْهُ جَنَّٰتٍ ⟦تَجْرِى⟧ مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا | durcheilt | Wer nun Allah und Seinem Gesandten gehorcht, den wird Er in Gärten eingehen lassen, [durcheilt] von Bächen, ewig verweilen sie darin.
+F0178-E01 | Verb | es fließt, sie fließen (weiblich) | وَبَشِّرِ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أَنَّ لَهُمْ جَنَّٰتٍ ⟦تَجْرِى⟧ مِن تَحْتِهَا ٱلْأَنْهَٰرُ | fließen | Und verkünde denen, die glauben und rechtschaffene Werke tun, (die frohe Botschaft,) dass ihnen Gärten zuteil werden, unter denen Bäche [fließen].
+F0179-E02 | Nomen | die Menschen | وَرَأَيْتَ ⟦ٱلنَّاسَ⟧ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا | die Menschen | und du [die Menschen] in die Religion Allahs in Scharen eintreten siehst,
+F0179-E03 | Nomen | die Menschen | إِنَّ ٱللَّهَ لَا يَظْلِمُ ⟦ٱلنَّاسَ⟧ شَيْـًٔا وَلَٰكِنَّ ٱلنَّاسَ أَنفُسَهُمْ يَظْلِمُونَ | den Menschen | Wahrlich, Allah fügt [den Menschen] kein Unrecht zu, sondern die Menschen fügen sich selbst Unrecht zu.
+F0179-E01 | Nomen | die Menschen | أَتَأْمُرُونَ ⟦ٱلنَّاسَ⟧ بِٱلْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ وَأَنتُمْ تَتْلُونَ ٱلْكِتَٰبَ أَفَلَا تَعْقِلُونَ | den Menschen | Ordnet ihr denn [den Menschen] die Frömmigkeit an, während ihr euch selbst vergesst, wo ihr doch die Schrift lest? Begreift ihr denn nicht?
+F0180-E02 | Nomen | das Gebet | وَأَقِمِ ⟦ٱلصَّلَوٰةَ⟧ إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ | das Gebet | Und verrichte [das Gebet]. Wahrlich, das Gebet hält davon ab, das Schändliche und das Verwerfliche (zu tun).
+F0180-E01 | Nomen | das Gebet | ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ⟦ٱلصَّلَوٰةَ⟧ | das Gebet | die an das Verborgene glauben, (und) [das Gebet] verrichten
+F0180-E03 | Nomen | das Gebet | وَأَقِيمُوا۟ ⟦ٱلصَّلَوٰةَ⟧ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱرْكَعُوا۟ مَعَ ٱلرَّٰكِعِينَ | das Gebet | Und verrichtet [das Gebet], entrichtet die Pflichtabgabe und verbeugt euch (im Gebet) mit den sich Verbeugenden!
+F0181-E01 | Nomen | die Wahrheit | وَقُلْ جَآءَ ⟦ٱلْحَقُّ⟧ وَزَهَقَ ٱلْبَٰطِلُ | Die Wahrheit | Und sag: „[Die Wahrheit] ist gekommen, und die Falschheit geht dahin.“
+F0181-E03 | Nomen | die Wahrheit | فَوَقَعَ ⟦ٱلْحَقُّ⟧ وَبَطَلَ مَا كَانُوا۟ يَعْمَلُونَ | die Wahrheit | So bestätigte sich [die Wahrheit], und zunichte wurde das, was sie zu tun pflegten.
+F0181-E02 | Nomen | die Wahrheit | ⟦ٱلْحَقُّ⟧ مِن رَّبِّكَ فَلَا تَكُونَنَّ مِنَ ٱلْمُمْتَرِينَ | die Wahrheit | (Es ist) [die Wahrheit] von deinem Herrn, so gehöre ja nicht zu den Zweiflern!
+F0182-E02 | Nomen | o mein Volk! | قَالَ ⟦يَٰقَوْمِ⟧ إِنِّى لَكُمْ نَذِيرٌ مُّبِينٌ | O mein Volk | Er sagte: „[O mein Volk], ich bin euch ja ein deutlicher Warner,
+F0182-E03 | Nomen | o mein Volk! | قُلْ ⟦يَٰقَوْمِ⟧ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إِنِّى عَٰمِلٌ فَسَوْفَ تَعْلَمُونَ | O mein Volk | Sag: „[O mein Volk], handelt nach eurer Stellung, ich werde (ebenfalls so) handeln. Dann werdet ihr erfahren,
+F0182-E01 | Nomen | o mein Volk! | ⟦يَٰقَوْمِ⟧ ٱعْبُدُوا۟ ٱللَّهَ | O mein Volk | Und da sagte er: „[O mein Volk], dient Allah!“
+F0183-E03 | Verhältniswort | über das, was | سُبْحَٰنَ ٱللَّهِ ⟦عَمَّا⟧ يَصِفُونَ | über das, was | Gepriesen sei Allah [über das, was] sie (Ihm) zuschreiben -,
+F0183-E01 | Verhältniswort | über das, was | سُبْحَٰنَهُۥ وَتَعَٰلَىٰ ⟦عَمَّا⟧ يَقُولُونَ عُلُوًّا كَبِيرًا | über das, was | Gepriesen und erhaben ist Er [über das, was] sie sagen, überaus hoch erhaben (ist Er)!
+F0183-E02 | Verhältniswort | über das, was | وَمَا ٱللَّهُ بِغَٰفِلٍ ⟦عَمَّا⟧ تَعْمَلُونَ | dessen, was | Und Allah ist nicht unachtsam [dessen, was] ihr tut.
+F0184-E02 | Einleitungswort | bis (vor einem Verb oder Satz) | ⟦حَتَّىٰ⟧ زُرْتُمُ ٱلْمَقَابِرَ | bis | [bis] ihr die Friedhöfe besucht.
+F0184-E01 | Einleitungswort | bis (vor einem Verb oder Satz) | ⟦حَتَّىٰٓ⟧ أَتَىٰنَا ٱلْيَقِينُ | bis | [bis] die Gewissheit (also der Tod) zu uns kam.
+F0184-S03 | Einleitungswort | bis (vor einem Verb oder Satz) | وَٱعْبُدْ رَبَّكَ ⟦حَتَّىٰ⟧ يَأْتِيَكَ ٱلْيَقِينُ | bis | Und diene deinem Herrn, [bis] die Gewissheit zu dir kommt.
+F0185-E02 | Partikel | dass sie | ⟦وَأَنَّهُمْ⟧ يَقُولُونَ مَا لَا يَفْعَلُونَ | dass sie | und [dass sie] sagen, was sie nicht tun?
+F0185-E01 | Partikel | dass sie | لَا جَرَمَ ⟦أَنَّهُمْ⟧ فِى ٱلْـَٔاخِرَةِ هُمُ ٱلْأَخْسَرُونَ | sie | Zweifellos sind [sie] im Jenseits die größten Verlierer.
+F0185-E03 | Partikel | dass sie | قَالَ ٱلَّذِينَ يَظُنُّونَ ⟦أَنَّهُم⟧ مُّلَٰقُوا۟ ٱللَّهِ | dass sie | Diejenigen aber, die glaubten (und wussten), [dass sie] Allah begegnen werden, sagten.
+F0186-E01 | Hinweiswort | das, jenes (zu mehreren gesagt) | ⟦ذَٰلِكُمْ⟧ يُوعَظُ بِهِۦ مَن كَانَ يُؤْمِنُ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ | Damit | [Damit] wird ermahnt, wer an Allah und den Jüngsten Tag glaubt.
+F0186-E03 | Hinweiswort | das, jenes (zu mehreren gesagt) | ⟦وَذَٰلِكُمْ⟧ ظَنُّكُمُ ٱلَّذِى ظَنَنتُم بِرَبِّكُمْ أَرْدَىٰكُمْ فَأَصْبَحْتُم مِّنَ ٱلْخَٰسِرِينَ | diese | Und [diese] eure Meinung, die ihr von eurem Herrn hattet, hat euch ins Verderben gestürzt, sodass ihr nunmehr zu den Verlierern gehört.
+F0186-E02 | Hinweiswort | das, jenes (zu mehreren gesagt) | ⟦ذَٰلِكُمْ⟧ فَذُوقُوهُ وَأَنَّ لِلْكَٰفِرِينَ عَذَابَ ٱلنَّارِ | Dies | [Dies] (ist eure Strafe dafür), so kostet sie! Und (wisset,) dass es für die Ungläubigen die Strafe des (Höllen)feuers geben wird.
+F0187-E03 | Fürwort | für sie, ihr (weiblich) | بِأَنَّ رَبَّكَ أَوْحَىٰ ⟦لَهَا⟧ | ihr | weil dein Herr (es) [ihr] eingegeben hat.
+F0187-E02 | Fürwort | für sie, ihr (weiblich) | لَيْسَ ⟦لَهَا⟧ مِن دُونِ ٱللَّهِ كَاشِفَةٌ | sie | niemand außer Allah kann [sie] (also die Stunde) beheben.
+F0187-E01 | Fürwort | für sie, ihr (weiblich) | لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ⟦لَهَا⟧ مَا كَسَبَتْ | ihr (kommt zu) | Allah erlegt keiner Seele mehr auf, als sie zu leisten vermag. [Ihr kommt] (nur) zu, was sie verdient hat.
+F0188-E03 | Verneinung | … denn nicht?, … etwa nicht? | وَفِىٓ أَنفُسِكُمْ ⟦أَفَلَا⟧ تُبْصِرُونَ | denn nicht? | und (auch) in euch selbst. Seht ihr [denn nicht]?
+F0188-E02 | Verneinung | … denn nicht?, … etwa nicht? | ⟦أَفَلَا⟧ يَتَدَبَّرُونَ ٱلْقُرْءَانَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَآ | denn nicht? | Denken sie [denn nicht] besonnen über den Quran nach? Oder sind an (diesen) Herzen deren Verriegelungen (angebracht)?
+F0188-E01 | Verneinung | … denn nicht?, … etwa nicht? | أَتَأْمُرُونَ ٱلنَّاسَ بِٱلْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ وَأَنتُمْ تَتْلُونَ ٱلْكِتَٰبَ ⟦أَفَلَا⟧ تَعْقِلُونَ | denn nicht? | Ordnet ihr denn den Menschen die Frömmigkeit an, während ihr euch selbst vergesst, wo ihr doch die Schrift lest? Begreift ihr [denn nicht]?
+F0189-E02 | Fürwort | für ihn, ihm | فَلَيْسَ ⟦لَهُ⟧ ٱلْيَوْمَ هَٰهُنَا حَمِيمٌ | hat er | So [hat er] hier heute keinen warmherzigen Freund
+F0189-E03 | Fürwort | für ihn, ihm | ⟦وَلَهُ⟧ ٱلْجَوَارِ ٱلْمُنشَـَٔاتُ فِى ٱلْبَحْرِ كَٱلْأَعْلَٰمِ | Sein | Und [Sein] sind (auch) die (hoch)gebauten, auf dem Meer fahrenden (Schiffe), (die) wie Berge (sind).
+F0189-E01 | Fürwort | für ihn, ihm | أَمْ ⟦لَهُ⟧ ٱلْبَنَٰتُ وَلَكُمُ ٱلْبَنُونَ | Er hat | Oder [hat Er] (für Sich selbst) die Töchter und habt ihr (für euch selbst) die Söhne (bestimmt)?
+F0190-E02 | Erklärungswort | was … betrifft | ⟦فَأَمَّا⟧ ٱلْيَتِيمَ فَلَا تَقْهَرْ | Was nun | [Was nun] das Waisenkind angeht, so schinde (es) nicht,
+F0190-E03 | Erklärungswort | was … betrifft | ⟦وَأَمَّا⟧ ٱلسَّآئِلَ فَلَا تَنْهَرْ | und was | [und was] den Fragenden angeht, so rüge (ihn) nicht,
+F0190-E01 | Erklärungswort | was … betrifft | ⟦فَأَمَّا⟧ ثَمُودُ فَأُهْلِكُوا۟ بِٱلطَّاغِيَةِ | Was nun | [Was nun] die Thamud angeht, so wurden sie durch den entsetzlichen (Schall) vernichtet.
+F0191-E02 | Nomen | die Ungläubigen | فَمَهِّلِ ⟦ٱلْكَٰفِرِينَ⟧ أَمْهِلْهُمْ رُوَيْدًۢا | den Ungläubigen | So lasse [den Ungläubigen] noch Zeit; lasse ihnen nur eine Weile Zeit (mit sich selbst).
+F0191-E03 | Nomen | die Ungläubigen | وَإِنَّهُۥ لَحَسْرَةٌ عَلَى ⟦ٱلْكَٰفِرِينَ⟧ | die Ungläubigen | Und wahrlich, er ist ja (ein Grund zur) Kummer für [die Ungläubigen].
+F0191-E01 | Nomen | die Ungläubigen | أَذِلَّةٍ عَلَى ٱلْمُؤْمِنِينَ أَعِزَّةٍ عَلَى ⟦ٱلْكَٰفِرِينَ⟧ | den Ungläubigen | (die) bescheiden gegenüber den Gläubigen, mächtig (auftretend) gegenüber [den Ungläubigen] sind
+F0192-E03 | Verb | es kam zu ihnen | أَنَّىٰ لَهُمُ ٱلذِّكْرَىٰ وَقَدْ ⟦جَآءَهُمْ⟧ رَسُولٌ مُّبِينٌ | zu ihnen kam | Wie soll ihnen (jetzt) die (Selbst)besinnung nützen, wo bereits ein deutlicher Gesandter [zu ihnen kam],
+F0192-E02 | Verb | es kam zu ihnen | ثُمَّ ⟦جَآءَهُم⟧ مَّا كَانُوا۟ يُوعَدُونَ | kommt über sie | Hierauf [kommt über sie], was ihnen stets angedroht wurde.
+F0192-E01 | Verb | es kam zu ihnen | وَلَا تَكُونُوا۟ كَٱلَّذِينَ تَفَرَّقُوا۟ وَٱخْتَلَفُوا۟ مِنۢ بَعْدِ مَا ⟦جَآءَهُمُ⟧ ٱلْبَيِّنَٰتُ وَأُو۟لَٰٓئِكَ لَهُمْ عَذَابٌ عَظِيمٌ | zu ihnen gekommen waren | Und seid nicht wie jene, die auseinander gingen und uneinig wurden, nachdem die klaren Beweise [zu ihnen gekommen waren]. Und für jene gibt es gewaltige Strafe.
+F0193-E03 | Partikel | damit sie, vielleicht sie | وَٱتَّخَذُوا۟ مِن دُونِ ٱللَّهِ ءَالِهَةً ⟦لَّعَلَّهُمْ⟧ يُنصَرُونَ | auf dass sie | Und sie haben sich anstatt Allahs (andere) Angebetete genommen, [auf dass sie] Unterstützung finden mögen.
+F0193-E01 | Partikel | damit sie, vielleicht sie | فَلْيَسْتَجِيبُوا۟ لِى وَلْيُؤْمِنُوا۟ بِى ⟦لَعَلَّهُمْ⟧ يَرْشُدُونَ | auf dass sie | So sollen sie nun auf Mich hören und (sie sollen) an Mich glauben, [auf dass sie] (auf den) recht(en Weg) geführt werden.
+F0193-E02 | Partikel | damit sie, vielleicht sie | كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ ءَايَٰتِهِۦ لِلنَّاسِ ⟦لَعَلَّهُمْ⟧ يَتَّقُونَ | auf dass sie | Auf diese Weise macht Allah den Menschen Seine Zeichen klar, [auf dass sie] (Allah) fürchten mögen.
+F0194-E01 | Nomen | die Ungerechten | وَمَا ظَلَمْنَٰهُمْ وَلَٰكِن كَانُوا۟ هُمُ ⟦ٱلظَّٰلِمِينَ⟧ | die Ungerechten | Nicht Wir haben ihnen Unrecht getan, sondern sie (selbst) waren [die Ungerechten].
+F0194-E03 | Nomen | die Ungerechten | ثُمَّ نُنَجِّى ٱلَّذِينَ ٱتَّقَوا۟ وَّنَذَرُ ⟦ٱلظَّٰلِمِينَ⟧ فِيهَا جِثِيًّا | die Ungerechten | Hierauf erretten Wir diejenigen, die (Allah) fürchteten, und lassen [die Ungerechten] in ihr auf den Knien zurück.
+F0194-E02 | Nomen | die Ungerechten | وَكَذَٰلِكَ نُوَلِّى بَعْضَ ⟦ٱلظَّٰلِمِينَ⟧ بَعْضًۢا بِمَا كَانُوا۟ يَكْسِبُونَ | Ungerechten | Und auf diese Weise machen Wir die einen [Ungerechten] zu Beschützern der anderen für das, was sie zu erwerben pflegten.
+F0195-E01 | Verb | sie taten Unrecht (oft: die Unrecht tun) | ٱحْشُرُوا۟ ٱلَّذِينَ ⟦ظَلَمُوا۟⟧ وَأَزْوَٰجَهُمْ وَمَا كَانُوا۟ يَعْبُدُونَ | Unrecht getan haben | (Und zu den Engeln des Gerichts wird gesagt:) „Versammelt (nun) diejenigen, die [Unrecht getan haben], ihresgleichen (bzw. ihre Gattinnen) und das, dem sie dienten
+F0195-E03 | Verb | sie taten Unrecht (oft: die Unrecht tun) | وَتِلْكَ ٱلْقُرَىٰٓ أَهْلَكْنَٰهُمْ لَمَّا ⟦ظَلَمُوا۟⟧ وَجَعَلْنَا لِمَهْلِكِهِم مَّوْعِدًا | sie Unrecht taten | Und jene Ortschaften haben Wir vernichtet, als [sie Unrecht taten]. Und Wir haben für ihre Vernichtung eine Verabredung festgelegt.
+F0195-E02 | Verb | sie taten Unrecht (oft: die Unrecht tun) | وَأَخَذَ ٱلَّذِينَ ⟦ظَلَمُوا۟⟧ ٱلصَّيْحَةُ فَأَصْبَحُوا۟ فِى دِيَٰرِهِمْ جَٰثِمِينَ | Unrecht taten | Und es ergriff diejenigen, die [Unrecht taten], der Schrei, und so lagen sie morgens in ihren Wohnstätten auf den Brüsten da,
+F0196-E02 | Verb | sie sagte | ⟦قَالَتْ⟧ يَٰٓأَيُّهَا ٱلْمَلَؤُا۟ إِنِّىٓ أُلْقِىَ إِلَىَّ كِتَٰبٌ كَرِيمٌ | sagte | Sie (also die Königin Sabas) [sagte]: „O ihr führende Schar, mir ist ja ein edles Schreiben zugeworfen worden.
+F0196-E01 | Verb | sie sagte | ⟦قَالَتْ⟧ إِنِّىٓ أَعُوذُ بِٱلرَّحْمَٰنِ مِنكَ إِن كُنتَ تَقِيًّا | Sie sagte | [Sie sagte]: „Ich suche fürwahr beim Allerbarmer Schutz vor dir, wenn du ein (Allah-)Fürchtender sein solltest.“
+F0196-E03 | Verb | sie sagte | ⟦وَقَالَتِ⟧ ٱخْرُجْ عَلَيْهِنَّ | sagte | Und sie gab einer jeden von ihnen ein Messer und [sagte] (zu Yusuf): „Geh zu ihnen hinaus!“
+F0197-E02 | Nomen | ewig darin bleibend (Mehrzahl) | ⟦خَٰلِدِينَ⟧ فِيهَا حَسُنَتْ مُسْتَقَرًّا وَمُقَامًا | ewig verweilend | [ewig darin zu verweilen]. Wie schön ist es als Aufenthaltsort und Bleibe.
+F0197-E03 | Nomen | ewig darin bleibend (Mehrzahl) | ⟦خَٰلِدِينَ⟧ فِيهَا لَا يَبْغُونَ عَنْهَا حِوَلًا | ewig verweilend | [Ewig werden sie darin verweilen], und sie werden nicht begehren, davon wegzugehen.
+F0197-E01 | Nomen | ewig darin bleibend (Mehrzahl) | وَمَن يُطِعِ ٱللَّهَ وَرَسُولَهُۥ يُدْخِلْهُ جَنَّٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ ⟦خَٰلِدِينَ⟧ فِيهَا | ewig verweilend | Wer nun Allah und Seinem Gesandten gehorcht, den wird Er in Gärten eingehen lassen, durcheilt von Bächen, [ewig verweilen sie] darin.

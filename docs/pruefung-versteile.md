@@ -1,6 +1,6 @@
 # Prüfung der Versteile und Daten
 
-_2026-11-29 · 1050 Wörter, 3220 Beispiele, 21 Etappen._
+_2026-12-26 · 1050 Wörter, 3220 Beispiele, 21 Etappen._
 
 **Datenfehler:** keine
 
