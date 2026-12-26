@@ -72,6 +72,14 @@ Bedeutungen und die Bedeutung jedes gelernten Wortes in seinem Vers.
 
 ## Neuigkeiten in dieser Version (max. 500 Zeichen)
 
+### 1.0.14
+
+Release-Name: 1.0.14 (14) – Rundgang
+
+• Neu: Ein kurzer Rundgang zeigt beim ersten Start, wie du die arabischen Wörter des Qur’an lernst. Du probierst es gleich an einem echten Vers aus.
+• Du lernst schon mit der App? Den Rundgang findest du unter „i“ → „Rundgang ansehen“.
+• Kleine Verbesserungen
+
 ### 1.0.13
 
 • Wörter hören: Auf Wunsch lädt die App Aufnahmen einzelner Wörter von der Quran Foundation – danach auch offline. Einschalten auf dem Startbildschirm oder in den Einstellungen.

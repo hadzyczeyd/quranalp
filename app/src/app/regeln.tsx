@@ -5,7 +5,7 @@ import { Screen } from '@/components/Screen';
 import { Btn, Card, Label } from '@/components/ui';
 import { LESSONS, quranCoverage } from '@/content';
 import { tr } from '@/lib/i18n';
-import { goBack } from '@/lib/nav';
+import { go, goBack } from '@/lib/nav';
 import { useProgress } from '@/lib/progress';
 import { C, F } from '@/theme';
 
@@ -36,6 +36,7 @@ export default function Rules() {
   return (
     <Screen footer={<Btn kind="secondary" title={tr('Back')} icon="arrow-back" onPress={goBack} />}>
       <Text style={s.h1}>{tr('How it works')}</Text>
+      <Btn kind="secondary" icon="play-circle" title={tr('Show the guide again')} onPress={() => go('/tour')} />
       {/* cilj: zašto ove riječi */}
       <Card style={{ gap: 6, padding: 14 }}>
         <Label>{tr('Goal')}</Label>

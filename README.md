@@ -1,6 +1,6 @@
 # QuranALP (Deutsch)
 
-> **Stanje 26. 12. 2026.:** verzija 1.0.13 (versionCode 13) je javno na Google Playu. Sada je 1.050 riječi u 21 etapi, a pored ugrađenog
+> **Stanje 26. 12. 2026.:** verzija 1.0.13 (versionCode 13) je javno na Google Playu; 1.0.14 (14, tutorijal pri prvom pokretanju) je u pripremi. Sada je 1.050 riječi u 21 etapi, a pored ugrađenog
 > zvuka korisnik može uključiti snimke Quran Foundation (`app/src/lib/qfAudio.ts`, ne ugrađuju se). Stariji brojevi ispod (970 riječi, 20 nivoa,
 > XP, perkovi) opisuju početnu verziju. Tekstovi, slike i koraci za Google Play: `docs/store/`.
 > Bosanska aplikacija je poseban projekat: repozitorij `sedef`. Repozitorij je javan.
